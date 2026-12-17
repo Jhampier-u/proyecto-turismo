@@ -36,15 +36,15 @@ final class FichaZona
 
     public static function datos(Zona $zona): array
     {
-        $zona->loadMissing('lugar.provincia', 'jefe', 'equipo', 'inventarios.categoria.padre');
-        $veredictos = Veredictos::deZona($zona);
+        $zona->loadMissing(
+            'lugar.provincia', 'jefe', 'equipo', 'inventarios.categoria.padre',
+            'involucrados', 'frecuentacionSitios',
+        );
 
-        // Cada evaluación validada, una vez: la reusan tablas y gráficos.
-        $validadas = [];
-        foreach (Registro::matrices() as $clave => $entrada) {
-            $evaluacion = $entrada['modelo']::where('zona_id', $zona->id)->first();
-            $validadas[$clave] = $evaluacion?->estado === 'confirmado' ? $evaluacion : null;
-        }
+        // Cada evaluación validada, una vez: la usan los veredictos, las
+        // tablas y los gráficos.
+        $validadas  = Veredictos::validadas($zona);
+        $veredictos = Veredictos::deZona($zona, $validadas);
 
         $secciones  = [];
         $pendientes = [];
@@ -99,10 +99,9 @@ final class FichaZona
                 fn(string $k, array $b) => [$b['nombre'], self::pct($b['peso']), self::dos($e->{"media_{$k}"}), self::dos($e->{"fet_{$k}"})],
                 array_keys(Fet::BLOQUES), Fet::BLOQUES
             ))],
-            // Los pesos de la VTT son privados de su modelo: aquí solo se rotulan.
             'vtt' => [['Factor', 'Peso', 'Valor'], [
-                ['Factores intrínsecos (FIT)', '60 %', self::dos($validadas['fit']->fit)],
-                ['Factores extrínsecos (FET)', '40 %', self::dos($validadas['fet']->fet)],
+                ['Factores intrínsecos (FIT)', self::pct(VocacionTuristicaTerritorio::PESO_FIT), self::dos($validadas['fit']->fit)],
+                ['Factores extrínsecos (FET)', self::pct(VocacionTuristicaTerritorio::PESO_FET), self::dos($validadas['fet']->fet)],
             ]],
             'potencialidad' => [['Factor', 'Calificación (0–2)'], [
                 ['Factores endógenos (FN)', self::dos($e->fn_total)],
@@ -134,7 +133,7 @@ final class FichaZona
             ]],
             'concentracion' => self::tablaConcentracion($e),
             'involucrados'  => [['Actor', 'Poder', 'Legitimidad', 'Urgencia', 'Tipo de Mitchell'],
-                $zona->involucrados()->get()->map(fn($a) => [
+                $zona->involucrados->map(fn($a) => [
                     $a->nombre,
                     (string) ($a->grado('poder') ?? '—'),
                     (string) ($a->grado('legitimidad') ?? '—'),
@@ -189,7 +188,7 @@ final class FichaZona
         $filas = [];
         $ietps = [];
 
-        foreach ($zona->frecuentacionSitios()->get() as $sitio) {
+        foreach ($zona->frecuentacionSitios as $sitio) {
             $ietp    = Frecuentacion::ietp($sitio->det, $config->st);
             $ietps[] = $ietp;
             $filas[] = [$sitio->nombre, number_format($sitio->det, 2, '.', ''), number_format($ietp, 4, '.', '')];
@@ -244,8 +243,7 @@ final class FichaZona
                     GraficosFicha::plano($e->ct_total, $e->uc_total, GraficosFicha::COLORES_VALORACION)
                 ),
                 'leyenda' => self::leyenda(
-                    fn(float $x, float $y) => (new EvaluacionValoracionTerritorial())
-                        ->forceFill(['ct_total' => $x, 'uc_total' => $y])->cuadrante,
+                    fn(float $x, float $y) => EvaluacionValoracionTerritorial::cuadranteDe($x, $y),
                     ValoracionTerritorial::UMBRAL,
                     GraficosFicha::COLORES_VALORACION,
                     $veredictos['valoracion_territorial']->lectura,
@@ -265,7 +263,8 @@ final class FichaZona
      * corte mismo, por encima). Así la leyenda no puede contradecir al
      * veredicto ni al color del plano.
      *
-     * @param callable(float, float): string $cuadranteDe
+     * @param callable(float, float): ?string $cuadranteDe null solo si un eje
+     *        falta; aquí siempre llegan los dos, así que nunca lo es
      * @param array<string, string> $colores claves de GraficosFicha::COLORES_*
      * @return array<string, array{nombre: string, color: string, actual: bool}>
      */

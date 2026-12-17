@@ -214,6 +214,34 @@ class VeredictosTest extends TestCase
         $this->assertEquals(new Veredicto('3 actores', '1 definitivo', 'neutro'), $this->veredicto('involucrados'));
     }
 
+    public function test_un_solo_actor_va_en_singular(): void
+    {
+        $this->involucradosCon($this->zona, [['GAD', false, true, false]]);
+
+        $this->assertEquals(new Veredicto('1 actor', '0 definitivos', 'neutro'), $this->veredicto('involucrados'));
+    }
+
+    public function test_un_mapa_de_validadas_ya_cargado_da_lo_mismo(): void
+    {
+        $this->fitCon($this->zona, 1.975);
+        $this->fetCon($this->zona, 1.5);
+        $this->paisajeCon($this->zona, 2.71);
+        $this->percepcionCon($this->zona, 0.72, 'borrador');
+        $this->involucradosCon($this->zona, [['GAD', true, true, true]]);
+        $this->frecuentacionCon($this->zona, 1500, [120, 45]);
+
+        $validadas = Veredictos::validadas($this->zona);
+
+        $this->assertNull($validadas['percepcion']);
+        $this->assertSame('confirmado', $validadas['fit']->estado);
+        $this->assertEquals(Veredictos::deZona($this->zona), Veredictos::deZona($this->zona, $validadas));
+        // Con los actores y sitios ya cargados en la zona, también.
+        $this->assertEquals(
+            Veredictos::deZona($this->zona),
+            Veredictos::deZona($this->zona->fresh()->load('involucrados', 'frecuentacionSitios'), $validadas)
+        );
+    }
+
     public function test_frecuentacion_da_el_ieft(): void
     {
         $this->frecuentacionCon($this->zona, 1500, [120, 45]);

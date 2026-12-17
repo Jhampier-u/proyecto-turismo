@@ -289,6 +289,49 @@ class FichaZonaTest extends TestCase
         $this->assertStringContainsString(e($padre) . ' · ' . e($categoria->nombre), $html);
     }
 
+    public function test_un_recurso_de_categoria_raiz_lleva_solo_su_nombre(): void
+    {
+        $raiz = DB::table('categorias_recurso')->whereNull('parent_id')->first();
+
+        Inventario::create([
+            'zona_id'            => $this->zona->id,
+            'categoria_id'       => $raiz->id,
+            'creado_por_user_id' => $this->jefe->id,
+            'nombre_recurso'     => 'Mirador del Cajas',
+        ]);
+
+        $this->assertMatchesRegularExpression('#<td>\s*' . preg_quote(e($raiz->nombre), '#') . '</td>#', $this->html());
+    }
+
+    public function test_una_frecuentacion_validada_con_un_sitio_incompleto_queda_pendiente(): void
+    {
+        $this->frecuentacionCon($this->zona, 120.0, [30.0]);
+        \App\Models\SitioFrecuentacion::create(['zona_id' => $this->zona->id, 'nombre' => 'Sin DET', 'orden' => 2, 'det' => null]);
+
+        $datos = FichaZona::datos($this->zona->fresh());
+
+        $this->assertContains('Frecuentación turística', $datos['pendientes']);
+        $this->assertNotContains('frecuentacion', array_column($datos['secciones'], 'clave'));
+    }
+
+    public function test_una_zona_sin_jefe_lo_dice(): void
+    {
+        $this->zona->update(['jefe_user_id' => null]);
+
+        $this->assertStringContainsString('Sin asignar', $this->html());
+    }
+
+    public function test_la_tabla_del_vtt_toma_los_pesos_del_modelo(): void
+    {
+        $this->fitCon($this->zona, 2.0);
+        $this->fetCon($this->zona, 2.0);
+
+        $vtt = collect(FichaZona::datos($this->zona->fresh())['secciones'])->firstWhere('clave', 'vtt');
+
+        $this->assertSame(round(\App\Models\VocacionTuristicaTerritorio::PESO_FIT * 100) . ' %', $vtt['filas'][0][1]);
+        $this->assertSame(round(\App\Models\VocacionTuristicaTerritorio::PESO_FET * 100) . ' %', $vtt['filas'][1][1]);
+    }
+
     private function svgDe(string $dataUri): string
     {
         return base64_decode(substr($dataUri, strlen('data:image/svg+xml;base64,')));

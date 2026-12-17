@@ -21,6 +21,7 @@ use App\Models\InvolucradosConfig;
 use App\Models\VocacionTuristicaTerritorio;
 use App\Models\Zona;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Collection;
 
 /**
  * El resultado de cada matriz validada de una zona, ya leído.
@@ -42,13 +43,9 @@ final class Veredictos
      * @return array<string, ?Veredicto> una entrada por cada clave de
      *         Registro::ENTRADAS salvo el inventario, en su mismo orden.
      */
-    public static function deZona(Zona $zona): array
+    public static function deZona(Zona $zona, ?array $validadas = null): array
     {
-        $validadas = [];
-        foreach (Registro::matrices() as $clave => $entrada) {
-            $evaluacion = $entrada['modelo']::where('zona_id', $zona->id)->first();
-            $validadas[$clave] = $evaluacion?->estado === 'confirmado' ? $evaluacion : null;
-        }
+        $validadas ??= self::validadas($zona);
 
         $resultado = [];
         foreach (array_keys(Registro::ENTRADAS) as $clave) {
@@ -63,6 +60,34 @@ final class Veredictos
         }
 
         return $resultado;
+    }
+
+    /**
+     * La evaluación de cada matriz de la zona si está validada, o null: la
+     * única regla de «validada» del sistema, con una consulta por matriz.
+     * Quien además necesite los modelos (la ficha PDF) la carga una vez y la
+     * pasa a deZona().
+     *
+     * @return array<string, ?Model> clave de Registro::matrices() => evaluación confirmada o null
+     */
+    public static function validadas(Zona $zona): array
+    {
+        $validadas = [];
+        foreach (Registro::matrices() as $clave => $entrada) {
+            $evaluacion = $entrada['modelo']::where('zona_id', $zona->id)->first();
+            $validadas[$clave] = $evaluacion?->estado === 'confirmado' ? $evaluacion : null;
+        }
+
+        return $validadas;
+    }
+
+    /**
+     * Los actores o sitios de la zona: la relación ya cargada si la hay (la
+     * ficha la carga para sus tablas), o una consulta si no.
+     */
+    private static function lista(Zona $zona, string $relacion): Collection
+    {
+        return $zona->relationLoaded($relacion) ? $zona->$relacion : $zona->$relacion()->get();
     }
 
     private static function de(string $clave, ?Model $e, Zona $zona): ?Veredicto
@@ -220,11 +245,11 @@ final class Veredictos
         // No se revisa la completitud: validar() rechaza una lista vacía o con
         // actores incompletos, y editar un actor la reabre a borrador
         // (InvolucradosController::reabrirSiConfirmada).
-        $actores     = $zona->involucrados()->get();
+        $actores     = self::lista($zona, 'involucrados');
         $definitivos = $actores->filter(fn($a) => $a->tipo_mitchell === 'Definitivo')->count();
 
         return new Veredicto(
-            $actores->count() . ' actores',
+            $actores->count() . ($actores->count() === 1 ? ' actor' : ' actores'),
             $definitivos . ($definitivos === 1 ? ' definitivo' : ' definitivos'),
             'neutro'
         );
@@ -232,7 +257,7 @@ final class Veredictos
 
     private static function frecuentacion(FrecuentacionConfig $config, Zona $zona): ?Veredicto
     {
-        $sitios = $zona->frecuentacionSitios()->get();
+        $sitios = self::lista($zona, 'frecuentacionSitios');
 
         if ($sitios->isEmpty() || $config->st === null || $config->st <= 0
             || $sitios->contains(fn($s) => ! $s->estaCompleto())) {
