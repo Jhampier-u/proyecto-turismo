@@ -7,28 +7,23 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Los cuatro errores de la auditoría de diciembre
+# Progreso — Resultados de la zona (bloque 1 de las propuestas)
 
-Origen: `docs/AUDITORIA-UX-2026-12.md`, §1.
-Rama: fix/errores-auditoria
-Base de la rama: d86af0c
-Suite en la base: 663 tests
+Origen: `docs/AUDITORIA-UX-2026-12.md`, §3.
+Spec: `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`
+Plan: `docs/superpowers/plans/2026-12-16-resultados-zona.md`
+Rama: resultados-zona
+Base de la rama: 7e48a54
+Suite en la base: 664 tests
 
-Sin spec ni plan propios: son cuatro arreglos acotados que la auditoría ya
-describe uno por uno. Cada uno con su test escrito antes y visto fallar
-(5 rojos → 5 verdes), más un sexto para el inventario vacío.
+Ejecución: un subagente por tarea, con revisión de spec y de calidad entre
+tareas.
 
 ## Hecho
 
-- 1.1 `->except('show')` en los tres `Route::resource` del admin.
-- 1.2 Fuera `DELETE /profile`, `ProfileController::destroy` y el parcial
-  `delete-user-form`. Decisión: quitar, no restringir por rol, porque las
-  cuentas ya las gestiona el admin. Salen 5 tests que probaban esa función.
-- 1.3 Confirmación de borrar zona con nombre, matrices validadas y recursos del
-  inventario (`withCount('inventarios')`). Texto en `data-confirmar`.
-- 1.4 Etiqueta «Contenido Territorial (CT)» en la barra lateral de VT.
+(nada todavía)
 
-## Verificación
+## Pendiente
 
-- `php artisan test`: 664/664 sobre la rama (663 + 6 − 5).
-- Fusionada en `main` (merge `112fbc4`): 664/664 sobre el resultado fusionado.
+- T1 lecturas a sus clases · T2 Veredictos · T3 tarjeta Diagnóstico ·
+  T4 dompdf + gráficos · T5 ficha PDF · T6 verificación y traspaso
