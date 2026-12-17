@@ -32,7 +32,9 @@ sitio.
 **Regla.** Solo una matriz **validada** tiene veredicto. Borrador o sin
 empezar → `null`, y la vista no enseña nada (un resultado que todavía puede
 cambiar no se presenta como diagnóstico). El VTT, que es calculado, tiene
-veredicto cuando existe su registro en `vocacion_turistica_territorio`.
+veredicto cuando FIT y FET están validados, y se deriva de ellos con
+`VocacionTuristicaTerritorio::calcular()`, como hace su pantalla: el registro
+guardado en `vocacion_turistica_territorio` puede quedar desfasado.
 
 **Qué da cada matriz:**
 
