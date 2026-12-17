@@ -31,4 +31,4 @@ describe uno por uno. Cada uno con su test escrito antes y visto fallar
 ## Verificación
 
 - `php artisan test`: 664/664 sobre la rama (663 + 6 − 5).
-- Falta: correr la suite sobre `main` después de fusionar.
+- Fusionada en `main` (merge `112fbc4`): 664/664 sobre el resultado fusionado.

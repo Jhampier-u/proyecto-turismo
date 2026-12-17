@@ -3,11 +3,12 @@
 **Fecha:** 16 de diciembre de 2026 (actualizado al cerrar `fix/errores-auditoria`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con la Fase 4 ya fusionada (merge `082f69e`) y
-subida a `origin`, árbol limpio, **663 tests verdes comprobados sobre el
-resultado fusionado**, no solo sobre la rama. No hay ninguna rama que retomar.
-**Con la Fase 4 el rediseño de interfaz queda cerrado: las cinco fases
-hechas** —la 0 incluida—.
+**Estado en una línea:** `main` con `fix/errores-auditoria` ya fusionada
+(merge `112fbc4`, 16 de diciembre de 2026) y subida a `origin`, árbol limpio,
+**664 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
+rama. No hay ninguna rama que retomar. El rediseño de interfaz sigue cerrado
+(las cinco fases); lo que queda abierto es el resto de la auditoría de
+diciembre, punto 18 de §6.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -1869,7 +1870,7 @@ revisiones anteriores habían dado por buenos.
 - **Paisaje pinta su flash una tarjeta más abajo** que las demás, porque tiene
   una tarjeta de metadatos entre medias. Anterior a esta rama.
 
-### Rama `fix/errores-auditoria` — los cuatro errores de la auditoría de diciembre (16 de diciembre de 2026)
+### Rama `fix/errores-auditoria` — los cuatro errores de la auditoría de diciembre, fusionada (merge `112fbc4`, 16 de diciembre de 2026)
 
 La auditoría de pantallas (`docs/AUDITORIA-UX-2026-12.md`) recorrió la app con
 los tres roles y encontró cuatro errores; esta rama arregla los cuatro, cada uno
@@ -2504,7 +2505,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **663 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **664 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 
