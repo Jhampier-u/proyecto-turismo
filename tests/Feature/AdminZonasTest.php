@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Inventario;
+use App\Models\Lugar;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Zona;
@@ -169,5 +171,64 @@ class AdminZonasTest extends TestCase
     public function test_la_ruta_de_bootstrap_remoto_ya_no_existe(): void
     {
         $this->get('/__bootstrap?token=loquesea')->assertNotFound();
+    }
+
+    /**
+     * Route::resource registraba la ruta show de usuarios, lugares y zonas,
+     * pero ningún controlador tenía el método: escribir la dirección a mano
+     * daba un 500. La auditoría de diciembre de 2026 lo encontró desde el
+     * navegador. Ahora la dirección no existe: un error de cliente, no del
+     * servidor.
+     */
+    public function test_las_direcciones_show_del_admin_no_dan_error_de_servidor(): void
+    {
+        $zona  = Zona::create($this->datosZona());
+        $lugar = Lugar::first();
+
+        foreach ([
+            "/admin/zonas/{$zona->id}",
+            "/admin/users/{$this->admin->id}",
+            "/admin/lugares/{$lugar->id}",
+        ] as $url) {
+            $this->actingAs($this->admin)->get($url)->assertClientError();
+        }
+    }
+
+    /**
+     * Borrar una zona arrastra en cascada sus matrices, su inventario y sus
+     * fotos. La confirmación decía solo «¿Eliminar esta zona?»; ahora dice qué
+     * se pierde, con los números de esa zona.
+     */
+    public function test_la_confirmacion_de_borrar_una_zona_dice_lo_que_se_pierde(): void
+    {
+        $zona = Zona::create($this->datosZona(['nombre' => 'Zona Con Datos']));
+
+        foreach (['Cascada A', 'Cascada B'] as $nombre) {
+            Inventario::create([
+                'zona_id'             => $zona->id,
+                'categoria_id'        => DB::table('categorias_recurso')->whereNotNull('parent_id')->value('id'),
+                'creado_por_user_id'  => $this->admin->id,
+                'nombre_recurso'      => $nombre,
+                'estado_conservacion' => 'Bueno',
+            ]);
+        }
+
+        $this->actingAs($this->admin)->get('/admin/zonas')
+            ->assertOk()
+            ->assertDontSee("confirm('¿Eliminar esta zona?')", false)
+            ->assertSee('¿Eliminar la zona «Zona Con Datos»?')
+            ->assertSee('0 de 10 validadas')
+            ->assertSee('los 2 recursos de su inventario')
+            ->assertSee('no se puede deshacer');
+    }
+
+    public function test_con_el_inventario_vacio_la_confirmacion_no_cuenta_cero_recursos(): void
+    {
+        Zona::create($this->datosZona(['nombre' => 'Zona Vacia']));
+
+        $this->actingAs($this->admin)->get('/admin/zonas')
+            ->assertOk()
+            ->assertSee('¿Eliminar la zona «Zona Vacia»? También se borrarán sus matrices (0 de 10 validadas). Esta acción no se puede deshacer.')
+            ->assertDontSee('los 0 recursos');
     }
 }

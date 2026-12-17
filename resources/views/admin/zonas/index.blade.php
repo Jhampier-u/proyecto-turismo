@@ -8,6 +8,25 @@
         </div>
     </x-slot>
 
+    @php
+        // Borrar una zona arrastra en cascada sus matrices, su inventario y
+        // las fotos: la confirmación lo dice con los números de esa zona.
+        $avisoBorrar = function ($zona) use ($progreso) {
+            $p = $progreso[$zona->id];
+            $n = $zona->inventarios_count;
+
+            $inventario = match (true) {
+                $n === 0 => '',
+                $n === 1 => ' y el único recurso de su inventario, con sus fotos',
+                default  => " y los {$n} recursos de su inventario, con sus fotos",
+            };
+
+            return "¿Eliminar la zona «{$zona->nombre}»? También se borrarán sus matrices "
+                . "({$p['hechas']} de {$p['total']} validadas){$inventario}. "
+                . 'Esta acción no se puede deshacer.';
+        };
+    @endphp
+
     {{-- Clave propia 'zonas_vista': la misma que usa «Mis Zonas», así que el
          admin y el jefe recuerdan cada uno su formato preferido sin pisarse
          (el admin no ve /mis-zonas y el jefe no ve /admin/zonas, pero
@@ -74,7 +93,8 @@
                                         Editar
                                     </a>
                                     <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
-                                          onsubmit="return confirm('¿Eliminar esta zona?');">
+                                          data-confirmar="{{ $avisoBorrar($zona) }}"
+                                          onsubmit="return confirm(this.dataset.confirmar);">
                                         @csrf @method('DELETE')
                                         <button type="submit"
                                                 class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">
@@ -138,7 +158,8 @@
                                 Editar
                             </a>
                             <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
-                                  onsubmit="return confirm('¿Eliminar esta zona?');">
+                                  data-confirmar="{{ $avisoBorrar($zona) }}"
+                                  onsubmit="return confirm(this.dataset.confirmar);">
                                 @csrf @method('DELETE')
                                 <button type="submit"
                                         class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">

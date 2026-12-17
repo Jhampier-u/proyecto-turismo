@@ -36,16 +36,19 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    // Sin DELETE: las cuentas las borra el admin, que no puede borrarse a sí
+    // mismo. El perfil se saltaba esa protección.
 });
 
 // ── ADMIN ────────────────────────────────────────────────────────────────────
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [PanelController::class, 'index'])->name('dashboard');
 
-    Route::resource('users',   UserController::class);
-    Route::resource('lugares', LugarController::class);
-    Route::resource('zonas',   ZonaController::class);
+    // Sin show: ningún controlador lo tiene, y registrarlo convertía la
+    // dirección escrita a mano en un 500.
+    Route::resource('users',   UserController::class)->except('show');
+    Route::resource('lugares', LugarController::class)->except('show');
+    Route::resource('zonas',   ZonaController::class)->except('show');
 });
 
 // ── OPERATIVO ─────────────────────────────────────────────────────────────────

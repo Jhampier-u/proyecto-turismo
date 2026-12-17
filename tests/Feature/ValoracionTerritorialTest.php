@@ -568,4 +568,17 @@ class ValoracionTerritorialTest extends TestCase
         $this->assertStringContainsString('1/' . count(ValoracionTerritorial::CT), $rtt);
         $this->assertStringNotContainsString('✓', $rtt);
     }
+
+    /**
+     * El índice de la barra lateral llamaba «Recursos Turísticos (RTT)» al
+     * bloque de Contenido Territorial: un texto escrito a mano en la vista,
+     * copiado del FIT.
+     */
+    public function test_la_barra_lateral_nombra_el_bloque_de_contenido_territorial(): void
+    {
+        $this->actingAs($this->jefe)->get($this->url())
+            ->assertOk()
+            ->assertSee('Contenido Territorial (CT)')
+            ->assertDontSee('Recursos Turísticos (RTT)');
+    }
 }
