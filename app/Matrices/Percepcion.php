@@ -35,6 +35,19 @@ class Percepcion
     public const ESCALA_MIN = 1;
     public const ESCALA_MAX = 3;
 
+    /** Cortes de la percepción total (fracción 0–1) para su lectura global. */
+    public const UMBRAL_FAVORABLE = 0.70;
+    public const UMBRAL_MODERADA  = 0.40;
+
+    public static function interpretacion(float $total): string
+    {
+        return match (true) {
+            $total >= self::UMBRAL_FAVORABLE => 'Percepción Favorable',
+            $total >= self::UMBRAL_MODERADA  => 'Percepción Moderada',
+            default                          => 'Percepción Desfavorable',
+        };
+    }
+
     /** Etiquetas de los 3 niveles, iguales para los 16 criterios. */
     public const NIVELES = [
         1 => 'Negativo',
