@@ -2448,10 +2448,11 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     Quedan las incoherencias de §2 —partes en inglés (login, perfil, menú,
     páginas de error), formatos de número distintos para un mismo valor,
     rangos del VTT con huecos, nombres de botón y títulos dispares— y las
-    propuestas de §3, con el orden sugerido en su §5. **Aparte y antes que
-    nada:** el README y los materiales de `entregables/feria/` dicen que el
-    admin no cambia las matrices; sí puede guardar borradores, solo el jefe
-    valida.
+    propuestas de §3, con el orden sugerido en su §5. ~~El README y los
+    materiales de `entregables/feria/` decían que el admin no cambia las
+    matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
+    el jefe valida; y donde decían que una matriz validada «ya no se puede
+    cambiar», ahora dicen que el equipo no puede y el jefe puede reabrirla.
 
 ### Fuera de código, en Render
 

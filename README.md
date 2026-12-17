@@ -15,7 +15,7 @@ tests) · Tailwind CSS 3 + Vite · Docker.
 
 | Rol | Puede |
 |---|---|
-| **Admin** | Gestionar usuarios, lugares y zonas. Consultar resultados de cualquier zona (solo lectura). |
+| **Admin** | Gestionar usuarios, lugares y zonas. Consultar resultados de cualquier zona y llenar borradores en ella; **no valida**. |
 | **Jefe de Zona** | Completar y **validar** las evaluaciones de las zonas que dirige. |
 | **Equipo** | Registrar inventarios y completar borradores en las zonas donde está asignado. |
 
