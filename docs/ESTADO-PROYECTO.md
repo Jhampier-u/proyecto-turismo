@@ -1,14 +1,15 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 16 de diciembre de 2026 (actualizado al cerrar `fix/errores-auditoria`)
+**Fecha:** 16 de diciembre de 2026 (actualizado al cerrar `resultados-zona`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `fix/errores-auditoria` ya fusionada
-(merge `112fbc4`, 16 de diciembre de 2026) y subida a `origin`, árbol limpio,
-**664 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
+**Estado en una línea:** `main` con `resultados-zona` ya fusionada
+(merge `40df253`, 16 de diciembre de 2026) y subida a `origin`, árbol limpio,
+**729 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
 rama. No hay ninguna rama que retomar. El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, punto 18 de §6.
+diciembre, puntos 18 y 19 de §6. Lo siguiente es el bloque 2 de las propuestas,
+`ayuda-al-llenar`.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -1899,7 +1900,7 @@ salen 5 que probaban una función que ya no existe.
 
 Lo demás de la auditoría (secciones 2 y 3) queda como punto 18 de §6.
 
-### Rama `resultados-zona` — bloque 1 de las propuestas de la auditoría, terminada
+### Rama `resultados-zona` — bloque 1 de las propuestas de la auditoría, fusionada (merge `40df253`, 16 de diciembre de 2026)
 
 Spec `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md` (pieza
 común y bloque 1), plan `docs/superpowers/plans/2026-12-16-resultados-zona.md`.
@@ -2581,7 +2582,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **664 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **729 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 

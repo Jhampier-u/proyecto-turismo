@@ -39,5 +39,5 @@ Suite en la rama: **729 tests** (664 en la base). Detalle por tarea en
 
 - Docker: construir la imagen y generar una ficha con `docker run --rm`
   (Docker Desktop no estaba arrancado). Ver §6, punto 19, del traspaso.
-- Fusionar en `main` (se pregunta), correr la suite sobre el resultado
-  fusionado, actualizar la cabecera del traspaso y subir.
+
+Fusionada en `main` (`40df253`); 729 tests sobre el resultado fusionado.
