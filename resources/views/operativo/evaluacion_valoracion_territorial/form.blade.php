@@ -20,12 +20,12 @@
 
                 // El índice de la barra lateral: CT y UC son mapas planos
                 // campo => criterio, sin ningún agrupador -los títulos
-                // "RTT"/"UC" están escritos a mano aquí, no en la clase-,
+                // "CT"/"UC" están escritos a mano aquí, no en la clase-,
                 // así que el índice tiene exactamente dos entradas fijas.
                 $indiceBloques = [
                     [
                         'ancla'       => 'rtt',
-                        'etiqueta'    => 'Recursos Turísticos (RTT)',
+                        'etiqueta'    => 'Contenido Territorial (CT)',
                         'respondidos' => \App\Servicios\EstadoZona::criteriosRespondidosDe($evaluacion, array_keys($ct)),
                         'total'       => count($ct),
                     ],

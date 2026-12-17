@@ -122,17 +122,8 @@ class IntegridadDatosTest extends TestCase
         $this->assertDatabaseMissing('users', ['id' => $otro->id]);
     }
 
-    public function test_borrar_la_propia_cuenta_no_resucita_al_usuario(): void
-    {
-        $user = $this->usuarioCon('equipo');
-
-        $this->actingAs($user)
-            ->delete('/profile', ['password' => 'password'])
-            ->assertRedirect('/login');
-
-        $this->assertGuest();
-        $this->assertDatabaseMissing('users', ['id' => $user->id]);
-    }
+    // El test «borrar la propia cuenta no resucita al usuario» se fue con el
+    // DELETE /profile: ver ProfileTest::test_nadie_puede_borrar_su_cuenta_desde_el_perfil.
 
     /**
      * AUDITORIA.md M11: PostgreSQL devuelve las columnas numeric/decimal como

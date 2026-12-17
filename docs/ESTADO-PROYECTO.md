@@ -1,6 +1,6 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 15 de agosto de 2026 (actualizado al cerrar la Fase 4 del rediseño)
+**Fecha:** 16 de diciembre de 2026 (actualizado al cerrar `fix/errores-auditoria`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con la Fase 4 ya fusionada (merge `082f69e`) y
@@ -1869,6 +1869,35 @@ revisiones anteriores habían dado por buenos.
 - **Paisaje pinta su flash una tarjeta más abajo** que las demás, porque tiene
   una tarjeta de metadatos entre medias. Anterior a esta rama.
 
+### Rama `fix/errores-auditoria` — los cuatro errores de la auditoría de diciembre (16 de diciembre de 2026)
+
+La auditoría de pantallas (`docs/AUDITORIA-UX-2026-12.md`) recorrió la app con
+los tres roles y encontró cuatro errores; esta rama arregla los cuatro, cada uno
+con su test escrito antes y visto fallar. Suite **663 → 664**: entran 6 tests y
+salen 5 que probaban una función que ya no existe.
+
+- **Las rutas `show` del admin daban 500.** `Route::resource` registraba
+  `admin/{users,lugares,zonas}/{id}` sin que ningún controlador tuviera `show`.
+  Ahora `->except('show')`: la dirección escrita a mano da un error de cliente.
+  Test: `AdminZonasTest::test_las_direcciones_show_del_admin_no_dan_error_de_servidor`.
+- **El perfil dejaba borrar la propia cuenta**, también al último admin, saltándose
+  la protección de `UserController::destroy`. Se quitan la ruta
+  `DELETE /profile`, `ProfileController::destroy` y el parcial
+  `delete-user-form`. Las cuentas las borra el admin. Se fueron con ello
+  `BotonesPerfilTest` (los botones de aquel diálogo), los dos tests de borrado
+  de `ProfileTest` e `IntegridadDatosTest::test_borrar_la_propia_cuenta_no_resucita_al_usuario`;
+  `ProfileTest` gana dos que afirman lo contrario: `DELETE /profile` da 405 y
+  la página no ofrece borrar.
+- **Borrar una zona solo preguntaba «¿Eliminar esta zona?»**, con una cascada
+  que se lleva las diez matrices, el inventario y las fotos. La confirmación
+  dice ahora el nombre de la zona, cuántas matrices hay validadas y cuántos
+  recursos tiene el inventario (sin «los 0 recursos» si está vacío). El texto va en `data-confirmar`, escapado por
+  Blade, y no dentro del `confirm('…')`: un nombre con comilla rompería el JS.
+- **Valoración territorial llamaba «Recursos Turísticos (RTT)»** al bloque de
+  Contenido Territorial en la barra lateral: texto a mano copiado del FIT.
+
+Lo demás de la auditoría (secciones 2 y 3) queda como punto 18 de §6.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2066,6 +2095,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/specs/2026-08-12-fundacion-visual-design.md` | Diseño de la Fase 0: por qué no es React, y qué es «el sistema» |
 | `docs/superpowers/plans/2026-08-12-fundacion-visual.md` | Su plan, once tareas, ejecutado en la rama `fundacion-visual` |
 | `AUDITORIA.md` | Auditoría de seguridad y calidad, con lo ya corregido marcado |
+| `docs/AUDITORIA-UX-2026-12.md` | Auditoría de pantallas y funcionamiento (dic. 2026): errores, incoherencias y propuestas de usabilidad, con orden sugerido |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2411,6 +2441,16 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     `.superpowers/sdd/2026-08-13-dashboard-mis-zonas/progress.md` se leyeron
     uno a uno; ninguno cambia el veredicto y ninguno es nuevo respecto a lo
     que esa bitácora ya explica.
+
+18. **El resto de la auditoría de diciembre** (`docs/AUDITORIA-UX-2026-12.md`).
+    Los cuatro errores de su §1 están arreglados en `fix/errores-auditoria`.
+    Quedan las incoherencias de §2 —partes en inglés (login, perfil, menú,
+    páginas de error), formatos de número distintos para un mismo valor,
+    rangos del VTT con huecos, nombres de botón y títulos dispares— y las
+    propuestas de §3, con el orden sugerido en su §5. **Aparte y antes que
+    nada:** el README y los materiales de `entregables/feria/` dicen que el
+    admin no cambia las matrices; sí puede guardar borradores, solo el jefe
+    valida.
 
 ### Fuera de código, en Render
 

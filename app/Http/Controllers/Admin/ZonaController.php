@@ -37,7 +37,7 @@ class ZonaController extends Controller
         ];
     }
     public function index() {
-        $zonas = Zona::with(['lugar', 'jefe'])->withCount('equipo')->paginate(10);
+        $zonas = Zona::with(['lugar', 'jefe'])->withCount(['equipo', 'inventarios'])->paginate(10);
 
         // progresoDe() resuelve el progreso de todas las zonas de la página con
         // seis consultas fijas (una por matriz). Instanciar un EstadoZona por

@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    {{-- space-y-6 se queda en este div: separaba las tres tarjetas, no fijaba
+    {{-- space-y-6 se queda en este div: separaba las tarjetas, no fijaba
          el ancho de página, así que no es el contenedor que se borra aquí. --}}
     <div class="py-12 space-y-6">
             <x-tarjeta :padding="false" class="p-4 sm:p-8">
@@ -17,12 +17,6 @@
             <x-tarjeta :padding="false" class="p-4 sm:p-8">
                 <div class="max-w-xl">
                     @include('profile.partials.update-password-form')
-                </div>
-            </x-tarjeta>
-
-            <x-tarjeta :padding="false" class="p-4 sm:p-8">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
                 </div>
             </x-tarjeta>
     </div>
