@@ -30,11 +30,11 @@ class VocacionTuristicaTerritorio extends Model
     }
 
     // El VTT pondera la oferta interna (FIT) sobre la demanda externa (FET).
-    private const PESO_FIT = 0.60;
-    private const PESO_FET = 0.40;
+    public const PESO_FIT = 0.60;
+    public const PESO_FET = 0.40;
 
-    private const UMBRAL_ALTA  = 2.1;
-    private const UMBRAL_MEDIA = 1.1;
+    public const UMBRAL_ALTA  = 2.1;
+    public const UMBRAL_MEDIA = 1.1;
 
     public function zona()
     {

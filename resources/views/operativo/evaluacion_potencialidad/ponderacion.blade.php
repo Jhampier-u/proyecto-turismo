@@ -57,50 +57,21 @@
                 @php
                     $fn = $eval->fn_total;
                     $fx = $eval->fx_total;
-                    // Cuadrante según FN y FX (escala 0-2)
-                    $umbral = 1.0;
+                    $C = \App\Matrices\Potencialidad::CUADRANTES;
 
-                    // El cuadrante cruza los dos ejes: sin uno de ellos no hay
-                    // punto que situar. Sin esta rama, un null se comparaba como
-                    // 0 y la zona salía siempre en «Bajo Potencial», que es un
-                    // veredicto, no un hueco.
-                    if ($fn === null || $fx === null) {
-                        $cuadrante = 'Cuadrante sin determinar';
-                        $descripcion = 'Falta uno de los dos ejes: el cuadrante necesita '
-                            . 'los factores endógenos y los exógenos para situar al territorio.';
-                        $colorBorder = 'border-gray-400';
-                        $colorBg = 'bg-gray-50';
-                        $colorText = 'text-gray-700';
-                        $emoji = '⚪';
-                    } elseif ($fn >= $umbral && $fx >= $umbral) {
-                        $cuadrante = 'Alto Potencial Turístico';
-                        $descripcion = 'El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.';
-                        $colorBorder = 'border-green-500';
-                        $colorBg = 'bg-green-50';
-                        $colorText = 'text-green-700';
-                        $emoji = '🟢';
-                    } elseif ($fn >= $umbral && $fx < $umbral) {
-                        $cuadrante = 'Potencial Endógeno — Demanda Limitada';
-                        $descripcion = 'El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.';
-                        $colorBorder = 'border-yellow-500';
-                        $colorBg = 'bg-yellow-50';
-                        $colorText = 'text-yellow-700';
-                        $emoji = '🟡';
-                    } elseif ($fn < $umbral && $fx >= $umbral) {
-                        $cuadrante = 'Potencial Exógeno — Oferta Limitada';
-                        $descripcion = 'Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.';
-                        $colorBorder = 'border-blue-500';
-                        $colorBg = 'bg-blue-50';
-                        $colorText = 'text-blue-700';
-                        $emoji = '🔵';
-                    } else {
-                        $cuadrante = 'Bajo Potencial Turístico';
-                        $descripcion = 'El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.';
-                        $colorBorder = 'border-red-500';
-                        $colorBg = 'bg-red-50';
-                        $colorText = 'text-red-700';
-                        $emoji = '🔴';
-                    }
+                    // El cálculo vive en Potencialidad::cuadrante(); aquí solo
+                    // queda cómo se pinta cada resultado.
+                    $cuadrante = \App\Matrices\Potencialidad::cuadrante($fn, $fx) ?? 'Cuadrante sin determinar';
+
+                    $presentacion = [
+                        'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-400', 'bg-gray-50', 'text-gray-700', '⚪'],
+                        $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-500', 'bg-green-50', 'text-green-700', '🟢'],
+                        $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-500', 'bg-yellow-50', 'text-yellow-700', '🟡'],
+                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-blue-500', 'bg-blue-50', 'text-blue-700', '🔵'],
+                        $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-500', 'bg-red-50', 'text-red-700', '🔴'],
+                    ];
+
+                    [$descripcion, $colorBorder, $colorBg, $colorText, $emoji] = $presentacion[$cuadrante];
                 @endphp
 
                 <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10 {{ $colorBorder }} {{ $colorBg }}">

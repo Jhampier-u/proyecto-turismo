@@ -12,6 +12,7 @@ use App\Http\Controllers\Operativo\EvaluacionPaisajeController;
 use App\Http\Controllers\Operativo\EvaluacionPercepcionController;
 use App\Http\Controllers\Operativo\EvaluacionPotencialidadController;
 use App\Http\Controllers\Operativo\EvaluacionValoracionTerritorialController;
+use App\Http\Controllers\Operativo\FichaZonaController;
 use App\Http\Controllers\Operativo\FrecuentacionController;
 use App\Http\Controllers\Operativo\InventarioController;
 use App\Http\Controllers\Operativo\InvolucradosController;
@@ -61,6 +62,7 @@ Route::middleware(['auth', 'personal'])->group(function () {
     Route::prefix('operativo/zona/{zona}')->middleware('zona')->name('operativo.')->group(function () {
 
         Route::get('/', [ZonaPanelController::class, 'show'])->name('zona.panel');
+        Route::get('/ficha.pdf', [FichaZonaController::class, 'descargar'])->name('zona.ficha');
 
         Route::resource('inventarios', InventarioController::class);
 

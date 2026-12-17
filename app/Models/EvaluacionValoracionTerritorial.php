@@ -52,8 +52,19 @@ class EvaluacionValoracionTerritorial extends Model
      */
     public function getCuadranteAttribute(): string
     {
-        $ct = $this->ct_total >= ValoracionTerritorial::UMBRAL;
-        $uc = $this->uc_total >= ValoracionTerritorial::UMBRAL;
+        return self::cuadranteDe($this->ct_total, $this->uc_total);
+    }
+
+    /**
+     * El cuadrante de un par CT/UC cualquiera, sin modelo: lo usa la leyenda
+     * de la ficha PDF para nombrar cada esquina del plano. Nunca es null: un
+     * total null compara como 0 y cae por debajo del umbral, como siempre ha
+     * hecho el accesor.
+     */
+    public static function cuadranteDe(?float $ct, ?float $uc): string
+    {
+        $ct = $ct >= ValoracionTerritorial::UMBRAL;
+        $uc = $uc >= ValoracionTerritorial::UMBRAL;
 
         return match (true) {
             $ct && $uc   => 'Territorio a Priorizar para el Turismo IV',

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Operativo;
 use App\Http\Controllers\Controller;
 use App\Models\Zona;
 use App\Servicios\EstadoZona;
+use App\Servicios\Veredictos;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -18,9 +19,10 @@ class ZonaPanelController extends Controller
 {
     public function show($zonaId)
     {
-        $zona   = Zona::with('lugar', 'jefe', 'equipo')->findOrFail($zonaId);
-        $estado = new EstadoZona($zona, Auth::user());
+        $zona       = Zona::with('lugar', 'jefe', 'equipo')->findOrFail($zonaId);
+        $estado     = new EstadoZona($zona, Auth::user());
+        $veredictos = Veredictos::deZona($zona);
 
-        return view('operativo.zona.panel', compact('zona', 'estado'));
+        return view('operativo.zona.panel', compact('zona', 'estado', 'veredictos'));
     }
 }

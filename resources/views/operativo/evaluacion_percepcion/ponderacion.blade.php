@@ -14,7 +14,12 @@
         $etiquetaValor = fn($v) => match((int)$v) { 1 => 'Negativo', 2 => 'Neutral', 3 => 'Positivo', default => '—' };
         $colorValor    = fn($v) => match((int)$v) { 1 => 'bg-red-100 text-red-800', 2 => 'bg-yellow-100 text-yellow-800', 3 => 'bg-green-100 text-green-800', default => 'bg-gray-100 text-gray-600' };
         $totalPct      = $sinDatos ? 0 : $evaluacion->percepcion_total * 100;
-        $interp        = $totalPct >= 70 ? ['Percepción Favorable', 'bg-green-600'] : ($totalPct >= 40 ? ['Percepción Moderada', 'bg-yellow-500'] : ['Percepción Desfavorable', 'bg-red-600']);
+        $interpTexto   = $sinDatos ? 'Percepción Desfavorable' : \App\Matrices\Percepcion::interpretacion($evaluacion->percepcion_total);
+        $interp        = [$interpTexto, [
+            'Percepción Favorable'    => 'bg-green-600',
+            'Percepción Moderada'     => 'bg-yellow-500',
+            'Percepción Desfavorable' => 'bg-red-600',
+        ][$interpTexto]];
     @endphp
 
     @if($sinDatos)

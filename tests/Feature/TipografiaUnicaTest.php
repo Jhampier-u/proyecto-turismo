@@ -59,9 +59,27 @@ class TipografiaUnicaTest extends TestCase
         }
     }
 
+    /**
+     * Vistas que no van al navegador y por eso declaran su familia.
+     *
+     * La ficha PDF la dibuja dompdf, que no lee Tailwind ni puede pedir Inter
+     * a fonts.bunny.net; sin familia declarada cae en Times, sin «—» ni «·».
+     * La excepción es por fichero y por familia: cualquier otra declaración
+     * en esa vista sigue fallando.
+     */
+    private const FAMILIA_PROPIA = [
+        'operativo/zona/ficha-pdf.blade.php' => "font-family: 'DejaVu Sans', sans-serif;",
+    ];
+
     public function test_ninguna_vista_declara_su_propia_familia_tipografica(): void
     {
         foreach ($this->vistas() as $ruta => $contenido) {
+            if (isset(self::FAMILIA_PROPIA[$ruta])) {
+                $this->assertSame(1, substr_count($contenido, 'font-family'), "{$ruta} declara más de una familia.");
+                $this->assertStringContainsString(self::FAMILIA_PROPIA[$ruta], $contenido);
+                continue;
+            }
+
             $this->assertStringNotContainsString(
                 'font-family',
                 $contenido,

@@ -1899,6 +1899,54 @@ salen 5 que probaban una función que ya no existe.
 
 Lo demás de la auditoría (secciones 2 y 3) queda como punto 18 de §6.
 
+### Rama `resultados-zona` — bloque 1 de las propuestas de la auditoría, terminada
+
+Spec `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md` (pieza
+común y bloque 1), plan `docs/superpowers/plans/2026-12-16-resultados-zona.md`.
+Ejecutada con un subagente por tarea y revisión de spec y de calidad entre
+tareas, más una revisión de la rama entera. Suite **664 → 729**.
+
+- **`App\Servicios\Veredictos`.** El resultado ya leído de cada matriz
+  validada de una zona (`Veredicto`: cifra, lectura, tono). Solo una matriz
+  **validada** da veredicto. `validadas()` es la única regla de «validada»;
+  `deZona($zona, ?$validadas)` acepta el mapa ya cargado. No copia ninguna
+  fórmula: llama a `App\Matrices`, a los accesores y a
+  `VocacionTuristicaTerritorio::calcular()`. El VTT se **deriva** de FIT y FET
+  validados, como su pantalla (la spec se corrigió para decirlo).
+- **Una sola copia de cada lectura.** El cuadrante de Potencialidad
+  (`Potencialidad::cuadrante()`) y la interpretación de Percepción
+  (`Percepcion::interpretacion()`) salieron de sus vistas Blade;
+  `EvaluacionValoracionTerritorial::cuadranteDe()` es el clasificador estático
+  de VT. Las constantes de peso y umbral del VTT pasaron a públicas.
+- **Página de la zona.** Tarjeta «Diagnóstico» arriba de los grupos (seis
+  casillas, una línea con los tres recuentos, «pendiente» en gris, oculta si no
+  hay ningún veredicto) con el botón «Descargar ficha (PDF)», y el resultado en
+  cada fila (`<x-veredicto>`, `<x-diagnostico-zona>`). Por debajo de `2xl` el
+  resultado va bajo el detalle de la fila; a 1280 px, junto al botón, partía el
+  detalle en dos (visto en el navegador, no en un test).
+- **Ficha PDF.** `GET operativo/zona/{zona}/ficha.pdf` →
+  `FichaZonaController@descargar`, nombre `operativo.zona.ficha`, en el grupo
+  `zona` (los tres roles, 403 en zona ajena). Fichero `ficha-<slug>.pdf`.
+  Portada, diagnóstico, una sección por matriz validada con su tabla por
+  bloques, «Pendientes» e inventario sin fotos. Gráficos SVG generados en PHP
+  (`GraficosFicha`) e incrustados como data URI —dompdf no dibuja `<svg>` en
+  bruto—, con leyenda, ejes y escala sacados de las constantes de cada matriz.
+  **Valoración intercambia amarillo y azul respecto a Potencialidad**, por eso
+  `plano()` exige colores y corte. Hora de la ficha en `America/Guayaquil`.
+- **Dependencia nueva:** `barryvdh/laravel-dompdf ^3.1` (dompdf 3.1.6), sin
+  publicar su configuración. DejaVu Sans, con subconjunto de fuente (≈50 KB por
+  ficha en vez de ≈900 KB). `storage/fonts` existe para la caché de métricas.
+  Sin GD, dompdf dibuja estos SVG como vectores: no hace falta.
+- `TipografiaUnicaTest` admite **una** excepción: `ficha-pdf` declara DejaVu
+  Sans, porque dompdf no hereda la fuente de la app y caía en Times sin acentos.
+
+Lo que las revisiones encontraron y ningún test veía: una aserción de
+consistencia que pasaba siempre (la leyenda de VT nombra los cuatro
+cuadrantes), etiquetas que se salían de su casilla, el plano de VT con los
+colores de Potencialidad, secciones del PDF partidas entre páginas, gráficos
+sin leyenda, la hora en UTC, y un test que fallaba al azar cuando la factoría
+inventaba un nombre con apóstrofo (Blade lo escapa).
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2097,6 +2145,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/plans/2026-08-12-fundacion-visual.md` | Su plan, once tareas, ejecutado en la rama `fundacion-visual` |
 | `AUDITORIA.md` | Auditoría de seguridad y calidad, con lo ya corregido marcado |
 | `docs/AUDITORIA-UX-2026-12.md` | Auditoría de pantallas y funcionamiento (dic. 2026): errores, incoherencias y propuestas de usabilidad, con orden sugerido |
+| `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md` | Diseño de las propuestas de la auditoría de diciembre en cuatro bloques |
+| `docs/superpowers/plans/2026-12-16-resultados-zona.md` | Plan del bloque 1, ejecutado en la rama `resultados-zona` |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2448,11 +2498,36 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     Quedan las incoherencias de §2 —partes en inglés (login, perfil, menú,
     páginas de error), formatos de número distintos para un mismo valor,
     rangos del VTT con huecos, nombres de botón y títulos dispares— y las
-    propuestas de §3, con el orden sugerido en su §5. ~~El README y los
+    propuestas de §3, con el orden sugerido en su §5. Las propuestas se
+    hacen en cuatro bloques según
+    `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
+    ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
+    `resultados-zona`. Quedan el 2 (`ayuda-al-llenar`), el 3 (`panel-admin`,
+    que trae `Veredictos::deZonas()` con su test de consultas fijas) y el 4
+    (`pulido-visual`). ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
     el jefe valida; y donde decían que una matriz validada «ya no se puede
     cambiar», ahora dicen que el equipo no puede y el jefe puede reabrirla.
+
+19. **Cabos de `resultados-zona`**, ninguno bloqueante:
+    - **Docker sin probar.** La imagen de producción no se construyó: Docker
+      Desktop no estaba arrancado. Revisado sobre el Dockerfile: dompdf va en
+      `require`, la imagen trae `mbstring`, `dom` y `gd`. Probarlo con
+      `docker build` + `docker run --rm` (regla 1 de `CLAUDE.md`).
+    - **Borde de coma flotante en el VTT**, anterior a esta rama: FIT 1.5 y
+      FET 0.5 dan 1.0999999999999999 en `VocacionTuristicaTerritorio::calcular()`
+      y se lee «Baja» mientras la cifra impresa dice 1.10. La pantalla y la
+      ficha coinciden entre sí. Arreglo probable: redondear dentro de
+      `calcular()`; decidirlo con el usuario.
+    - **La pantalla del VTT** (`operativo/vtt/resultado.blade.php`) escribe a
+      mano «Baja (0 – 1) · Mediana (1.1 – 2) · Alta (2.1 – 3)», con huecos; la
+      ficha ya deriva los rangos de las constantes. Es la incoherencia «rangos
+      del VTT con huecos» de la auditoría (§2).
+    - En la ficha, Involucrados va sin relevancia (vive en un método privado de
+      `InvolucradosController`) y Potencialidad sin el desglose por factor.
+    - `Veredictos` escribe con literales los nombres de las lecturas de VT,
+      Percepción e Irritación; Potencialidad ya usa constantes.
 
 ### Fuera de código, en Render
 

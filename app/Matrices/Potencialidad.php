@@ -56,6 +56,36 @@ class Potencialidad
     public const ESCALA_MIN = 0;
     public const ESCALA_MAX = 2;
 
+    /** FN y FX se cortan en 1 (escala 0–2) para situar el cuadrante. */
+    public const UMBRAL_CUADRANTE = 1.0;
+
+    public const CUADRANTES = [
+        'alto'     => 'Alto Potencial Turístico',
+        'endogeno' => 'Potencial Endógeno — Demanda Limitada',
+        'exogeno'  => 'Potencial Exógeno — Oferta Limitada',
+        'bajo'     => 'Bajo Potencial Turístico',
+    ];
+
+    /**
+     * El cuadrante cruza los dos ejes: sin uno de ellos no hay punto que
+     * situar, y devolver «Bajo» sería un veredicto, no un hueco.
+     */
+    public static function cuadrante(?float $fn, ?float $fx): ?string
+    {
+        if ($fn === null || $fx === null) {
+            return null;
+        }
+
+        $u = self::UMBRAL_CUADRANTE;
+
+        return match (true) {
+            $fn >= $u && $fx >= $u => self::CUADRANTES['alto'],
+            $fn >= $u              => self::CUADRANTES['endogeno'],
+            $fx >= $u              => self::CUADRANTES['exogeno'],
+            default                => self::CUADRANTES['bajo'],
+        };
+    }
+
     /** Etiquetas de los 3 niveles, iguales para los 156 criterios. */
     public const NIVELES = [
         0 => 'Ausencia',

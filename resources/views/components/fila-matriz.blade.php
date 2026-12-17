@@ -1,4 +1,4 @@
-@props(['fila', 'zona' => null])
+@props(['fila', 'zona' => null, 'veredicto' => null])
 
 @php
     // El color codifica SOLO el estado. La identidad la dan icono y nombre.
@@ -22,6 +22,13 @@
         </p>
         <p class="text-sm {{ $estilos['detalle'] }}">{{ $fila->detalle }}</p>
 
+        {{-- Por debajo de 2xl el resultado va bajo el detalle y puede partirse
+             en líneas: a su ancho natural (hasta ~460px) aplastaba la columna
+             del nombre, y a 1280px todavía partía el detalle en dos. --}}
+        @if($veredicto)
+            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1 2xl:hidden" />
+        @endif
+
         {{-- Sin botones desactivados: donde el equipo no puede validar, va el
              texto que dice quién lo hace. --}}
         {{-- Mismo ámbar que el detalle: avisoValidacion solo existe en filas
@@ -40,6 +47,12 @@
             <p class="text-sm {{ $estilos['detalle'] }} mt-1">Lista para validar</p>
         @endif
     </div>
+
+    {{-- Desde 2xl, el resultado de la matriz validada va junto al botón, en
+         una sola línea. --}}
+    @if($veredicto)
+        <x-veredicto :veredicto="$veredicto" class="hidden 2xl:inline-flex shrink-0" />
+    @endif
 
     @if($fila->url && $fila->accion)
         <a href="{{ $fila->url }}"

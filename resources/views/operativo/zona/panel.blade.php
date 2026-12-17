@@ -91,12 +91,16 @@
                 </aside>
 
                 <div id="zona-panel-matrices" class="lg:min-w-0">
+                    @if(array_filter($veredictos))
+                        <x-diagnostico-zona :zona="$zona" :veredictos="$veredictos" />
+                    @endif
+
                     @foreach($estado->grupos() as $grupo)
                         <x-tarjeta :padding="false" class="mb-6 px-6 pt-5 pb-2">
                             <h3 class="text-lg font-semibold text-gray-800 mb-1">{{ $grupo['titulo'] }}</h3>
 
                             @foreach($grupo['filas'] as $fila)
-                                <x-fila-matriz :fila="$fila" />
+                                <x-fila-matriz :fila="$fila" :veredicto="$veredictos[$fila->clave] ?? null" />
                             @endforeach
                         </x-tarjeta>
                     @endforeach
