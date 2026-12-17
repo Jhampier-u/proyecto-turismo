@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Role;
+use App\Models\SitioFrecuentacion;
 use App\Models\User;
 use App\Models\Zona;
 use App\Servicios\Veredicto;
@@ -31,6 +32,29 @@ class VeredictosTest extends TestCase
             'jefe_user_id' => $jefe->id,
             'nombre' => 'Zona Veredictos',
         ]);
+    }
+
+    /** Otra zona con el mismo jefe, para probar un segundo caso en el mismo test. */
+    private function otraZona(): Zona
+    {
+        return Zona::create([
+            'lugar_id'     => $this->zona->lugar_id,
+            'jefe_user_id' => $this->zona->jefe_user_id,
+            'nombre'       => 'Otra zona',
+        ]);
+    }
+
+    /** Cuenta los campos de Concentración de un grupo de tablas, sin fijar el número. */
+    private function contarCampos(array $grupos): int
+    {
+        $total = 0;
+        foreach ($grupos as $grupo) {
+            foreach ($grupo as $campos) {
+                $total += count($campos);
+            }
+        }
+
+        return $total;
     }
 
     private function veredicto(string $clave): ?Veredicto
@@ -98,6 +122,12 @@ class VeredictosTest extends TestCase
     {
         $this->potencialidadCon($this->zona, 1.0, 1.0);
         $this->assertSame('bueno', $this->veredicto('potencialidad')->tono);
+
+        $otra = $this->otraZona();
+        $this->potencialidadCon($otra, 0.5, 0.5);
+        $bajo = Veredictos::deZona($otra)['potencialidad'];
+        $this->assertSame('Bajo Potencial Turístico', $bajo->lectura);
+        $this->assertSame('bajo', $bajo->tono);
     }
 
     public function test_potencialidad_sin_un_eje_no_da_veredicto(): void
@@ -117,6 +147,10 @@ class VeredictosTest extends TestCase
     {
         $this->paisajeCon($this->zona, 4.5);
         $this->assertEquals(new Veredicto('4.50 / 5', 'Eficiente', 'bueno'), $this->veredicto('paisaje'));
+
+        $otra = $this->otraZona();
+        $this->paisajeCon($otra, 0.8);
+        $this->assertEquals(new Veredicto('0.80 / 5', 'Inexistente', 'bajo'), Veredictos::deZona($otra)['paisaje']);
     }
 
     public function test_valoracion_en_el_borde_exacto_prioriza(): void
@@ -160,11 +194,8 @@ class VeredictosTest extends TestCase
     {
         $this->concentracionCon($this->zona, 2);
 
-        $atractivos = 2 * count(array_merge(...array_map(
-            fn(array $tipos) => array_merge(...array_map('array_keys', array_values($tipos))),
-            array_values(\App\Matrices\Concentracion::ATRACTIVOS)
-        )));
-        $planta = 2 * count(array_merge(...array_map('array_keys', array_values(\App\Matrices\Concentracion::PLANTA))));
+        $atractivos = 2 * $this->contarCampos(\App\Matrices\Concentracion::ATRACTIVOS);
+        $planta     = 2 * $this->contarCampos([\App\Matrices\Concentracion::PLANTA]);
 
         $this->assertEquals(
             new Veredicto("{$atractivos} atractivos", "{$planta} establecimientos", 'neutro'),
@@ -191,6 +222,55 @@ class VeredictosTest extends TestCase
         $this->assertEquals(new Veredicto('0.1100', '2 sitios', 'neutro'), $this->veredicto('frecuentacion'));
     }
 
+    public function test_vtt_en_los_bordes_de_cada_vocacion(): void
+    {
+        foreach ([
+            [2.1, 'Alta Vocación Turística', 'bueno', '2.10'],
+            [1.1, 'Mediana Vocación Turística', 'medio', '1.10'],
+            [0.5, 'Baja Vocación Turística', 'bajo', '0.50'],
+        ] as [$valor, $lectura, $tono, $cifra]) {
+            $zona = $this->otraZona();
+            $this->fitCon($zona, $valor);
+            $this->fetCon($zona, $valor);
+
+            $this->assertEquals(new Veredicto($cifra, $lectura, $tono), Veredictos::deZona($zona)['vtt']);
+        }
+    }
+
+    public function test_percepcion_favorable_y_desfavorable(): void
+    {
+        $this->percepcionCon($this->zona, 0.70);
+        $this->assertEquals(new Veredicto('70.0 %', 'Percepción Favorable', 'bueno'), $this->veredicto('percepcion'));
+
+        $otra = $this->otraZona();
+        $this->percepcionCon($otra, 0.39);
+        $this->assertEquals(new Veredicto('39.0 %', 'Percepción Desfavorable', 'bajo'), Veredictos::deZona($otra)['percepcion']);
+    }
+
+    public function test_involucrados_y_concentracion_en_borrador_no_dan_veredicto(): void
+    {
+        $this->involucradosCon($this->zona, [['GAD', true, true, true]], 'borrador');
+        $this->concentracionCon($this->zona, 2, 'borrador');
+
+        $this->assertNull($this->veredicto('involucrados'));
+        $this->assertNull($this->veredicto('concentracion'));
+    }
+
+    public function test_frecuentacion_con_un_sitio_sin_det_no_da_veredicto(): void
+    {
+        $this->frecuentacionCon($this->zona, 1500, [120]);
+        SitioFrecuentacion::create(['zona_id' => $this->zona->id, 'nombre' => 'Sin DET', 'orden' => 2]);
+
+        $this->assertNull($this->veredicto('frecuentacion'));
+    }
+
+    public function test_frecuentacion_con_superficie_cero_no_da_veredicto(): void
+    {
+        $this->frecuentacionCon($this->zona, 0, [120]);
+
+        $this->assertNull($this->veredicto('frecuentacion'));
+    }
+
     public function test_la_lectura_del_veredicto_es_la_misma_que_ensena_la_pantalla_de_resultados(): void
     {
         $this->potencialidadCon($this->zona, 1.03, 0.92);
@@ -206,7 +286,7 @@ class VeredictosTest extends TestCase
         ] as $clave => $ruta) {
             $this->actingAs($admin)->get(route($ruta, $this->zona->id))
                 ->assertOk()
-                ->assertSee($this->veredicto($clave)->lectura);
+                ->assertSee('>' . $this->veredicto($clave)->lectura . '</p>', false);
         }
     }
 }

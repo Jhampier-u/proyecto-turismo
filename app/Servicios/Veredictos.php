@@ -5,7 +5,6 @@ namespace App\Servicios;
 use App\Matrices\Concentracion;
 use App\Matrices\Frecuentacion;
 use App\Matrices\Irritacion;
-use App\Matrices\Paisaje;
 use App\Matrices\Percepcion;
 use App\Matrices\Potencialidad;
 use App\Matrices\Registro;
@@ -123,9 +122,10 @@ final class Veredictos
         }
 
         $tono = match ($cuadrante) {
-            Potencialidad::CUADRANTES['alto'] => 'bueno',
-            Potencialidad::CUADRANTES['bajo'] => 'bajo',
-            default                           => 'medio',
+            Potencialidad::CUADRANTES['alto']     => 'bueno',
+            Potencialidad::CUADRANTES['endogeno'],
+            Potencialidad::CUADRANTES['exogeno']  => 'medio',
+            Potencialidad::CUADRANTES['bajo']     => 'bajo',
         };
 
         return new Veredicto('FN ' . self::dos($e->fn_total) . ' · FX ' . self::dos($e->fx_total), $cuadrante, $tono);
@@ -137,12 +137,13 @@ final class Veredictos
             return null;
         }
 
-        $nombre   = $e->escenario['nombre'];
-        $nombres  = array_column(Paisaje::ESCENARIOS, 'nombre');
-        $tono     = match ($nombre) {
-            $nombres[0]                     => 'bueno',
-            $nombres[array_key_last($nombres)] => 'bajo',
-            default                         => 'medio',
+        // Sin default: un escenario renombrado lanza UnhandledMatchError en
+        // vez de pasar en silencio por «medio».
+        $nombre = $e->escenario['nombre'];
+        $tono   = match ($nombre) {
+            'Eficiente'                       => 'bueno',
+            'Proactivo', 'Neutro', 'Reactivo' => 'medio',
+            'Inexistente'                     => 'bajo',
         };
 
         return new Veredicto(self::dos($e->paisaje_total) . ' / 5', $nombre, $tono);
@@ -156,9 +157,9 @@ final class Veredictos
 
         $cuadrante = $e->cuadrante;
         $tono = match ($cuadrante) {
-            'Territorio a Priorizar para el Turismo IV' => 'bueno',
-            'Territorio No Apto para el Turismo'        => 'bajo',
-            default                                     => 'medio',
+            'Territorio a Priorizar para el Turismo IV'                     => 'bueno',
+            'Territorio con Limitación II', 'Territorio con Limitación III' => 'medio',
+            'Territorio No Apto para el Turismo'                            => 'bajo',
         };
 
         return new Veredicto('CT ' . self::dos($e->ct_total) . ' · UC ' . self::dos($e->uc_total), $cuadrante, $tono);
@@ -216,6 +217,9 @@ final class Veredictos
 
     private static function involucrados(Zona $zona): Veredicto
     {
+        // No se revisa la completitud: validar() rechaza una lista vacía o con
+        // actores incompletos, y editar un actor la reabre a borrador
+        // (InvolucradosController::reabrirSiConfirmada).
         $actores     = $zona->involucrados()->get();
         $definitivos = $actores->filter(fn($a) => $a->tipo_mitchell === 'Definitivo')->count();
 
