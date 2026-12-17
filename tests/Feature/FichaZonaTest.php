@@ -10,6 +10,7 @@ use App\Servicios\FichaZona;
 use App\Servicios\GraficosFicha;
 use Database\Seeders\SystemSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Tests\Concerns\CreaEvaluacionesValidadas;
 use Tests\TestCase;
@@ -147,7 +148,7 @@ class FichaZonaTest extends TestCase
         $this->fitCon($this->zona, 2.0);
         $this->fetCon($this->zona, 2.0);
 
-        $svg = $this->svgDe(FichaZona::datos($this->zona->fresh())['graficos']['vtt']);
+        $svg = $this->svgDe(FichaZona::datos($this->zona->fresh())['graficos']['vtt']['uri']);
 
         // VTT = 2.0 · 0.6 + 2.0 · 0.4 = 2.0; sobre 300 px de 0 a 3, x = 200.
         $this->assertStringContainsString('<line x1="200.0"', $svg);
@@ -164,12 +165,75 @@ class FichaZonaTest extends TestCase
         $arribaIzquierda = '<rect x="0.0" y="0.0" width="100.0" height="100.0" fill="%s"/>';
         $this->assertStringContainsString(
             sprintf($arribaIzquierda, GraficosFicha::COLORES_POTENCIALIDAD['arriba_izquierda']),
-            $this->svgDe($graficos['potencialidad'])
+            $this->svgDe($graficos['potencialidad']['uri'])
         );
         $this->assertStringContainsString(
             sprintf($arribaIzquierda, GraficosFicha::COLORES_VALORACION['arriba_izquierda']),
-            $this->svgDe($graficos['valoracion_territorial'])
+            $this->svgDe($graficos['valoracion_territorial']['uri'])
         );
+    }
+
+    public function test_cada_plano_lleva_su_leyenda_con_el_cuadrante_de_la_zona_en_negrita(): void
+    {
+        $this->potencialidadCon($this->zona, 1.4, 0.6);
+        $this->valoracionCon($this->zona, 0.6, 1.4);
+
+        $graficos = FichaZona::datos($this->zona->fresh())['graficos'];
+
+        // Cada esquina con su nombre del instrumento y el color de su plano.
+        $p = $graficos['potencialidad']['leyenda'];
+        $this->assertSame('Potencial Exógeno — Oferta Limitada', $p['arriba_izquierda']['nombre']);
+        $this->assertSame('Alto Potencial Turístico', $p['arriba_derecha']['nombre']);
+        $this->assertSame('Bajo Potencial Turístico', $p['abajo_izquierda']['nombre']);
+        $this->assertSame('Potencial Endógeno — Demanda Limitada', $p['abajo_derecha']['nombre']);
+        $this->assertSame(GraficosFicha::COLORES_POTENCIALIDAD['abajo_derecha'], $p['abajo_derecha']['color']);
+        $this->assertTrue($p['abajo_derecha']['actual']);
+        $this->assertFalse($p['arriba_derecha']['actual']);
+
+        $v = $graficos['valoracion_territorial']['leyenda'];
+        $this->assertSame('Territorio con Limitación II', $v['arriba_izquierda']['nombre']);
+        $this->assertSame('Territorio a Priorizar para el Turismo IV', $v['arriba_derecha']['nombre']);
+        $this->assertSame('Territorio No Apto para el Turismo', $v['abajo_izquierda']['nombre']);
+        $this->assertSame('Territorio con Limitación III', $v['abajo_derecha']['nombre']);
+        $this->assertSame(GraficosFicha::COLORES_VALORACION['arriba_izquierda'], $v['arriba_izquierda']['color']);
+        $this->assertTrue($v['arriba_izquierda']['actual']);
+
+        $html = $this->html();
+        $this->assertStringContainsString('Horizontal: FN · Vertical: FX · corte en 1.00', $html);
+        $this->assertStringContainsString('Horizontal: CT · Vertical: UC · corte en 1.00', $html);
+        $this->assertStringContainsString('<strong>Potencial Endógeno — Demanda Limitada</strong>', $html);
+        $this->assertStringContainsString('<strong>Territorio con Limitación II</strong>', $html);
+    }
+
+    public function test_el_medidor_lleva_sus_tres_franjas_con_los_umbrales_de_la_vocacion(): void
+    {
+        $this->fitCon($this->zona, 2.0);
+        $this->fetCon($this->zona, 2.0);
+
+        $html = $this->html();
+
+        $this->assertStringContainsString('Baja &lt; 1.10', $html);
+        $this->assertStringContainsString('Mediana 1.10–2.09', $html);
+        $this->assertStringContainsString('Alta ≥ 2.10', $html);
+    }
+
+    public function test_las_tablas_repiten_su_cabecera_al_partirse(): void
+    {
+        $this->paisajeCon($this->zona, 2.71);
+
+        // dompdf repite <thead> en cada página: una tabla partida conserva columnas.
+        $this->assertMatchesRegularExpression('#<thead>\s*<tr><th>Categoría</th>#', $this->html());
+    }
+
+    public function test_la_fecha_de_la_ficha_va_en_hora_de_ecuador(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-12-17 02:35:00', 'UTC'));
+
+        try {
+            $this->assertStringContainsString('Ficha generada el 16/12/2026 21:35', $this->html());
+        } finally {
+            Carbon::setTestNow();
+        }
     }
 
     public function test_una_matriz_validada_con_columnas_vacias_pinta_guiones(): void

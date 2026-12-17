@@ -9,7 +9,10 @@ use App\Matrices\Fit;
 use App\Matrices\Frecuentacion;
 use App\Matrices\Paisaje;
 use App\Matrices\Percepcion;
+use App\Matrices\Potencialidad;
 use App\Matrices\Registro;
+use App\Matrices\ValoracionTerritorial;
+use App\Models\EvaluacionValoracionTerritorial;
 use App\Models\VocacionTuristicaTerritorio;
 use App\Models\Zona;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +28,12 @@ use Illuminate\Database\Eloquent\Model;
  */
 final class FichaZona
 {
+    /**
+     * La aplicación guarda y calcula en UTC, pero la ficha impresa la leen
+     * personas en Ecuador: su fecha de generación va en su hora local.
+     */
+    public const ZONA_HORARIA = 'America/Guayaquil';
+
     public static function datos(Zona $zona): array
     {
         $zona->loadMissing('lugar.provincia', 'jefe', 'equipo', 'inventarios.categoria.padre');
@@ -59,7 +68,7 @@ final class FichaZona
             'secciones'  => $secciones,
             'pendientes' => $pendientes,
             'graficos'   => self::graficos($veredictos, $validadas),
-            'generada'   => now(),
+            'generada'   => now()->setTimezone(self::ZONA_HORARIA),
         ];
     }
 
@@ -192,6 +201,9 @@ final class FichaZona
     }
 
     /**
+     * Cada gráfico con lo que necesita para leerse impreso: el medidor, sus
+     * tres franjas; cada plano, su leyenda por esquina y la línea de ejes.
+     *
      * @param array<string, ?Veredicto> $veredictos
      * @param array<string, ?Model>     $validadas
      */
@@ -203,23 +215,90 @@ final class FichaZona
         // formateada.
         if ($veredictos['vtt']) {
             $vtt = VocacionTuristicaTerritorio::calcular($validadas['fit']->fit, $validadas['fet']->fet)['vtt'];
-            $g['vtt'] = GraficosFicha::dataUri(GraficosFicha::medidorVtt($vtt));
+            $g['vtt'] = [
+                'uri'    => GraficosFicha::dataUri(GraficosFicha::medidorVtt($vtt)),
+                'bandas' => self::bandasVtt(),
+            ];
         }
 
         if ($veredictos['potencialidad']) {
             $e = $validadas['potencialidad'];
-            $g['potencialidad'] = GraficosFicha::dataUri(
-                GraficosFicha::plano($e->fn_total, $e->fx_total, GraficosFicha::COLORES_POTENCIALIDAD)
-            );
+            $g['potencialidad'] = [
+                'uri'     => GraficosFicha::dataUri(
+                    GraficosFicha::plano($e->fn_total, $e->fx_total, GraficosFicha::COLORES_POTENCIALIDAD)
+                ),
+                'leyenda' => self::leyenda(
+                    fn(float $x, float $y) => Potencialidad::cuadrante($x, $y),
+                    Potencialidad::UMBRAL_CUADRANTE,
+                    GraficosFicha::COLORES_POTENCIALIDAD,
+                    $veredictos['potencialidad']->lectura,
+                ),
+                'ejes'    => 'Horizontal: FN · Vertical: FX · corte en ' . self::dos(Potencialidad::UMBRAL_CUADRANTE),
+            ];
         }
 
         if ($veredictos['valoracion_territorial']) {
             $e = $validadas['valoracion_territorial'];
-            $g['valoracion_territorial'] = GraficosFicha::dataUri(
-                GraficosFicha::plano($e->ct_total, $e->uc_total, GraficosFicha::COLORES_VALORACION)
-            );
+            $g['valoracion_territorial'] = [
+                'uri'     => GraficosFicha::dataUri(
+                    GraficosFicha::plano($e->ct_total, $e->uc_total, GraficosFicha::COLORES_VALORACION)
+                ),
+                'leyenda' => self::leyenda(
+                    fn(float $x, float $y) => (new EvaluacionValoracionTerritorial())
+                        ->forceFill(['ct_total' => $x, 'uc_total' => $y])->cuadrante,
+                    ValoracionTerritorial::UMBRAL,
+                    GraficosFicha::COLORES_VALORACION,
+                    $veredictos['valoracion_territorial']->lectura,
+                ),
+                'ejes'    => 'Horizontal: CT · Vertical: UC · corte en ' . self::dos(ValoracionTerritorial::UMBRAL),
+            ];
         }
 
         return $g;
+    }
+
+    /**
+     * Nombre, color y «es el de la zona» de cada esquina de un plano.
+     *
+     * El nombre no se copia: se pregunta a la propia clasificación de la
+     * matriz por un punto de cada esquina (0 queda por debajo del corte; el
+     * corte mismo, por encima). Así la leyenda no puede contradecir al
+     * veredicto ni al color del plano.
+     *
+     * @param callable(float, float): string $cuadranteDe
+     * @param array<string, string> $colores claves de GraficosFicha::COLORES_*
+     * @return array<string, array{nombre: string, color: string, actual: bool}>
+     */
+    private static function leyenda(callable $cuadranteDe, float $umbral, array $colores, ?string $actual): array
+    {
+        $puntos = [
+            'arriba_izquierda' => [0.0, $umbral],
+            'arriba_derecha'   => [$umbral, $umbral],
+            'abajo_izquierda'  => [0.0, 0.0],
+            'abajo_derecha'    => [$umbral, 0.0],
+        ];
+
+        $leyenda = [];
+        foreach ($puntos as $esquina => [$x, $y]) {
+            $nombre = $cuadranteDe($x, $y);
+            $leyenda[$esquina] = ['nombre' => $nombre, 'color' => $colores[$esquina], 'actual' => $nombre === $actual];
+        }
+
+        return $leyenda;
+    }
+
+    /** @return list<array{texto: string, color: string}> las tres franjas del medidor */
+    private static function bandasVtt(): array
+    {
+        $media = VocacionTuristicaTerritorio::UMBRAL_MEDIA;
+        $alta  = VocacionTuristicaTerritorio::UMBRAL_ALTA;
+
+        // Los valores se pintan con dos decimales: el último de «Mediana» es
+        // el anterior al corte de «Alta» en esa precisión.
+        return [
+            ['texto' => 'Baja < ' . self::dos($media), 'color' => GraficosFicha::COLORES_VTT['baja']],
+            ['texto' => 'Mediana ' . self::dos($media) . '–' . self::dos($alta - 0.01), 'color' => GraficosFicha::COLORES_VTT['mediana']],
+            ['texto' => 'Alta ≥ ' . self::dos($alta), 'color' => GraficosFicha::COLORES_VTT['alta']],
+        ];
     }
 }

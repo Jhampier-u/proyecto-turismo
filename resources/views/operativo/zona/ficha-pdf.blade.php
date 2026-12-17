@@ -24,6 +24,16 @@
     .neutro{ background: #f3f4f6; color: #374151; }
     .salto { page-break-before: always; }
     .grafico { margin-top: 6pt; }
+    /* Cada sección entera en una página si cabe; si no (una tabla larga), se
+       parte la tabla, nunca una fila, y <thead> repite las columnas. */
+    .seccion { page-break-inside: avoid; }
+    h2 { page-break-after: avoid; }
+    tr { page-break-inside: avoid; }
+    .num { white-space: nowrap; }
+    table.sinborde { margin-top: 0; }
+    table.sinborde td { border: none; padding: 2pt 4pt; vertical-align: middle; }
+    .muestra { display: inline-block; width: 9pt; height: 9pt; border: 1px solid #9ca3af; margin-right: 3pt; }
+    .leyenda td { font-size: 8.5pt; }
 </style>
 </head>
 <body>
@@ -42,32 +52,73 @@
 
 <h2>Diagnóstico</h2>
 <table>
-    <tr><th>Matriz</th><th>Resultado</th><th>Lectura</th></tr>
+    <thead>
+        <tr><th style="width: 34%">Matriz</th><th style="width: 26%">Resultado</th><th>Lectura</th></tr>
+    </thead>
     @foreach($veredictos as $clave => $v)
         <tr>
             <td>{{ \App\Matrices\Registro::ENTRADAS[$clave]['nombre'] }}</td>
-            <td>{{ $v ? $v->cifra : 'pendiente' }}</td>
+            <td class="num">{{ $v ? $v->cifra : 'pendiente' }}</td>
             <td>@if($v && $v->lectura)<span class="tono {{ $v->tono }}">{{ $v->lectura }}</span>@endif</td>
         </tr>
     @endforeach
 </table>
 
 @foreach($secciones as $i => $s)
+    @php($grafico = $graficos[$s['clave']] ?? null)
     {{-- <h2> sin atributos: FichaZonaTest lo busca tal cual. --}}
-    <div @if($i === 0) class="salto" @endif>
+    <div class="seccion @if($i === 0) salto @endif">
         <h2>{{ $s['nombre'] }}</h2>
         <p><strong>{{ $s['veredicto']->cifra }}</strong>
             @if($s['veredicto']->lectura) — <span class="tono {{ $s['veredicto']->tono }}">{{ $s['veredicto']->lectura }}</span>@endif
         </p>
 
-        @if($graficos[$s['clave']] ?? null)
-            <div class="grafico"><img src="{{ $graficos[$s['clave']] }}" alt=""></div>
+        @if($grafico && isset($grafico['bandas']))
+            {{-- Medidor: escala 0–3 y las tres franjas, en texto HTML (el
+                 motor SVG de dompdf dibuja mal el texto). --}}
+            <div class="grafico">
+                <img src="{{ $grafico['uri'] }}" alt="" style="width: 300px">
+                <table class="sinborde" style="width: 300px">
+                    <tr><td style="padding-left: 0">0</td><td style="text-align: right; padding-right: 0">3</td></tr>
+                </table>
+                <table class="sinborde leyenda" style="width: auto">
+                    <tr>
+                        @foreach($grafico['bandas'] as $banda)
+                            <td class="num"><span class="muestra" style="background: {{ $banda['color'] }}"></span>{{ $banda['texto'] }}</td>
+                        @endforeach
+                    </tr>
+                </table>
+            </div>
+        @elseif($grafico)
+            {{-- Plano a la izquierda; a la derecha, la leyenda en la misma
+                 disposición que sus esquinas, con el cuadrante de la zona en
+                 negrita. --}}
+            <table class="sinborde grafico">
+                <tr>
+                    <td style="width: 160pt"><img src="{{ $grafico['uri'] }}" alt="" style="width: 150pt"></td>
+                    <td>
+                        <table class="sinborde leyenda">
+                            @foreach([['arriba_izquierda', 'arriba_derecha'], ['abajo_izquierda', 'abajo_derecha']] as $fila)
+                                <tr>
+                                    @foreach($fila as $esquina)
+                                        @php($c = $grafico['leyenda'][$esquina])
+                                        <td style="width: 50%"><span class="muestra" style="background: {{ $c['color'] }}"></span>@if($c['actual'])<strong>{{ $c['nombre'] }}</strong>@else{{ $c['nombre'] }}@endif</td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                            <tr><td colspan="2" class="sub">{{ $grafico['ejes'] }}</td></tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
         @endif
 
         <table>
-            <tr>@foreach($s['columnas'] as $col)<th>{{ $col }}</th>@endforeach</tr>
+            <thead>
+                <tr>@foreach($s['columnas'] as $col)<th>{{ $col }}</th>@endforeach</tr>
+            </thead>
             @foreach($s['filas'] as $fila)
-                <tr>@foreach($fila as $celda)<td>{{ $celda }}</td>@endforeach</tr>
+                <tr>@foreach($fila as $celda)<td @if(! $loop->first) class="num" @endif>{{ $celda }}</td>@endforeach</tr>
             @endforeach
         </table>
     </div>
@@ -83,7 +134,9 @@
     <p class="sub">Sin recursos registrados.</p>
 @else
     <table>
-        <tr><th>Recurso</th><th>Categoría</th><th>Estado de conservación</th></tr>
+        <thead>
+            <tr><th>Recurso</th><th>Categoría</th><th>Estado de conservación</th></tr>
+        </thead>
         @foreach($zona->inventarios as $r)
             <tr>
                 <td>{{ $r->nombre_recurso }}</td>

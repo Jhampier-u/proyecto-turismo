@@ -35,6 +35,16 @@ final class GraficosFicha
         'abajo_derecha'    => '#bfdbfe',
     ];
 
+    /**
+     * Colores de las tres franjas del medidor del VTT. Constante para que la
+     * leyenda de la ficha pinte las mismas muestras que la barra.
+     */
+    public const COLORES_VTT = [
+        'baja'    => '#fca5a5',
+        'mediana' => '#fcd34d',
+        'alta'    => '#86efac',
+    ];
+
     /** Barra 0–3 con las tres franjas de la vocación y una marca en el valor. */
     public static function medidorVtt(float $vtt): string
     {
@@ -46,9 +56,9 @@ final class GraficosFicha
         $alta  = VocacionTuristicaTerritorio::UMBRAL_ALTA / 3 * $ancho;
 
         return '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="40" viewBox="0 0 300 40">'
-            . '<rect x="0.0" y="8" width="' . self::px($media) . '" height="24" fill="#fca5a5"/>'
-            . '<rect x="' . self::px($media) . '" y="8" width="' . self::px($alta - $media) . '" height="24" fill="#fcd34d"/>'
-            . '<rect x="' . self::px($alta) . '" y="8" width="' . self::px($ancho - $alta) . '" height="24" fill="#86efac"/>'
+            . '<rect x="0.0" y="8" width="' . self::px($media) . '" height="24" fill="' . self::COLORES_VTT['baja'] . '"/>'
+            . '<rect x="' . self::px($media) . '" y="8" width="' . self::px($alta - $media) . '" height="24" fill="' . self::COLORES_VTT['mediana'] . '"/>'
+            . '<rect x="' . self::px($alta) . '" y="8" width="' . self::px($ancho - $alta) . '" height="24" fill="' . self::COLORES_VTT['alta'] . '"/>'
             . '<line x1="' . $x . '" y1="0" x2="' . $x . '" y2="40" stroke="#111827" stroke-width="4"/>'
             . '</svg>';
     }
