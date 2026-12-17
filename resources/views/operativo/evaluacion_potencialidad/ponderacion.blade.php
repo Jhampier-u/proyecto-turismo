@@ -57,7 +57,6 @@
                 @php
                     $fn = $eval->fn_total;
                     $fx = $eval->fx_total;
-                    $umbral = \App\Matrices\Potencialidad::UMBRAL_CUADRANTE;
                     $C = \App\Matrices\Potencialidad::CUADRANTES;
 
                     // El cálculo vive en Potencialidad::cuadrante(); aquí solo
