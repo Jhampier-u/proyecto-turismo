@@ -22,11 +22,11 @@
         </p>
         <p class="text-sm {{ $estilos['detalle'] }}">{{ $fila->detalle }}</p>
 
-        {{-- Por debajo de xl el resultado va bajo el detalle y puede partirse
+        {{-- Por debajo de 2xl el resultado va bajo el detalle y puede partirse
              en líneas: a su ancho natural (hasta ~460px) aplastaba la columna
-             del nombre. --}}
+             del nombre, y a 1280px todavía partía el detalle en dos. --}}
         @if($veredicto)
-            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1 xl:hidden" />
+            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1 2xl:hidden" />
         @endif
 
         {{-- Sin botones desactivados: donde el equipo no puede validar, va el
@@ -48,10 +48,10 @@
         @endif
     </div>
 
-    {{-- Desde xl, el resultado de la matriz validada va junto al botón, en
+    {{-- Desde 2xl, el resultado de la matriz validada va junto al botón, en
          una sola línea. --}}
     @if($veredicto)
-        <x-veredicto :veredicto="$veredicto" class="hidden xl:inline-flex shrink-0" />
+        <x-veredicto :veredicto="$veredicto" class="hidden 2xl:inline-flex shrink-0" />
     @endif
 
     @if($fila->url && $fila->accion)
