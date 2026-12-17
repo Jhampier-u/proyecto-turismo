@@ -38,7 +38,7 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_situa_el_punto_con_y_hacia_arriba(): void
     {
-        $svg = GraficosFicha::plano(1.5, 0.5, GraficosFicha::COLORES_POTENCIALIDAD);
+        $svg = GraficosFicha::plano(1.5, 0.5, GraficosFicha::COLORES_POTENCIALIDAD, 1.0);
 
         // Escala 0–2 sobre 200 px: x = 150; y = 200 - 50 = 150.
         $this->assertStringContainsString('<circle cx="150.0" cy="150.0"', $svg);
@@ -46,7 +46,7 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_pinta_cada_cuadrante_donde_lo_pinta_la_pantalla_de_potencialidad(): void
     {
-        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_POTENCIALIDAD);
+        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_POTENCIALIDAD, 1.0);
 
         // Eje x = FN, eje y = FX, y hacia arriba (en SVG, arriba es y = 0).
         $this->assertStringContainsString('<rect x="0.0" y="0.0" width="100.0" height="100.0" fill="#bfdbfe"/>', $svg);   // exógeno: FN bajo, FX alto
@@ -57,7 +57,7 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_de_valoracion_cambia_amarillo_y_azul(): void
     {
-        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_VALORACION);
+        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_VALORACION, 1.0);
 
         // Eje x = CT, eje y = UC: arriba-izquierda (UC alto, CT bajo) es amarillo.
         $this->assertStringContainsString('<rect x="0.0" y="0.0" width="100.0" height="100.0" fill="#fef08a"/>', $svg);
@@ -72,6 +72,25 @@ class GraficosFichaTest extends TestCase
 
         $this->assertSame('colores', $colores->getName());
         $this->assertFalse($colores->isOptional());
+    }
+
+    public function test_el_corte_del_plano_es_obligatorio(): void
+    {
+        // Igual que los colores: el corte lo pone cada matriz con su constante,
+        // y un 1.0 por defecto podía separarse de ella sin avisar.
+        $umbral = (new \ReflectionMethod(GraficosFicha::class, 'plano'))->getParameters()[3];
+
+        $this->assertSame('umbral', $umbral->getName());
+        $this->assertFalse($umbral->isOptional());
+    }
+
+    public function test_el_corte_dibujado_sigue_al_umbral(): void
+    {
+        // Corte en 0.5 sobre la escala 0–2 de 200 px: el primer cuadrante
+        // mide 50 px de lado.
+        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_POTENCIALIDAD, 0.5);
+
+        $this->assertStringContainsString('width="50.0" height="50.0"', $svg);
     }
 
     public function test_data_uri(): void

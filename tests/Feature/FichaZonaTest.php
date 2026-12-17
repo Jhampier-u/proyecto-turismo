@@ -101,11 +101,17 @@ class FichaZonaTest extends TestCase
         $this->fetCon($this->zona, 1.5);
         $this->valoracionCon($this->zona, 1.0, 1.0);
 
+        // Nombres con apóstrofo a propósito: Blade los escapa (O&#039;Connor),
+        // y comparar con el nombre en crudo fallaba cuando la factoría sacaba
+        // uno así al azar.
+        $this->jefe->update(['name' => "Jefa O'Connor"]);
+        $this->equipo->update(['name' => "Ana D'Amico"]);
+
         $html = $this->html();
 
         $this->assertStringContainsString('Zona El Cajas - Sector Test', $html);
-        $this->assertStringContainsString($this->jefe->name, $html);
-        $this->assertStringContainsString($this->equipo->name, $html);
+        $this->assertStringContainsString(e($this->jefe->name), $html);
+        $this->assertStringContainsString(e($this->equipo->name), $html);
         $this->assertStringContainsString('Mediana Vocación Turística', $html);
         $this->assertStringContainsString('Territorio a Priorizar para el Turismo IV', $html);
     }

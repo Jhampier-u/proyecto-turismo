@@ -224,7 +224,7 @@ final class FichaZona
             $e = $validadas['potencialidad'];
             $g['potencialidad'] = [
                 'uri'     => GraficosFicha::dataUri(
-                    GraficosFicha::plano($e->fn_total, $e->fx_total, GraficosFicha::COLORES_POTENCIALIDAD)
+                    GraficosFicha::plano($e->fn_total, $e->fx_total, GraficosFicha::COLORES_POTENCIALIDAD, Potencialidad::UMBRAL_CUADRANTE)
                 ),
                 'leyenda' => self::leyenda(
                     fn(float $x, float $y) => Potencialidad::cuadrante($x, $y),
@@ -240,7 +240,7 @@ final class FichaZona
             $e = $validadas['valoracion_territorial'];
             $g['valoracion_territorial'] = [
                 'uri'     => GraficosFicha::dataUri(
-                    GraficosFicha::plano($e->ct_total, $e->uc_total, GraficosFicha::COLORES_VALORACION)
+                    GraficosFicha::plano($e->ct_total, $e->uc_total, GraficosFicha::COLORES_VALORACION, ValoracionTerritorial::UMBRAL)
                 ),
                 'leyenda' => self::leyenda(
                     fn(float $x, float $y) => EvaluacionValoracionTerritorial::cuadranteDe($x, $y),

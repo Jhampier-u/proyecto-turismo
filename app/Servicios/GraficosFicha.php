@@ -69,7 +69,9 @@ final class GraficosFicha
      * $colores es COLORES_POTENCIALIDAD o COLORES_VALORACION: cada matriz
      * pinta sus cuadrantes a su manera. Es obligatorio a propósito: con un
      * valor por defecto, el plano de Valoración salía con los colores de
-     * Potencialidad sin que nada avisara.
+     * Potencialidad sin que nada avisara. $umbral también es obligatorio por
+     * lo mismo: con 1.0 por defecto, el corte dibujado podía separarse del de
+     * la matriz (y del de la leyenda de al lado) sin que ningún test fallara.
      *
      * @param array{arriba_izquierda:string, arriba_derecha:string, abajo_izquierda:string, abajo_derecha:string} $colores
      */
@@ -77,8 +79,8 @@ final class GraficosFicha
         float $x,
         float $y,
         array $colores,
+        float $umbral,
         float $max = 2.0,
-        float $umbral = 1.0,
     ): string {
         $lado  = 200.0;
         $corte = $umbral / $max * $lado;
