@@ -22,6 +22,13 @@
         </p>
         <p class="text-sm {{ $estilos['detalle'] }}">{{ $fila->detalle }}</p>
 
+        {{-- Por debajo de xl el resultado va bajo el detalle y puede partirse
+             en líneas: a su ancho natural (hasta ~460px) aplastaba la columna
+             del nombre. --}}
+        @if($veredicto)
+            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1 xl:hidden" />
+        @endif
+
         {{-- Sin botones desactivados: donde el equipo no puede validar, va el
              texto que dice quién lo hace. --}}
         {{-- Mismo ámbar que el detalle: avisoValidacion solo existe en filas
@@ -41,10 +48,10 @@
         @endif
     </div>
 
-    {{-- El resultado de la matriz validada. En móvil se oculta: la tarjeta
-         «Diagnóstico» de arriba ya lo da. --}}
+    {{-- Desde xl, el resultado de la matriz validada va junto al botón, en
+         una sola línea. --}}
     @if($veredicto)
-        <x-veredicto :veredicto="$veredicto" class="hidden sm:inline-flex shrink-0" />
+        <x-veredicto :veredicto="$veredicto" class="hidden xl:inline-flex shrink-0" />
     @endif
 
     @if($fila->url && $fila->accion)

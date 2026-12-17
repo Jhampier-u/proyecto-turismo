@@ -73,8 +73,36 @@ class DiagnosticoZonaTest extends TestCase
 
     public function test_un_borrador_no_lleva_etiqueta_en_su_fila(): void
     {
+        // Con FIT validado la tarjeta existe; el paisaje en borrador no debe
+        // llevar su resultado ni en la tarjeta ni en su fila.
+        $this->fitCon($this->zona, 2.0);
         $this->paisajeCon($this->zona, 4.5, 'borrador');
 
-        $this->pagina()->assertDontSee('Eficiente');
+        $this->pagina()
+            ->assertSee('Diagnóstico de la zona')
+            ->assertDontSee('4.50 / 5');
+    }
+
+    public function test_el_admin_ajeno_a_la_zona_ve_la_tarjeta(): void
+    {
+        $this->paisajeCon($this->zona, 2.71);
+        $admin = User::factory()->create(['role_id' => Role::where('nombre', 'admin')->value('id')]);
+
+        $this->actingAs($admin)->get(route('operativo.zona.panel', $this->zona->id))
+            ->assertOk()
+            ->assertSee('Diagnóstico de la zona')
+            ->assertSee('2.71 / 5');
+    }
+
+    public function test_un_miembro_del_equipo_ve_la_tarjeta(): void
+    {
+        $this->paisajeCon($this->zona, 2.71);
+        $miembro = User::factory()->create(['role_id' => Role::where('nombre', 'equipo')->value('id')]);
+        $this->zona->equipo()->attach($miembro->id);
+
+        $this->actingAs($miembro)->get(route('operativo.zona.panel', $this->zona->id))
+            ->assertOk()
+            ->assertSee('Diagnóstico de la zona')
+            ->assertSee('2.71 / 5');
     }
 }

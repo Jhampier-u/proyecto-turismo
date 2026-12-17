@@ -22,7 +22,7 @@
         <x-boton :href="route('operativo.zona.ficha', $zona->id)">Descargar ficha (PDF)</x-boton>
     </div>
 
-    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
         @foreach($casillas as $clave => $titulo)
             @php $v = $veredictos[$clave] ?? null; @endphp
             <div class="rounded-lg border border-gray-200 p-3">
@@ -39,10 +39,10 @@
         @endforeach
     </div>
 
-    <p class="mt-3 text-sm text-gray-600">
+    <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600">
         @foreach($recuentos as $clave => $titulo)
             @php $v = $veredictos[$clave] ?? null; @endphp
-            <span class="whitespace-nowrap">{{ $titulo }}: {{ $v ? $v->texto() : 'pendiente' }}</span>@if(! $loop->last) · @endif
+            <li>{{ $titulo }}: {{ $v ? $v->texto() : 'pendiente' }}</li>
         @endforeach
-    </p>
+    </ul>
 </x-tarjeta>
