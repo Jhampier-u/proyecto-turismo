@@ -21,9 +21,23 @@ tareas.
 
 ## Hecho
 
-(nada todavía)
+Suite en la rama: **729 tests** (664 en la base). Detalle por tarea en
+`resultados-zona-report.md`.
+
+- T1 `5f04dd0`, `60e1a00` — cuadrante de Potencialidad e interpretación de
+  Percepción pasan a sus clases.
+- T2 `7511e97`, `d8a89ef` — `Veredicto` y `Veredictos`.
+- T3 `4f5831c`, `90a383e`, `334d248` — tarjeta Diagnóstico y resultado en cada
+  fila; corte de la fila en `2xl` tras verlo en el navegador.
+- T4 `5b03d32` — dompdf y `GraficosFicha`.
+- T5 `140abdf`, `f0db43b`, `e5c8f8c` — ficha PDF; legibilidad impresa; una sola
+  regla y una sola carga de «validada».
+- Revisión de la rama `ace2e97` — corte de los planos desde las constantes,
+  test de portada sin azar, `storage/fonts`.
 
 ## Pendiente
 
-- T1 lecturas a sus clases · T2 Veredictos · T3 tarjeta Diagnóstico ·
-  T4 dompdf + gráficos · T5 ficha PDF · T6 verificación y traspaso
+- Docker: construir la imagen y generar una ficha con `docker run --rm`
+  (Docker Desktop no estaba arrancado). Ver §6, punto 19, del traspaso.
+- Fusionar en `main` (se pregunta), correr la suite sobre el resultado
+  fusionado, actualizar la cabecera del traspaso y subir.
