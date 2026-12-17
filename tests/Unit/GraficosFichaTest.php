@@ -38,7 +38,7 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_situa_el_punto_con_y_hacia_arriba(): void
     {
-        $svg = GraficosFicha::plano(1.5, 0.5);
+        $svg = GraficosFicha::plano(1.5, 0.5, GraficosFicha::COLORES_POTENCIALIDAD);
 
         // Escala 0–2 sobre 200 px: x = 150; y = 200 - 50 = 150.
         $this->assertStringContainsString('<circle cx="150.0" cy="150.0"', $svg);
@@ -46,7 +46,7 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_pinta_cada_cuadrante_donde_lo_pinta_la_pantalla_de_potencialidad(): void
     {
-        $svg = GraficosFicha::plano(1.0, 1.0);
+        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_POTENCIALIDAD);
 
         // Eje x = FN, eje y = FX, y hacia arriba (en SVG, arriba es y = 0).
         $this->assertStringContainsString('<rect x="0.0" y="0.0" width="100.0" height="100.0" fill="#bfdbfe"/>', $svg);   // exógeno: FN bajo, FX alto
@@ -57,11 +57,21 @@ class GraficosFichaTest extends TestCase
 
     public function test_el_plano_de_valoracion_cambia_amarillo_y_azul(): void
     {
-        $svg = GraficosFicha::plano(1.0, 1.0, colores: GraficosFicha::COLORES_VALORACION);
+        $svg = GraficosFicha::plano(1.0, 1.0, GraficosFicha::COLORES_VALORACION);
 
         // Eje x = CT, eje y = UC: arriba-izquierda (UC alto, CT bajo) es amarillo.
         $this->assertStringContainsString('<rect x="0.0" y="0.0" width="100.0" height="100.0" fill="#fef08a"/>', $svg);
         $this->assertStringContainsString('<rect x="100.0" y="100.0" width="100.0" height="100.0" fill="#bfdbfe"/>', $svg);
+    }
+
+    public function test_los_colores_del_plano_son_obligatorios(): void
+    {
+        // Sin valor por defecto: Valoración llamó una vez sin colores y salió
+        // con los de Potencialidad, amarillo y azul cambiados de sitio.
+        $colores = (new \ReflectionMethod(GraficosFicha::class, 'plano'))->getParameters()[2];
+
+        $this->assertSame('colores', $colores->getName());
+        $this->assertFalse($colores->isOptional());
     }
 
     public function test_data_uri(): void

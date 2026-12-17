@@ -56,17 +56,19 @@ final class GraficosFicha
     /**
      * Plano de cuadrantes 0–$max en los dos ejes, cortado en $umbral, con el
      * punto (x, y). La y crece hacia arriba (en SVG, arriba es y = 0).
-     * $colores sigue las claves de COLORES_POTENCIALIDAD (por defecto) o
-     * COLORES_VALORACION: cada matriz pinta sus cuadrantes a su manera.
+     * $colores es COLORES_POTENCIALIDAD o COLORES_VALORACION: cada matriz
+     * pinta sus cuadrantes a su manera. Es obligatorio a propósito: con un
+     * valor por defecto, el plano de Valoración salía con los colores de
+     * Potencialidad sin que nada avisara.
      *
      * @param array{arriba_izquierda:string, arriba_derecha:string, abajo_izquierda:string, abajo_derecha:string} $colores
      */
     public static function plano(
         float $x,
         float $y,
+        array $colores,
         float $max = 2.0,
         float $umbral = 1.0,
-        array $colores = self::COLORES_POTENCIALIDAD,
     ): string {
         $lado  = 200.0;
         $corte = $umbral / $max * $lado;
