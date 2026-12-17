@@ -69,6 +69,8 @@ class RegistroMatricesTest extends TestCase
             'operativo.dashboard',
             // La página de una zona: enlaza a sus matrices, no es una.
             'operativo.zona.panel',
+            // La ficha PDF de la zona: resume sus matrices, no es una.
+            'operativo.zona.ficha',
         ];
 
         // El espacio de nombres de una ruta: lo que queda entre 'operativo.'

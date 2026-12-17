@@ -1,4 +1,4 @@
-@props(['fila', 'zona' => null])
+@props(['fila', 'zona' => null, 'veredicto' => null])
 
 @php
     // El color codifica SOLO el estado. La identidad la dan icono y nombre.
@@ -40,6 +40,12 @@
             <p class="text-sm {{ $estilos['detalle'] }} mt-1">Lista para validar</p>
         @endif
     </div>
+
+    {{-- El resultado de la matriz validada. En móvil se oculta: la tarjeta
+         «Diagnóstico» de arriba ya lo da. --}}
+    @if($veredicto)
+        <x-veredicto :veredicto="$veredicto" class="hidden sm:inline-flex shrink-0" />
+    @endif
 
     @if($fila->url && $fila->accion)
         <a href="{{ $fila->url }}"

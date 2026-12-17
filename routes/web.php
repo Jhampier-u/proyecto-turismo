@@ -61,6 +61,7 @@ Route::middleware(['auth', 'personal'])->group(function () {
     Route::prefix('operativo/zona/{zona}')->middleware('zona')->name('operativo.')->group(function () {
 
         Route::get('/', [ZonaPanelController::class, 'show'])->name('zona.panel');
+        Route::get('/ficha.pdf', [\App\Http\Controllers\Operativo\FichaZonaController::class, 'descargar'])->name('zona.ficha');
 
         Route::resource('inventarios', InventarioController::class);
 
