@@ -14,8 +14,10 @@ use App\Servicios\UltimaEdicion;
 use Database\Seeders\SystemSeeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\Concerns\CreaEvaluacionesValidadas;
 use Tests\TestCase;
 
@@ -144,6 +146,29 @@ class UltimaEdicionTest extends TestCase
 
         $this->conFecha($recurso->fresh(), '2026-01-10');
         $foto->fresh()->delete();
+        $this->assertSame('2026-04-01', $this->ultima()['fecha']->toDateString());
+    }
+
+    public function test_subir_solo_una_foto_desde_el_formulario_cuenta_como_edicion(): void
+    {
+        Storage::fake(config('filesystems.default'));
+        Carbon::setTestNow('2026-04-01 12:00');
+
+        // Lo que el formulario exige y recurso() no pone: subtipo y propietario.
+        $recurso = $this->recurso($this->zona);
+        $recurso->categoria_id = DB::table('categorias_recurso')->whereNotNull('parent_id')->value('id');
+        $recurso->propietario_id = DB::table('tipos_propietario')->value('id');
+        $this->conFecha($recurso, '2026-01-10');
+
+        $this->actingAs($this->jefe)->put(
+            route('operativo.inventarios.update', [$this->zona->id, $recurso->id]),
+            $recurso->fresh()->only([
+                'categoria_id', 'propietario_id', 'nombre_recurso', 'ubicacion_detallada',
+                'descripcion', 'accesibilidad', 'equipamiento_servicios', 'estado_conservacion',
+            ]) + ['nuevas_fotos' => [UploadedFile::fake()->create('foto.jpg', 40, 'image/jpeg')]]
+        )->assertSessionHasNoErrors();
+
+        $this->assertSame(1, InventarioImagen::count());
         $this->assertSame('2026-04-01', $this->ultima()['fecha']->toDateString());
     }
 

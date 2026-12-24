@@ -24,9 +24,11 @@ final class AvisosAdmin
         $porTipo = ['sin_jefe' => [], 'por_validar' => [], 'parada' => []];
 
         foreach ($zonas as $zona) {
-            // Sin jefe, lo demás es consecuencia: no hay quien valide.
-            if ($zona->jefe === null) {
-                $porTipo['sin_jefe'][] = self::aviso('sin_jefe', $zona, 'Sin jefe: nadie puede validar sus matrices.');
+            // Sin jefe, lo demás es consecuencia: no hay quien valide. Lo
+            // mismo si el que tiene perdió el rol, que es lo que mira validar.
+            if (! $zona->jefe?->esJefe()) {
+                $motivo = $zona->jefe === null ? 'Sin jefe' : "{$zona->jefe->name} ya no tiene el rol de jefe";
+                $porTipo['sin_jefe'][] = self::aviso('sin_jefe', $zona, "{$motivo}: nadie puede validar sus matrices.");
 
                 continue;
             }

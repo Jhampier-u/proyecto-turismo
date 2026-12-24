@@ -25,11 +25,11 @@ class AvisosAdminTest extends TestCase
         parent::tearDown();
     }
 
-    private function zona(?string $jefe, int $id = 1): Zona
+    private function zona(?string $jefe, int $id = 1, int $rol = User::ROL_JEFE): Zona
     {
         $zona = new Zona(['nombre' => "Zona {$id}", 'jefe_user_id' => $jefe === null ? null : 7]);
         $zona->id = $id;
-        $zona->setRelation('jefe', $jefe === null ? null : new User(['name' => $jefe]));
+        $zona->setRelation('jefe', $jefe === null ? null : (new User)->forceFill(['name' => $jefe, 'role_id' => $rol]));
 
         return $zona;
     }
@@ -65,6 +65,15 @@ class AvisosAdminTest extends TestCase
 
         $this->assertSame(['sin_jefe'], array_column($avisos, 'tipo'));
         $this->assertSame('Sin jefe: nadie puede validar sus matrices.', $avisos[0]['texto']);
+    }
+
+    /** Usuarios deja cambiar de rol a quien dirige una zona, y validar exige el rol. */
+    public function test_un_jefe_que_perdio_el_rol_bloquea_como_si_no_hubiera(): void
+    {
+        $avisos = $this->avisos($this->zona('Marta', rol: User::ROL_EQUIPO), hechas: 0, borradores: 3, dias: 90);
+
+        $this->assertSame(['sin_jefe'], array_column($avisos, 'tipo'));
+        $this->assertSame('Marta ya no tiene el rol de jefe: nadie puede validar sus matrices.', $avisos[0]['texto']);
     }
 
     public function test_borradores_en_plural_y_en_singular(): void
