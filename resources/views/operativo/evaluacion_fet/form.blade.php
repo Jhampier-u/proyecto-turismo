@@ -38,6 +38,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_fet.update', $zona->id) }}" id="form-fet">
                 @csrf
+                <x-aviso-cambios />
 
                 @php
                     // Ver evaluacion_fit/form.blade.php: mismo criterio para

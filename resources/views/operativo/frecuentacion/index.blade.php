@@ -102,7 +102,7 @@
                 resumen.
             --}}
             <x-tarjeta class="mb-6">
-                <h3 class="text-lg font-bold text-gray-900 mb-1">Superficie Territorial (ST)</h3>
+                <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-bold text-gray-900 mb-1">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
                 <p class="text-sm text-gray-500 mb-4">
                     Un solo valor para todo el territorio: sin él, ningún sitio tiene ÍETP, aunque todos tengan su DET respondido.
                 </p>
@@ -133,7 +133,7 @@
                     <thead class="bg-gray-50">
                         <tr>
                             <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Sitio</th>
-                            <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">DET</th>
+                            <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-bold text-gray-500">DET <x-ayuda termino="DET" /></th>
                             <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
                             @if($puedeEditar)
                                 <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>

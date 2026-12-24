@@ -27,6 +27,7 @@
                 @if($sitio->exists)
                     @method('PUT')
                 @endif
+                <x-aviso-cambios />
 
                 {{--
                     Sin candado propio en este formulario, igual que el de
@@ -61,9 +62,14 @@
                         Concentración.
                     --}}
                     <div>
-                        <label for="det" class="block text-sm font-medium text-gray-700 mb-1">
-                            DET (Densidad Espacial Turística)
-                        </label>
+                        {{-- El «?» va fuera del <label>: dentro, pulsarlo
+                             enfocaría el campo. --}}
+                        <div class="flex items-center gap-2 mb-1">
+                            <label for="det" class="block text-sm font-medium text-gray-700">
+                                DET (Densidad Espacial Turística)
+                            </label>
+                            <x-ayuda termino="DET" />
+                        </div>
                         <input type="number" step="any" min="0" name="det" id="det"
                                value="{{ old('det', $sitio->det) }}"
                                placeholder="— sin responder —"

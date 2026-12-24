@@ -96,7 +96,7 @@
     @unless($bloqueado)
         <div class="mt-2" x-show="valores['{{ $campo }}'] !== null">
             <button type="button"
-                    @click="valores['{{ $campo }}'] = null"
+                    @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
                     class="text-sm text-gray-500 underline hover:text-gray-700">
                 Borrar respuesta
             </button>

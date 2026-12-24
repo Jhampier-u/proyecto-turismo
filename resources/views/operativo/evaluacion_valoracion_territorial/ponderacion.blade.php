@@ -78,12 +78,12 @@
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $estilos['lectura'] }}</p>
                     <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Contenido Territorial (CT)</p>
+                            <p class="text-xs text-gray-500 uppercase font-bold">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
                             <p class="text-4xl font-black text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
                             <p class="text-xs text-gray-400">Escala 0 – 2</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Ubicación y Conectividad (UC)</p>
+                            <p class="text-xs text-gray-500 uppercase font-bold">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
                             <p class="text-4xl font-black text-teal-600">{{ number_format($evaluacion->uc_total, 2) }}</p>
                             <p class="text-xs text-gray-400">Escala 0 – 2</p>
                         </x-tarjeta>

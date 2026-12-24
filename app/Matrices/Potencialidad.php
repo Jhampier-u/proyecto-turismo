@@ -26,8 +26,8 @@ namespace App\Matrices;
  * criterios y su etiqueta.
  *
  * Escala: 0 (Ausencia), 1 (Fragilidad), 2 (Aprovechable), igual para los 156
- * criterios -una escala genérica, como la de Fit/Fet, no una descripción
- * propia por criterio como en Paisaje-. Verificada contra el instrumento
+ * criterios: una escala genérica, sin descripción propia por criterio.
+ * Verificada contra el instrumento
  * original (Documentación/IMPLEMENTADA MATRIZ DE POTENCIALIDAD TURÍSTICA
  * TUR.xlsx) antes de asumir que "más alto es mejor" -que es lo que dan por
  * hecho <x-criterio-pildoras> y <x-franja-matriz>, coloreando por posición-

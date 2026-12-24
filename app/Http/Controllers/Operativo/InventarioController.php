@@ -30,7 +30,33 @@ class InventarioController extends Controller
         $categoriasPadre = CategoriaRecurso::whereNull('parent_id')->get();
         $propietarios = TipoPropietario::all();
 
-        return view('operativo.inventarios.create', compact('zona', 'categoriasPadre', 'propietarios'));
+        [$categoria, $tipo, $subcategorias] = $this->clasificacion(old('categoria_id'));
+
+        return view('operativo.inventarios.create', compact('zona', 'categoriasPadre', 'propietarios', 'categoria', 'tipo', 'subcategorias'));
+    }
+
+    /**
+     * El tipo no viaja en el formulario: se deduce del subtipo elegido.
+     *
+     * Se busca en PHP y no con where('id', ...) porque el valor puede venir de
+     * old(), es decir, de lo que alguien haya mandado: un texto o un array no
+     * deben llegar a la base (PostgreSQL rechaza comparar un id con «abc»).
+     *
+     * @return array{0: ?int, 1: ?int, 2: \Illuminate\Support\Collection} subtipo, tipo y subtipos de ese tipo
+     */
+    private function clasificacion(mixed $categoriaId): array
+    {
+        $hijas = CategoriaRecurso::whereNotNull('parent_id')->get();
+
+        $elegida = is_scalar($categoriaId)
+            ? $hijas->first(fn ($hija) => (string) $hija->id === (string) $categoriaId)
+            : null;
+
+        return [
+            $elegida?->id,
+            $elegida?->parent_id,
+            $elegida ? $hijas->where('parent_id', $elegida->parent_id) : collect(),
+        ];
     }
 
 
@@ -45,11 +71,12 @@ class InventarioController extends Controller
             'nombre_recurso' => 'required|string|max:200',
             // Debe ser una categoría hijo (con parent_id no nulo)
             'categoria_id' => [
-                'required',
+                // integer antes de exists: exists acepta un array de ids.
+                'bail', 'required', 'integer',
                 \Illuminate\Validation\Rule::exists('categorias_recurso', 'id')
                     ->whereNotNull('parent_id'),
             ],
-            'propietario_id' => 'required|exists:tipos_propietario,id',
+            'propietario_id' => 'bail|required|integer|exists:tipos_propietario,id',
             'descripcion' => 'required|string',
             'ubicacion_detallada' => 'nullable|string|max:255',
             'accesibilidad' => 'nullable|string',
@@ -137,15 +164,15 @@ class InventarioController extends Controller
 
         $categoriasPadre = CategoriaRecurso::whereNull('parent_id')->get();
 
-        // Defensa por si la categoría no existe o si es una raíz sin parent_id
-        $parentId = $inventario->categoria?->parent_id;
-        $subcategoriasActuales = $parentId
-            ? CategoriaRecurso::where('parent_id', $parentId)->get()
-            : collect();
+        // Tras un error manda exactamente lo enviado -también la ausencia, que
+        // es lo que ocurre con el subtipo deshabilitado-; si no, lo guardado.
+        [$categoria, $tipo, $subcategorias] = $this->clasificacion(
+            session()->hasOldInput() ? old('categoria_id') : $inventario->categoria_id
+        );
 
         $propietarios = TipoPropietario::all();
 
-        return view('operativo.inventarios.edit', compact('zona', 'inventario', 'categoriasPadre', 'subcategoriasActuales', 'propietarios'));
+        return view('operativo.inventarios.edit', compact('zona', 'inventario', 'categoriasPadre', 'propietarios', 'categoria', 'tipo', 'subcategorias'));
     }
 
     public function update(Request $request, $zonaId, $inventarioId)
@@ -155,11 +182,12 @@ class InventarioController extends Controller
         $request->validate([
             'nombre_recurso' => 'required|string|max:200',
             'categoria_id' => [
-                'required',
+                // integer antes de exists: exists acepta un array de ids.
+                'bail', 'required', 'integer',
                 \Illuminate\Validation\Rule::exists('categorias_recurso', 'id')
                     ->whereNotNull('parent_id'),
             ],
-            'propietario_id' => 'required|exists:tipos_propietario,id',
+            'propietario_id' => 'bail|required|integer|exists:tipos_propietario,id',
             'descripcion' => 'required|string',
             'ubicacion_detallada' => 'nullable|string|max:255',
             'accesibilidad' => 'nullable|string',

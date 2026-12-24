@@ -23,6 +23,7 @@
                 @if($actor->exists)
                     @method('PUT')
                 @endif
+                <x-aviso-cambios />
 
                 {{--
                     Único formulario del sistema que ya no lleva ningún

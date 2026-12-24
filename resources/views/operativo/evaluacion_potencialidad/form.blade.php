@@ -245,6 +245,7 @@
                   action="{{ route('operativo.evaluacion_potencialidad.update', $zona->id) }}"
                   id="pt-form">
               @csrf
+              <x-aviso-cambios />
 
               <div style="display:flex;flex-direction:column;gap:12px;">
 
@@ -339,9 +340,9 @@
                           @if($puedeConfigurar)
                           <div class="pt-section-btns">
                             <button type="button" class="pt-btn-all"
-                                    @click="selectAll(true)">Todos</button>
+                                    @click="selectAll(true); $dispatch('formulario-cambiado')">Todos</button>
                             <button type="button" class="pt-btn-none"
-                                    @click="selectAll(false)">Ninguno</button>
+                                    @click="selectAll(false); $dispatch('formulario-cambiado')">Ninguno</button>
                           </div>
                           @endif
                         </div>

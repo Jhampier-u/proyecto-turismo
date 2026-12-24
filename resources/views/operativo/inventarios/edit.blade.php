@@ -13,6 +13,7 @@
                 <form method="POST" action="{{ route('operativo.inventarios.update', ['zona' => $zona->id, 'inventario' => $inventario->id]) }}" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
+                    <x-aviso-cambios />
 
                     @if ($errors->any())
                         <div class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded">
@@ -35,8 +36,8 @@
                                     <option value="">Seleccione...</option>
                                     @foreach($categoriasPadre as $cat)
                                         <option value="{{ $cat->id }}" 
-                                            {{-- Pre-seleccionamos el PADRE de la categoría actual --}}
-                                            {{ $inventario->categoria->parent_id == $cat->id ? 'selected' : '' }}>
+                                            {{-- El PADRE del subtipo que se muestra --}}
+                                            @selected($tipo === $cat->id)>
                                             {{ $cat->nombre }}
                                         </option>
                                     @endforeach
@@ -46,9 +47,11 @@
                             <div>
                                 <label class="block font-bold text-gray-700">Subtipo (Específico)</label>
                                 <select name="categoria_id" id="cat_hijo" class="w-full border-gray-300 rounded shadow-sm bg-gray-50" required>
-                                    @foreach($subcategoriasActuales as $sub)
-                                        <option value="{{ $sub->id }}" 
-                                            {{ $inventario->categoria_id == $sub->id ? 'selected' : '' }}>
+                                    @unless($tipo)
+                                        <option value="">Primero seleccione el tipo...</option>
+                                    @endunless
+                                    @foreach($subcategorias as $sub)
+                                        <option value="{{ $sub->id }}" @selected($categoria === $sub->id)>
                                             {{ $sub->nombre }}
                                         </option>
                                     @endforeach
@@ -71,7 +74,7 @@
                                 <label class="block font-bold text-gray-700">Propietario</label>
                                 <select name="propietario_id" class="w-full border-gray-300 rounded shadow-sm" required>
                                     @foreach($propietarios as $prop)
-                                        <option value="{{ $prop->id }}" {{ $inventario->propietario_id == $prop->id ? 'selected' : '' }}>
+                                        <option value="{{ $prop->id }}" @selected(old('propietario_id', $inventario->propietario_id) == $prop->id)>
                                             {{ $prop->nombre }}
                                         </option>
                                     @endforeach
@@ -80,9 +83,9 @@
                             <div>
                                 <label class="block font-bold text-gray-700">Estado de Conservación</label>
                                 <select name="estado_conservacion" class="w-full border-gray-300 rounded shadow-sm" required>
-                                    <option value="Bueno" {{ $inventario->estado_conservacion == 'Bueno' ? 'selected' : '' }}>Bueno</option>
-                                    <option value="Regular" {{ $inventario->estado_conservacion == 'Regular' ? 'selected' : '' }}>Regular</option>
-                                    <option value="Malo" {{ $inventario->estado_conservacion == 'Malo' ? 'selected' : '' }}>Malo</option>
+                                    <option value="Bueno" @selected(old('estado_conservacion', $inventario->estado_conservacion) === 'Bueno')>Bueno</option>
+                                    <option value="Regular" @selected(old('estado_conservacion', $inventario->estado_conservacion) === 'Regular')>Regular</option>
+                                    <option value="Malo" @selected(old('estado_conservacion', $inventario->estado_conservacion) === 'Malo')>Malo</option>
                                 </select>
                             </div>
                         </div>

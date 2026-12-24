@@ -80,12 +80,12 @@
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $descripcion }}</p>
                     <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Endógenos (FN)</p>
+                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
                             <p class="text-4xl font-black text-indigo-600">{{ $cifra($fn, 2) }}</p>
                             <p class="text-xs text-gray-400">Oferta + Infraestructura</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Exógenos (FX)</p>
+                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
                             <p class="text-4xl font-black text-teal-600">{{ $cifra($fx, 2) }}</p>
                             <p class="text-xs text-gray-400">Demanda + Superestructura</p>
                         </x-tarjeta>
@@ -103,8 +103,8 @@
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
-                    📊 Análisis de Factores Endógenos (FN)
+                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
+                    📊 Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
                 <div class="overflow-x-auto border border-gray-300 mb-8">
@@ -239,8 +239,8 @@
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
-                    📊 Análisis de Factores Exógenos (FX)
+                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
+                    📊 Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 
                 <div class="overflow-x-auto border border-gray-300 mb-8">

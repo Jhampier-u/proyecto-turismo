@@ -101,6 +101,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_concentracion.update', $zona->id) }}" id="form-concentracion">
                 @csrf
+                <x-aviso-cambios />
 
                 {{-- ═══════════════════ ATRACTIVOS TURÍSTICOS (77) ═══════════════════ --}}
                 <x-tarjeta id="atractivos" class="mb-6 border-l-4 {{ $colorSeccion['atractivos'] }}">
