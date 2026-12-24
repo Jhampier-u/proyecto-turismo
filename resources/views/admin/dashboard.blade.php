@@ -76,7 +76,7 @@
                                 $vtt     = $veredictos[$zona->id]['vtt'];
                             @endphp
                             <tr data-zona="{{ $zona->id }}" class="hover:bg-gray-50">
-                                <td class="px-6 py-4 min-w-[12rem] break-words">
+                                <td class="px-6 py-4 min-w-[12rem] [overflow-wrap:anywhere]">
                                     <a href="{{ route('operativo.zona.panel', $zona->id) }}"
                                        class="font-semibold text-indigo-700 hover:underline">{{ $zona->nombre }}</a>
                                 </td>
@@ -112,8 +112,13 @@
                         @empty
                             <tr>
                                 <td colspan="6" class="px-6 py-8 text-center text-gray-600">
-                                    Todavía no hay zonas.
-                                    <a href="{{ route('admin.zonas.create') }}" class="font-medium text-indigo-700 hover:underline">Crear la primera</a>
+                                    @if($cifras['zonas'] === 0)
+                                        Todavía no hay zonas.
+                                        <a href="{{ route('admin.zonas.create') }}" class="font-medium text-indigo-700 hover:underline">Crear la primera</a>
+                                    @else
+                                        Esta página no tiene zonas.
+                                        <a href="{{ route('admin.dashboard') }}" class="font-medium text-indigo-700 hover:underline">Volver a la primera</a>
+                                    @endif
                                 </td>
                             </tr>
                         @endforelse

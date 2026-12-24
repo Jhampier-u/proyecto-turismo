@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\EvaluacionFit;
 use App\Models\Inventario;
+use App\Models\InventarioImagen;
 use App\Models\Involucrado;
 use App\Models\Role;
 use App\Models\SitioFrecuentacion;
@@ -36,6 +37,12 @@ class UltimaEdicionTest extends TestCase
             'role_id' => Role::where('nombre', 'jefe_zona')->value('id'),
         ]);
         $this->zona = $this->crearZona('Zona Edición');
+    }
+
+    protected function tearDown(): void
+    {
+        Carbon::setTestNow();
+        parent::tearDown();
     }
 
     private function crearZona(string $nombre): Zona
@@ -123,6 +130,21 @@ class UltimaEdicionTest extends TestCase
 
         $this->assertSame('2026-03-07', $u['fecha']->toDateString());
         $this->assertNull($u['quien']);
+    }
+
+    /** Las fotos no llevan fecha propia y no cambian ningún campo del recurso. */
+    public function test_anadir_o_quitar_solo_una_foto_cuenta_como_edicion(): void
+    {
+        Carbon::setTestNow('2026-04-01 12:00');
+        $recurso = $this->recurso($this->zona);
+
+        $this->conFecha($recurso, '2026-01-10');
+        $foto = InventarioImagen::create(['inventario_id' => $recurso->id, 'ruta_archivo' => 'a.jpg']);
+        $this->assertSame('2026-04-01', $this->ultima()['fecha']->toDateString());
+
+        $this->conFecha($recurso->fresh(), '2026-01-10');
+        $foto->fresh()->delete();
+        $this->assertSame('2026-04-01', $this->ultima()['fecha']->toDateString());
     }
 
     public function test_una_fila_hija_mas_antigua_no_quita_el_autor(): void

@@ -202,6 +202,17 @@ class AdminPanelTest extends TestCase
         $this->assertSame(11, $segunda->query('//*[@data-aviso]')->length);
     }
 
+    public function test_una_pagina_que_no_existe_no_dice_que_no_haya_zonas(): void
+    {
+        $this->assertStringContainsString('Todavía no hay zonas.', $this->panel()->document->textContent);
+
+        $this->zona('Única');
+        $texto = $this->panel('/admin/dashboard?page=99')->document->textContent;
+
+        $this->assertStringContainsString('Esta página no tiene zonas.', $texto);
+        $this->assertStringNotContainsString('Todavía no hay zonas.', $texto);
+    }
+
     public function test_el_panel_no_hace_mas_consultas_con_mas_zonas(): void
     {
         $jefe = $this->usuario('jefe_zona');

@@ -110,7 +110,7 @@ final class Veredictos
     }
 
     /**
-     * La única regla de «validada» del sistema, con una consulta por matriz
+     * La única regla de «validada» de los veredictos, con una consulta por matriz
      * haya una zona o cincuenta. `zona_id` es único en las diez tablas, así
      * que ninguna fila pisa a otra.
      *
