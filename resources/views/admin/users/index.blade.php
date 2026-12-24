@@ -100,6 +100,12 @@
                                             // otras, nunca las dos cosas por rol, pero se juntan por si
                                             // alguna vez cambia de rol conservando asignaciones.
                                             $suyas = $user->zonasComoJefe->merge($user->zonasComoEquipo);
+
+                                            $sinJefe = match ($user->zonasComoJefe->count()) {
+                                                0       => '',
+                                                1       => ' La zona que dirige se quedará sin jefe y nadie podrá validar sus matrices.',
+                                                default => " Las {$user->zonasComoJefe->count()} zonas que dirige se quedarán sin jefe y nadie podrá validar sus matrices.",
+                                            };
                                         @endphp
 
                                         @if($suyas->isEmpty())
@@ -123,7 +129,7 @@
                                             </a>
 
                                             <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                                  data-confirmar="Perderá el acceso a la aplicación. Esta acción no se puede deshacer."
+                                                  data-confirmar="Perderá el acceso a la aplicación.{{ $sinJefe }} Esta acción no se puede deshacer."
                                                   data-confirmar-titulo="¿Eliminar a {{ $user->name }}?"
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>

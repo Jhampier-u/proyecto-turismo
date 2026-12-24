@@ -26,9 +26,9 @@ class Zona extends Model {
     /**
      * Las dos letras que identifican a la zona cuando no tiene foto.
      *
-     * La mayúscula decide qué es nombre: «El Cajas» da EC y «Parque de las
-     * Flores», PF. Las palabras de una letra también, para que «Zona A» no se
-     * quede sin su A.
+     * Las preposiciones se descartan siempre; los artículos y las letras
+     * sueltas, solo en minúscula: «Parque de las Flores» da PF, pero «El
+     * Cajas» conserva su E y «Zona A», su A.
      */
     public function iniciales(): string
     {

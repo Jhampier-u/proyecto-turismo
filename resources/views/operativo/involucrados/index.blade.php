@@ -125,7 +125,7 @@
                                             --}}
                                             <form action="{{ route('operativo.involucrados.destroy', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
                                                   method="POST"
-                                                  data-confirmar="{{ $confirmada ? 'La lista está validada: al borrarlo vuelve a borrador y hay que validarla de nuevo.' : 'Esta acción no se puede deshacer.' }}"
+                                                  data-confirmar="{{ $confirmada ? 'No se puede deshacer. La lista está validada: al borrarlo vuelve a borrador y hay que validarla de nuevo.' : 'Esta acción no se puede deshacer.' }}"
                                                   data-confirmar-titulo="¿Eliminar el actor «{{ $actor->nombre }}»?"
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>

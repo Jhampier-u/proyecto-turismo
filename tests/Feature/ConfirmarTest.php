@@ -66,13 +66,27 @@ class ConfirmarTest extends TestCase
         $this->assertSame(18, $lugares);
     }
 
+    /**
+     * Sin el botón original se pierde accion_estado=confirmado, y «Validar»
+     * guardaría un borrador. No hay tests de JS en el proyecto: se vigila el
+     * fuente.
+     */
+    public function test_al_aceptar_se_envia_con_el_boton_original(): void
+    {
+        $this->assertStringContainsString(
+            'form.requestSubmit(submitter)',
+            file_get_contents(resource_path('js/confirmar.js'))
+        );
+    }
+
+    /** Vale también para una vista nueva: un borrado sin confirmar falla aquí. */
     public function test_borrar_va_marcado_como_peligro_y_validar_no(): void
     {
         foreach (File::allFiles(resource_path('views')) as $vista) {
             $fuente = $vista->getContents();
             $borra  = substr_count($fuente, "@method('DELETE')");
 
-            if (substr_count($fuente, 'data-confirmar=') > 0) {
+            if ($vista->getFilename() !== 'confirmar.blade.php') {
                 $this->assertSame($borra, substr_count($fuente, 'data-confirmar-peligro'), $vista->getRelativePathname());
             }
         }

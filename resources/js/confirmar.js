@@ -50,8 +50,13 @@ export default () => ({
 
         // Con el botón original: su name="accion_estado" es lo que distingue
         // validar de guardar un borrador.
+        // El finally evita que un fallo al enviar deje pasar el siguiente
+        // borrado sin preguntar.
         this.aceptado = true;
-        form.requestSubmit(submitter);
-        this.aceptado = false;
+        try {
+            form.requestSubmit(submitter);
+        } finally {
+            this.aceptado = false;
+        }
     },
 });

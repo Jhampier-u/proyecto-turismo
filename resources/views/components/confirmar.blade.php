@@ -39,8 +39,10 @@
             <x-boton type="button" variante="secundario" autofocus x-on:click="$root.close()">
                 Cancelar
             </x-boton>
-            <x-boton type="button" x-show="! peligro" x-on:click="aceptar()"><span x-text="boton"></span></x-boton>
-            <x-boton type="button" x-show="peligro" variante="peligro" x-on:click="aceptar()"><span x-text="boton"></span></x-boton>
+            {{-- Con clase y no con x-show, que espera al siguiente cuadro para
+                 mostrar: el botón rojo llegaría tarde. --}}
+            <x-boton type="button" x-bind:class="peligro && 'hidden'" x-on:click="aceptar()"><span x-text="boton"></span></x-boton>
+            <x-boton type="button" x-bind:class="peligro || 'hidden'" variante="peligro" x-on:click="aceptar()"><span x-text="boton"></span></x-boton>
         </div>
     </div>
 </dialog>

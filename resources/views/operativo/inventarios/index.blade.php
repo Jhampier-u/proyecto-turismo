@@ -78,7 +78,7 @@
                                             <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
                                                class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
                                             <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                                  method="POST" data-confirmar="Se borrarán también sus fotos. Esta acción no se puede deshacer."
+                                                  method="POST" data-confirmar="{{ $inv->imagenes->isEmpty() ? '' : 'Se borrarán también sus fotos. ' }}Esta acción no se puede deshacer."
                                                   data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>
@@ -159,7 +159,7 @@
                                     Editar
                                 </a>
                                 <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                      method="POST" data-confirmar="Se borrarán también sus fotos. Esta acción no se puede deshacer."
+                                      method="POST" data-confirmar="{{ $inv->imagenes->isEmpty() ? '' : 'Se borrarán también sus fotos. ' }}Esta acción no se puede deshacer."
                                       data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
                                       data-confirmar-boton="Eliminar"
                                       data-confirmar-peligro class="flex-1">

@@ -251,12 +251,12 @@ Idealmente usar *scoped route bindings* de Laravel:
 ### C4 — XSS almacenado: un estudiante ejecuta código como administrador
 
 > **Estado: RESUELTO.** El nombre ya no viaja dentro de un atributo `on*`.
-> `resources/views/admin/users/index.blade.php` lo pone en `data-nombre` y lo
-> lee un listener JS (`form.dataset.nombre`); `admin/lugares/index.blade.php:90-93`
-> usa `Js::from()`, que codifica correctamente para contexto JavaScript.
+> `resources/views/admin/users/index.blade.php` lo pone en `data-confirmar-titulo` y lo
+> lee `resources/js/confirmar.js` (`dataset.confirmarTitulo`); `admin/lugares/index.blade.php`
+> hace lo mismo.
 > Sujeto por `tests/Feature/AdminUsuariosTest.php::test_el_nombre_de_usuario_no_puede_inyectar_javascript`:
 > crea un usuario con nombre `'); alert(1); //`, verifica que nunca aparece
-> sin escapar, que aparece dentro de `data-nombre="&#039;); alert(1); //"` y
+> sin escapar, que aparece dentro de `data-confirmar-titulo="…&#039;); alert(1); //?"` y
 > que ya no queda ningún `onsubmit=` en la página.
 
 **Dónde (histórico, ya no vigente):** `resources/views/admin/users/index.blade.php:75`
