@@ -98,6 +98,28 @@ class InventarioConservaLoEscritoTest extends TestCase
         }
     }
 
+    /** exists() acepta un array de ids válidos; la base, no. */
+    public function test_un_array_de_ids_validos_se_rechaza_y_no_revienta(): void
+    {
+        $recurso = $this->recurso();
+        $rutas   = [
+            ['post', route('operativo.inventarios.store', $this->zona->id)],
+            ['put', route('operativo.inventarios.update', [$this->zona->id, $recurso->id])],
+        ];
+
+        foreach (['categoria_id', 'propietario_id'] as $campo) {
+            foreach ($rutas as [$verbo, $url]) {
+                $datos = $this->escrito();
+
+                $this->actingAs($this->jefe)
+                    ->$verbo($url, [$campo => [$datos[$campo]]] + $datos)
+                    ->assertSessionHasErrors($campo);
+            }
+        }
+
+        $this->assertDatabaseCount('inventarios', 1);
+    }
+
     /** Valores que no coinciden con ningún predeterminado ni con lo guardado. */
     private function escrito(): array
     {

@@ -72,12 +72,35 @@ class AyudaTest extends TestCase
     {
         preg_match_all('/<span\b[^>]*>/s', Blade::render('<x-ayuda termino="DET" />'), $m);
 
-        foreach ($m[0] as $etiqueta) {
-            $this->assertFalse(
-                str_contains($etiqueta, 'x-show') && str_contains($etiqueta, 'x-bind:style'),
-                $etiqueta
-            );
+        $conShow   = array_keys(preg_grep('/\sx-show=/', $m[0]));
+        $conEstilo = array_keys(preg_grep('/\s(x-bind)?:style=/', $m[0]));
+
+        // Uno de cada: si faltara alguno, «no coinciden» se cumpliría solo.
+        $this->assertCount(1, $conShow);
+        $this->assertCount(1, $conEstilo);
+        $this->assertNotSame($conShow, $conEstilo);
+    }
+
+    /**
+     * El «?» vive dentro de la cabecera, y su nombre se sumaría al de la
+     * columna: «Sia Qué es Sia». Cabeceras y títulos dicen el suyo aparte.
+     */
+    public function test_las_cabeceras_con_ayuda_conservan_su_nombre(): void
+    {
+        $miradas = 0;
+
+        foreach (array_keys(self::COLOCACION) as $vista) {
+            $blade = file_get_contents(resource_path("views/operativo/{$vista}.blade.php"));
+            preg_match_all('/<(th|h[1-6])\b([^>]*)>(?:(?!<\/\1>).)*<x-ayuda/s', $blade, $m);
+
+            foreach ($m[2] as $atributos) {
+                $miradas++;
+                $this->assertMatchesRegularExpression('/\baria-label="[^"]+"/', $atributos, $vista);
+            }
         }
+
+        // 8 cabeceras de columna y 5 títulos.
+        $this->assertSame(13, $miradas);
     }
 
     /** «Dos líneas»: más largo y nadie lo lee. */

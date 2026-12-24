@@ -81,10 +81,10 @@
                                         <th class="border border-gray-300 p-2">{{ $atributo['titulo'] }}</th>
                                     @endforeach
                                     @foreach($atributos as $atributo)
-                                        <th class="border border-gray-300 p-2">{{ $atributo['titulo'] }} (norm.) @if($loop->first) <x-ayuda termino="normalizado" /> @endif</th>
+                                        <th aria-label="{{ $atributo['titulo'] }} (norm.)" class="border border-gray-300 p-2">{{ $atributo['titulo'] }} (norm.) @if($loop->first) <x-ayuda termino="normalizado" /> @endif</th>
                                     @endforeach
                                     <th class="border border-gray-300 p-2">Relevancia</th>
-                                    <th class="border border-gray-300 p-2">Tipo de Mitchell <x-ayuda termino="tipo de Mitchell" /></th>
+                                    <th aria-label="Tipo de Mitchell" class="border border-gray-300 p-2">Tipo de Mitchell <x-ayuda termino="tipo de Mitchell" /></th>
                                 </tr>
                             </thead>
                             <tbody>

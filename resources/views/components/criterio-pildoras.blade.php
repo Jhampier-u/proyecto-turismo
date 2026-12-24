@@ -37,7 +37,7 @@
     //
     // Paleta según el número de niveles, no una sola fija: Paisaje y
     // ValoracionTerritorial usan 3 (rojo→ámbar→verde, sin cambios); FIT y FET
-    // usan una escala genérica de 4 (Nulo/Bajo/Medio/Alto), y reutilizar la
+    // nombran igual sus 4 niveles (Nulo/Bajo/Medio/Alto), y reutilizar la
     // paleta de 3 habría dejado un índice sin definir en el cuarto nivel, o
     // habría corrido el verde -"lo mejor"- a media escala. Las dos progresan
     // de la posición peor a la mejor porque en ambos instrumentos el valor

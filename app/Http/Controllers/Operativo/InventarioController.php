@@ -71,11 +71,12 @@ class InventarioController extends Controller
             'nombre_recurso' => 'required|string|max:200',
             // Debe ser una categoría hijo (con parent_id no nulo)
             'categoria_id' => [
-                'required',
+                // integer antes de exists: exists acepta un array de ids.
+                'bail', 'required', 'integer',
                 \Illuminate\Validation\Rule::exists('categorias_recurso', 'id')
                     ->whereNotNull('parent_id'),
             ],
-            'propietario_id' => 'required|exists:tipos_propietario,id',
+            'propietario_id' => 'bail|required|integer|exists:tipos_propietario,id',
             'descripcion' => 'required|string',
             'ubicacion_detallada' => 'nullable|string|max:255',
             'accesibilidad' => 'nullable|string',
@@ -181,11 +182,12 @@ class InventarioController extends Controller
         $request->validate([
             'nombre_recurso' => 'required|string|max:200',
             'categoria_id' => [
-                'required',
+                // integer antes de exists: exists acepta un array de ids.
+                'bail', 'required', 'integer',
                 \Illuminate\Validation\Rule::exists('categorias_recurso', 'id')
                     ->whereNotNull('parent_id'),
             ],
-            'propietario_id' => 'required|exists:tipos_propietario,id',
+            'propietario_id' => 'bail|required|integer|exists:tipos_propietario,id',
             'descripcion' => 'required|string',
             'ubicacion_detallada' => 'nullable|string|max:255',
             'accesibilidad' => 'nullable|string',

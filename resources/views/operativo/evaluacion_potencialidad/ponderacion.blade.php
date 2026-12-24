@@ -103,7 +103,7 @@
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
+                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
                     📊 Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
@@ -239,7 +239,7 @@
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
+                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
                     📊 Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 

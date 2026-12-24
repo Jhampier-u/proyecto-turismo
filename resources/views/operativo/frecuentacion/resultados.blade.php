@@ -56,8 +56,8 @@
                             <thead class="bg-gray-100">
                                 <tr>
                                     <th class="border border-gray-300 p-2 text-left">Sitio</th>
-                                    <th class="border border-gray-300 p-2">DET <x-ayuda termino="DET" /></th>
-                                    <th class="border border-gray-300 p-2">ÍETP <x-ayuda termino="ÍETP" /></th>
+                                    <th aria-label="DET" class="whitespace-nowrap border border-gray-300 p-2">DET <x-ayuda termino="DET" /></th>
+                                    <th aria-label="ÍETP" class="whitespace-nowrap border border-gray-300 p-2">ÍETP <x-ayuda termino="ÍETP" /></th>
                                 </tr>
                             </thead>
                             <tbody>

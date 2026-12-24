@@ -127,9 +127,9 @@
                         <thead class="bg-gray-100">
                             <tr>
                                 <th class="border border-gray-300 p-2 text-left">Sector</th>
-                                <th class="border border-gray-300 p-2">Sia <x-ayuda termino="Sia" /></th>
-                                <th class="border border-gray-300 p-2">Pi <x-ayuda termino="Pi" /></th>
-                                <th class="border border-gray-300 p-2">ICT <x-ayuda termino="ICT" /></th>
+                                <th aria-label="Sia" class="whitespace-nowrap border border-gray-300 p-2">Sia <x-ayuda termino="Sia" /></th>
+                                <th aria-label="Pi" class="whitespace-nowrap border border-gray-300 p-2">Pi <x-ayuda termino="Pi" /></th>
+                                <th aria-label="ICT" class="whitespace-nowrap border border-gray-300 p-2">ICT <x-ayuda termino="ICT" /></th>
                             </tr>
                         </thead>
                         <tbody>
