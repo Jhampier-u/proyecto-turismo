@@ -88,7 +88,9 @@
     <div>
         @if($puedeValidar)
             <form action="{{ $rutaValidar }}" method="POST"
-                  onsubmit="return confirm('Al validar, la lista queda cerrada para el equipo. ¿Continuar?');">
+                  data-confirmar="El equipo ya no podrá cambiarla. Si tú la modificas después, vuelve a borrador."
+                  data-confirmar-titulo="¿Validar y cerrar la lista?"
+                  data-confirmar-boton="Validar">
                 @csrf
                 <button type="submit"
                         class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded shadow">

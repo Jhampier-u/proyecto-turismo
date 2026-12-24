@@ -85,7 +85,7 @@
 
                 @foreach($atractivos as $categoria => $tipos)
                     <h5 class="font-bold text-gray-700 mt-6 mb-2 border-b border-gray-200 pb-1">{{ $categoria }}</h5>
-                    <div class="overflow-x-auto mb-6">
+                    <x-tabla-desplazable class="mb-6">
                         <table class="min-w-full text-sm border-collapse border border-gray-300">
                             <thead class="bg-gray-100">
                                 <tr>
@@ -109,7 +109,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
                 @endforeach
 
                 {{-- ═══════════════════ PLANTA TURÍSTICA ═══════════════════ --}}
@@ -122,7 +122,7 @@
                      assertSee() ya no la encontraría entera. --}}
                 <p class="text-sm text-gray-600 mb-5">Pi baja cuando el sector tiene más establecimientos: no es un error de esta pantalla, es la fórmula del instrumento, 100 entre la raíz cuadrada de Sia.</p>
 
-                <div class="overflow-x-auto mb-6">
+                <x-tabla-desplazable class="mb-6">
                     <table class="min-w-full text-sm border-collapse border border-gray-300">
                         <thead class="bg-gray-100">
                             <tr>
@@ -161,7 +161,7 @@
                             @endforeach
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 <div class="mt-8 flex gap-4 justify-center flex-wrap">
                     <x-boton :href="route('operativo.evaluacion_concentracion.edit', $zona->id)">

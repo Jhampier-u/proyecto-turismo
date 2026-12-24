@@ -77,71 +77,76 @@
                              :jefe="$zona->jefe?->name" />
 
             <x-tarjeta :padding="false" class="overflow-hidden">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Actor</th>
-                            @foreach($atributos as $atributo)
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">
-                                    {{ $atributo['titulo'] }}
-                                    <span class="font-normal text-gray-400">(0-{{ count($atributo['campos']) * $escalaMax }})</span>
-                                </th>
-                            @endforeach
-                            <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
-                            @if($puedeEditar)
-                                <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @forelse($actores as $actor)
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 font-bold text-gray-900">{{ $actor->nombre }}</td>
-                                @foreach($atributos as $clave => $atributo)
-                                    <td class="px-6 py-4 text-sm text-gray-600">
-                                        {{ $actor->grado($clave) ?? '—' }}
-                                    </td>
+                <x-tabla-desplazable>
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Actor</th>
+                                @foreach($atributos as $atributo)
+                                    <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">
+                                        {{ $atributo['titulo'] }}
+                                        <span class="font-normal text-gray-400">(0-{{ count($atributo['campos']) * $escalaMax }})</span>
+                                    </th>
                                 @endforeach
-                                <td class="px-6 py-4">
-                                    @if($actor->estaCompleto())
-                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
-                                    @else
-                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
-                                    @endif
-                                </td>
+                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
                                 @if($puedeEditar)
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="{{ route('operativo.involucrados.edit', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
-                                           class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
-                                        {{--
-                                            El mismo aviso que el banner verde, y por la
-                                            misma razón: el diálogo nativo es lo último que
-                                            el jefe ve ANTES de reabrir la lista, no
-                                            después. Condicionado a $confirmada para no
-                                            anunciar una reapertura que no va a ocurrir
-                                            cuando la lista todavía está en borrador.
-                                        --}}
-                                        <form action="{{ route('operativo.involucrados.destroy', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('¿Borrar este actor?{{ $confirmada ? ' Esta lista está validada: al borrarlo, vuelve a borrador y hay que validarla de nuevo.' : '' }}');">
-                                            @csrf @method('DELETE')
-                                            <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
-                                        </form>
-                                    </div>
-                                </td>
+                                    <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
                                 @endif
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="{{ 2 + count($atributos) + ($puedeEditar ? 1 : 0) }}"
-                                    class="px-6 py-10 text-center text-gray-400">
-                                    Todavía sin actores registrados.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($actores as $actor)
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $actor->nombre }}</td>
+                                    @foreach($atributos as $clave => $atributo)
+                                        <td class="px-6 py-4 text-sm text-gray-600">
+                                            {{ $actor->grado($clave) ?? '—' }}
+                                        </td>
+                                    @endforeach
+                                    <td class="px-6 py-4">
+                                        @if($actor->estaCompleto())
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
+                                        @else
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                        @endif
+                                    </td>
+                                    @if($puedeEditar)
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a href="{{ route('operativo.involucrados.edit', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
+                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            {{--
+                                                El mismo aviso que el banner verde, y por la
+                                                misma razón: el diálogo es lo último que
+                                                el jefe ve ANTES de reabrir la lista, no
+                                                después. Condicionado a $confirmada para no
+                                                anunciar una reapertura que no va a ocurrir
+                                                cuando la lista todavía está en borrador.
+                                            --}}
+                                            <form action="{{ route('operativo.involucrados.destroy', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
+                                                  method="POST"
+                                                  data-confirmar="{{ $confirmada ? 'No se puede deshacer. La lista está validada: al borrarlo vuelve a borrador y hay que validarla de nuevo.' : 'Esta acción no se puede deshacer.' }}"
+                                                  data-confirmar-titulo="¿Eliminar el actor «{{ $actor->nombre }}»?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
+                                                @csrf @method('DELETE')
+                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                    @endif
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="{{ 2 + count($atributos) + ($puedeEditar ? 1 : 0) }}"
+                                        class="px-6 py-10 text-center text-gray-400">
+                                        Todavía sin actores registrados.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
             </x-tarjeta>
 
     </div>

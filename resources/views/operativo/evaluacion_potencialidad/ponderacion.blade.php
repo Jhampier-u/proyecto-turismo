@@ -107,7 +107,7 @@
                     📊 Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
-                <div class="overflow-x-auto border border-gray-300 mb-8">
+                <x-tabla-desplazable class="border border-gray-300 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-indigo-100 text-indigo-900 font-bold uppercase">
                             <tr>
@@ -213,7 +213,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- ══════════════════════════════════════════
                      RADAR CHARTS FACTORES ENDÓGENOS
@@ -243,7 +243,7 @@
                     📊 Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 
-                <div class="overflow-x-auto border border-gray-300 mb-8">
+                <x-tabla-desplazable class="border border-gray-300 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-teal-100 text-teal-900 font-bold uppercase">
                             <tr>
@@ -297,7 +297,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- ══════════════════════════════════════════
                      RADAR CHART FACTORES EXÓGENOS
@@ -309,7 +309,7 @@
                 </div>
 
                 {{-- Tabla de rangos --}}
-                <div class="overflow-x-auto border border-gray-300 mb-8">
+                <x-tabla-desplazable class="border border-gray-300 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-200 font-bold uppercase">
                             <tr>
@@ -341,7 +341,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- Botones --}}
                 <div class="mt-8 flex gap-4 justify-center flex-wrap">

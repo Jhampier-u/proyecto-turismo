@@ -112,7 +112,9 @@
 
                         @if($esJefe)
                             <x-boton name="accion_estado" value="confirmado"
-                                    onclick="return confirm('Al validar, la evaluación queda cerrada para el equipo. ¿Continuar?');">
+                                    data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
+                                    data-confirmar-titulo="¿Validar esta matriz?"
+                                    data-confirmar-boton="Validar">
                                 Validar y Finalizar
                             </x-boton>
                         @endif

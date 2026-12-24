@@ -46,59 +46,59 @@
                         No hay lugares que coincidan con la búsqueda.
                     </p>
                 @else
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Nombre del Lugar</th>
-                            <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Provincia</th>
-                            <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Descripción</th>
-                            <th class="px-6 py-3 text-center text-sm font-medium text-gray-600">Zonas</th>
-                            <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach ($lugares as $lugar)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 text-base font-semibold text-gray-900">{{ $lugar->nombre }}</td>
-                            <td class="px-6 py-4 text-base text-gray-600">{{ $lugar->provincia->nombre }}</td>
-                            <td class="px-6 py-4 text-base text-gray-600">{{ Str::limit($lugar->descripcion, 50) }}</td>
+                <x-tabla-desplazable>
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Nombre del Lugar</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Provincia</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Descripción</th>
+                                <th class="px-6 py-3 text-center text-sm font-medium text-gray-600">Zonas</th>
+                                <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach ($lugares as $lugar)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 text-base font-semibold text-gray-900">{{ $lugar->nombre }}</td>
+                                <td class="px-6 py-4 text-base text-gray-600">{{ $lugar->provincia->nombre }}</td>
+                                <td class="px-6 py-4 text-base text-gray-600">{{ Str::limit($lugar->descripcion, 50) }}</td>
 
-                            <td class="px-6 py-4 text-center">
-                                @if($lugar->zonas_count === 0)
-                                    <span class="text-sm text-gray-400">Sin uso</span>
-                                @else
-                                    <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">
-                                        {{ $lugar->zonas_count }} {{ $lugar->zonas_count === 1 ? 'zona' : 'zonas' }}
-                                    </span>
-                                @endif
-                            </td>
+                                <td class="px-6 py-4 text-center">
+                                    @if($lugar->zonas_count === 0)
+                                        <span class="text-sm text-gray-400">Sin uso</span>
+                                    @else
+                                        <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                                            {{ $lugar->zonas_count }} {{ $lugar->zonas_count === 1 ? 'zona' : 'zonas' }}
+                                        </span>
+                                    @endif
+                                </td>
 
-                            <td class="px-6 py-4 text-right text-sm font-medium">
-                                <div class="flex justify-end gap-2">
-                                    <a href="{{ route('admin.lugares.edit', $lugar) }}"
-                                       class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                        Editar
-                                    </a>
-                                    {{-- Borrar un lugar en uso lo rechaza el controlador, pero el
-                                         aviso lo dice antes en vez de después. Js::from() escapa el
-                                         texto: dentro de un atributo el navegador decodifica las
-                                         entidades antes de que lo vea el parser de JavaScript, así
-                                         que concatenar a mano rompe la página con una comilla. --}}
-                                    <form action="{{ route('admin.lugares.destroy', $lugar) }}" method="POST"
-                                          onsubmit="return confirm({{ $lugar->zonas_count > 0
-                                              ? Js::from('Este lugar lo usan ' . $lugar->zonas_count . ' zonas. No se puede borrar mientras las tengan asignadas.')
-                                              : Js::from('¿Borrar este lugar?') }});">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                            Eliminar
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                                <td class="px-6 py-4 text-right text-sm font-medium">
+                                    <div class="flex justify-end gap-2">
+                                        <a href="{{ route('admin.lugares.edit', $lugar) }}"
+                                           class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 py-1 px-3 rounded text-sm font-semibold transition">
+                                            Editar
+                                        </a>
+                                        {{-- Borrar un lugar en uso lo rechaza el controlador, pero el
+                                             aviso lo dice antes en vez de después. --}}
+                                        <form action="{{ route('admin.lugares.destroy', $lugar) }}" method="POST"
+                                              data-confirmar="{{ $lugar->zonas_count > 0 ? 'Este lugar está en uso (' . $lugar->zonas_count . ' ' . ($lugar->zonas_count === 1 ? 'zona' : 'zonas') . '). No se puede borrar mientras siga asignado.' : 'Esta acción no se puede deshacer.' }}"
+                                              data-confirmar-titulo="¿Eliminar el lugar «{{ $lugar->nombre }}»?"
+                                              data-confirmar-boton="Eliminar"
+                                              data-confirmar-peligro>
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
+                                                Eliminar
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
                 @endif
 
                 <div class="mt-4">{{ $lugares->links() }}</div>

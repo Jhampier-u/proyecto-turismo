@@ -898,7 +898,7 @@ class InvolucradosTest extends TestCase
     }
 
     /**
-     * Mismo aviso en el diálogo nativo de "¿Borrar este actor?", y solo
+     * Mismo aviso en el diálogo de borrar un actor, y solo
      * cuando de verdad aplica: con la lista en borrador, borrar un actor no
      * reabre nada, y anunciarlo igual sería un aviso falso.
      */

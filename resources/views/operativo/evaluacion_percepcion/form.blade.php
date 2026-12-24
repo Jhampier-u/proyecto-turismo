@@ -148,7 +148,9 @@
 
                             @if($esJefe)
                                 <x-boton tamano="grande" name="accion_estado" value="confirmado"
-                                        onclick="return confirm('¿Está seguro? Al confirmar, el equipo ya no podrá editar esta matriz.')">
+                                        data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
+                                        data-confirmar-titulo="¿Validar esta matriz?"
+                                        data-confirmar-boton="Validar">
                                     Validar y Finalizar
                                 </x-boton>
                             @endif

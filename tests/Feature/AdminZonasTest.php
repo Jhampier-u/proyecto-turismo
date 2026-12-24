@@ -215,7 +215,6 @@ class AdminZonasTest extends TestCase
 
         $this->actingAs($this->admin)->get('/admin/zonas')
             ->assertOk()
-            ->assertDontSee("confirm('¿Eliminar esta zona?')", false)
             ->assertSee('¿Eliminar la zona «Zona Con Datos»?')
             ->assertSee('0 de 10 validadas')
             ->assertSee('los 2 recursos de su inventario')
@@ -228,7 +227,7 @@ class AdminZonasTest extends TestCase
 
         $this->actingAs($this->admin)->get('/admin/zonas')
             ->assertOk()
-            ->assertSee('¿Eliminar la zona «Zona Vacia»? También se borrarán sus matrices (0 de 10 validadas). Esta acción no se puede deshacer.')
+            ->assertSee('Se borrarán también sus matrices (0 de 10 validadas). Esta acción no se puede deshacer.')
             ->assertDontSee('los 0 recursos');
     }
 }

@@ -58,7 +58,7 @@
                         @endif
                     </form>
 
-                    <div class="overflow-x-auto">
+                    <x-tabla-desplazable>
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
@@ -100,6 +100,12 @@
                                             // otras, nunca las dos cosas por rol, pero se juntan por si
                                             // alguna vez cambia de rol conservando asignaciones.
                                             $suyas = $user->zonasComoJefe->merge($user->zonasComoEquipo);
+
+                                            $sinJefe = match ($user->zonasComoJefe->count()) {
+                                                0       => '',
+                                                1       => ' La zona que dirige se quedará sin jefe y nadie podrá validar sus matrices.',
+                                                default => " Las {$user->zonasComoJefe->count()} zonas que dirige se quedarán sin jefe y nadie podrá validar sus matrices.",
+                                            };
                                         @endphp
 
                                         @if($suyas->isEmpty())
@@ -123,7 +129,10 @@
                                             </a>
 
                                             <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                                  class="js-eliminar-usuario" data-nombre="{{ $user->name }}">
+                                                  data-confirmar="Perderá el acceso a la aplicación.{{ $sinJefe }} Esta acción no se puede deshacer."
+                                                  data-confirmar-titulo="¿Eliminar a {{ $user->name }}?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
@@ -137,7 +146,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
 
                     <div class="mt-4">
                         {{ $users->links() }}
@@ -146,17 +155,4 @@
                 </div>
             </x-tarjeta>
     </div>
-
-    {{-- El nombre viaja en un data-* y se lee vía dataset, nunca interpolado
-         dentro de JavaScript: así un nombre con comillas no puede ejecutar código. --}}
-    <script>
-        document.querySelectorAll('form.js-eliminar-usuario').forEach(function (form) {
-            form.addEventListener('submit', function (e) {
-                var nombre = form.dataset.nombre || 'este usuario';
-                if (! confirm('¿Estás seguro de que deseas eliminar a ' + nombre + '? Esta acción no se puede deshacer.')) {
-                    e.preventDefault();
-                }
-            });
-        });
-    </script>
 </x-app-layout>

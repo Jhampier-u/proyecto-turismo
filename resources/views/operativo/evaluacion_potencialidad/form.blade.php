@@ -9,7 +9,9 @@
                 @if($user->esJefe())
                 <form method="POST"
                       action="{{ route('operativo.evaluacion_potencialidad.reconfigurar', $zona->id) }}"
-                      onsubmit="return confirm('¿Activar todos los campos? Se restaurará la selección completa.');">
+                      data-confirmar="Se restaurará la selección completa."
+                      data-confirmar-titulo="¿Activar todos los campos?"
+                      data-confirmar-boton="Activar todos">
                     @csrf
                     {{-- Iba con `style=` en línea, que es por lo que ningún
                          barrido de botones escritos a mano lo encontraba: los
@@ -454,7 +456,9 @@
                   </button>
                   @if($user->esJefe())
                   <button type="submit" name="accion_estado" value="confirmado" class="pt-btn-confirm"
-                          onclick="return confirm('¿Confirmar la evaluación? Esta acción bloqueará la edición para el equipo.')">
+                          data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
+                          data-confirmar-titulo="¿Validar esta matriz?"
+                          data-confirmar-boton="Validar">
                     <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>

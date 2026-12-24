@@ -72,7 +72,7 @@
                         Actores por relevancia
                     </h3>
 
-                    <div class="overflow-x-auto">
+                    <x-tabla-desplazable>
                         <table class="min-w-full text-sm border-collapse border border-gray-300">
                             <thead class="bg-gray-100">
                                 <tr>
@@ -128,7 +128,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
 
                 </x-tarjeta>
         </div>

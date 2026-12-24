@@ -22,4 +22,25 @@ class Zona extends Model {
     {
         return $this->hasMany(SitioFrecuentacion::class)->orderBy('orden')->orderBy('id');
     }
+
+    /**
+     * Las dos letras que identifican a la zona cuando no tiene foto.
+     *
+     * Las preposiciones se descartan siempre; los artículos y las letras
+     * sueltas, solo en minúscula: «Parque de las Flores» da PF, pero «El
+     * Cajas» conserva su E y «Zona A», su A.
+     */
+    public function iniciales(): string
+    {
+        $palabras = preg_split('/[^\p{L}\p{N}]+/u', (string) $this->nombre, -1, PREG_SPLIT_NO_EMPTY);
+
+        $distintivas = array_values(array_filter($palabras, fn (string $palabra) =>
+            ! in_array(mb_strtolower($palabra), ['zona', 'sector', 'de', 'del', 'al', 'en', 'con', 'por', 'para'], true)
+            && ! in_array($palabra, ['el', 'la', 'los', 'las', 'a', 'y', 'e'], true)
+        ));
+
+        return mb_strtoupper(count($distintivas) > 1
+            ? mb_substr($distintivas[0], 0, 1) . mb_substr($distintivas[1], 0, 1)
+            : mb_substr($distintivas[0] ?? $palabras[0] ?? '', 0, 2));
+    }
 }

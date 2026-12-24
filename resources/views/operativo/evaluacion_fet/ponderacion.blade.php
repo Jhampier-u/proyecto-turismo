@@ -35,7 +35,7 @@
                     Tabla de Valoración "Factores Extrínsecos Territoriales"
                 </h3>
 
-                <div class="overflow-x-auto border border-gray-400">
+                <x-tabla-desplazable class="border border-gray-400">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
                             <tr>
@@ -99,13 +99,13 @@
 
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 <h3 class="text-center font-bold text-lg text-gray-700 mt-10 mb-4 uppercase">
                     Valoración Total "Factores Extrínsecos Territoriales"
                 </h3>
 
-                <div class="overflow-x-auto border border-gray-400 mb-8">
+                <x-tabla-desplazable class="border border-gray-400 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
                             <tr>
@@ -152,7 +152,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- Radar Chart FET --}}
                 <div class="flex justify-center mb-10">

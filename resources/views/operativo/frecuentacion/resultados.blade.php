@@ -51,7 +51,7 @@
                         <x-ayuda termino="ST" />
                     </p>
 
-                    <div class="overflow-x-auto mb-8">
+                    <x-tabla-desplazable class="mb-8">
                         <table class="min-w-full text-sm border-collapse border border-gray-300">
                             <thead class="bg-gray-100">
                                 <tr>
@@ -84,7 +84,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
 
                     {{--
                         El ÍEFT del territorio, destacado como un total que se
