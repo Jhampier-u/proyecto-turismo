@@ -63,10 +63,10 @@
                                     <div class="flex items-center gap-3">
                                         @if($zona->imagen_path)
                                             <x-foto :ruta="$zona->imagen_path" alt=""
-                                                    class="w-10 h-10 rounded-full object-cover border shadow-sm" />
+                                                    class="w-10 h-10 flex-shrink-0 rounded-full object-cover border shadow-sm" />
                                         @else
-                                            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
-                                                {{ strtoupper(substr($zona->nombre, 0, 2)) }}
+                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
+                                                {{ $zona->iniciales() }}
                                             </div>
                                         @endif
                                         <div class="text-base font-bold text-gray-900">{{ $zona->nombre }}</div>
@@ -117,18 +117,7 @@
                 @foreach ($zonas as $zona)
                 <x-tarjeta :padding="false" class="hover:shadow-md transition duration-300">
 
-                    @if($zona->imagen_path)
-                        <div class="h-40 overflow-hidden rounded-t-xl">
-                            <x-foto :ruta="$zona->imagen_path" :alt="$zona->nombre"
-                                    class="w-full h-full object-cover" />
-                        </div>
-                    @else
-                        <div class="h-40 bg-gradient-to-br from-blue-100 to-indigo-200 flex items-center justify-center rounded-t-xl">
-                            <span class="text-5xl font-black text-blue-300 select-none">
-                                {{ strtoupper(substr($zona->nombre, 0, 2)) }}
-                            </span>
-                        </div>
-                    @endif
+                    <x-cabecera-zona :zona="$zona" />
 
                     <div class="p-6">
                         <h3 class="text-lg font-semibold text-gray-900">{{ $zona->nombre }}</h3>
