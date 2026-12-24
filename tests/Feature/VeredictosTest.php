@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Matrices\Registro;
 use App\Models\Role;
 use App\Models\SitioFrecuentacion;
 use App\Models\User;
@@ -35,12 +36,12 @@ class VeredictosTest extends TestCase
     }
 
     /** Otra zona con el mismo jefe, para probar un segundo caso en el mismo test. */
-    private function otraZona(): Zona
+    private function otraZona(string $nombre = 'Otra zona'): Zona
     {
         return Zona::create([
             'lugar_id'     => $this->zona->lugar_id,
             'jefe_user_id' => $this->zona->jefe_user_id,
-            'nombre'       => 'Otra zona',
+            'nombre'       => $nombre,
         ]);
     }
 
@@ -316,5 +317,95 @@ class VeredictosTest extends TestCase
                 ->assertOk()
                 ->assertSee('>' . $this->veredicto($clave)->lectura . '</p>', false);
         }
+    }
+
+    /** Las consultas que hace $accion. */
+    private function consultas(callable $accion): int
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $accion();
+        $total = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        return $total;
+    }
+
+    public function test_de_zona_hace_una_consulta_por_matriz_y_una_por_lista_validada(): void
+    {
+        $matrices = count(Registro::matrices());
+        $this->assertSame($matrices, $this->consultas(fn() => Veredictos::deZona($this->zona)));
+
+        $this->involucradosCon($this->zona, [['Ana', true, true, true]]);
+        $this->frecuentacionCon($this->zona, 1500, [120]);
+        $this->assertSame($matrices + 2, $this->consultas(fn() => Veredictos::deZona($this->zona)));
+    }
+
+    public function test_de_zonas_da_lo_mismo_que_de_zona_una_a_una(): void
+    {
+        $llena = $this->zona;
+        $this->fitCon($llena, 2.5);
+        $this->fetCon($llena, 2.0);
+        $this->involucradosCon($llena, [['Ana', true, true, true], ['Luis', true, false, false]]);
+        $this->frecuentacionCon($llena, 1500, [120, 45]);
+
+        $borrador = $this->otraZona('Con borrador');
+        $this->fitCon($borrador, 2.5, 'borrador');
+        $this->fetCon($borrador, 2.0);
+        $this->involucradosCon($borrador, [['Eva', true, true, true]]);
+
+        $vacia = $this->otraZona('Vacía');
+
+        $claves = array_keys(Veredictos::deZona($llena));
+        $juntas = Veredictos::deZonas(Zona::all(), $claves);
+
+        foreach ([$llena, $borrador, $vacia] as $zona) {
+            $this->assertEquals(Veredictos::deZona($zona), $juntas[$zona->id], $zona->nombre);
+        }
+
+        $this->assertNotNull($juntas[$llena->id]['vtt']);
+        $this->assertNull($juntas[$borrador->id]['vtt'], 'Con el FIT en borrador no hay VTT.');
+        $this->assertSame('2 actores', $juntas[$llena->id]['involucrados']->cifra);
+        $this->assertSame('1 actor', $juntas[$borrador->id]['involucrados']->cifra);
+    }
+
+    public function test_de_zonas_solo_consulta_lo_que_se_le_pide(): void
+    {
+        $this->fitCon($this->zona, 2.5);
+        $this->fetCon($this->zona, 2.0);
+        $zonas = Zona::all();
+
+        $r = [];
+        $consultas = $this->consultas(function () use ($zonas, &$r) {
+            $r = Veredictos::deZonas($zonas, ['vtt']);
+        });
+
+        $this->assertSame(['vtt'], array_keys($r[$this->zona->id]));
+        $this->assertSame(2, $consultas, 'El VTT sale de FIT y FET, y de nada más.');
+    }
+
+    public function test_de_zonas_no_hace_mas_consultas_con_mas_zonas(): void
+    {
+        $claves = ['vtt', 'involucrados', 'frecuentacion'];
+        $this->involucradosCon($this->zona, [['Ana', true, true, true]]);
+        $this->frecuentacionCon($this->zona, 1500, [120]);
+        $zonas  = Zona::all();
+        $conUna = $this->consultas(fn() => Veredictos::deZonas($zonas, $claves));
+
+        foreach (range(1, 4) as $n) {
+            $otra = $this->otraZona("Zona {$n}");
+            $this->involucradosCon($otra, [['Ana', true, true, true]]);
+            $this->frecuentacionCon($otra, 1500, [120]);
+        }
+        $zonas = Zona::all();
+
+        // FIT, FET, las dos configuraciones y las filas de las dos listas.
+        $this->assertSame(6, $conUna);
+        $this->assertSame($conUna, $this->consultas(fn() => Veredictos::deZonas($zonas, $claves)));
+    }
+
+    public function test_de_zonas_sin_zonas_no_falla(): void
+    {
+        $this->assertSame([], Veredictos::deZonas(Zona::whereKey(0)->get(), ['vtt', 'involucrados']));
     }
 }
