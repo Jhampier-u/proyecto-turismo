@@ -126,8 +126,8 @@
                 ══════════════════════════════════════════ --}}
                 @foreach([['Contenido Territorial (CT)', $ct, $evaluacion->ct_total], ['Ubicación y Conectividad (UC)', $uc, $evaluacion->uc_total]] as [$titulo, $grupo, $total])
                     <h4 class="font-bold text-gray-700 mt-6 mb-2">{{ $titulo }}</h4>
-                    <x-tabla-desplazable>
-                        <table class="min-w-full text-sm border-collapse border border-gray-300 mb-4">
+                    <x-tabla-desplazable class="mb-4">
+                        <table class="min-w-full text-sm border-collapse border border-gray-300">
                             <thead class="bg-gray-100 text-xs uppercase">
                                 <tr>
                                     <th class="border border-gray-300 p-2 text-left">Criterio</th>
