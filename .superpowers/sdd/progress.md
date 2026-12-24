@@ -18,4 +18,15 @@ Suite en la base: 729 tests
 
 ## Hecho
 
-- Plan escrito.
+Suite en la rama: **756 tests** (729 en la base). Detalle en
+`ayuda-al-llenar-report.md`.
+
+- T1 `a349ee0`, `524dac6` — descripciones de nivel en FIT y FET.
+- T2 `df0e1b7`, `8241dc2` — aviso de cambios sin guardar; inventario conserva
+  lo escrito tras un error.
+- T3 `ef7798d` — ayudas «?».
+- Revisión de la rama `ec12a90`.
+
+## Pendiente
+
+- Permiso para fusionar en `main`.

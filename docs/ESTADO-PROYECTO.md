@@ -1,15 +1,20 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 16 de diciembre de 2026 (actualizado al cerrar `resultados-zona`)
+**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `ayuda-al-llenar`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con `resultados-zona` ya fusionada
 (merge `40df253`, 16 de diciembre de 2026) y subida a `origin`, árbol limpio,
 **729 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
-rama. No hay ninguna rama que retomar. El rediseño de interfaz sigue cerrado
+rama.
+
+**Rama terminada y SIN FUSIONAR: `ayuda-al-llenar`** (bloque 2 de las
+propuestas, 756 tests). Revisada; falta el permiso para fusionarla. Encima de
+ella se apila `panel-admin` (bloque 3): fusionar en ese orden.
+
+El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, puntos 18 y 19 de §6. Lo siguiente es el bloque 2 de las propuestas,
-`ayuda-al-llenar`.
+diciembre, puntos 18 a 20 de §6.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -1948,6 +1953,27 @@ colores de Potencialidad, secciones del PDF partidas entre páginas, gráficos
 sin leyenda, la hora en UTC, y un test que fallaba al azar cuando la factoría
 inventaba un nombre con apóstrofo (Blade lo escapa).
 
+### Rama `ayuda-al-llenar` — bloque 2 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+
+Plan `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md`, informe
+`.superpowers/sdd/ayuda-al-llenar-report.md`. Suite **729 → 756**.
+
+- **FIT y FET dicen qué significa cada nivel.** Las hojas «Escala Valorativa»
+  del Excel traían cuatro frases y una fuente por criterio, y `Fit.php`
+  afirmaba que no existían. Volcadas por script a `descripciones` y `fuente`
+  (cuatro erratas de tecleo corregidas, listadas en el plan). Bajo los botones
+  se lee la del nivel marcado, o la del señalado con ratón o teclado.
+- **Aviso al salir con cambios sin guardar** en doce formularios:
+  `<x-aviso-cambios />` + `resources/js/aviso_cambios.js`. Quien cambie datos
+  desde un clic, sin `input` ni `change`, tiene que despachar
+  `formulario-cambiado`; un test lo vigila.
+- **`<x-ayuda termino="DET" />`**: un «?» con el texto de
+  `App\Matrices\Glosario`. **No ponerlo en la «ST» de Potencialidad**: allí es
+  Superestructura del Turismo, no Superficie Territorial.
+- **Arreglo fuera de plan:** un error del servidor al registrar un recurso de
+  inventario borraba todo lo escrito. Ahora vuelve, tipo y subtipo incluidos.
+  Y `categoria_id[]`/`propietario_id[]` ya no dan un 500.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2148,6 +2174,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/AUDITORIA-UX-2026-12.md` | Auditoría de pantallas y funcionamiento (dic. 2026): errores, incoherencias y propuestas de usabilidad, con orden sugerido |
 | `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md` | Diseño de las propuestas de la auditoría de diciembre en cuatro bloques |
 | `docs/superpowers/plans/2026-12-16-resultados-zona.md` | Plan del bloque 1, ejecutado en la rama `resultados-zona` |
+| `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md` | Plan del bloque 2, ejecutado en la rama `ayuda-al-llenar` |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2529,6 +2556,14 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       `InvolucradosController`) y Potencialidad sin el desglose por factor.
     - `Veredictos` escribe con literales los nombres de las lecturas de VT,
       Percepción e Irritación; Potencialidad ya usa constantes.
+
+20. **Cabos de `ayuda-al-llenar`**, ninguno bloqueante:
+    - Si el guardado falla (419, red) y se vuelve atrás, el aviso no salta.
+      Límite aceptado y explicado en `aviso_cambios.js`.
+    - Un campo de texto mandado como array (`nombre_recurso[]=x`) da 500 al
+      repintar `old()`. Solo con una petición manipulada; es el patrón de
+      `old()` en toda la aplicación, no de una vista.
+    - Sin probar: Safari, Firefox, móvil táctil real y lectores de pantalla.
 
 ### Fuera de código, en Render
 
