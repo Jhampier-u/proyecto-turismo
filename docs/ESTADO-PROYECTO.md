@@ -1,16 +1,17 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `pulido-visual`)
+**Fecha:** 24 de diciembre de 2026 (actualizado al fusionar `pulido-visual`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`)
-y `panel-admin` (merge `6eabb55`) ya fusionadas el 24 de diciembre de 2026 y
-subidas a `origin`, árbol limpio, **788 tests verdes comprobados sobre el resultado fusionado**, no solo sobre las
-ramas.
+**Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`),
+`panel-admin` (merge `6eabb55`) y `pulido-visual` (merge `1cbf0b4`) ya
+fusionadas el 24 de diciembre de 2026 y subidas a `origin`, árbol limpio,
+**812 tests verdes comprobados sobre el resultado fusionado**, no solo sobre
+las ramas.
 
-**Una rama terminada, revisada y SIN FUSIONAR**, a falta de permiso:
-`pulido-visual` (bloque 4, 812 tests). Con ella quedan hechos los cuatro
-bloques de propuestas de la auditoría.
+Los cuatro bloques de propuestas de la auditoría de diciembre están hechos y
+no queda ninguna rama abierta. Lo siguiente de la auditoría son las
+incoherencias de su §2.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
@@ -1991,7 +1992,7 @@ necesitan atención y cómo va cada una.
   rol), matrices por validar, y más de 30 días sin cambios. Mira todas las
   zonas; la tabla, solo su página. Pasados ocho avisos, se pliegan.
 
-### Rama `pulido-visual` — bloque 4 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+### Rama `pulido-visual` — bloque 4 de las propuestas de la auditoría, fusionada (merge `1cbf0b4`, 24 de diciembre de 2026)
 
 Plan `docs/superpowers/plans/2026-12-24-pulido-visual.md`, informe
 `.superpowers/sdd/pulido-visual-report.md`. Suite **788 → 812**.
@@ -2564,8 +2565,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     hacen en cuatro bloques según
     `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
     ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
-    `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), hechos
-    y fusionados; el 4 (`pulido-visual`), hecho y sin fusionar. De la
+    `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), y
+    el 4 (`pulido-visual`), hechos y fusionados. De la
     auditoría quedan solo las incoherencias de §2. ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
@@ -2673,7 +2674,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **788 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **812 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 

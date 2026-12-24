@@ -12,7 +12,7 @@
 Origen: `docs/AUDITORIA-UX-2026-12.md`, §3.6, §3.7 y §3.9.
 Spec: `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`
 Plan: `docs/superpowers/plans/2026-12-24-pulido-visual.md`
-Rama: pulido-visual, sobre `main` (sin fusionar todavía)
+Rama: pulido-visual, sobre `main` (fusionada el 24 de diciembre de 2026: `1cbf0b4`)
 Suite en la base: 788 tests
 
 ## Hecho
@@ -26,4 +26,5 @@ Suite en la rama: **812 tests**. Detalle en `pulido-visual-report.md`.
 
 ## Pendiente
 
-- Permiso para fusionar.
+- Nada de esta rama. Suite sobre `main` fusionada: **812 tests**.
+- Siguen las incoherencias de §2 de la auditoría: aún sin diseño ni rama.
