@@ -1,17 +1,15 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `panel-admin`)
+**Fecha:** 24 de diciembre de 2026 (actualizado al fusionar `ayuda-al-llenar` y `panel-admin`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `resultados-zona` ya fusionada
-(merge `40df253`, 16 de diciembre de 2026) y subida a `origin`, árbol limpio,
-**729 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
-rama.
+**Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`)
+y `panel-admin` (merge `6eabb55`) ya fusionadas el 24 de diciembre de 2026 y
+subidas a `origin`, árbol limpio, **788 tests verdes comprobados sobre el resultado fusionado**, no solo sobre las
+ramas.
 
-**Dos ramas terminadas, revisadas y SIN FUSIONAR**, a falta de permiso:
-`ayuda-al-llenar` (bloque 2 de las propuestas, 756 tests) y, apilada encima,
-`panel-admin` (bloque 3, 788 tests). Fusionar en ese orden. Lo siguiente es el
-bloque 4, `pulido-visual`.
+De los cuatro bloques de propuestas de la auditoría están hechos tres. Lo
+siguiente es el bloque 4, `pulido-visual`: aún sin plan ni rama.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
@@ -1954,7 +1952,7 @@ colores de Potencialidad, secciones del PDF partidas entre páginas, gráficos
 sin leyenda, la hora en UTC, y un test que fallaba al azar cuando la factoría
 inventaba un nombre con apóstrofo (Blade lo escapa).
 
-### Rama `ayuda-al-llenar` — bloque 2 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+### Rama `ayuda-al-llenar` — bloque 2 de las propuestas de la auditoría, fusionada (merge `850f76d`, 24 de diciembre de 2026)
 
 Plan `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md`, informe
 `.superpowers/sdd/ayuda-al-llenar-report.md`. Suite **729 → 756**.
@@ -1975,7 +1973,7 @@ Plan `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md`, informe
   inventario borraba todo lo escrito. Ahora vuelve, tipo y subtipo incluidos.
   Y `categoria_id[]`/`propietario_id[]` ya no dan un 500.
 
-### Rama `panel-admin` — bloque 3 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+### Rama `panel-admin` — bloque 3 de las propuestas de la auditoría, fusionada (merge `6eabb55`, 24 de diciembre de 2026)
 
 Plan `docs/superpowers/plans/2026-12-24-panel-admin.md`, informe
 `.superpowers/sdd/panel-admin-report.md`. Suite **756 → 788**.
@@ -2550,7 +2548,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
     ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
     `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), hechos
-    y sin fusionar. Queda el 4 (`pulido-visual`). ~~El README y los
+    y fusionados. Queda el 4 (`pulido-visual`). ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
     el jefe valida; y donde decían que una matriz validada «ya no se puede
@@ -2646,7 +2644,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **729 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **788 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 

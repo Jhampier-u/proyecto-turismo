@@ -12,7 +12,8 @@
 Origen: `docs/AUDITORIA-UX-2026-12.md`, §3.4.
 Spec: `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`
 Plan: `docs/superpowers/plans/2026-12-24-panel-admin.md`
-Rama: panel-admin, apilada sobre ayuda-al-llenar (sin fusionar todavía)
+Rama: panel-admin, apilada sobre ayuda-al-llenar (las dos fusionadas en `main` el
+24 de diciembre de 2026: `850f76d` y `6eabb55`)
 Suite en la base: 756 tests
 
 ## Hecho
@@ -26,4 +27,5 @@ Suite en la rama: **788 tests** (756 en la base). Detalle en
 
 ## Pendiente
 
-- Permiso para fusionar: primero `ayuda-al-llenar`, después esta.
+- Nada de esta rama. Suite sobre `main` fusionada: **788 tests**.
+- Lo siguiente es el bloque 4, `pulido-visual`: aún sin plan ni rama.
