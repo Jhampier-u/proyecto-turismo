@@ -20,6 +20,7 @@ use App\Models\FrecuentacionConfig;
 use App\Models\InvolucradosConfig;
 use App\Models\VocacionTuristicaTerritorio;
 use App\Models\Zona;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -53,18 +54,51 @@ final class Veredictos
                 continue;
             }
 
-            $resultado[$clave] = match ($clave) {
-                'vtt'   => self::vtt($validadas['fit'], $validadas['fet']),
-                default => self::de($clave, $validadas[$clave], $zona),
-            };
+            $resultado[$clave] = self::veredicto($clave, $validadas, $zona);
         }
 
         return $resultado;
     }
 
     /**
-     * La evaluación de cada matriz de la zona si está validada, o null: la
-     * única regla de «validada» del sistema, con una consulta por matriz.
+     * Lo mismo que deZona() para varias zonas y solo las claves pedidas, con
+     * un número de consultas que depende de las claves y no de las zonas.
+     *
+     * @param  EloquentCollection<int, Zona> $zonas
+     * @param  list<string> $claves claves de Registro::ENTRADAS salvo el inventario
+     * @return array<int, array<string, ?Veredicto>> zona_id => clave => veredicto
+     */
+    public static function deZonas(EloquentCollection $zonas, array $claves): array
+    {
+        $matrices = array_values(array_unique(array_merge(...array_map(
+            fn(string $clave) => Registro::ENTRADAS[$clave]['depende_de'] ?: [$clave],
+            $claves
+        ))));
+
+        // Los veredictos de las dos listas cuentan sus filas.
+        $zonas->loadMissing(array_values(array_intersect_key(
+            ['involucrados' => 'involucrados', 'frecuentacion' => 'frecuentacionSitios'],
+            array_flip($matrices)
+        )));
+
+        $validadas = self::validadasDe($zonas, $matrices);
+
+        return $zonas->mapWithKeys(fn(Zona $zona) => [$zona->id => array_combine($claves, array_map(
+            fn(string $clave) => self::veredicto($clave, $validadas[$zona->id], $zona),
+            $claves
+        ))])->all();
+    }
+
+    private static function veredicto(string $clave, array $validadas, Zona $zona): ?Veredicto
+    {
+        return $clave === 'vtt'
+            ? self::vtt($validadas['fit'], $validadas['fet'])
+            : self::de($clave, $validadas[$clave], $zona);
+    }
+
+    /**
+     * La evaluación de cada matriz de la zona si está validada, o null, con
+     * una consulta por matriz.
      * Quien además necesite los modelos (la ficha PDF) la carga una vez y la
      * pasa a deZona().
      *
@@ -72,10 +106,30 @@ final class Veredictos
      */
     public static function validadas(Zona $zona): array
     {
-        $validadas = [];
-        foreach (Registro::matrices() as $clave => $entrada) {
-            $evaluacion = $entrada['modelo']::where('zona_id', $zona->id)->first();
-            $validadas[$clave] = $evaluacion?->estado === 'confirmado' ? $evaluacion : null;
+        return self::validadasDe(collect([$zona]), array_keys(Registro::matrices()))[$zona->id];
+    }
+
+    /**
+     * La única regla de «validada» de los veredictos, con una consulta por matriz
+     * haya una zona o cincuenta. `zona_id` es único en las diez tablas, así
+     * que ninguna fila pisa a otra.
+     *
+     * @param  Collection<int, Zona> $zonas
+     * @param  list<string> $claves claves de Registro::matrices()
+     * @return array<int, array<string, ?Model>> zona_id => clave => evaluación confirmada o null
+     */
+    private static function validadasDe(Collection $zonas, array $claves): array
+    {
+        $validadas = $zonas->mapWithKeys(fn(Zona $z) => [$z->id => array_fill_keys($claves, null)])->all();
+
+        foreach ($claves as $clave) {
+            $filas = Registro::ENTRADAS[$clave]['modelo']::whereIn('zona_id', $zonas->pluck('id'))
+                ->where('estado', 'confirmado')
+                ->get();
+
+            foreach ($filas as $fila) {
+                $validadas[$fila->zona_id][$clave] = $fila;
+            }
         }
 
         return $validadas;

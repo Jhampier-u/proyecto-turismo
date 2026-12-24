@@ -1,6 +1,6 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `ayuda-al-llenar`)
+**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `panel-admin`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con `resultados-zona` ya fusionada
@@ -8,13 +8,14 @@
 **729 tests verdes comprobados sobre el resultado fusionado**, no solo sobre la
 rama.
 
-**Rama terminada y SIN FUSIONAR: `ayuda-al-llenar`** (bloque 2 de las
-propuestas, 756 tests). Revisada; falta el permiso para fusionarla. Encima de
-ella se apila `panel-admin` (bloque 3): fusionar en ese orden.
+**Dos ramas terminadas, revisadas y SIN FUSIONAR**, a falta de permiso:
+`ayuda-al-llenar` (bloque 2 de las propuestas, 756 tests) y, apilada encima,
+`panel-admin` (bloque 3, 788 tests). Fusionar en ese orden. Lo siguiente es el
+bloque 4, `pulido-visual`.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, puntos 18 a 20 de §6.
+diciembre, puntos 18 a 21 de §6.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -1974,6 +1975,23 @@ Plan `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md`, informe
   inventario borraba todo lo escrito. Ahora vuelve, tipo y subtipo incluidos.
   Y `categoria_id[]`/`propietario_id[]` ya no dan un 500.
 
+### Rama `panel-admin` — bloque 3 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+
+Plan `docs/superpowers/plans/2026-12-24-panel-admin.md`, informe
+`.superpowers/sdd/panel-admin-report.md`. Suite **756 → 788**.
+
+El panel del admin pasa de cuatro tarjetas de recuento a decir qué zonas
+necesitan atención y cómo va cada una.
+
+- **`Veredictos::deZonas($zonas, $claves)`**: veredictos de varias zonas con
+  consultas fijas; `deZona()` y `validadas()` pasan por el mismo sitio.
+- **`UltimaEdicion::deZonas()`**: la fecha más reciente entre evaluaciones,
+  actores, sitios e inventario. Solo las evaluaciones dicen quién.
+  `InventarioImagen` toca a su recurso: subir una foto también es editar.
+- **`AvisosAdmin::de()`**, sin consultas: sin jefe (o con uno que perdió el
+  rol), matrices por validar, y más de 30 días sin cambios. Mira todas las
+  zonas; la tabla, solo su página. Pasados ocho avisos, se pliegan.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2175,6 +2193,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md` | Diseño de las propuestas de la auditoría de diciembre en cuatro bloques |
 | `docs/superpowers/plans/2026-12-16-resultados-zona.md` | Plan del bloque 1, ejecutado en la rama `resultados-zona` |
 | `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md` | Plan del bloque 2, ejecutado en la rama `ayuda-al-llenar` |
+| `docs/superpowers/plans/2026-12-24-panel-admin.md` | Plan del bloque 3, ejecutado en la rama `panel-admin` |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2530,9 +2549,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     hacen en cuatro bloques según
     `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
     ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
-    `resultados-zona`. Quedan el 2 (`ayuda-al-llenar`), el 3 (`panel-admin`,
-    que trae `Veredictos::deZonas()` con su test de consultas fijas) y el 4
-    (`pulido-visual`). ~~El README y los
+    `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), hechos
+    y sin fusionar. Queda el 4 (`pulido-visual`). ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
     el jefe valida; y donde decían que una matriz validada «ya no se puede
@@ -2564,6 +2582,17 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       repintar `old()`. Solo con una petición manipulada; es el patrón de
       `old()` en toda la aplicación, no de una vista.
     - Sin probar: Safari, Firefox, móvil táctil real y lectores de pantalla.
+
+21. **Cabos de `panel-admin`**, ninguno bloqueante:
+    - «n matrices por validar» cuenta también los borradores a medias, que el
+      jefe aún no puede validar. Es lo que dice la spec; decidirlo con el
+      usuario.
+    - Cambiar de rol a quien dirige una zona sigue permitido en Usuarios. El
+      panel ahora lo avisa, pero nada lo impide.
+    - Borrar una fila, o reconfigurar los campos de Potencialidad, no mueve la
+      «última edición».
+    - La paginación sale en inglés, aquí y en Zonas (punto 18).
+    - El `title` con la hora exacta de «Última edición» está en UTC.
 
 ### Fuera de código, en Render
 
