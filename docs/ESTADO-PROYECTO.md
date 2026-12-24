@@ -1,6 +1,6 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 24 de diciembre de 2026 (actualizado al fusionar `ayuda-al-llenar` y `panel-admin`)
+**Fecha:** 24 de diciembre de 2026 (actualizado al terminar `pulido-visual`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`)
@@ -8,12 +8,13 @@ y `panel-admin` (merge `6eabb55`) ya fusionadas el 24 de diciembre de 2026 y
 subidas a `origin`, árbol limpio, **788 tests verdes comprobados sobre el resultado fusionado**, no solo sobre las
 ramas.
 
-De los cuatro bloques de propuestas de la auditoría están hechos tres. Lo
-siguiente es el bloque 4, `pulido-visual`: aún sin plan ni rama.
+**Una rama terminada, revisada y SIN FUSIONAR**, a falta de permiso:
+`pulido-visual` (bloque 4, 812 tests). Con ella quedan hechos los cuatro
+bloques de propuestas de la auditoría.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, puntos 18 a 21 de §6.
+diciembre, puntos 18 a 22 de §6.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -1990,6 +1991,21 @@ necesitan atención y cómo va cada una.
   rol), matrices por validar, y más de 30 días sin cambios. Mira todas las
   zonas; la tabla, solo su página. Pasados ocho avisos, se pliegan.
 
+### Rama `pulido-visual` — bloque 4 de las propuestas de la auditoría, terminada, pendiente de fusionar (24 de diciembre de 2026)
+
+Plan `docs/superpowers/plans/2026-12-24-pulido-visual.md`, informe
+`.superpowers/sdd/pulido-visual-report.md`. Suite **788 → 812**.
+
+- **`<x-tabla-desplazable>`** envuelve toda tabla de la aplicación: se desplaza
+  dentro de su caja y una sombra a la derecha dice que sigue. Un test impide
+  tablas sueltas.
+- **`<x-cabecera-zona>` y `Zona::iniciales()`**: sin foto, una franja baja con
+  las iniciales del nombre en vez de un bloque con «ZO».
+- **`<x-confirmar>`**, un solo diálogo en el layout. Para pedir confirmación
+  basta poner `data-confirmar`, `-titulo`, `-boton` y, si borra, `-peligro` en
+  el formulario o en su botón. Un test impide `confirm()` sueltos y borrados
+  sin confirmar. Si el bundle no carga, pregunta el navegador.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2192,6 +2208,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/plans/2026-12-16-resultados-zona.md` | Plan del bloque 1, ejecutado en la rama `resultados-zona` |
 | `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md` | Plan del bloque 2, ejecutado en la rama `ayuda-al-llenar` |
 | `docs/superpowers/plans/2026-12-24-panel-admin.md` | Plan del bloque 3, ejecutado en la rama `panel-admin` |
+| `docs/superpowers/plans/2026-12-24-pulido-visual.md` | Plan del bloque 4, ejecutado en la rama `pulido-visual` |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2548,7 +2565,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
     ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
     `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), hechos
-    y fusionados. Queda el 4 (`pulido-visual`). ~~El README y los
+    y fusionados; el 4 (`pulido-visual`), hecho y sin fusionar. De la
+    auditoría quedan solo las incoherencias de §2. ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
     el jefe valida; y donde decían que una matriz validada «ya no se puede
@@ -2591,6 +2609,17 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       «última edición».
     - La paginación sale en inglés, aquí y en Zonas (punto 18).
     - El `title` con la hora exacta de «Última edición» está en UTC.
+
+22. **Cabos de `pulido-visual`**, ninguno bloqueante:
+    - Safari anterior a la 16 no tiene `requestSubmit`: allí aceptar una
+      confirmación no enviaría nada. Sin probar en Safari, Firefox ni móvil
+      real.
+    - No hay tests de JavaScript: `confirmar.js` se comprobó en Chrome y un
+      test vigila solo la línea que conserva el botón original.
+    - Un nombre de zona todo en mayúsculas conserva el artículo: «PARQUE DE LAS
+      FLORES» da PL.
+    - Eliminar un lugar en uso sigue ofreciendo el botón, aunque el diálogo ya
+      dice que no se puede.
 
 ### Fuera de código, en Render
 
