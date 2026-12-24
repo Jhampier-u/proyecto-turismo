@@ -23,6 +23,12 @@
     Alpine que evalúa a "está activo" en el x-data de quien lo use -en
     Potencialidad, "states['campo']"-; el componente no conoce esa variable,
     solo la referencia por nombre.
+
+    'descripciones' y 'fuente' en $criterio son opcionales y aditivos, igual
+    que $activoExpr: hoy solo los traen FIT y FET. Las frases van todas en el
+    HTML, apiladas en la misma celda de una rejilla y con `invisible` en vez
+    de ocultas con x-show: así el hueco mide siempre lo que la más larga, y
+    pasar el ratón por los botones no hace saltar los criterios de abajo.
 --}}
 
 @php
@@ -55,6 +61,13 @@
 
     $estilos = $paletas[count($niveles)] ?? $paletas[3];
 
+    $descripciones = $criterio['descripciones'] ?? null;
+    $fuente        = $criterio['fuente'] ?? null;
+
+    // Qué frase se lee: la del botón señalado mientras dure, y si no la del
+    // marcado.
+    $visible = "(mirado ?? valores['{$campo}'])";
+
     // Si ya está bloqueado por rol/estado, el radio ya sale disabled por
     // @disabled($bloqueado) más abajo y no hace falta nada reactivo: no hay
     // ningún toggle de activo/inactivo visible en modo lectura con el que
@@ -62,8 +75,12 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="border-b border-gray-200 py-4">
-    <p class="text-base font-semibold text-gray-900 mb-2 leading-snug">{{ $criterio['nombre'] }}</p>
+<div class="border-b border-gray-200 py-4" @if($descripciones) x-data="{ mirado: null }" @endif>
+    <p class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
+
+    @if($fuente)
+        <p class="text-xs text-gray-500 mb-2" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>
+    @endif
 
     <div class="flex flex-wrap gap-2">
         @foreach($niveles as $valor => $etiqueta)
@@ -72,12 +89,19 @@
             <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer"
                    :class="valores['{{ $campo }}'] === {{ $valor }}
                        ? '{{ $e['activo'] }}'
-                       : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'">
+                       : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'"
+                   @if($descripciones)
+                       x-on:mouseenter="mirado = {{ $valor }}"
+                       x-on:mouseleave="mirado = null"
+                       x-on:focusin="mirado = {{ $valor }}"
+                       x-on:focusout="mirado = null"
+                   @endif>
                 <input type="radio"
                        name="{{ $campo }}"
                        value="{{ $valor }}"
                        x-model.number="valores['{{ $campo }}']"
                        @disabled($bloqueado)
+                       @if($descripciones) aria-describedby="nivel-{{ $campo }}-{{ $valor }}" @endif
                        @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                        class="sr-only">
 
@@ -100,6 +124,21 @@
             </button>
         @endunless
     </div>
+
+    @if($descripciones)
+        <div class="grid mt-2 text-sm leading-relaxed" data-descripciones="{{ $campo }}">
+            <p class="[grid-area:1/1] text-gray-500"
+               :class="{ 'invisible': {{ $visible }} !== null }">Elige el nivel que describe el territorio</p>
+
+            @foreach($niveles as $valor => $etiqueta)
+                <p id="nivel-{{ $campo }}-{{ $valor }}"
+                   class="[grid-area:1/1] text-gray-700 invisible"
+                   :class="{ 'invisible': {{ $visible }} !== {{ $valor }} }">
+                    <span class="font-semibold">{{ $etiqueta }}.</span> {{ $descripciones[$valor] }}
+                </p>
+            @endforeach
+        </div>
+    @endif
 
     @error($campo)
         <p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>
