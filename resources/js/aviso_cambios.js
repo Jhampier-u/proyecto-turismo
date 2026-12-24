@@ -20,8 +20,8 @@ export default (sucio = false) => ({
             evento => form.addEventListener(evento, marcar)
         );
 
-        // «Validar» pide confirmación y se puede cancelar. Con onclick no
-        // llega a haber submit; con onsubmit sí, pero ya anulado.
+        // Al validar, confirmar.js retiene el envío hasta que se acepta: si se
+        // cancela, este oyente no llega a enterarse y el formulario sigue sucio.
         //
         // Límite aceptado: se limpia al enviar, sin saber aún si se guardó. Si
         // el envío falla (419, red) y se vuelve atrás, no avisa. Nacer sucio al

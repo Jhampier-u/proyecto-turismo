@@ -123,7 +123,10 @@
                                             </a>
 
                                             <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                                  class="js-eliminar-usuario" data-nombre="{{ $user->name }}">
+                                                  data-confirmar="Perderá el acceso a la aplicación. Esta acción no se puede deshacer."
+                                                  data-confirmar-titulo="¿Eliminar a {{ $user->name }}?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
@@ -146,17 +149,4 @@
                 </div>
             </x-tarjeta>
     </div>
-
-    {{-- El nombre viaja en un data-* y se lee vía dataset, nunca interpolado
-         dentro de JavaScript: así un nombre con comillas no puede ejecutar código. --}}
-    <script>
-        document.querySelectorAll('form.js-eliminar-usuario').forEach(function (form) {
-            form.addEventListener('submit', function (e) {
-                var nombre = form.dataset.nombre || 'este usuario';
-                if (! confirm('¿Estás seguro de que deseas eliminar a ' + nombre + '? Esta acción no se puede deshacer.')) {
-                    e.preventDefault();
-                }
-            });
-        });
-    </script>
 </x-app-layout>

@@ -117,7 +117,7 @@
                                                class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
                                             {{--
                                                 El mismo aviso que el banner verde, y por la
-                                                misma razón: el diálogo nativo es lo último que
+                                                misma razón: el diálogo es lo último que
                                                 el jefe ve ANTES de reabrir la lista, no
                                                 después. Condicionado a $confirmada para no
                                                 anunciar una reapertura que no va a ocurrir
@@ -125,7 +125,10 @@
                                             --}}
                                             <form action="{{ route('operativo.involucrados.destroy', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
                                                   method="POST"
-                                                  onsubmit="return confirm('¿Borrar este actor?{{ $confirmada ? ' Esta lista está validada: al borrarlo, vuelve a borrador y hay que validarla de nuevo.' : '' }}');">
+                                                  data-confirmar="{{ $confirmada ? 'La lista está validada: al borrarlo vuelve a borrador y hay que validarla de nuevo.' : 'Esta acción no se puede deshacer.' }}"
+                                                  data-confirmar-titulo="¿Eliminar el actor «{{ $actor->nombre }}»?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
                                                 @csrf @method('DELETE')
                                                 <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
                                             </form>

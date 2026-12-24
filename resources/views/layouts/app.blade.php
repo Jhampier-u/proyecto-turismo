@@ -42,5 +42,7 @@
                 </x-contenedor>
             </main>
         </div>
+
+        <x-confirmar />
     </body>
 </html>

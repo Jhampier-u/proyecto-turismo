@@ -78,7 +78,10 @@
                                             <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
                                                class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
                                             <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                                  method="POST" onsubmit="return confirm('¿Borrar?');">
+                                                  method="POST" data-confirmar="Se borrarán también sus fotos. Esta acción no se puede deshacer."
+                                                  data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
                                                 @csrf @method('DELETE')
                                                 <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
                                             </form>
@@ -156,7 +159,10 @@
                                     Editar
                                 </a>
                                 <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                      method="POST" onsubmit="return confirm('¿Borrar?');" class="flex-1">
+                                      method="POST" data-confirmar="Se borrarán también sus fotos. Esta acción no se puede deshacer."
+                                      data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
+                                      data-confirmar-boton="Eliminar"
+                                      data-confirmar-peligro class="flex-1">
                                     @csrf @method('DELETE')
                                     <button class="w-full text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 py-1.5 rounded transition">Eliminar</button>
                                 </form>

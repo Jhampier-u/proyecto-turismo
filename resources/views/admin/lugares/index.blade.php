@@ -81,14 +81,12 @@
                                             Editar
                                         </a>
                                         {{-- Borrar un lugar en uso lo rechaza el controlador, pero el
-                                             aviso lo dice antes en vez de después. Js::from() escapa el
-                                             texto: dentro de un atributo el navegador decodifica las
-                                             entidades antes de que lo vea el parser de JavaScript, así
-                                             que concatenar a mano rompe la página con una comilla. --}}
+                                             aviso lo dice antes en vez de después. --}}
                                         <form action="{{ route('admin.lugares.destroy', $lugar) }}" method="POST"
-                                              onsubmit="return confirm({{ $lugar->zonas_count > 0
-                                                  ? Js::from('Este lugar lo usan ' . $lugar->zonas_count . ' zonas. No se puede borrar mientras las tengan asignadas.')
-                                                  : Js::from('¿Borrar este lugar?') }});">
+                                              data-confirmar="{{ $lugar->zonas_count > 0 ? 'Este lugar está en uso (' . $lugar->zonas_count . ' ' . ($lugar->zonas_count === 1 ? 'zona' : 'zonas') . '). No se puede borrar mientras siga asignado.' : 'Esta acción no se puede deshacer.' }}"
+                                              data-confirmar-titulo="¿Eliminar el lugar «{{ $lugar->nombre }}»?"
+                                              data-confirmar-boton="Eliminar"
+                                              data-confirmar-peligro>
                                             @csrf @method('DELETE')
                                             <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
                                                 Eliminar

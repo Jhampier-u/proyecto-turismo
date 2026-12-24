@@ -21,7 +21,7 @@
                 default  => " y los {$n} recursos de su inventario, con sus fotos",
             };
 
-            return "¿Eliminar la zona «{$zona->nombre}»? También se borrarán sus matrices "
+            return "Se borrarán también sus matrices "
                 . "({$p['hechas']} de {$p['total']} validadas){$inventario}. "
                 . 'Esta acción no se puede deshacer.';
         };
@@ -95,7 +95,9 @@
                                         </a>
                                         <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
                                               data-confirmar="{{ $avisoBorrar($zona) }}"
-                                              onsubmit="return confirm(this.dataset.confirmar);">
+                                              data-confirmar-titulo="¿Eliminar la zona «{{ $zona->nombre }}»?"
+                                              data-confirmar-boton="Eliminar"
+                                              data-confirmar-peligro>
                                             @csrf @method('DELETE')
                                             <button type="submit"
                                                     class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">
@@ -150,7 +152,9 @@
                             </a>
                             <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
                                   data-confirmar="{{ $avisoBorrar($zona) }}"
-                                  onsubmit="return confirm(this.dataset.confirmar);">
+                                  data-confirmar-titulo="¿Eliminar la zona «{{ $zona->nombre }}»?"
+                                  data-confirmar-boton="Eliminar"
+                                  data-confirmar-peligro>
                                 @csrf @method('DELETE')
                                 <button type="submit"
                                         class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">

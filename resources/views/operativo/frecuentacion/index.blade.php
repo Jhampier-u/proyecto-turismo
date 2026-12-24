@@ -170,7 +170,10 @@
                                             --}}
                                             <form action="{{ route('operativo.frecuentacion.destroy', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
                                                   method="POST"
-                                                  onsubmit="return confirm('¿Borrar este sitio?{{ $confirmada ? ' Esta lista está validada: al borrarlo, vuelve a borrador y hay que validarla de nuevo.' : '' }}');">
+                                                  data-confirmar="{{ $confirmada ? 'La lista está validada: al borrarlo vuelve a borrador y hay que validarla de nuevo.' : 'Esta acción no se puede deshacer.' }}"
+                                                  data-confirmar-titulo="¿Eliminar el sitio «{{ $sitio->nombre }}»?"
+                                                  data-confirmar-boton="Eliminar"
+                                                  data-confirmar-peligro>
                                                 @csrf @method('DELETE')
                                                 <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
                                             </form>

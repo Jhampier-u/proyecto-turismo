@@ -44,7 +44,7 @@ class AdminUsuariosTest extends TestCase
         $response->assertDontSee("'); alert(1); //", false);
 
         // Aparece escapado en un data-*, que se lee vía dataset y no se evalúa.
-        $response->assertSee('data-nombre="&#039;); alert(1); //"', false);
+        $response->assertSee('data-confirmar-titulo="¿Eliminar a &#039;); alert(1); //?"', false);
 
         // Y ya no queda ningún manejador inline donde pudiera interpolarse.
         $response->assertDontSee('onsubmit=', false);
