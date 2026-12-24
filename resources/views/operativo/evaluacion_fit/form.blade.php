@@ -39,6 +39,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_fit.update', $zona->id) }}" id="form-fit">
                 @csrf
+                <x-aviso-cambios />
 
                 @php
                     // Un campo sin responder llega como null y así tiene que

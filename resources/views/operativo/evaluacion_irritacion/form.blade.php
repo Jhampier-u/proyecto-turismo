@@ -73,6 +73,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_irritacion.update', $zona->id) }}" id="form-irritacion">
                 @csrf
+                <x-aviso-cambios />
 
                 {{-- Un solo bucle sobre $bloques (Irritacion::BLOQUES, que pasa
                      el controlador) para las dos secciones: antes cada una se

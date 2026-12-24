@@ -49,6 +49,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_valoracion_territorial.update', $zona->id) }}" id="form-valoracion-territorial">
                 @csrf
+                <x-aviso-cambios />
 
                 @php
                     // Nada preseleccionado: con todo en 0 se podía enviar el

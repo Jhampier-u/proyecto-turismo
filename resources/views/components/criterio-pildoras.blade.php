@@ -118,7 +118,7 @@
         @unless($bloqueado)
             <button type="button"
                     x-show="valores['{{ $campo }}'] !== null"
-                    @click="valores['{{ $campo }}'] = null"
+                    @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
                     @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                     class="inline-flex items-center px-2 text-sm text-gray-500 underline hover:text-gray-700">
                 Borrar respuesta

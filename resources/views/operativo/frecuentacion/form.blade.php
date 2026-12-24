@@ -27,6 +27,7 @@
                 @if($sitio->exists)
                     @method('PUT')
                 @endif
+                <x-aviso-cambios />
 
                 {{--
                     Sin candado propio en este formulario, igual que el de
