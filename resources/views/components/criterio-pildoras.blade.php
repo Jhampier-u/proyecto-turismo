@@ -64,9 +64,10 @@
     $descripciones = $criterio['descripciones'] ?? null;
     $fuente        = $criterio['fuente'] ?? null;
 
-    // Qué frase se lee: la del botón señalado mientras dure, y si no la del
-    // marcado.
-    $visible = "(mirado ?? valores['{$campo}'])";
+    // Qué frase se lee: la del botón bajo el ratón, si no la del que tiene el
+    // foco, y si no la del marcado. Ratón y foco van en variables distintas
+    // para que sacar el ratón no borre lo que señala el teclado.
+    $visible = "(mirado ?? enfocado ?? valores['{$campo}'])";
 
     // Si ya está bloqueado por rol/estado, el radio ya sale disabled por
     // @disabled($bloqueado) más abajo y no hace falta nada reactivo: no hay
@@ -75,7 +76,7 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="border-b border-gray-200 py-4" @if($descripciones) x-data="{ mirado: null }" @endif>
+<div class="border-b border-gray-200 py-4" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
     <p class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
 
     @if($fuente)
@@ -86,15 +87,15 @@
         @foreach($niveles as $valor => $etiqueta)
             @php $e = $estilos[$loop->index]; @endphp
 
-            <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer"
+            <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer{{ $descripciones ? ' has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600' : '' }}"
                    :class="valores['{{ $campo }}'] === {{ $valor }}
                        ? '{{ $e['activo'] }}'
                        : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'"
                    @if($descripciones)
                        x-on:mouseenter="mirado = {{ $valor }}"
                        x-on:mouseleave="mirado = null"
-                       x-on:focusin="mirado = {{ $valor }}"
-                       x-on:focusout="mirado = null"
+                       x-on:focusin="enfocado = {{ $valor }}"
+                       x-on:focusout="enfocado = null"
                    @endif>
                 <input type="radio"
                        name="{{ $campo }}"
