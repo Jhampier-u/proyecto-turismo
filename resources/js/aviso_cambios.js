@@ -22,6 +22,11 @@ export default (sucio = false) => ({
 
         // «Validar» pide confirmación y se puede cancelar. Con onclick no
         // llega a haber submit; con onsubmit sí, pero ya anulado.
+        //
+        // Límite aceptado: se limpia al enviar, sin saber aún si se guardó. Si
+        // el envío falla (419, red) y se vuelve atrás, no avisa. Nacer sucio al
+        // volver por el historial lo cubriría, pero avisaría de más tras cada
+        // guardado correcto.
         form.addEventListener('submit', (e) => {
             if (! e.defaultPrevented) this.sucio = false;
         });
