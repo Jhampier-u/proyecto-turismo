@@ -94,7 +94,7 @@
                             },
                          }">
                     <div class="flex flex-wrap justify-between items-baseline gap-3 mb-2">
-                        <h3 class="text-xl font-bold text-gray-900">Contenido Territorial (CT)</h3>
+                        <h3 class="text-xl font-bold text-gray-900">Contenido Territorial (CT) <x-ayuda termino="CT" /></h3>
                         <div class="flex items-baseline gap-4">
                             <span class="text-sm text-gray-500">
                                 <span x-text="respondidos" class="font-semibold text-gray-700"></span>
@@ -141,7 +141,7 @@
                             },
                          }">
                     <div class="flex flex-wrap justify-between items-baseline gap-3 mb-2">
-                        <h3 class="text-xl font-bold text-gray-900">Ubicación y Conectividad (UC)</h3>
+                        <h3 class="text-xl font-bold text-gray-900">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></h3>
                         <div class="flex items-baseline gap-4">
                             <span class="text-sm text-gray-500">
                                 <span x-text="respondidos" class="font-semibold text-gray-700"></span>

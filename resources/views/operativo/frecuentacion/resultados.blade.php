@@ -48,6 +48,7 @@
                     </h3>
                     <p class="text-sm text-gray-500 text-center mb-8">
                         Superficie Territorial (ST): {{ number_format($config->st, 4) }}
+                        <x-ayuda termino="ST" />
                     </p>
 
                     <div class="overflow-x-auto mb-8">
@@ -55,8 +56,8 @@
                             <thead class="bg-gray-100">
                                 <tr>
                                     <th class="border border-gray-300 p-2 text-left">Sitio</th>
-                                    <th class="border border-gray-300 p-2">DET</th>
-                                    <th class="border border-gray-300 p-2">ÍETP</th>
+                                    <th class="border border-gray-300 p-2">DET <x-ayuda termino="DET" /></th>
+                                    <th class="border border-gray-300 p-2">ÍETP <x-ayuda termino="ÍETP" /></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -94,6 +95,7 @@
                     <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded p-6 flex items-center justify-between flex-wrap gap-2">
                         <span class="text-base font-bold text-indigo-900">
                             ÍEFT — Índice Espacial de Frecuentación Turística del territorio
+                            <x-ayuda termino="ÍEFT" />
                         </span>
                         <span class="text-2xl font-bold text-indigo-900">{{ number_format($ieft, 4) }}</span>
                     </div>
