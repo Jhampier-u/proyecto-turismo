@@ -17,4 +17,13 @@ Suite en la base: 756 tests
 
 ## Hecho
 
-- Plan escrito.
+Suite en la rama: **788 tests** (756 en la base). Detalle en
+`panel-admin-report.md`.
+
+- T1 `c2b7ab4` — veredictos, última edición y avisos de varias zonas a la vez.
+- T2 `0cbf072` — la pantalla.
+- Revisiones `8c70b21`, `c1c0fa6`.
+
+## Pendiente
+
+- Permiso para fusionar: primero `ayuda-al-llenar`, después esta.
