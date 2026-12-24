@@ -76,7 +76,7 @@
                      declarado una sola vez en el instrumento. --}}
                 @foreach($bloques as $bloque)
                     <h4 class="font-bold text-gray-700 mt-6 mb-2">{{ $bloque['titulo'] }}</h4>
-                    <div class="overflow-x-auto mb-6">
+                    <x-tabla-desplazable class="mb-6">
                         <table class="min-w-full text-sm border-collapse border border-gray-300">
                             <thead class="bg-gray-100">
                                 <tr>
@@ -104,7 +104,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
                 @endforeach
 
                 <div class="mt-8 flex gap-4 justify-center flex-wrap">

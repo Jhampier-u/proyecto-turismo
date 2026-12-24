@@ -129,64 +129,66 @@
             </x-tarjeta>
 
             <x-tarjeta :padding="false" class="overflow-hidden">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Sitio</th>
-                            <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-bold text-gray-500">DET <x-ayuda termino="DET" /></th>
-                            <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
-                            @if($puedeEditar)
-                                <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @forelse($sitios as $sitio)
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
-                                <td class="px-6 py-4 text-sm text-gray-600">
-                                    {{ $sitio->det !== null ? $sitio->det : '— sin responder —' }}
-                                </td>
-                                <td class="px-6 py-4">
-                                    @if($sitio->estaCompleto())
-                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
-                                    @else
-                                        <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
-                                    @endif
-                                </td>
+                <x-tabla-desplazable>
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Sitio</th>
+                                <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-bold text-gray-500">DET <x-ayuda termino="DET" /></th>
+                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
                                 @if($puedeEditar)
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="{{ route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
-                                           class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
-                                        {{--
-                                            Mismo aviso que el banner verde, y
-                                            por la misma razón: condicionado a
-                                            $confirmada para no anunciar una
-                                            reapertura que no va a ocurrir
-                                            mientras la lista sigue en
-                                            borrador.
-                                        --}}
-                                        <form action="{{ route('operativo.frecuentacion.destroy', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('¿Borrar este sitio?{{ $confirmada ? ' Esta lista está validada: al borrarlo, vuelve a borrador y hay que validarla de nuevo.' : '' }}');">
-                                            @csrf @method('DELETE')
-                                            <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
-                                        </form>
-                                    </div>
-                                </td>
+                                    <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
                                 @endif
                             </tr>
-                        @empty
-                            <tr>
-                                <td colspan="{{ 3 + ($puedeEditar ? 1 : 0) }}"
-                                    class="px-6 py-10 text-center text-gray-400">
-                                    Todavía sin sitios registrados.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @forelse($sitios as $sitio)
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">
+                                        {{ $sitio->det !== null ? $sitio->det : '— sin responder —' }}
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        @if($sitio->estaCompleto())
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
+                                        @else
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                        @endif
+                                    </td>
+                                    @if($puedeEditar)
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a href="{{ route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
+                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            {{--
+                                                Mismo aviso que el banner verde, y
+                                                por la misma razón: condicionado a
+                                                $confirmada para no anunciar una
+                                                reapertura que no va a ocurrir
+                                                mientras la lista sigue en
+                                                borrador.
+                                            --}}
+                                            <form action="{{ route('operativo.frecuentacion.destroy', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
+                                                  method="POST"
+                                                  onsubmit="return confirm('¿Borrar este sitio?{{ $confirmada ? ' Esta lista está validada: al borrarlo, vuelve a borrador y hay que validarla de nuevo.' : '' }}');">
+                                                @csrf @method('DELETE')
+                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                    @endif
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="{{ 3 + ($puedeEditar ? 1 : 0) }}"
+                                        class="px-6 py-10 text-center text-gray-400">
+                                        Todavía sin sitios registrados.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
             </x-tarjeta>
 
     </div>

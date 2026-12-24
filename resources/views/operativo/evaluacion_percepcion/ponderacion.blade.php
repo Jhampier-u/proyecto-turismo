@@ -60,7 +60,7 @@
                 </h3>
 
                 {{-- Tabla detalle por atributo --}}
-                <div class="overflow-x-auto border border-gray-400 mb-8">
+                <x-tabla-desplazable class="border border-gray-400 mb-8">
                     <table class="min-w-full text-sm border-collapse">
                         <thead class="bg-gray-200 text-gray-900 font-bold uppercase text-center">
                             <tr>
@@ -96,14 +96,14 @@
                             @endforeach
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- Tabla ponderación --}}
                 <h3 class="text-center font-bold text-lg text-gray-700 mt-8 mb-4 uppercase">
                     Escala Valorativa y Ponderación por Categoría
                 </h3>
 
-                <div class="overflow-x-auto border border-gray-400 mb-8">
+                <x-tabla-desplazable class="border border-gray-400 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
                             <tr>
@@ -140,7 +140,7 @@
                             </tr>
                         </tfoot>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- Banner interpretación --}}
                 <div class="{{ $interp[1] }} text-white text-center rounded-lg p-6 mb-10">

@@ -27,68 +27,70 @@
             {{-- ═══ VISTA LISTA ══════════════════════════════════════════════════ --}}
             <div x-show="vista === 'lista'">
                 <x-tarjeta :padding="false" class="overflow-hidden">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Recurso</th>
-                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Categoría</th>
-                                <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Estado</th>
-                                <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody class="bg-white divide-y divide-gray-200">
-                            @forelse ($inventarios as $inv)
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4">
-                                    <div class="flex items-center gap-3">
-                                        @php $img = $inv->imagenes->first(); @endphp
-                                        @if($img)
-                                            <x-foto :ruta="$img->ruta_archivo" alt=""
-                                                    class="w-10 h-10 rounded object-cover border flex-shrink-0" />
-                                        @else
-                                            <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-gray-400 flex-shrink-0">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                                </svg>
+                    <x-tabla-desplazable>
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Recurso</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Categoría</th>
+                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Estado</th>
+                                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                @forelse ($inventarios as $inv)
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            @php $img = $inv->imagenes->first(); @endphp
+                                            @if($img)
+                                                <x-foto :ruta="$img->ruta_archivo" alt=""
+                                                        class="w-10 h-10 rounded object-cover border flex-shrink-0" />
+                                            @else
+                                                <div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center text-gray-400 flex-shrink-0">
+                                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                                    </svg>
+                                                </div>
+                                            @endif
+                                            <div>
+                                                <div class="font-bold text-gray-900">{{ $inv->nombre_recurso }}</div>
+                                                <div class="text-xs text-gray-500">{{ Str::limit($inv->descripcion, 45) }}</div>
                                             </div>
-                                        @endif
-                                        <div>
-                                            <div class="font-bold text-gray-900">{{ $inv->nombre_recurso }}</div>
-                                            <div class="text-xs text-gray-500">{{ Str::limit($inv->descripcion, 45) }}</div>
                                         </div>
-                                    </div>
-                                </td>
-                                <td class="px-6 py-4 text-sm text-gray-600">
-                                    {{ $inv->categoria?->nombre ?? 'N/A' }}
-                                    <br><span class="text-xs text-gray-400">{{ $inv->categoria?->padre?->nombre ?? '' }}</span>
-                                </td>
-                                <td class="px-6 py-4">
-                                    <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
-                                        {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-800' : '' }}
-                                        {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-800' : '' }}
-                                        {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-800' : '' }}">
-                                        {{ $inv->estado_conservacion }}
-                                    </span>
-                                </td>
-                                <td class="px-6 py-4 text-right">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="{{ route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                           class="text-blue-600 hover:text-blue-900 font-bold text-sm bg-blue-50 px-2 py-1 rounded">Ver</a>
-                                        <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                           class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
-                                        <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                              method="POST" onsubmit="return confirm('¿Borrar?');">
-                                            @csrf @method('DELETE')
-                                            <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                            @empty
-                            <tr><td colspan="4" class="px-6 py-10 text-center text-gray-400">No hay recursos registrados.</td></tr>
-                            @endforelse
-                        </tbody>
-                    </table>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm text-gray-600">
+                                        {{ $inv->categoria?->nombre ?? 'N/A' }}
+                                        <br><span class="text-xs text-gray-400">{{ $inv->categoria?->padre?->nombre ?? '' }}</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                                            {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-800' : '' }}
+                                            {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-800' : '' }}
+                                            {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-800' : '' }}">
+                                            {{ $inv->estado_conservacion }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="flex justify-end gap-2">
+                                            <a href="{{ route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
+                                               class="text-blue-600 hover:text-blue-900 font-bold text-sm bg-blue-50 px-2 py-1 rounded">Ver</a>
+                                            <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
+                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
+                                                  method="POST" onsubmit="return confirm('¿Borrar?');">
+                                                @csrf @method('DELETE')
+                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                @empty
+                                <tr><td colspan="4" class="px-6 py-10 text-center text-gray-400">No hay recursos registrados.</td></tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </x-tabla-desplazable>
                     <div class="p-4">{{ $inventarios->links() }}</div>
                 </x-tarjeta>
             </div>

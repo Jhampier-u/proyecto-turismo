@@ -129,7 +129,7 @@
                 </div>
 
                 {{-- TABLA RANGOS --}}
-                <div class="overflow-x-auto border border-gray-200 rounded-lg mb-10 max-w-2xl mx-auto">
+                <x-tabla-desplazable class="border border-gray-200 rounded-lg overflow-hidden mb-10 max-w-2xl mx-auto">
                     <table class="min-w-full text-sm text-center">
                         <thead class="bg-gray-100 font-bold uppercase text-gray-600">
                             <tr>
@@ -156,10 +156,10 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- TABLA FINAL --}}
-                <div class="overflow-x-auto border border-gray-200 rounded-lg mb-10 max-w-2xl mx-auto">
+                <x-tabla-desplazable class="border border-gray-200 rounded-lg overflow-hidden mb-10 max-w-2xl mx-auto">
                     <table class="min-w-full text-sm text-center">
                         <thead class="bg-gray-100 font-bold uppercase text-gray-600">
                             <tr>
@@ -182,7 +182,7 @@
                             </tr>
                         </tbody>
                     </table>
-                </div>
+                </x-tabla-desplazable>
 
                 {{-- DETALLE --}}
                 <h4 class="text-xl font-bold text-gray-700 mb-6">Detalle de Factores</h4>

@@ -65,7 +65,7 @@
 
             <x-tarjeta class="mb-8">
                 <h3 class="text-lg font-bold text-gray-800 mb-4">Desglose y ponderación</h3>
-                <div class="overflow-x-auto">
+                <x-tabla-desplazable>
                     <table class="min-w-full text-sm border-collapse border border-gray-300">
                         <thead class="bg-gray-100 text-xs uppercase text-gray-700">
                             <tr>
@@ -98,24 +98,26 @@
                             </tr>
                         </tfoot>
                     </table>
-                </div>
+                </x-tabla-desplazable>
             </x-tarjeta>
 
             <x-tarjeta class="mb-8">
                 <h3 class="text-lg font-bold text-gray-800 mb-4">Detalle por criterio</h3>
                 @foreach($categorias as $clave => $categoria)
                     <h4 class="font-bold text-gray-700 mt-5 mb-2">{{ $categoria['nombre'] }}</h4>
-                    <table class="min-w-full text-sm border-collapse border border-gray-300 mb-3">
-                        <tbody>
-                            @foreach($categoria['criterios'] as $campo => $criterio)
-                                <tr>
-                                    <td class="border border-gray-300 p-2">{{ $criterio['nombre'] }}</td>
-                                    <td class="border border-gray-300 p-2 text-center font-bold w-16">{{ $evaluacion->$campo }}</td>
-                                    <td class="border border-gray-300 p-2 w-48">{{ $criterio['niveles'][$evaluacion->$campo] ?? '—' }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                    <x-tabla-desplazable class="mb-3">
+                        <table class="min-w-full text-sm border-collapse border border-gray-300">
+                            <tbody>
+                                @foreach($categoria['criterios'] as $campo => $criterio)
+                                    <tr>
+                                        <td class="border border-gray-300 p-2">{{ $criterio['nombre'] }}</td>
+                                        <td class="border border-gray-300 p-2 text-center font-bold w-16">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-300 p-2 w-48">{{ $criterio['niveles'][$evaluacion->$campo] ?? '—' }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </x-tabla-desplazable>
                 @endforeach
             </x-tarjeta>
 

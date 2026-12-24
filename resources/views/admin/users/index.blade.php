@@ -58,7 +58,7 @@
                         @endif
                     </form>
 
-                    <div class="overflow-x-auto">
+                    <x-tabla-desplazable>
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
@@ -137,7 +137,7 @@
                                 @endforeach
                             </tbody>
                         </table>
-                    </div>
+                    </x-tabla-desplazable>
 
                     <div class="mt-4">
                         {{ $users->links() }}

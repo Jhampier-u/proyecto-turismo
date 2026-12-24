@@ -94,60 +94,62 @@
                  se guarda, y la de tarjetas -que es la que viene por defecto-
                  sigue siendo la que mejor funciona ahí. --}}
             <x-tarjeta :padding="false" id="zonas-lista" x-show="vista === 'lista'"
-                 class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <x-cabecera-ordenable columna="nombre" :orden="$orden" :dir="$dir">Zona</x-cabecera-ordenable>
-                            <x-cabecera-ordenable columna="lugar" :orden="$orden" :dir="$dir">Lugar</x-cabecera-ordenable>
-                            <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
-                            <x-cabecera-ordenable columna="progreso" :orden="$orden" :dir="$dir">Progreso</x-cabecera-ordenable>
-                            <th scope="col" class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
-                        @foreach($zonas as $zona)
-                            @php $p = $progreso[$zona->id]; @endphp
-                            <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4">
-                                    <p class="text-base text-gray-900">{{ $zona->nombre }}</p>
-                                    {{-- Misma descripción que la tarjeta, para que cambiar de
-                                         formato no le esconda este dato al usuario. --}}
-                                    <p class="text-sm text-gray-600 mt-1 line-clamp-1">
-                                        {{ $zona->descripcion ?? 'Sin descripción disponible.' }}
-                                    </p>
-                                </td>
-
-                                {{-- Sin el 📍 de la tarjeta: aquí el lugar es una
-                                     columna con su cabecera, y el emoji repetiría
-                                     en cada fila lo que el encabezado ya dice. --}}
-                                <td class="px-6 py-4 text-sm text-gray-600">{{ $zona->lugar->nombre }}</td>
-
-                                <td class="px-6 py-4">
-                                    <x-desglose-estados :progreso="$p" />
-                                </td>
-
-                                <td class="px-6 py-4">
-                                    <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
-                                        <div class="h-full bg-green-500 rounded-full"
-                                             style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
-                                    </div>
-                                </td>
-
-                                <td class="px-6 py-4">
-                                    <div class="flex justify-end gap-2">
-                                        <x-boton :href="route('operativo.zona.panel', $zona->id)">
-                                            Abrir zona
-                                        </x-boton>
-                                        <x-boton :href="route('operativo.inventarios.index', $zona->id)" variante="secundario">
-                                            Inventario
-                                        </x-boton>
-                                    </div>
-                                </td>
+                 class="overflow-hidden">
+                <x-tabla-desplazable>
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <x-cabecera-ordenable columna="nombre" :orden="$orden" :dir="$dir">Zona</x-cabecera-ordenable>
+                                <x-cabecera-ordenable columna="lugar" :orden="$orden" :dir="$dir">Lugar</x-cabecera-ordenable>
+                                <th scope="col" class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
+                                <x-cabecera-ordenable columna="progreso" :orden="$orden" :dir="$dir">Progreso</x-cabecera-ordenable>
+                                <th scope="col" class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
                             </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            @foreach($zonas as $zona)
+                                @php $p = $progreso[$zona->id]; @endphp
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4">
+                                        <p class="text-base text-gray-900">{{ $zona->nombre }}</p>
+                                        {{-- Misma descripción que la tarjeta, para que cambiar de
+                                             formato no le esconda este dato al usuario. --}}
+                                        <p class="text-sm text-gray-600 mt-1 line-clamp-1">
+                                            {{ $zona->descripcion ?? 'Sin descripción disponible.' }}
+                                        </p>
+                                    </td>
+
+                                    {{-- Sin el 📍 de la tarjeta: aquí el lugar es una
+                                         columna con su cabecera, y el emoji repetiría
+                                         en cada fila lo que el encabezado ya dice. --}}
+                                    <td class="px-6 py-4 text-sm text-gray-600">{{ $zona->lugar->nombre }}</td>
+
+                                    <td class="px-6 py-4">
+                                        <x-desglose-estados :progreso="$p" />
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                                            <div class="h-full bg-green-500 rounded-full"
+                                                 style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <div class="flex justify-end gap-2">
+                                            <x-boton :href="route('operativo.zona.panel', $zona->id)">
+                                                Abrir zona
+                                            </x-boton>
+                                            <x-boton :href="route('operativo.inventarios.index', $zona->id)" variante="secundario">
+                                                Inventario
+                                            </x-boton>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
             </x-tarjeta>
 
             {{-- ═══ VISTA TARJETAS ═══════════════════════════════════════════════ --}}
