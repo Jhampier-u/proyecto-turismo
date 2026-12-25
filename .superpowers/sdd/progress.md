@@ -21,4 +21,4 @@ Rama: `estilo-ordenado` sobre `main`. Suite: 958 → **961 tests**
 
 ## Pendiente
 
-- Decidir la fusión. Después, suite sobre `main`, SHA en el traspaso y subir.
+- Nada de esta rama: fusionada en `13852c8`, **961 tests** sobre `main`.

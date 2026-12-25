@@ -1,15 +1,14 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `modulos`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `estilo-ordenado`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `modulos` (merge
-`05967ec`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **958 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `estilo-ordenado` (merge
+`13852c8`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **961 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. Hay una rama abierta, `estilo-ordenado`
-(961 tests), terminada y a falta de decidir su fusión.
+La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2087,7 +2086,7 @@ la arquitectura). Suite **857 → 958**.
   `entrypoint.sh`. Salió un fallo solo de PostgreSQL —un choque de índice único
   anula la transacción abierta—, arreglado en `dc6be0e` con `withSavepointIfNeeded`.
 
-### Rama `estilo-ordenado` — pestañas y estilo de toda la aplicación (sin fusionar, 25 de diciembre de 2026)
+### Rama `estilo-ordenado` — pestañas y estilo de toda la aplicación, fusionada (merge `13852c8`, 25 de diciembre de 2026)
 
 Diseño: `docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`. Suite: 958 → **961**.
 Incluye las pestañas de módulo como tarjetas (`8cb7c59`). Sin migraciones; no cambia
