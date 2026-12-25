@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="irritacion" actual="Resultados" />
         <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Resultados" />
+        <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @php
@@ -22,14 +24,10 @@
         </x-matriz-sin-resultados>
     @else
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="irritacion" actual="Resultados" />
-            <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="resultados" />
-
+    <div class="py-6 sm:py-8">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                 @if($evaluacion?->exists && $evaluacion->user)
                     <p class="text-sm text-gray-500 mb-4">
@@ -38,14 +36,14 @@
                     </p>
                 @endif
 
-                <h3 class="text-center font-bold text-xl text-gray-700 mb-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-8">
                     Índice de Irritación Turística
                 </h3>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                     <div class="bg-sky-50 border border-sky-200 rounded-lg p-6 text-center">
                         <p class="text-sm text-sky-700 font-bold">Visitantes</p>
-                        <p class="text-4xl font-black text-sky-700 mt-1">
+                        <p class="text-4xl font-semibold text-sky-700 mt-1">
                             {{ number_format($evaluacion->visitantes_promedio, 2) }}
                         </p>
                         <x-insignia-clasificacion-irritacion :valor="$evaluacion->clasificacion_visitantes" class="mt-2" />
@@ -55,7 +53,7 @@
                     </div>
                     <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 text-center">
                         <p class="text-sm text-amber-700 font-bold">Residentes</p>
-                        <p class="text-4xl font-black text-amber-700 mt-1">
+                        <p class="text-4xl font-semibold text-amber-700 mt-1">
                             {{ number_format($evaluacion->residentes_promedio, 2) }}
                         </p>
                         <x-insignia-clasificacion-irritacion :valor="$evaluacion->clasificacion_residentes" class="mt-2" />
@@ -73,14 +71,14 @@
                      array literal de pares: el conjunto de bloques ya vive
                      declarado una sola vez en el instrumento. --}}
                 @foreach($bloques as $bloque)
-                    <h4 class="font-bold text-gray-700 mt-6 mb-2">{{ $bloque['titulo'] }}</h4>
+                    <h4 class="text-base font-semibold text-gray-900 mt-6 mb-2">{{ $bloque['titulo'] }}</h4>
                     <x-tabla-desplazable class="mb-6">
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
-                            <thead class="bg-gray-100">
+                        <table class="min-w-full text-sm border-collapse border border-gray-200">
+                            <thead class="bg-gray-50 text-gray-600">
                                 <tr>
-                                    <th class="border border-gray-300 p-2 text-left">Atributo</th>
-                                    <th class="border border-gray-300 p-2">Valor</th>
-                                    <th class="border border-gray-300 p-2">Clasificación</th>
+                                    <th class="border border-gray-200 p-2 font-medium text-left">Atributo</th>
+                                    <th class="border border-gray-200 p-2 font-medium">Valor</th>
+                                    <th class="border border-gray-200 p-2 font-medium">Clasificación</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -90,9 +88,9 @@
                                      directo. --}}
                                 @foreach($bloque['campos'] as $campo)
                                     <tr>
-                                        <td class="border border-gray-300 p-2">{{ $etiquetas[$campo] }}</td>
-                                        <td class="border border-gray-300 p-2 text-center font-bold">{{ $evaluacion->$campo }}</td>
-                                        <td class="border border-gray-300 p-2 text-center">
+                                        <td class="border border-gray-200 p-2">{{ $etiquetas[$campo] }}</td>
+                                        <td class="border border-gray-200 p-2 text-center font-semibold">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">
                                             <x-insignia-clasificacion-irritacion :valor="$evaluacion->clasificacionDe($campo)" />
                                         </td>
                                     </tr>

@@ -1,19 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="percepcion" actual="Formulario" />
         <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Formulario" />
+        <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
+        <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="percepcion" actual="Formulario" />
-            <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="formulario" />
-
-
+    <div class="py-6 sm:py-8">
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
-
             <x-flash-exito />
 
             <form method="POST" action="{{ route('operativo.evaluacion_percepcion.update', $zona->id) }}" id="form-percepcion">
@@ -37,24 +32,16 @@
                         'total'       => count($cat['items']),
                     ])->values()->all();
 
-                    $colores = [
-                        'DS' => ['bg' => 'bg-blue-50',    'border' => 'border-blue-400',    'title' => 'text-blue-800'],
-                        'PL' => ['bg' => 'bg-amber-50',   'border' => 'border-amber-400',   'title' => 'text-amber-800'],
-                        'PE' => ['bg' => 'bg-emerald-50', 'border' => 'border-emerald-400', 'title' => 'text-emerald-800'],
-                        'NO' => ['bg' => 'bg-purple-50',  'border' => 'border-purple-400',  'title' => 'text-purple-800'],
-                    ];
-
                     $inicial = fn($items) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($items));
                 @endphp
 
-                <x-tarjeta class="overflow-hidden mb-6">
-
                     {{-- Categorías --}}
                     @foreach($categorias as $codigo => $cat)
-                        @php $c = $colores[$codigo]; @endphp
-                        <div id="{{ $codigo }}" class="{{ $c['bg'] }} border-l-4 {{ $c['border'] }} p-5 rounded mb-6"
+                        <x-seccion-formulario id="{{ $codigo }}" :numero="$loop->iteration"
+                             :titulo="$codigo . ' — ' . $cat['nombre']"
+                             nota="Peso {{ number_format($cat['peso'] * 100, 0) }}%"
                              x-data="{
-                                valores: @js($inicial($cat['items'])),
+                                valores: {{ Illuminate\Support\Js::from($inicial($cat['items'])) }},
                                 // Con la categoría a medias no hay media que
                                 // enseñar: dividir entre el total daba un
                                 // número bajo que se lee como una percepción
@@ -70,25 +57,10 @@
                                     return Object.values(this.valores).filter(v => v !== null).length;
                                 },
                              }">
-                            <div class="flex flex-wrap justify-between items-baseline gap-3 mb-4 border-b pb-2">
-                                <h3 class="font-bold text-lg {{ $c['title'] }}">
-                                    {{ $codigo }} — {{ $cat['nombre'] }}
-                                </h3>
-                                <div class="flex items-baseline gap-4">
-                                    <span class="text-sm text-gray-600">
-                                        <span x-text="respondidos" class="font-semibold text-gray-700"></span>
-                                        de {{ count($cat['items']) }} respondidos
-                                    </span>
-                                    <span class="text-sm font-bold {{ $c['title'] }}">
-                                        Media
-                                        <span x-text="promedio === null ? '—' : promedio.toFixed(2)"></span>
-                                        <span class="text-gray-400 font-normal">/ 3.00</span>
-                                    </span>
-                                    <span class="text-sm font-semibold text-gray-600">
-                                        Peso: {{ number_format($cat['peso'] * 100, 0) }}%
-                                    </span>
-                                </div>
-                            </div>
+                            <x-slot:cifras>
+                                <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($cat['items']) }} respondidos</span>
+                                <span>Media <span class="font-semibold text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
+                            </x-slot>
 
                             @foreach($cat['items'] as $campo => $etiqueta)
                                 <x-criterio-pildoras
@@ -96,11 +68,11 @@
                                     :criterio="['nombre' => $etiqueta, 'niveles' => $niveles]"
                                     :bloqueado="$bloqueado" />
                             @endforeach
-                        </div>
+                        </x-seccion-formulario>
                     @endforeach
 
                     {{-- Acciones de mejora --}}
-                    <div class="bg-gray-50 border-l-4 border-gray-400 p-5 rounded mb-6">
+                    <x-tarjeta class="mb-6">
                         <label for="acciones_mejora" class="block text-sm font-bold text-gray-700 mb-2">
                             Acciones de Mejora Propuestas
                         </label>
@@ -108,33 +80,9 @@
                                   class="w-full border-gray-300 rounded shadow-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100"
                                   {{ $bloqueado ? 'disabled' : '' }}
                                   placeholder="Describa las acciones sugeridas a partir de la percepción evaluada...">{{ old('acciones_mejora', $evaluacion->acciones_mejora) }}</textarea>
-                    </div>
+                    </x-tarjeta>
 
-                    <div class="flex justify-end mt-8 gap-4 pt-4 border-t">
-                        @if(!$bloqueado)
-                            {{-- El jefe siempre pasa por aquí (nunca está
-                                 $bloqueado para él), así que es el único
-                                 sitio donde puede pulsar "Guardar borrador"
-                                 sobre una matriz ya validada sin saber que
-                                 la reabre. --}}
-                            @if($estaConfirmado && $esJefe)
-                                <x-aviso-reapertura class="w-full mb-1" />
-                            @endif
-                            <x-boton variante="secundario" tamano="grande" name="accion_estado" value="borrador">
-                                Guardar borrador
-                            </x-boton>
-
-                            @if($esJefe)
-                                <x-boton tamano="grande" name="accion_estado" value="confirmado"
-                                        data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                                        data-confirmar-titulo="¿Validar esta matriz?"
-                                        data-confirmar-boton="Validar">
-                                    Validar
-                                </x-boton>
-                            @endif
-                        @endif
-                    </div>
-                </x-tarjeta>
+                <x-acciones-formulario :bloqueado="$bloqueado" :validada="$estaConfirmado" />
             </form>
 
             </div>{{-- /lg:min-w-0 --}}

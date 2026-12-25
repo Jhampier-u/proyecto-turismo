@@ -62,7 +62,8 @@
     $estiloInactiva = 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300';
 @endphp
 
-<div class="border-b border-gray-200 mb-6 flex gap-6">
+{{-- El margen negativo las apoya en el borde inferior de la cabecera. --}}
+<div class="mt-4 -mb-4 flex flex-wrap gap-x-6">
     <a href="{{ route($entrada['rutas']['editar'], $zona->id) }}"
        class="pb-3 border-b-2 text-base {{ $activa === 'formulario' ? $estiloActiva : $estiloInactiva }}">
         Formulario

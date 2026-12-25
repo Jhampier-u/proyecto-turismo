@@ -23,8 +23,8 @@
 
             <!-- Page Heading -->
             @isset($header)
-                <header class="bg-white shadow">
-                    <x-contenedor class="py-6">
+                <header class="bg-white border-b border-gray-200">
+                    <x-contenedor class="py-4">
                         {{ $header }}
                     </x-contenedor>
                 </header>

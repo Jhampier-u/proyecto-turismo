@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
                 Catálogo de Lugares Geográficos
             </h2>
             <x-boton :href="route('admin.lugares.create')">
@@ -10,18 +10,8 @@
         </div>
     </x-slot>
 
-    <div class="py-12">
-
-            @if(session('success'))
-            <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
-                {{ session('success') }}
-            </div>
-            @endif
-            @if(session('error'))
-            <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
-                {{ session('error') }}
-            </div>
-            @endif
+    <div class="py-6 sm:py-8">
+            <x-flash-exito />
 
             <x-tarjeta class="overflow-hidden">
 
@@ -76,10 +66,7 @@
 
                                 <td class="px-6 py-4 text-right text-sm font-medium">
                                     <div class="flex justify-end gap-2">
-                                        <a href="{{ route('admin.lugares.edit', $lugar) }}"
-                                           class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                            Editar
-                                        </a>
+                                        <x-boton :href="route('admin.lugares.edit', $lugar)" variante="secundario" tamano="compacto">Editar</x-boton>
                                         {{-- Borrar un lugar en uso lo rechaza el controlador, pero el
                                              aviso lo dice antes en vez de después. --}}
                                         <form action="{{ route('admin.lugares.destroy', $lugar) }}" method="POST"
@@ -88,9 +75,7 @@
                                               data-confirmar-boton="Eliminar"
                                               data-confirmar-peligro>
                                             @csrf @method('DELETE')
-                                            <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                                Eliminar
-                                            </button>
+                                            <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                         </form>
                                     </div>
                                 </td>

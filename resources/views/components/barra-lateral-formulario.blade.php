@@ -107,7 +107,7 @@
                         @if($completa)<span class="text-green-600">✓</span>@endif
                         {{ $seccion['etiqueta'] }}
                     </span>
-                    <span class="text-sm text-gray-400 shrink-0">
+                    <span class="text-sm text-gray-500 tabular-nums shrink-0">
                         {{ $seccion['respondidos'] }}/{{ $seccion['total'] }}
                     </span>
                 </a>
@@ -124,10 +124,7 @@
                 <x-aviso-reapertura class="mb-2" />
             @endif
 
-            <button type="submit" form="{{ $formulario }}" name="accion_estado" value="borrador"
-                    class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded shadow-sm text-sm">
-                Guardar borrador
-            </button>
+            <x-boton form="{{ $formulario }}" name="accion_estado" value="borrador" class="w-full">Guardar borrador</x-boton>
         @endunless
     </x-tarjeta>
 </aside>

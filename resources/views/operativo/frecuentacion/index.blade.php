@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="frecuentacion" actual="Formulario" />
         <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario">
             @if($puedeEditar)
             <x-boton :href="route('operativo.frecuentacion.create', $zona->id)">
@@ -7,17 +8,14 @@
             </x-boton>
             @endif
         </x-cabecera-matriz>
+        <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="frecuentacion" actual="Formulario" />
-            <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="formulario" />
-
+    <div class="py-6 sm:py-8">
             <x-flash-exito />
 
             @if($confirmada)
-                <div class="mb-6 bg-green-50 border-l-4 border-green-500 text-green-700 p-4 rounded">
+                <div class="mb-6 bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl">
                     <strong class="font-bold text-lg">Lista de sitios validada</strong>
                     <p>El Jefe de Zona confirmó esta lista. El ÍETP de cada sitio y el ÍEFT del territorio ya se pueden consultar.</p>
                     {{--
@@ -40,7 +38,7 @@
                     @endif
                 </div>
             @else
-                <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded">
+                <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 p-4 rounded-xl">
                     <strong class="font-bold">Modo Borrador</strong>
                     <p>La lista sigue abierta: se pueden añadir, editar y borrar sitios, y actualizar la Superficie Territorial.</p>
                 </div>
@@ -127,11 +125,11 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Sitio</th>
-                                <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-bold text-gray-500">DET <x-ayuda termino="DET" /></th>
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Sitio</th>
+                                <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-medium text-gray-600">DET <x-ayuda termino="DET" /></th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
                                 @if($puedeEditar)
-                                    <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
+                                    <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
                                 @endif
                             </tr>
                         </thead>
@@ -152,8 +150,7 @@
                                     @if($puedeEditar)
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="{{ route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
-                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            <x-boton :href="route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id])" variante="secundario" tamano="compacto">Editar</x-boton>
                                             {{--
                                                 Mismo aviso que el banner verde, y
                                                 por la misma razón: condicionado a
@@ -169,7 +166,7 @@
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>
                                                 @csrf @method('DELETE')
-                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                                <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                             </form>
                                         </div>
                                     </td>

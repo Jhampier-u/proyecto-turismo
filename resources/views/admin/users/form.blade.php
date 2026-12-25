@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $user->exists ? 'Editar Usuario: ' . $user->name : 'Crear Nuevo Usuario' }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-8">
             <x-tarjeta class="overflow-hidden">
 
                 <form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">

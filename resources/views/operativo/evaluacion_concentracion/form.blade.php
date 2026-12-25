@@ -1,14 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="concentracion" actual="Formulario" />
         <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Formulario" />
+        <x-franja-matriz :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="concentracion" actual="Formulario" />
-            <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="formulario" />
-
-
+    <div class="py-6 sm:py-8">
             @php
                 $esJefe         = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -70,53 +68,33 @@
 
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            <x-franja-matriz :evaluacion="$evaluacion" />
-
             <x-flash-exito />
 
             {{-- Cada frase en una sola línea a propósito: Blade respeta los
                  saltos de línea del propio fichero, así que una frase que
                  aquí ocupara dos líneas no la encontraría un assertSee() que
                  buscara la frase entera. --}}
-            <div class="mb-6 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 text-sm rounded">
+            <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
                 <p class="font-bold mb-1">Esto no puntúa: cuenta</p>
                 <p>Cada campo es una cantidad de atractivos o de establecimientos, sin tope ni desplegable: el 0 es un dato -"no hay ninguno"-, la casilla vacía es "todavía no lo he contado".</p>
             </div>
-
-            @php
-                // Color de borde por sección, no por clasificación: es
-                // decorativo, solo para orientarse entre las dos partes del
-                // instrumento -77 campos de atractivos y 36 de planta-. Un
-                // color completo por clave, igual que $bordesPorBloque en
-                // evaluacion_irritacion/form.blade.php, no una clase
-                // construida por interpolación.
-                $colorSeccion = [
-                    'atractivos' => 'border-emerald-500',
-                    'planta'     => 'border-blue-500',
-                ];
-            @endphp
 
             <form method="POST" action="{{ route('operativo.evaluacion_concentracion.update', $zona->id) }}" id="form-concentracion">
                 @csrf
                 <x-aviso-cambios />
 
                 {{-- ═══════════════════ ATRACTIVOS TURÍSTICOS (77) ═══════════════════ --}}
-                <x-tarjeta id="atractivos" class="mb-6 border-l-4 {{ $colorSeccion['atractivos'] }}">
-                    <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
-                        <h3 class="text-xl font-bold text-gray-900">Atractivos Turísticos</h3>
+                <x-seccion-formulario id="atractivos" numero="1" titulo="Atractivos Turísticos" ayuda="Manifestaciones culturales y atractivos naturales, dos tablas paralelas del instrumento." relleno>
+                    <x-slot:cifras>
                         {{-- "Respondido" incluye el 0 -significa "no hay
                              ninguno", es un dato-, distinto de la casilla
                              vacía: el JavaScript de más abajo cuenta así, no
                              como "valor mayor que cero". --}}
-                        <span class="text-sm font-semibold text-emerald-700">
-                            Respondidos: <span id="contador-atractivos">0</span> / {{ $totalAtractivos }}
-                        </span>
-                    </div>
-                    <p class="text-sm text-gray-500 mb-5">Manifestaciones culturales y atractivos naturales, dos tablas paralelas del instrumento.</p>
+                        <span>Respondidos: <span id="contador-atractivos" class="font-semibold text-gray-900">0</span> / {{ $totalAtractivos }}</span>
+                    </x-slot>
 
                     @foreach($atractivos as $categoria => $tipos)
-                        <h4 class="text-base font-bold text-gray-800 mt-6 mb-3 border-b border-gray-200 pb-1">{{ $categoria }}</h4>
+                        <h4 class="text-base font-semibold text-gray-900 mt-6 first:mt-0 mb-3">{{ $categoria }}</h4>
 
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             @foreach($tipos as $tipo => $campos)
@@ -131,22 +109,17 @@
                                     :grupo-id="'gr-at-' . array_key_first($campos)"
                                     seccion="atractivos"
                                     :evaluacion="$evaluacion"
-                                    :disabled="$bloqueado"
-                                    color-texto="text-emerald-700" />
+                                    :disabled="$bloqueado" />
                             @endforeach
                         </div>
                     @endforeach
-                </x-tarjeta>
+                </x-seccion-formulario>
 
                 {{-- ═══════════════════ PLANTA TURÍSTICA (36) ═══════════════════ --}}
-                <x-tarjeta id="planta" class="mb-6 border-l-4 {{ $colorSeccion['planta'] }}">
-                    <div class="flex flex-wrap justify-between items-center gap-2 mb-1">
-                        <h3 class="text-xl font-bold text-gray-900">Planta Turística</h3>
-                        <span class="text-sm font-semibold text-blue-700">
-                            Respondidos: <span id="contador-planta">0</span> / {{ $totalPlanta }}
-                        </span>
-                    </div>
-                    <p class="text-sm text-gray-500 mb-5">Diez sectores de establecimientos, cada uno con su propio subtotal.</p>
+                <x-seccion-formulario id="planta" numero="2" titulo="Planta Turística" ayuda="Diez sectores de establecimientos, cada uno con su propio subtotal." relleno>
+                    <x-slot:cifras>
+                        <span>Respondidos: <span id="contador-planta" class="font-semibold text-gray-900">0</span> / {{ $totalPlanta }}</span>
+                    </x-slot>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         @foreach($planta as $sector => $campos)
@@ -156,35 +129,12 @@
                                 :grupo-id="'gr-pt-' . array_key_first($campos)"
                                 seccion="planta"
                                 :evaluacion="$evaluacion"
-                                :disabled="$bloqueado"
-                                color-texto="text-blue-700" />
+                                :disabled="$bloqueado" />
                         @endforeach
                     </div>
-                </x-tarjeta>
+                </x-seccion-formulario>
 
-                @unless($bloqueado)
-                    {{-- El jefe siempre pasa por aquí (nunca está $bloqueado
-                         para él), así que es el único sitio donde puede
-                         pulsar "Guardar borrador" sobre una matriz ya
-                         validada sin saber que la reabre. --}}
-                    @if($estaConfirmado && $esJefe)
-                        <x-aviso-reapertura class="mb-3" />
-                    @endif
-                    <div class="flex justify-end gap-3">
-                        <x-boton variante="secundario">
-                            Guardar borrador
-                        </x-boton>
-
-                        @if($esJefe)
-                            <x-boton name="accion_estado" value="confirmado"
-                                    data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                                    data-confirmar-titulo="¿Validar esta matriz?"
-                                    data-confirmar-boton="Validar">
-                                Validar
-                            </x-boton>
-                        @endif
-                    </div>
-                @endunless
+                <x-acciones-formulario :bloqueado="$bloqueado" :validada="$estaConfirmado" />
             </form>
 
             </div>{{-- /lg:min-w-0 --}}

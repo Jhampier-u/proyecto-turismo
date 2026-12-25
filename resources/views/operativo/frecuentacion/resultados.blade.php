@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="frecuentacion" actual="Resultados" />
         <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Resultados" />
+        <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="resultados" />
     </x-slot>
 
     {{--
@@ -18,14 +20,10 @@
             {{ $motivoSinResultados }}
         </x-matriz-sin-resultados>
     @else
-        <div class="py-12">
-
-                <x-migas :zona="$zona" clave="frecuentacion" actual="Resultados" />
-                <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="resultados" />
-
+        <div class="py-6 sm:py-8">
                 <x-flash-exito />
 
-                <x-tarjeta :padding="false" class="overflow-hidden p-8">
+                <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                     <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario" class="mb-4">
                         ← Volver al listado
@@ -41,7 +39,7 @@
                         </p>
                     @endif
 
-                    <h3 class="text-center font-bold text-xl text-gray-700 mb-2">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">
                         Índice Espacial de Frecuentación Turística
                     </h3>
                     <p class="text-sm text-gray-500 text-center mb-8">
@@ -50,12 +48,12 @@
                     </p>
 
                     <x-tabla-desplazable class="mb-8">
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
-                            <thead class="bg-gray-100">
+                        <table class="min-w-full text-sm border-collapse border border-gray-200">
+                            <thead class="bg-gray-50 text-gray-600">
                                 <tr>
-                                    <th class="border border-gray-300 p-2 text-left">Sitio</th>
-                                    <th aria-label="DET" class="whitespace-nowrap border border-gray-300 p-2">DET <x-ayuda termino="DET" /></th>
-                                    <th aria-label="ÍETP" class="whitespace-nowrap border border-gray-300 p-2">ÍETP <x-ayuda termino="ÍETP" /></th>
+                                    <th class="border border-gray-200 p-2 font-medium text-left">Sitio</th>
+                                    <th aria-label="DET" class="whitespace-nowrap border border-gray-200 p-2 font-medium">DET <x-ayuda termino="DET" /></th>
+                                    <th aria-label="ÍETP" class="whitespace-nowrap border border-gray-200 p-2 font-medium">ÍETP <x-ayuda termino="ÍETP" /></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -69,13 +67,13 @@
                                 --}}
                                 @foreach($filas as $fila)
                                     <tr class="hover:bg-gray-50">
-                                        <td class="border border-gray-300 p-2 font-bold text-gray-900">
+                                        <td class="border border-gray-200 p-2 font-semibold text-gray-900">
                                             {{ $fila['sitio']->nombre }}
                                         </td>
-                                        <td class="border border-gray-300 p-2 text-center">
+                                        <td class="border border-gray-200 p-2 text-center">
                                             {{ \App\Matrices\Frecuentacion::dato($fila['sitio']->det) }}
                                         </td>
-                                        <td class="border border-gray-300 p-2 text-center font-bold">
+                                        <td class="border border-gray-200 p-2 text-center font-semibold">
                                             {{ \App\Matrices\Frecuentacion::indice($fila['ietp']) }}
                                         </td>
                                     </tr>
@@ -90,7 +88,7 @@
                         arriba-: es la suma de todos los ÍETP, un número del
                         TERRITORIO, no de un sitio.
                     --}}
-                    <div class="bg-indigo-50 border-l-4 border-indigo-500 rounded p-6 flex items-center justify-between flex-wrap gap-2">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 flex items-center justify-between flex-wrap gap-2">
                         <span class="text-base font-bold text-indigo-900">
                             ÍEFT — Índice Espacial de Frecuentación Turística del territorio
                             <x-ayuda termino="ÍEFT" />

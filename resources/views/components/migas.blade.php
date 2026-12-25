@@ -101,7 +101,7 @@
     }
 @endphp
 
-<nav aria-label="Migas de pan" {{ $attributes->merge(['class' => 'mb-4']) }}>
+<nav aria-label="Migas de pan" {{ $attributes->merge(['class' => 'mb-2']) }}>
     <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
         @foreach($tramos as $i => $tramo)
             @if($i > 0)

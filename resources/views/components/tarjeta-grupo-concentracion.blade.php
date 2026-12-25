@@ -9,12 +9,12 @@
     olvida una" que evaluacion_irritacion/form.blade.php ya evitó al unir
     sus dos bloques en un solo @foreach.
 --}}
-@props(['titulo', 'campos', 'grupoId', 'seccion', 'evaluacion', 'disabled' => false, 'colorTexto' => 'text-gray-700'])
+@props(['titulo', 'campos', 'grupoId', 'seccion', 'evaluacion', 'disabled' => false])
 
-<div class="border border-gray-200 rounded-lg p-4 bg-gray-50">
+<div class="border border-gray-200 rounded-lg p-4">
     <div class="flex justify-between items-center mb-3">
         <h5 class="font-semibold text-gray-800">{{ $titulo }}</h5>
-        <span class="text-sm font-bold {{ $colorTexto }}">
+        <span class="text-sm font-medium text-gray-600">
             Subtotal: <span id="subtotal-{{ $grupoId }}">0</span>
         </span>
     </div>

@@ -1,11 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="frecuentacion" :actual="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
         <x-cabecera-matriz clave="frecuentacion" :zona="$zona" :apartado="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
     </x-slot>
 
-    <div class="py-12">
-        <x-migas :zona="$zona" clave="frecuentacion" :actual="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
-
+    <div class="py-6 sm:py-8">
         {{-- :padding="false" porque este contenedor va dentro del que el
              layout ya pone: el ancho estrecho sí se quiere, el padding
              repetido no. --}}

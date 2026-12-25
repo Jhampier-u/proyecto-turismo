@@ -8,18 +8,16 @@
 
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" :tramos="[...$tramos, [$nombre, $evaluacion->ruta('edit')]]" actual="Resultados" />
         <x-cabecera-matriz :nombre="$nombre" :zona="$zona" apartado="Resultados" />
+        <x-franja-matriz :evaluacion="$evaluacion" />
+        @include('operativo.producto.pestanas', ['activa' => 'resultados'])
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" :tramos="[...$tramos, [$nombre, $evaluacion->ruta('edit')]]" actual="Resultados" />
-
+    <div class="py-6 sm:py-8">
             @if($resultado === null)
                 <x-matriz-sin-resultados :nombre="$nombre" :zona="$zona" :href="$evaluacion->ruta('edit')" />
             @else
-                @include('operativo.producto.pestanas', ['activa' => 'resultados'])
-                <x-franja-matriz :evaluacion="$evaluacion" />
                 <x-flash-exito />
 
                 @foreach($resultado->bloques as $bloque)

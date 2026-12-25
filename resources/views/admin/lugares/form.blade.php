@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $lugar->exists ? 'Editar Lugar: ' . $lugar->nombre : 'Registrar Nuevo Lugar' }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6 sm:py-8">
         {{-- :padding="false" porque este contenedor va dentro del que el
              layout ya pone: el ancho estrecho sí se quiere, el padding
              repetido no. --}}

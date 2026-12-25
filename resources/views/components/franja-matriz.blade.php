@@ -23,12 +23,10 @@
     inventada. Valoración Territorial, que se apoyaba en ese defecto, ahora
     pasa la suya explícitamente.
 
-    data-franja lleva el estado derivado para que los tests puedan afirmar
-    ESTE componente en concreto: sus clases Tailwind (border-l-amber-500 y
-    hermanas) las comparte <x-criterio-pildoras>, que pinta el mismo
-    border-l-amber-500 en sus píldoras de nivel medio. Un test que solo
-    busque esa clase en la página pasa igual con la franja borrada, en
-    cualquier formulario que use píldoras -y cinco de los ocho lo hacen-.
+    data-franja lleva el estado derivado para que los tests afirmen ESTE
+    componente en concreto y no unas clases de Tailwind que comparten otros.
+
+    Va dentro de la cabecera de la página, así que no pinta caja propia.
 
     La escala se pinta UNA VEZ por formulario, no una vez por criterio: con
     21 criterios -o 156, en Potencialidad- repetirla en cada uno sería ruido,
@@ -49,9 +47,9 @@
     // Clases enteras en cada rama: Tailwind purga las construidas por
     // concatenación. Mismo criterio que EstadoZona::ESTILOS_ESTADO.
     $estilos = [
-        'borrador' => ['marco' => 'border-l-amber-500', 'texto' => 'text-amber-700', 'etiqueta' => 'Borrador'],
-        'validada' => ['marco' => 'border-l-green-500', 'texto' => 'text-green-700', 'etiqueta' => 'Validada'],
-        'cerrada'  => ['marco' => 'border-l-gray-400',  'texto' => 'text-gray-700',  'etiqueta' => 'Validada · solo lectura'],
+        'borrador' => ['insignia' => 'bg-amber-100 text-amber-800 border-amber-200', 'etiqueta' => 'Borrador'],
+        'validada' => ['insignia' => 'bg-green-100 text-green-800 border-green-200', 'etiqueta' => 'Validada'],
+        'cerrada'  => ['insignia' => 'bg-gray-100 text-gray-700 border-gray-300',  'etiqueta' => 'Validada · solo lectura'],
     ][$estado];
 
     // Indexadas por POSICIÓN, no por el valor del nivel: Valoración
@@ -85,34 +83,30 @@
     }
 @endphp
 
-<div data-franja="{{ $estado }}" class="bg-white border border-gray-200/80 border-l-4 {{ $estilos['marco'] }} rounded-xl shadow-sm px-4 py-3 mb-6">
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <span class="font-semibold {{ $estilos['texto'] }}">{{ $estilos['etiqueta'] }}</span>
+<div data-franja="{{ $estado }}" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+    <span class="inline-flex items-center border rounded-full px-2.5 py-0.5 font-medium {{ $estilos['insignia'] }}">{{ $estilos['etiqueta'] }}</span>
 
-        @if($niveles !== null)
-            <span class="text-gray-300" aria-hidden="true">|</span>
-
-            @foreach($niveles as $nivel => $etiqueta)
-                <span class="flex items-center gap-1.5 text-gray-700">
-                    <span class="w-5 h-1.5 rounded-full {{ $colores[$loop->index] }}"></span>
-                    <span class="font-semibold">{{ $nivel }}</span>
-                    <span>{{ $etiqueta }}</span>
-                </span>
-            @endforeach
-        @endif
-
-        @if($evaluacion?->exists && $evaluacion->user)
-            <span class="ml-auto text-gray-500">
-                {{ $evaluacion->user->name }}, {{ $evaluacion->updated_at->diffForHumans() }}
+    @if($niveles !== null)
+        @foreach($niveles as $nivel => $etiqueta)
+            <span class="flex items-center gap-1.5 text-gray-700">
+                <span class="w-2.5 h-2.5 rounded-full {{ $colores[$loop->index] }}" aria-hidden="true"></span>
+                <span class="font-semibold">{{ $nivel }}</span>
+                <span>{{ $etiqueta }}</span>
             </span>
-        @endif
-    </div>
+        @endforeach
+    @endif
+
+    @if($evaluacion?->exists && $evaluacion->user)
+        <span class="sm:ml-auto text-gray-500">
+            {{ $evaluacion->user->name }}, {{ $evaluacion->updated_at->diffForHumans() }}
+        </span>
+    @endif
 
     {{-- La frase que sobrevive del párrafo de la escala: no explica cómo
          funciona el sistema -eso se aprende una vez- sino cómo se puntúa
          bien, que es lo que cambia el dato. Sin escala no tiene sentido. --}}
     @if($niveles !== null)
-        <p class="text-sm text-gray-500 mt-2">
+        <p class="w-full text-gray-500 xl:w-auto">
             Elige la descripción que coincide con el territorio, no el número.
         </p>
     @endif

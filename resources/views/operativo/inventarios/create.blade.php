@@ -1,11 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="inventario" actual="Nuevo recurso" />
         <x-cabecera-matriz clave="inventario" :zona="$zona" apartado="Nuevo recurso" />
     </x-slot>
 
-    <div class="py-12">
-        <x-migas :zona="$zona" clave="inventario" actual="Nuevo recurso" />
-
+    <div class="py-6 sm:py-8">
             <x-tarjeta class="overflow-hidden">
 
                 <form method="POST" action="{{ route('operativo.inventarios.store', $zona->id) }}" enctype="multipart/form-data">
@@ -13,7 +12,7 @@
                     <x-aviso-cambios />
 
                     @if ($errors->any())
-                        <div class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded">
+                        <div class="mb-6 bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl">
                             <p class="font-bold mb-1">Revisa los siguientes campos:</p>
                             <ul class="list-disc list-inside text-sm">
                                 @foreach ($errors->all() as $err)

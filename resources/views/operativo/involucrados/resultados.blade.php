@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="involucrados" actual="Resultados" />
         <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Resultados" />
+        <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @if(! $completa)
@@ -9,14 +11,10 @@
             :zona="$zona"
             ruta-formulario="operativo.involucrados.index" />
     @else
-        <div class="py-12">
-
-                <x-migas :zona="$zona" clave="involucrados" actual="Resultados" />
-                <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="resultados" />
-
+        <div class="py-6 sm:py-8">
                 <x-flash-exito />
 
-                <x-tarjeta :padding="false" class="overflow-hidden p-8">
+                <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                     <x-boton :href="route('operativo.involucrados.index', $zona->id)" variante="secundario" class="mb-4">
                         ← Volver al listado
@@ -52,7 +50,7 @@
                         el caso general del degenerado en vez de generalizar
                         uno como si fuera el otro.
                     --}}
-                    <div class="mb-6 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 text-sm rounded">
+                    <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
                         <p>
                             <strong class="font-bold">Los valores normalizados son relativos a este conjunto de actores.</strong>
                             En el caso general, el normalizado de un actor reparte su grado frente al del resto:
@@ -68,23 +66,23 @@
                         </p>
                     </div>
 
-                    <h3 class="text-center font-bold text-xl text-gray-700 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-8">
                         Actores por relevancia
                     </h3>
 
                     <x-tabla-desplazable>
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
-                            <thead class="bg-gray-100">
+                        <table class="min-w-full text-sm border-collapse border border-gray-200">
+                            <thead class="bg-gray-50 text-gray-600">
                                 <tr>
-                                    <th class="border border-gray-300 p-2 text-left">Actor</th>
+                                    <th class="border border-gray-200 p-2 font-medium text-left">Actor</th>
                                     @foreach($atributos as $atributo)
-                                        <th class="border border-gray-300 p-2">{{ $atributo['titulo'] }}</th>
+                                        <th class="border border-gray-200 p-2 font-medium">{{ $atributo['titulo'] }}</th>
                                     @endforeach
                                     @foreach($atributos as $atributo)
-                                        <th aria-label="{{ $atributo['titulo'] }} (norm.)" class="border border-gray-300 p-2">{{ $atributo['titulo'] }} (norm.) @if($loop->first) <x-ayuda termino="normalizado" /> @endif</th>
+                                        <th aria-label="{{ $atributo['titulo'] }} (norm.)" class="border border-gray-200 p-2 font-medium">{{ $atributo['titulo'] }} (norm.) @if($loop->first) <x-ayuda termino="normalizado" /> @endif</th>
                                     @endforeach
-                                    <th class="border border-gray-300 p-2">Relevancia</th>
-                                    <th aria-label="Tipo de Mitchell" class="border border-gray-300 p-2">Tipo de Mitchell <x-ayuda termino="tipo de Mitchell" /></th>
+                                    <th class="border border-gray-200 p-2 font-medium">Relevancia</th>
+                                    <th aria-label="Tipo de Mitchell" class="border border-gray-200 p-2 font-medium">Tipo de Mitchell <x-ayuda termino="tipo de Mitchell" /></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -100,16 +98,16 @@
                                 --}}
                                 @foreach($filas as $fila)
                                     <tr class="hover:bg-gray-50">
-                                        <td class="border border-gray-300 p-2 font-bold text-gray-900">
+                                        <td class="border border-gray-200 p-2 font-semibold text-gray-900">
                                             {{ $fila['actor']->nombre }}
                                         </td>
                                         @foreach(array_keys($atributos) as $clave)
-                                            <td class="border border-gray-300 p-2 text-center">
+                                            <td class="border border-gray-200 p-2 text-center">
                                                 {{ $fila['grado'][$clave] }}
                                             </td>
                                         @endforeach
                                         @foreach(array_keys($atributos) as $clave)
-                                            <td class="border border-gray-300 p-2 text-center">
+                                            <td class="border border-gray-200 p-2 text-center">
                                                 @if($degenerados[$clave])
                                                     <span class="text-gray-400"
                                                           title="Este atributo no diferencia a ningún actor de este conjunto: hay un único actor, o ninguno puntúa nada en él.">—</span>
@@ -118,10 +116,10 @@
                                                 @endif
                                             </td>
                                         @endforeach
-                                        <td class="border border-gray-300 p-2 text-center font-bold">
+                                        <td class="border border-gray-200 p-2 text-center font-semibold">
                                             {{ number_format($fila['relevancia'], 4) }}
                                         </td>
-                                        <td class="border border-gray-300 p-2 text-center">
+                                        <td class="border border-gray-200 p-2 text-center">
                                             <x-insignia-tipo-mitchell-involucrados :valor="$fila['actor']->tipo_mitchell" />
                                         </td>
                                     </tr>

@@ -8,13 +8,13 @@
 --}}
 
 @if(session('success'))
-    <div class="mb-6 bg-green-50 border-l-4 border-green-500 text-green-800 p-4 rounded shadow-sm">
+    <div role="status" class="mb-6 bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl">
         {{ session('success') }}
     </div>
 @endif
 
 @if(session('error'))
-    <div class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded shadow-sm">
+    <div role="alert" class="mb-6 bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl">
         {{ session('error') }}
     </div>
 @endif

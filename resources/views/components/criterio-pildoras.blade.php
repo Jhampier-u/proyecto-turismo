@@ -2,9 +2,12 @@
 
 {{--
     Variante compacta de <x-criterio-escala> para criterios cuyas opciones son
-    etiquetas de una o dos palabras. Mantiene lo esencial —ver las tres a la vez
-    y compararlas antes de elegir— en un tercio del alto: con 34 criterios, las
-    tarjetas grandes daban una página de unos 4.000 píxeles.
+    etiquetas de una o dos palabras: una fila por criterio, con las respuestas
+    en columnas alineadas. Se separan entre sí con el `divide-y` de quien los
+    contiene, no con un borde propio.
+
+    El color solo aparece en la respuesta elegida: con todas pintadas, una
+    página de 34 criterios era un arcoíris donde no se veía qué estaba marcado.
 
     El color no se deduce del número sino de la POSICIÓN en la escala: el valor
     más bajo del criterio va en rojo y el más alto en verde. Eso hace que
@@ -50,40 +53,55 @@
     // más alto es siempre el mejor -ver App\Matrices\Fit y App\Matrices\Fet-.
     $paletas = [
         3 => [
-            0 => ['franja' => 'border-l-red-500',   'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400',       'numero' => 'text-red-700'],
-            1 => ['franja' => 'border-l-amber-500', 'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400', 'numero' => 'text-amber-700'],
-            2 => ['franja' => 'border-l-green-500', 'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300',       'numero' => 'text-red-700'],
+            1 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
+            2 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
         ],
         4 => [
-            0 => ['franja' => 'border-l-red-500',    'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400',             'numero' => 'text-red-700'],
-            1 => ['franja' => 'border-l-orange-500', 'activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-2 ring-orange-400', 'numero' => 'text-orange-700'],
-            2 => ['franja' => 'border-l-amber-500',  'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400',     'numero' => 'text-amber-700'],
-            3 => ['franja' => 'border-l-green-500',  'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400',     'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300',             'numero' => 'text-red-700'],
+            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
+            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300',     'numero' => 'text-amber-700'],
+            3 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300',     'numero' => 'text-green-700'],
         ],
         5 => [
-            0 => ['franja' => 'border-l-red-500', 'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400', 'numero' => 'text-red-700'],
-            1 => ['franja' => 'border-l-orange-500', 'activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-2 ring-orange-400', 'numero' => 'text-orange-700'],
-            2 => ['franja' => 'border-l-amber-500', 'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400', 'numero' => 'text-amber-700'],
-            3 => ['franja' => 'border-l-lime-500', 'activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-2 ring-lime-400', 'numero' => 'text-lime-700'],
-            4 => ['franja' => 'border-l-green-500', 'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300', 'numero' => 'text-red-700'],
+            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
+            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
+            3 => ['activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-1 ring-lime-300', 'numero' => 'text-lime-700'],
+            4 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
         ],
         6 => [
-            0 => ['franja' => 'border-l-red-500', 'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400', 'numero' => 'text-red-700'],
-            1 => ['franja' => 'border-l-orange-500', 'activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-2 ring-orange-400', 'numero' => 'text-orange-700'],
-            2 => ['franja' => 'border-l-amber-500', 'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400', 'numero' => 'text-amber-700'],
-            3 => ['franja' => 'border-l-yellow-500', 'activo' => 'bg-yellow-50 border-yellow-300 text-yellow-900 ring-2 ring-yellow-400', 'numero' => 'text-yellow-700'],
-            4 => ['franja' => 'border-l-lime-500', 'activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-2 ring-lime-400', 'numero' => 'text-lime-700'],
-            5 => ['franja' => 'border-l-green-500', 'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300', 'numero' => 'text-red-700'],
+            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
+            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
+            3 => ['activo' => 'bg-yellow-50 border-yellow-300 text-yellow-900 ring-1 ring-yellow-300', 'numero' => 'text-yellow-700'],
+            4 => ['activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-1 ring-lime-300', 'numero' => 'text-lime-700'],
+            5 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
         ],
     ];
 
     $niveles = $criterio['niveles'];
     ksort($niveles);
 
-    $neutro  = ['franja' => 'border-l-indigo-400', 'activo' => 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-2 ring-indigo-500', 'numero' => 'text-indigo-700'];
+    $neutro  = ['activo' => 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-1 ring-indigo-300', 'numero' => 'text-indigo-700'];
     $estilos = $paleta === 'neutra'
         ? array_fill(0, count($niveles), $neutro)
         : ($paletas[count($niveles)] ?? $paletas[3]);
+
+    // En fila -pregunta a la izquierda, respuestas a la derecha- solo si las
+    // etiquetas caben en columnas estrechas; si no, debajo y a todo el ancho.
+    $largas = collect($niveles)->contains(fn($etiqueta) => mb_strlen($etiqueta) > 20);
+    $enFila = count($niveles) <= 4 && ! $largas;
+
+    // El ancho es fijo por número de niveles para que las columnas coincidan
+    // de un criterio a otro.
+    $rejilla = match (true) {
+        $enFila && count($niveles) === 4 => 'grid-cols-2 sm:grid-cols-4',
+        $enFila                          => 'grid-cols-3',
+        count($niveles) <= 4             => 'grid-cols-1 md:grid-cols-3',
+        count($niveles) === 5            => 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-5',
+        default                          => 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-6',
+    };
 
     $descripciones = $criterio['descripciones'] ?? null;
     $fuente        = $criterio['fuente'] ?? null;
@@ -100,58 +118,64 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="border-b border-gray-200 py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
-    <p id="criterio-{{ $campo }}" class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
+<div class="py-3" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
+    <div class="{{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_32rem] md:gap-6 md:items-center' : '' }}">
+        <div>
+            <p id="criterio-{{ $campo }}" class="text-base font-medium text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
 
-    @isset($criterio['detalle'])
-        <p class="text-sm text-gray-600 mb-2 max-w-prose">{{ $criterio['detalle'] }}</p>
-    @endisset
+            @isset($criterio['detalle'])
+                <p class="mt-0.5 text-sm text-gray-600 max-w-prose">{{ $criterio['detalle'] }}</p>
+            @endisset
 
-    @if($fuente)
-        <p class="text-xs text-gray-500 mb-2" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>
-    @endif
+            @if($fuente)
+                <p class="mt-0.5 text-xs text-gray-500" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>
+            @endif
+        </div>
 
-    <div class="flex flex-wrap gap-2">
-        @foreach($niveles as $valor => $etiqueta)
-            @php $e = $estilos[$loop->index]; @endphp
+        <div class="flex items-center gap-1 {{ $enFila ? 'mt-3 md:mt-0' : 'mt-3' }}">
+            <div class="grid flex-1 min-w-0 gap-1 p-1 rounded-lg bg-gray-100 {{ $rejilla }}">
+                @foreach($niveles as $valor => $etiqueta)
+                    @php $e = $estilos[$loop->index]; @endphp
 
-            <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600"
-                   :class="valores['{{ $campo }}'] === {{ $valor }}
-                       ? '{{ $e['activo'] }}'
-                       : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'"
-                   @if($descripciones)
-                       x-on:mouseenter="mirado = {{ $valor }}"
-                       x-on:mouseleave="mirado = null"
-                       x-on:focusin="enfocado = {{ $valor }}"
-                       x-on:focusout="enfocado = null"
-                   @endif>
-                <input type="radio"
-                       name="{{ $campo }}"
-                       value="{{ $valor }}"
-                       x-model.number="valores['{{ $campo }}']"
-                       @disabled($bloqueado)
-                       @if($descripciones) aria-describedby="nivel-{{ $campo }}-{{ $valor }}" @endif
-                       @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
-                       class="sr-only">
+                    <label class="flex items-center justify-center min-h-10 rounded-md border px-1.5 py-1.5 text-center text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
+                           :class="valores['{{ $campo }}'] === {{ $valor }}
+                               ? 'font-semibold shadow-sm {{ $e['activo'] }}'
+                               : 'border-transparent text-gray-700{{ $bloqueado ? '' : ' hover:bg-white hover:border-gray-300' }}'"
+                           @if($descripciones)
+                               x-on:mouseenter="mirado = {{ $valor }}"
+                               x-on:mouseleave="mirado = null"
+                               x-on:focusin="enfocado = {{ $valor }}"
+                               x-on:focusout="enfocado = null"
+                           @endif>
+                        <input type="radio"
+                               name="{{ $campo }}"
+                               value="{{ $valor }}"
+                               x-model.number="valores['{{ $campo }}']"
+                               @disabled($bloqueado)
+                               @if($descripciones) aria-describedby="nivel-{{ $campo }}-{{ $valor }}" @endif
+                               @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
+                               class="sr-only">
 
-                <span class="font-bold text-base {{ $e['numero'] }}">{{ $valor }}</span>
-                <span class="text-sm">{{ $etiqueta }}</span>
-            </label>
-        @endforeach
+                        <span class="min-w-0"><span class="mr-1 font-semibold tabular-nums">{{ $valor }}</span> {{ $etiqueta }}</span>
+                    </label>
+                @endforeach
+            </div>
 
-        {{-- Un grupo de radios no se puede desmarcar por sí solo. Sin esto,
-             «sin responder» sería un estado del que se sale una vez y al que no
-             se puede volver. Va dentro del flex, alineado con las píldoras,
-             para no añadir una fila más a una lista de 34 criterios. --}}
-        @unless($bloqueado)
-            <button type="button"
-                    x-show="valores['{{ $campo }}'] !== null"
-                    @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
-                    @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
-                    class="inline-flex items-center px-2 text-sm text-gray-500 underline hover:text-gray-700">
-                Borrar respuesta
-            </button>
-        @endunless
+            {{-- Un grupo de radios no se puede desmarcar por sí solo. Con
+                 `invisible` y no x-show: su hueco está siempre, y al contestar
+                 no se estrechan las respuestas. --}}
+            @unless($bloqueado)
+                <button type="button"
+                        :class="{ 'invisible': valores['{{ $campo }}'] === null }"
+                        @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
+                        @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
+                        title="Borrar respuesta"
+                        class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+                    <x-icono nombre="cerrar" class="w-4 h-4" />
+                    <span class="sr-only">Borrar respuesta</span>
+                </button>
+            @endunless
+        </div>
     </div>
 
     @if($descripciones)

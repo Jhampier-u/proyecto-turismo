@@ -60,8 +60,8 @@ class FranjaMatrizTest extends TestCase
         );
 
         $this->assertStringContainsString('Borrador', $html);
-        $this->assertStringContainsString('border-l-amber-500', $html);
-        $this->assertStringNotContainsString('border-l-green-500', $html);
+        $this->assertStringContainsString('bg-amber-100', $html);
+        $this->assertStringNotContainsString('bg-green-100', $html);
         $this->assertStringContainsString('data-franja="borrador"', $html);
     }
 
@@ -74,7 +74,7 @@ class FranjaMatrizTest extends TestCase
         );
 
         $this->assertStringContainsString('Validada', $html);
-        $this->assertStringContainsString('border-l-green-500', $html);
+        $this->assertStringContainsString('bg-green-100', $html);
         $this->assertStringNotContainsString('solo lectura', $html);
         $this->assertStringContainsString('data-franja="validada"', $html);
     }
@@ -98,7 +98,7 @@ class FranjaMatrizTest extends TestCase
         );
 
         $this->assertStringContainsString('Validada · solo lectura', $html);
-        $this->assertStringNotContainsString('border-l-green-500', $html);
+        $this->assertStringNotContainsString('bg-green-100', $html);
         $this->assertStringContainsString('data-franja="cerrada"', $html);
     }
 
@@ -118,7 +118,7 @@ class FranjaMatrizTest extends TestCase
         );
 
         $this->assertStringContainsString('Validada · solo lectura', $html);
-        $this->assertStringNotContainsString('border-l-green-500', $html);
+        $this->assertStringNotContainsString('bg-green-100', $html);
     }
 
     public function test_sin_niveles_no_pinta_escala_ni_la_frase_de_metodo(): void

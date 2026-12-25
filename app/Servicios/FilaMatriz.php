@@ -23,4 +23,10 @@ final class FilaMatriz
         public readonly ?string $avisoValidacion = null,
     ) {
     }
+
+    /** El detalle sin repetir el estado, que en pantalla va en su insignia. */
+    public function detalleSinEstado(): string
+    {
+        return preg_replace('/^(Validada|Borrador)( · | — |$)| · sin empezar$/u', '', $this->detalle);
+    }
 }

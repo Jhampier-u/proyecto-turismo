@@ -22,29 +22,26 @@
     // literalmente, así que no pueden construirse por concatenación.
     $estilos = [
         0 => [
-            'franja'      => 'border-t-red-500',
-            'seleccionado'=> 'bg-red-50 border-red-300 ring-2 ring-red-400',
+            'seleccionado'=> 'bg-red-50 border-red-300 ring-1 ring-red-300',
             'numero'      => 'text-red-700',
             'texto'       => 'text-red-900',
         ],
         1 => [
-            'franja'      => 'border-t-amber-500',
-            'seleccionado'=> 'bg-amber-50 border-amber-300 ring-2 ring-amber-400',
+            'seleccionado'=> 'bg-amber-50 border-amber-300 ring-1 ring-amber-300',
             'numero'      => 'text-amber-700',
             'texto'       => 'text-amber-900',
         ],
         2 => [
-            'franja'      => 'border-t-green-500',
-            'seleccionado'=> 'bg-green-50 border-green-300 ring-2 ring-green-400',
+            'seleccionado'=> 'bg-green-50 border-green-300 ring-1 ring-green-300',
             'numero'      => 'text-green-700',
             'texto'       => 'text-green-900',
         ],
     ];
 @endphp
 
-<fieldset class="border-b border-gray-200 py-5">
+<fieldset class="py-5">
     <legend class="mb-3">
-        <span class="block text-base font-semibold text-gray-900 leading-snug">
+        <span class="block text-base font-medium text-gray-900 leading-snug">
             {{ $criterio['nombre'] }}
         </span>
         <span class="inline-flex items-center gap-2 mt-1 text-sm">
@@ -61,7 +58,7 @@
         @foreach($criterio['niveles'] as $nivel => $descripcion)
             @php $e = $estilos[$nivel]; @endphp
 
-            <label class="block border border-t-4 {{ $e['franja'] }} rounded-lg p-4 transition cursor-pointer"
+            <label class="block border rounded-lg p-4 transition cursor-pointer"
                    :class="valores['{{ $campo }}'] === {{ $nivel }}
                        ? '{{ $e['seleccionado'] }}'
                        : 'bg-white border-gray-200 hover:bg-gray-50 hover:border-gray-300'">

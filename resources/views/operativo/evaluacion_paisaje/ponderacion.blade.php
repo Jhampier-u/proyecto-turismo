@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="paisaje" actual="Resultados" />
         <x-cabecera-matriz clave="paisaje" :zona="$zona" apartado="Resultados" />
+        <x-pestanas-matriz clave="paisaje" :zona="$zona" activa="resultados" />
     </x-slot>
 
     {{-- Dos casos, un mismo aviso: la matriz no existe (el admin puede abrir
@@ -31,11 +33,7 @@
             ->map(fn($clave) => round($evaluacion->{"{$clave}_promedio"}, 3))->all();
     @endphp
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="paisaje" actual="Resultados" />
-            <x-pestanas-matriz clave="paisaje" :zona="$zona" activa="resultados" />
-
+    <div class="py-6 sm:py-8">
             <x-flash-exito />
 
             @if($evaluacion?->exists && $evaluacion->user)
@@ -48,7 +46,7 @@
             <div class="w-full p-8 rounded-xl border-4 text-center mb-8 {{ $estilos['caja'] }}">
                 <p class="text-5xl mb-3">{{ $estilos['emoji'] }}</p>
                 <p class="text-sm uppercase tracking-wide text-gray-500 font-semibold">Escenario</p>
-                <p class="text-3xl font-extrabold uppercase {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
+                <p class="text-3xl font-semibold uppercase {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
                 <p class="text-lg font-bold text-gray-700 mt-2">
                     {{ number_format($evaluacion->paisaje_total, 2) }} / 5.00
                     <span class="text-sm font-normal text-gray-500">({{ $escenario['rango'] }})</span>
@@ -57,44 +55,44 @@
             </div>
 
             <x-tarjeta class="mb-8">
-                <h3 class="text-lg font-bold text-gray-800 mb-4">Perfil por categoría</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Perfil por categoría</h3>
                 <div class="max-w-lg mx-auto">
                     <canvas id="radarPaisaje" height="360"></canvas>
                 </div>
             </x-tarjeta>
 
             <x-tarjeta class="mb-8">
-                <h3 class="text-lg font-bold text-gray-800 mb-4">Desglose y ponderación</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Desglose y ponderación</h3>
                 <x-tabla-desplazable>
-                    <table class="min-w-full text-sm border-collapse border border-gray-300">
-                        <thead class="bg-gray-100 text-xs uppercase text-gray-700">
+                    <table class="min-w-full text-sm border-collapse border border-gray-200">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-300 p-3 text-left">Categoría</th>
-                                <th class="border border-gray-300 p-3">Promedio</th>
-                                <th class="border border-gray-300 p-3">Lectura</th>
-                                <th class="border border-gray-300 p-3">Peso</th>
-                                <th class="border border-gray-300 p-3">Aporte</th>
+                                <th class="border border-gray-200 p-3 font-medium text-left">Categoría</th>
+                                <th class="border border-gray-200 p-3 font-medium">Promedio</th>
+                                <th class="border border-gray-200 p-3 font-medium">Lectura</th>
+                                <th class="border border-gray-200 p-3 font-medium">Peso</th>
+                                <th class="border border-gray-200 p-3 font-medium">Aporte</th>
                             </tr>
                         </thead>
                         <tbody class="text-gray-800">
                             @foreach($categorias as $clave => $categoria)
                                 @php $promedio = $evaluacion->{"{$clave}_promedio"}; @endphp
                                 <tr>
-                                    <td class="border border-gray-300 p-2">
+                                    <td class="border border-gray-200 p-2">
                                         {{ $categoria['nombre'] }}
                                         <span class="text-gray-400">({{ strtoupper($clave) }})</span>
                                     </td>
-                                    <td class="border border-gray-300 p-2 text-center font-bold">{{ number_format($promedio, 2) }}</td>
-                                    <td class="border border-gray-300 p-2 text-center">{{ $evaluacion->lecturaDe($clave) }}</td>
-                                    <td class="border border-gray-300 p-2 text-center">{{ rtrim(rtrim(number_format($categoria['peso'] * 100, 1), '0'), '.') }}%</td>
-                                    <td class="border border-gray-300 p-2 text-center">{{ number_format($promedio * $categoria['peso'], 3) }}</td>
+                                    <td class="border border-gray-200 p-2 text-center font-semibold">{{ number_format($promedio, 2) }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->lecturaDe($clave) }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ rtrim(rtrim(number_format($categoria['peso'] * 100, 1), '0'), '.') }}%</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ number_format($promedio * $categoria['peso'], 3) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot class="bg-gray-50 font-bold">
+                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
                             <tr>
-                                <td colspan="4" class="border border-gray-300 p-3 text-right">RESULTADO</td>
-                                <td class="border border-gray-300 p-3 text-center">{{ number_format($evaluacion->paisaje_total, 2) }}</td>
+                                <td colspan="4" class="border border-gray-200 p-3 text-right">RESULTADO</td>
+                                <td class="border border-gray-200 p-3 text-center">{{ number_format($evaluacion->paisaje_total, 2) }}</td>
                             </tr>
                         </tfoot>
                     </table>
@@ -102,17 +100,17 @@
             </x-tarjeta>
 
             <x-tarjeta class="mb-8">
-                <h3 class="text-lg font-bold text-gray-800 mb-4">Detalle por criterio</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Detalle por criterio</h3>
                 @foreach($categorias as $clave => $categoria)
-                    <h4 class="font-bold text-gray-700 mt-5 mb-2">{{ $categoria['nombre'] }}</h4>
+                    <h4 class="text-base font-semibold text-gray-900 mt-5 mb-2">{{ $categoria['nombre'] }}</h4>
                     <x-tabla-desplazable class="mb-3">
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
+                        <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <tbody>
                                 @foreach($categoria['criterios'] as $campo => $criterio)
                                     <tr>
-                                        <td class="border border-gray-300 p-2">{{ $criterio['nombre'] }}</td>
-                                        <td class="border border-gray-300 p-2 text-center font-bold w-16">{{ $evaluacion->$campo }}</td>
-                                        <td class="border border-gray-300 p-2 w-48">{{ $criterio['niveles'][$evaluacion->$campo] ?? '—' }}</td>
+                                        <td class="border border-gray-200 p-2">{{ $criterio['nombre'] }}</td>
+                                        <td class="border border-gray-200 p-2 text-center font-semibold w-16">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 w-48">{{ $criterio['niveles'][$evaluacion->$campo] ?? '—' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

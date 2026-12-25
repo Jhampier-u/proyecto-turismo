@@ -1,11 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="inventario" :actual="$inventario->nombre_recurso" />
         <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="$inventario->nombre_recurso" />
     </x-slot>
 
-    <div class="py-12">
-        <x-migas :zona="$zona" clave="inventario" :actual="$inventario->nombre_recurso" />
-
+    <div class="py-6 sm:py-8">
             <div class="mb-6 flex justify-between">
                 <a href="{{ route('operativo.inventarios.index', $zona->id) }}" class="text-blue-600 hover:underline">&larr; Volver al listado</a>
                 
@@ -16,9 +15,7 @@
                 </div>
             </div>
 
-            @if(session('success'))
-                <div class="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4">{{ session('success') }}</div>
-            @endif
+            <x-flash-exito />
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 

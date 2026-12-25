@@ -7,12 +7,10 @@
     {{-- Rechazada la validación manda lo enviado, como en RespuestasIniciales. --}}
     @php $datos = $repintado ? (array) old($clave, []) : ($evaluacion->respuestas[$clave] ?? []); @endphp
 
-    <section id="{{ $clave }}" class="border-l-4 border-indigo-300 bg-gray-50 p-5 rounded mb-6 scroll-mt-4">
-        <h3 class="font-bold text-lg text-gray-900">{{ $seccion['titulo'] }}</h3>
-        @isset($seccion['ayuda'])<p class="text-sm text-gray-600 max-w-prose">{{ $seccion['ayuda'] }}</p>@endisset
+    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$seccion['titulo']" :ayuda="$seccion['ayuda'] ?? null" relleno>
 
         @isset($seccion['glosario'])
-            <details class="mt-3 text-sm">
+            <details class="mb-5 text-sm">
                 <summary class="cursor-pointer font-medium text-indigo-700">Qué es cada descriptor</summary>
                 <dl class="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     @foreach($seccion['glosario'] as $termino)
@@ -23,7 +21,7 @@
         @endisset
 
         @if($seccion['tipo'] === 'campos')
-            <div class="mt-4 grid sm:grid-cols-2 gap-5">
+            <div class="grid sm:grid-cols-2 gap-5">
                 @foreach($seccion['campos'] as $nombre => $campo)
                     @include('operativo.producto.campo', [
                         'id'        => "{$clave}-{$nombre}",
@@ -46,7 +44,7 @@
                     }
                 }
             @endphp
-            <div class="mt-4" x-data="filasRepetibles(@js($filas), @js($vacia), {{ $seccion['maximo'] }})">
+            <div x-data="filasRepetibles(@js($filas), @js($vacia), {{ $seccion['maximo'] }})">
                 @error($clave)<p class="text-sm text-red-600 mb-3 font-medium">{{ $message }}</p>@enderror
 
                 <template x-for="(fila, i) in filas" :key="fila._id">
@@ -105,12 +103,12 @@
                     ->sortBy(fn($mensaje, $ruta) => blank(data_get($datos, \Illuminate\Support\Str::after($ruta, '.'))));
             @endphp
             @if($fallos->isNotEmpty())
-                <ul class="mt-3 text-sm text-red-600 font-medium">
+                <ul class="mb-4 text-sm text-red-600 font-medium">
                     @foreach($fallos->take(5) as $mensaje)<li>{{ $mensaje }}</li>@endforeach
                     @if($fallos->count() > 5)<li>Y {{ $fallos->count() - 5 }} más, señaladas en la tabla.</li>@endif
                 </ul>
             @endif
-            <x-tabla-desplazable class="mt-4">
+            <x-tabla-desplazable>
                 <table class="min-w-full text-sm">
                     <thead>
                         <tr>
@@ -136,5 +134,5 @@
                 </table>
             </x-tabla-desplazable>
         @endif
-    </section>
+    </x-seccion-formulario>
 @endforeach

@@ -46,10 +46,7 @@
              porcentaje, y debajo las insignias que reparten
              validadas/borrador/sin empezar. --}}
         <div class="mt-5 pt-5 border-t border-gray-200">
-            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
-                <div class="h-full bg-green-500 rounded-full"
-                     style="width: {{ $progreso['total'] > 0 ? round($progreso['hechas'] / $progreso['total'] * 100) : 0 }}%"></div>
-            </div>
+            <x-barra-avance :progreso="$progreso" />
             <x-desglose-estados :progreso="$progreso" class="mt-3" />
         </div>
     </x-tarjeta>

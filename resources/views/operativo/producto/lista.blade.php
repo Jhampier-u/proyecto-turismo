@@ -6,13 +6,11 @@
 
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" :tramos="[['Producto', route('operativo.producto.panel', $zona->id)]]" :actual="$entrada['nombre']" />
         <x-cabecera-matriz :nombre="$entrada['nombre']" :zona="$zona" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" :tramos="[['Producto', route('operativo.producto.panel', $zona->id)]]" :actual="$entrada['nombre']" />
-
+    <div class="py-6 sm:py-8">
             <x-flash-exito />
 
             <x-tarjeta class="mb-6">

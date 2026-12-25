@@ -1,7 +1,7 @@
 @props(['variante' => 'primario', 'tamano' => 'normal', 'href' => null])
 
 {{--
-    La acción, en tres variantes y dos tamaños.
+    La acción, en tres variantes y tres tamaños.
 
     Había 12 escrituras distintas del mismo botón primario -py-2 px-5, py-2
     px-4, py-3 px-6; rounded, rounded-lg, rounded-md; en cuatro colores- para
@@ -27,6 +27,7 @@
     ];
 
     $tamanos = [
+        'compacto' => 'px-3 py-1.5 text-sm',
         'normal' => 'px-4 py-2 text-sm',
         'grande' => 'px-6 py-3 text-base',
     ];

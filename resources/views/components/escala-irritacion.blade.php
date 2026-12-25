@@ -25,8 +25,8 @@
         ->mapWithKeys(fn(int $n) => [$n => \App\Matrices\Irritacion::clasificar($n)]);
 @endphp
 
-<div class="border-b border-gray-200 py-4 last:border-b-0" role="radiogroup" aria-labelledby="escala-{{ $campo }}">
-    <p id="escala-{{ $campo }}" class="text-base font-semibold text-gray-900 mb-2 leading-snug">{{ $etiqueta }}</p>
+<div class="py-4" role="radiogroup" aria-labelledby="escala-{{ $campo }}">
+    <p id="escala-{{ $campo }}" class="text-base font-medium text-gray-900 mb-2 leading-snug">{{ $etiqueta }}</p>
 
     <div class="flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-3">
         @foreach($clasificacion->groupBy(fn($tramo) => $tramo, preserveKeys: true) as $tramo => $numeros)

@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
                 Gestión de Usuarios
             </h2>
             <x-boton :href="route('admin.users.create')">
@@ -10,21 +10,8 @@
         </div>
     </x-slot>
 
-    <div class="py-12">
-
-            @if(session('success'))
-                <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative" role="alert">
-                    <strong class="font-bold">¡Éxito!</strong>
-                    <span class="block sm:inline">{{ session('success') }}</span>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="mb-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                    <strong class="font-bold">Error:</strong>
-                    <span class="block sm:inline">{{ session('error') }}</span>
-                </div>
-            @endif
+    <div class="py-6 sm:py-8">
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden">
                 <div class="p-6 text-gray-900">
@@ -81,13 +68,13 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         @if($user->esAdmin())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Administrador</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-blue-100 text-blue-800">Administrador</span>
                                         @elseif($user->esJefe())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Jefe de zona</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-purple-100 text-purple-800">Jefe de zona</span>
                                         @elseif($user->esEquipo())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Equipo de campo</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-teal-100 text-teal-800">Equipo de campo</span>
                                         @else
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin rol</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-gray-100 text-gray-800">Sin rol</span>
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-base text-gray-600">
@@ -124,9 +111,7 @@
                                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                         <div class="flex justify-end items-center gap-2">
                                             
-                                            <a href="{{ route('admin.users.edit', $user) }}" class="bg-indigo-100 text-indigo-700 hover:bg-indigo-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                                Editar
-                                            </a>
+                                            <x-boton :href="route('admin.users.edit', $user)" variante="secundario" tamano="compacto">Editar</x-boton>
 
                                             @unless($user->is(auth()->user()))
                                                 <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
@@ -136,9 +121,7 @@
                                                       data-confirmar-peligro>
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                                        Eliminar
-                                                    </button>
+                                                    <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                                 </form>
                                             @endunless
 

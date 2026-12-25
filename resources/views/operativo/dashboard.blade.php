@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             Mis Zonas Asignadas
         </h2>
     </x-slot>
@@ -8,18 +8,16 @@
     {{-- La preferencia vive en 'zonas_vista', clave propia y separada de la
          de Inventario ('inventario_vista'), para que cambiar una no afecte
          a la otra. --}}
-    <div class="py-12" x-data="{ vista: localStorage.getItem('zonas_vista') || 'tarjetas' }"
+    <div class="py-6 sm:py-8" x-data="{ vista: localStorage.getItem('zonas_vista') || 'tarjetas' }"
          x-init="$watch('vista', v => localStorage.setItem('zonas_vista', v))">
 
-            @if(session('success'))
-            <div class="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">{{ session('success') }}</div>
-            @endif
+            <x-flash-exito />
 
             @if($zonas->isEmpty())
             {{-- Y nada más: sin zonas no hay cifras que sumar, ni orden que
                  elegir, ni maquetación que conmutar. Un conmutador que no
                  conmuta nada es una pregunta sin respuesta posible. --}}
-            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+            <div class="bg-yellow-50 border border-yellow-200 p-4">
                 <p class="text-sm text-yellow-700">No tienes zonas asignadas actualmente. Contacta al administrador.</p>
             </div>
             @else
@@ -31,10 +29,10 @@
                  todo validado, no se pinta ninguna de las dos. Nunca un panel
                  vacío: si no hay nada que decir, no se dice nada. --}}
             @if($proximoPaso['ultima'] || $proximoPaso['siguiente'])
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="grid grid-cols-1 {{ $proximoPaso['ultima'] && $proximoPaso['siguiente'] ? 'lg:grid-cols-2' : '' }} gap-6 mb-6">
                 @if($proximoPaso['ultima'])
-                <x-tarjeta :padding="false" class="px-6 pt-5 pb-2">
-                    <h3 class="text-base font-semibold text-gray-800 mb-1">
+                <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">
                         {{ $proximoPaso['fusionado'] ? 'Sigue por aquí — es donde lo dejaste' : 'Sigue por aquí' }}
                     </h3>
                     <x-fila-matriz :fila="$proximoPaso['ultima']['fila']" :zona="$proximoPaso['ultima']['zona']" />
@@ -42,8 +40,8 @@
                 @endif
 
                 @if($proximoPaso['siguiente'])
-                <x-tarjeta :padding="false" class="px-6 pt-5 pb-2">
-                    <h3 class="text-base font-semibold text-gray-800 mb-1">
+                <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">
                         {{ $proximoPaso['ultima'] ? 'Todavía sin empezar' : 'Empieza por aquí' }}
                     </h3>
                     <x-fila-matriz :fila="$proximoPaso['siguiente']['fila']" :zona="$proximoPaso['siguiente']['zona']" />
@@ -62,23 +60,23 @@
                  sistema quedan con la misma forma sin inventar un primitivo
                  nuevo. --}}
             @if($resumen['zonas'] >= 2)
-            <div id="zonas-kpis" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div id="zonas-kpis" class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['zonas'] }}</p>
-                    <h3 class="text-lg font-medium text-gray-800 mt-1">Zonas asignadas</h3>
+                    <h3 class="text-base font-medium text-gray-900 mt-1">Zonas asignadas</h3>
                 </x-tarjeta>
 
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['validadas'] }}</p>
-                    <h3 class="text-lg font-medium text-gray-800 mt-1">Matrices validadas</h3>
-                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['matrices'] }} de Diagnóstico</p>
+                    <h3 class="text-base font-medium text-gray-900 mt-1">Matrices validadas</h3>
+                    <p class="text-sm text-gray-600 mt-1">de {{ $resumen['matrices'] }} de Diagnóstico</p>
                     <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['validadas'] }} de {{ $resumen['producto']['matrices'] }}</p>
                 </x-tarjeta>
 
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['terminadas'] }}</p>
-                    <h3 class="text-lg font-medium text-gray-800 mt-1">Zonas terminadas</h3>
-                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['zonas'] }}, en Diagnóstico</p>
+                    <h3 class="text-base font-medium text-gray-900 mt-1">Zonas terminadas</h3>
+                    <p class="text-sm text-gray-600 mt-1">de {{ $resumen['zonas'] }}, en Diagnóstico</p>
                     <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['terminadas'] }} de {{ $resumen['zonas'] }}</p>
                 </x-tarjeta>
             </div>
@@ -132,10 +130,7 @@
                                     </td>
 
                                     <td class="px-6 py-4">
-                                        <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
-                                            <div class="h-full bg-green-500 rounded-full"
-                                                 style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
-                                        </div>
+                                        <x-barra-avance :progreso="$p" class="w-32" />
                                     </td>
 
                                     <td class="px-6 py-4">
@@ -156,34 +151,31 @@
             </x-tarjeta>
 
             {{-- ═══ VISTA TARJETAS ═══════════════════════════════════════════════ --}}
+            {{-- Con una sola zona, la tarjeta ocupa el ancho y se parte en dos. --}}
+            @php $unaSola = $zonas->count() === 1; @endphp
             <div id="zonas-tarjetas" x-show="vista === 'tarjetas'"
-                 class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 class="grid grid-cols-1 gap-6 {{ $unaSola ? '' : 'md:grid-cols-2 xl:grid-cols-3' }}">
                 @foreach($zonas as $zona)
-                <x-tarjeta :padding="false" class="hover:shadow-md transition duration-300">
+                <x-tarjeta :padding="false" class="flex flex-col hover:shadow-md transition-shadow">
 
                     <x-cabecera-zona :zona="$zona" />
 
-                    <div class="p-6">
-                        <h3 class="text-lg font-semibold text-gray-900">{{ $zona->nombre }}</h3>
-                        <p class="text-sm text-gray-600 mt-1">📍 {{ $zona->lugar->nombre }}</p>
+                    <div class="flex flex-1 flex-col gap-5 p-4 sm:p-6 {{ $unaSola ? 'lg:grid lg:grid-cols-2 lg:gap-x-10' : '' }}">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">{{ $zona->nombre }}</h3>
+                            <p class="text-sm text-gray-600 mt-1">📍 {{ $zona->lugar->nombre }}</p>
 
-                        <p class="text-sm text-gray-600 mt-3 line-clamp-2">
-                            {{ $zona->descripcion ?? 'Sin descripción disponible.' }}
-                        </p>
-
-                        @php $p = $progreso[$zona->id]; @endphp
-                        <div class="mt-5">
-                            <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
-                                <div class="h-full bg-green-500 rounded-full"
-                                     style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
-                            </div>
-                            <x-desglose-estados :progreso="$p" class="mt-3" />
-                            <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-3" />
+                            <p class="text-sm text-gray-600 mt-3 line-clamp-2">
+                                {{ $zona->descripcion ?? 'Sin descripción disponible.' }}
+                            </p>
                         </div>
+
+                        <x-avance-modulos :zona="$zona" :diagnostico="$progreso[$zona->id]" :producto="$producto[$zona->id]"
+                                          class="{{ $unaSola ? 'lg:row-span-2' : '' }}" />
 
                         {{-- Dos botones, no siete. El resto vive dentro de la zona.
                              Inventario se queda por ser lo que más se usa a diario. --}}
-                        <div class="flex gap-2 mt-5">
+                        <div class="flex gap-2 mt-auto">
                             <x-boton :href="route('operativo.zona.panel', $zona->id)" class="flex-1 text-center">
                                 Abrir zona
                             </x-boton>
