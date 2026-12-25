@@ -81,4 +81,53 @@ class AdminUsuariosTest extends TestCase
             ->get('/admin/users')
             ->assertForbidden();
     }
+
+    /** Sin esto, la zona se queda sin nadie que pueda validar. */
+    public function test_no_se_le_quita_el_rol_a_quien_dirige_una_zona(): void
+    {
+        $jefe = $this->usuarioCon('jefe_zona');
+        $zona = Zona::create([
+            'nombre' => 'El Cajas', 'lugar_id' => DB::table('lugares')->value('id'), 'jefe_user_id' => $jefe->id,
+        ]);
+        $datos = fn (string $rol) => [
+            'name' => 'Otro nombre', 'email' => $jefe->email, 'role_id' => Role::where('nombre', $rol)->value('id'),
+        ];
+
+        $this->actingAs($this->usuarioCon('admin'));
+
+        $this->put(route('admin.users.update', $jefe), $datos('equipo'))
+            ->assertSessionHasErrors(['role_id' => 'Dirige El Cajas. Asígnale antes otro jefe.']);
+        $this->assertTrue($jefe->fresh()->esJefe());
+        $this->assertNotSame('Otro nombre', $jefe->fresh()->name);
+
+        // Lo demás se sigue pudiendo cambiar.
+        $this->put(route('admin.users.update', $jefe), $datos('jefe_zona'))->assertSessionHasNoErrors();
+        $this->assertSame('Otro nombre', $jefe->fresh()->name);
+
+        $zona->update(['jefe_user_id' => null]);
+        $this->put(route('admin.users.update', $jefe), $datos('equipo'))->assertSessionHasNoErrors();
+        $this->assertTrue($jefe->fresh()->esEquipo());
+    }
+
+    public function test_los_roles_se_leen_con_su_nombre_y_no_con_su_codigo(): void
+    {
+        $this->actingAs($this->usuarioCon('admin'));
+
+        foreach (['/admin/users', '/admin/users/create'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('Administrador')->assertSee('Jefe de zona')->assertSee('Equipo de campo')
+                ->assertDontSee('jefe_zona');
+        }
+    }
+
+    public function test_el_admin_no_ve_eliminar_en_su_propia_fila(): void
+    {
+        $admin = $this->usuarioCon('admin');
+        $otro  = $this->usuarioCon('equipo');
+
+        $this->actingAs($admin)->get('/admin/users')->assertOk()
+            ->assertSee(route('admin.users.edit', $admin) . '"', false)
+            ->assertDontSee('action="' . route('admin.users.destroy', $admin) . '"', false)
+            ->assertSee('action="' . route('admin.users.destroy', $otro) . '"', false);
+    }
 }
