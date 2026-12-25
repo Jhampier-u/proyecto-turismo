@@ -8,6 +8,7 @@ use App\Models\Role;
 use App\Models\User;
 use App\Models\Zona;
 use App\Servicios\AvisosAdmin;
+use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
 use App\Servicios\UltimaEdicion;
 use App\Servicios\Veredictos;
@@ -32,12 +33,13 @@ class PanelController extends Controller
         // que saliera al llegar a la página 3 no avisaría de nada.
         $todas     = Zona::with('jefe')->orderBy('nombre')->orderBy('id')->get();
         $progreso  = EstadoZona::progresoDe($todas);
+        $producto  = EstadoProducto::progresoDe($todas);
         $ediciones = UltimaEdicion::deZonas($todas);
-        $avisos    = AvisosAdmin::de($todas, $progreso, $ediciones);
+        $avisos    = AvisosAdmin::de($todas, $progreso, $ediciones, $producto);
 
         $zonas      = Zona::with('jefe')->orderBy('nombre')->orderBy('id')->paginate(10);
         $veredictos = Veredictos::deZonas($zonas->getCollection(), ['vtt']);
 
-        return view('admin.dashboard', compact('cifras', 'avisos', 'zonas', 'progreso', 'ediciones', 'veredictos'));
+        return view('admin.dashboard', compact('cifras', 'avisos', 'zonas', 'progreso', 'producto', 'ediciones', 'veredictos'));
     }
 }

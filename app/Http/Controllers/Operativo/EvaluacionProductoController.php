@@ -1,0 +1,185 @@
+<?php
+
+namespace App\Http\Controllers\Operativo;
+
+use App\Http\Controllers\Controller;
+use App\Matrices\Producto\Catalogo;
+use App\Models\EvaluacionProducto;
+use App\Models\Zona;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+/**
+ * El único controlador de las matrices de Producto.
+ *
+ * Las reglas son las de EvaluacionZonaController: borrador a medias, todo
+ * respondido para validar, solo valida el jefe, y una validada queda cerrada
+ * para los demás. $evaluacionId solo llega en las que admiten varias por zona.
+ */
+class EvaluacionProductoController extends Controller
+{
+    private const CERRADA = 'Esta evaluación ya fue validada por el Jefe de Zona. No puedes editarla.';
+
+    /** El formulario; en las que admiten varias, sin id, la lista. */
+    public function edit($zonaId, string $matriz, $evaluacionId = null)
+    {
+        $zona = Zona::with('jefe')->findOrFail($zonaId);
+
+        if ($evaluacionId === null && $this->varias($matriz)) {
+            return view('operativo.producto.lista', [
+                'zona'         => $zona,
+                'matriz'       => $matriz,
+                'entrada'      => Catalogo::ENTRADAS[$matriz],
+                'evaluaciones' => EvaluacionProducto::with('user')->where('zona_id', $zonaId)->where('matriz', $matriz)
+                    ->orderBy('nombre')->orderBy('id')->get(),
+            ]);
+        }
+
+        $evaluacion = $this->buscarONueva($zona, $matriz, $evaluacionId);
+
+        return view('operativo.producto.form', $this->datosDeVista($zona, $evaluacion));
+    }
+
+    public function resultados($zonaId, string $matriz, $evaluacionId = null)
+    {
+        abort_if($evaluacionId === null && $this->varias($matriz), 404);
+
+        $zona       = Zona::findOrFail($zonaId);
+        $evaluacion = $this->buscarONueva($zona, $matriz, $evaluacionId);
+
+        return view('operativo.producto.resultados', $this->datosDeVista($zona, $evaluacion) + [
+            'resultado' => $evaluacion->resultado(),
+        ]);
+    }
+
+    /** Crea una evaluación con nombre, en las matrices que admiten varias. */
+    public function store(Request $request, $zonaId, string $matriz)
+    {
+        abort_unless($this->varias($matriz), 404);
+
+        $datos = $request->validate(['nombre' => $this->reglasNombre($zonaId, $matriz)], [], ['nombre' => 'nombre']);
+
+        $evaluacion = EvaluacionProducto::create([
+            'zona_id' => $zonaId,
+            'matriz'  => $matriz,
+            'user_id' => Auth::id(),
+            'nombre'  => $datos['nombre'],
+        ]);
+
+        return redirect($evaluacion->ruta('edit'));
+    }
+
+    public function update(Request $request, $zonaId, string $matriz, $evaluacionId = null)
+    {
+        if ($evaluacionId === null && $this->varias($matriz)) {
+            return $this->store($request, $zonaId, $matriz);
+        }
+
+        $user        = Auth::user();
+        $instrumento = Catalogo::instrumento($matriz);
+        $actual      = $this->buscar($zonaId, $matriz, $evaluacionId);
+
+        if ($actual?->validada() && ! $user->esJefe()) {
+            return back()->with('error', self::CERRADA);
+        }
+
+        $request->validate(['accion_estado' => 'nullable|in:borrador,confirmado']);
+        $estado = $user->esJefe() ? $request->input('accion_estado', 'borrador') : 'borrador';
+
+        // Antes de validar: si se rechaza, lo que se repinta es esto mismo, con
+        // las filas numeradas igual que en los errores.
+        $request->merge($instrumento->limpiar($request->all()));
+
+        $generales = [
+            'observaciones'   => 'nullable|string|max:5000',
+            'acciones_mejora' => 'nullable|string|max:5000',
+        ];
+        if ($evaluacionId !== null) {
+            $generales['nombre'] = $this->reglasNombre($zonaId, $matriz, $actual);
+        }
+
+        $request->validate($instrumento->reglas($estado === 'confirmado') + $generales, [], $instrumento->etiquetas() + [
+            'nombre' => 'nombre', 'observaciones' => 'observaciones', 'acciones_mejora' => 'acciones de mejora',
+        ]);
+
+        $respuestas = $instrumento->limpiar($request->all());
+
+        $evaluacion = $actual ?? new EvaluacionProducto(['zona_id' => $zonaId, 'matriz' => $matriz]);
+        $evaluacion->fill([
+            'user_id'    => $user->id,
+            'estado'     => $estado,
+            'respuestas' => $respuestas,
+        ] + $request->only(array_keys($generales)));
+
+        // Guardar sin cambios también cuenta como «última edición».
+        $evaluacion->exists && ! $evaluacion->isDirty() ? $evaluacion->touch() : $evaluacion->save();
+
+        if (! $instrumento->completa($respuestas)) {
+            $avance = $instrumento->avance($respuestas);
+
+            return redirect($evaluacion->ruta('edit'))->with(
+                'success',
+                "Borrador guardado. Llevas {$avance['respondidos']} de {$avance['total']} respuestas."
+            );
+        }
+
+        return redirect($evaluacion->ruta('resultados'))->with('success', $estado === 'confirmado'
+            ? EvaluacionZonaController::VALIDADA
+            : 'Borrador guardado. El Jefe de Zona debe validarlo.');
+    }
+
+    public function destroy($zonaId, string $matriz, $evaluacionId)
+    {
+        $evaluacion = $this->buscar($zonaId, $matriz, $evaluacionId);
+
+        if ($evaluacion->validada() && ! Auth::user()->esJefe()) {
+            return back()->with('error', self::CERRADA);
+        }
+
+        $evaluacion->delete();
+
+        return redirect()->route('operativo.producto.matriz.edit', [$zonaId, $matriz])
+            ->with('success', "«{$evaluacion->nombre}» se ha eliminado.");
+    }
+
+    private function varias(string $matriz): bool
+    {
+        return Catalogo::ENTRADAS[$matriz]['varias'] !== null;
+    }
+
+    /** Con id, la que se pide o 404; sin id, la única de la zona si ya existe. */
+    private function buscar($zonaId, string $matriz, $evaluacionId): ?EvaluacionProducto
+    {
+        abort_if($evaluacionId !== null && ! $this->varias($matriz), 404);
+
+        $consulta = EvaluacionProducto::with('user')->where('zona_id', $zonaId)->where('matriz', $matriz);
+
+        return $evaluacionId === null ? $consulta->first() : $consulta->findOrFail($evaluacionId);
+    }
+
+    private function buscarONueva(Zona $zona, string $matriz, $evaluacionId): EvaluacionProducto
+    {
+        return $this->buscar($zona->id, $matriz, $evaluacionId)
+            ?? new EvaluacionProducto(['zona_id' => $zona->id, 'matriz' => $matriz]);
+    }
+
+    private function reglasNombre($zonaId, string $matriz, ?EvaluacionProducto $actual = null): array
+    {
+        return ['required', 'string', 'max:150', Rule::unique('evaluaciones_producto', 'nombre')
+            ->where('zona_id', $zonaId)->where('matriz', $matriz)->ignore($actual)];
+    }
+
+    private function datosDeVista(Zona $zona, EvaluacionProducto $evaluacion): array
+    {
+        $instrumento = $evaluacion->instrumento();
+
+        return [
+            'zona'        => $zona,
+            'evaluacion'  => $evaluacion,
+            'instrumento' => $instrumento,
+            'entrada'     => Catalogo::ENTRADAS[$evaluacion->matriz],
+            'avance'      => $instrumento->avance($evaluacion->respuestas),
+        ];
+    }
+}

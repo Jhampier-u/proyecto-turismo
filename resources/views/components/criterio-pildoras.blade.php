@@ -30,6 +30,8 @@
     de ocultas con x-show: así el hueco mide siempre lo que la más larga, y
     pasar el ratón por los botones no hace saltar los criterios de abajo.
 
+    'detalle' es una frase fija bajo el nombre, sin prefijo: qué mira el criterio.
+
     paleta="neutra" pinta todos los niveles del mismo color. Es para escalas
     que describen en vez de valorar: en Involucrados, un actor con poco poder
     no está «mal», y el rojo diría que sí.
@@ -58,6 +60,21 @@
             2 => ['franja' => 'border-l-amber-500',  'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400',     'numero' => 'text-amber-700'],
             3 => ['franja' => 'border-l-green-500',  'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400',     'numero' => 'text-green-700'],
         ],
+        5 => [
+            0 => ['franja' => 'border-l-red-500', 'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400', 'numero' => 'text-red-700'],
+            1 => ['franja' => 'border-l-orange-500', 'activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-2 ring-orange-400', 'numero' => 'text-orange-700'],
+            2 => ['franja' => 'border-l-amber-500', 'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400', 'numero' => 'text-amber-700'],
+            3 => ['franja' => 'border-l-lime-500', 'activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-2 ring-lime-400', 'numero' => 'text-lime-700'],
+            4 => ['franja' => 'border-l-green-500', 'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400', 'numero' => 'text-green-700'],
+        ],
+        6 => [
+            0 => ['franja' => 'border-l-red-500', 'activo' => 'bg-red-50 border-red-300 text-red-900 ring-2 ring-red-400', 'numero' => 'text-red-700'],
+            1 => ['franja' => 'border-l-orange-500', 'activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-2 ring-orange-400', 'numero' => 'text-orange-700'],
+            2 => ['franja' => 'border-l-amber-500', 'activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-2 ring-amber-400', 'numero' => 'text-amber-700'],
+            3 => ['franja' => 'border-l-yellow-500', 'activo' => 'bg-yellow-50 border-yellow-300 text-yellow-900 ring-2 ring-yellow-400', 'numero' => 'text-yellow-700'],
+            4 => ['franja' => 'border-l-lime-500', 'activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-2 ring-lime-400', 'numero' => 'text-lime-700'],
+            5 => ['franja' => 'border-l-green-500', 'activo' => 'bg-green-50 border-green-300 text-green-900 ring-2 ring-green-400', 'numero' => 'text-green-700'],
+        ],
     ];
 
     $niveles = $criterio['niveles'];
@@ -85,6 +102,10 @@
 
 <div class="border-b border-gray-200 py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
     <p id="criterio-{{ $campo }}" class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
+
+    @isset($criterio['detalle'])
+        <p class="text-sm text-gray-600 mb-2 max-w-prose">{{ $criterio['detalle'] }}</p>
+    @endisset
 
     @if($fuente)
         <p class="text-xs text-gray-500 mb-2" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>

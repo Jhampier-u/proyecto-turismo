@@ -1,4 +1,4 @@
-@props(['evaluacion', 'niveles' => null])
+@props(['evaluacion', 'niveles' => null, 'neutra' => false])
 
 {{--
     Una sola franja donde antes había tres cajas: la línea de «Última
@@ -60,6 +60,8 @@
     $paletas = [
         3 => ['bg-red-500', 'bg-amber-500', 'bg-green-500'],
         4 => ['bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-green-500'],
+        5 => ['bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-lime-500', 'bg-green-500'],
+        6 => ['bg-red-500', 'bg-orange-500', 'bg-amber-500', 'bg-yellow-500', 'bg-lime-500', 'bg-green-500'],
     ];
 
     if ($niveles !== null) {
@@ -69,7 +71,7 @@
         // con :total/:respondidos. Los colores se consumen por POSICIÓN, así
         // que una escala de un tamaño sin paleta caería en la de 3 y se
         // saldría del array: un punto sin color y un aviso de PHP, en vez de
-        // un error. Las diez matrices de hoy usan 3 o 4 niveles; una nueva
+        // un error. Las matrices de hoy usan de 3 a 6 niveles; una nueva
         // que use otro número tiene que traer su paleta, no heredar una que
         // no le sirve.
         if (! isset($paletas[count($niveles)])) {
@@ -78,7 +80,8 @@
             );
         }
 
-        $colores = $paletas[count($niveles)];
+        // Neutra: escalas donde puntuar alto no es «mejor».
+        $colores = $neutra ? array_fill(0, count($niveles), 'bg-indigo-400') : $paletas[count($niveles)];
     }
 @endphp
 

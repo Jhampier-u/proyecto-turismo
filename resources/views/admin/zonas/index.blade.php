@@ -11,8 +11,9 @@
     @php
         // Borrar una zona arrastra en cascada sus matrices, su inventario y
         // las fotos: la confirmación lo dice con los números de esa zona.
-        $avisoBorrar = function ($zona) use ($progreso) {
+        $avisoBorrar = function ($zona) use ($progreso, $producto) {
             $p = $progreso[$zona->id];
+            $q = $producto[$zona->id];
             $n = $zona->inventarios_count;
 
             $inventario = match (true) {
@@ -22,7 +23,9 @@
             };
 
             return "Se borrarán también sus matrices "
-                . "({$p['hechas']} de {$p['total']} validadas){$inventario}. "
+                . "({$p['hechas']} de {$p['total']} validadas"
+                . ($q['hechas'] + $q['borradores'] > 0 ? ", y {$q['hechas']} de {$q['total']} de Producto" : '')
+                . "){$inventario}. "
                 . 'Esta acción no se puede deshacer.';
         };
     @endphp
@@ -82,6 +85,7 @@
                                 <td class="px-6 py-4 text-center text-sm text-gray-600">
                                     @php $p = $progreso[$zona->id]; @endphp
                                     {{ $p['hechas'] }} / {{ $p['total'] }}
+                                    <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-1 whitespace-nowrap" />
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex justify-end gap-2">
@@ -140,6 +144,7 @@
                                 {{ $p['hechas'] }} / {{ $p['total'] }}
                             </span>
                         </div>
+                        <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-2" />
 
                         <div class="flex gap-2 mt-5">
                             <a href="{{ route('operativo.zona.panel', $zona->id) }}"

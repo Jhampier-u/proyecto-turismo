@@ -4,6 +4,7 @@ import Alpine from 'alpinejs';
 import avisoCambios from './aviso_cambios.js';
 import ayuda from './ayuda.js';
 import confirmar from './confirmar.js';
+import filasRepetibles from './filas_repetibles.js';
 import tablaDesplazable from './tabla_desplazable.js';
 
 window.Alpine = Alpine;
@@ -11,6 +12,7 @@ window.Alpine = Alpine;
 Alpine.data('avisoCambios', avisoCambios);
 Alpine.data('ayuda', ayuda);
 Alpine.data('confirmar', confirmar);
+Alpine.data('filasRepetibles', filasRepetibles);
 Alpine.data('tablaDesplazable', tablaDesplazable);
 
 Alpine.start();

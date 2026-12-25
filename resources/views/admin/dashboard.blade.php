@@ -64,7 +64,7 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                @foreach(['Zona', 'Jefe', 'Validadas', 'Borradores', 'Última edición', 'Vocación turística'] as $columna)
+                                @foreach(['Zona', 'Jefe', 'Validadas', 'Borradores', 'Última edición', 'Vocación turística', 'Producto'] as $columna)
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600 whitespace-nowrap">{{ $columna }}</th>
                                 @endforeach
                             </tr>
@@ -109,10 +109,13 @@
                                             <span class="text-gray-400" title="Hace falta validar FIT y FET">—</span>
                                         @endif
                                     </td>
+                                    <td class="px-6 py-4 text-sm text-gray-700 whitespace-nowrap">
+                                        <a href="{{ route('operativo.producto.panel', $zona->id) }}" class="hover:underline">{{ $producto[$zona->id]['hechas'] }} / {{ $producto[$zona->id]['total'] }}</a>
+                                    </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="px-6 py-8 text-center text-gray-600">
+                                    <td colspan="7" class="px-6 py-8 text-center text-gray-600">
                                         @if($cifras['zonas'] === 0)
                                             Todavía no hay zonas.
                                             <a href="{{ route('admin.zonas.create') }}" class="font-medium text-indigo-700 hover:underline">Crear la primera</a>

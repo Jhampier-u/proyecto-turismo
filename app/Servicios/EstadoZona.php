@@ -112,10 +112,15 @@ final class EstadoZona
 
     public function papel(): string
     {
+        return self::papelDe($this->usuario);
+    }
+
+    public static function papelDe(User $usuario): string
+    {
         return match (true) {
-            $this->usuario->esAdmin() => 'admin',
-            $this->usuario->esJefe()  => 'jefe',
-            default                   => 'equipo',
+            $usuario->esAdmin() => 'admin',
+            $usuario->esJefe()  => 'jefe',
+            default             => 'equipo',
         };
     }
 
@@ -319,16 +324,22 @@ final class EstadoZona
      *
      * @param  Collection<int, Zona>  $zonas
      * @param  array<int, array{hechas: int, total: int}>  $progreso  de progresoDe($zonas)
+     * @param  ?array<int, array{hechas: int, total: int}>  $producto  de EstadoProducto::progresoDe($zonas); con él, el
+     *         consejo cuenta también Producto, que se propone cuando ya no queda nada de Diagnóstico
      * @return array{ultima: ?array{zona: Zona, fila: FilaMatriz}, siguiente: ?array{zona: Zona, fila: FilaMatriz}, fusionado: bool}
      */
-    public static function proximoPaso(User $usuario, Collection $zonas, array $progreso): array
+    public static function proximoPaso(User $usuario, Collection $zonas, array $progreso, ?array $producto = null): array
     {
         if ($zonas->isEmpty()) {
             return ['ultima' => null, 'siguiente' => null, 'fusionado' => false];
         }
 
-        $ultima    = self::ultimaTocadaPor($usuario, $zonas);
+        $ultima    = self::ultimaTocadaPor($usuario, $zonas, conProducto: $producto !== null);
         $siguiente = self::siguientePendiente($usuario, $zonas, $progreso);
+
+        if ($siguiente === null && $producto !== null) {
+            $siguiente = EstadoProducto::siguientePendiente($usuario, $zonas, $producto);
+        }
 
         $fusionado = $ultima !== null
             && $siguiente !== null
@@ -358,7 +369,7 @@ final class EstadoZona
      * bug- y no la ensancha ninguna consulta de más: si no hay user_id que
      * mirar, esa matriz simplemente no compite por "última tocada".
      */
-    private static function ultimaTocadaPor(User $usuario, Collection $zonas): ?array
+    private static function ultimaTocadaPor(User $usuario, Collection $zonas, bool $conProducto): ?array
     {
         $idsZonas   = $zonas->pluck('id');
         $zonasPorId = $zonas->keyBy('id');
@@ -385,6 +396,14 @@ final class EstadoZona
                 $mejorZona  = $zonasPorId[$fila->zona_id];
                 $mejorFecha = $fila->updated_at;
             }
+        }
+
+        $deProducto = $conProducto ? EstadoProducto::ultimaTocadaPor($usuario, $zonas) : null;
+
+        if ($deProducto !== null && ($mejorFecha === null || $deProducto->updated_at->gt($mejorFecha))) {
+            $zona = $zonasPorId[$deProducto->zona_id];
+
+            return ['zona' => $zona, 'fila' => (new EstadoProducto($zona, $usuario))->fila($deProducto->matriz)];
         }
 
         if ($mejorClave === null) {
@@ -519,7 +538,7 @@ final class EstadoZona
         }
 
         $validada = $evaluacion->estado === 'confirmado';
-        $firma    = $this->firma($evaluacion);
+        $firma    = self::firma($evaluacion);
 
         if ($validada) {
             return new FilaMatriz(
@@ -574,7 +593,7 @@ final class EstadoZona
 
         $cuantos  = $this->zona->involucrados()->count();
         $validada = $config?->estado === 'confirmado';
-        $firma    = $config ? $this->firma($config) : '';
+        $firma    = $config ? self::firma($config) : '';
 
         // El estado de la configuración manda sobre el recuento de actores,
         // igual que en las hermanas: filaMatriz() decide por $evaluacion, no
@@ -673,7 +692,7 @@ final class EstadoZona
 
         $cuantos  = $this->zona->frecuentacionSitios()->count();
         $validada = $config?->estado === 'confirmado';
-        $firma    = $config ? $this->firma($config) : '';
+        $firma    = $config ? self::firma($config) : '';
 
         if ($validada) {
             return new FilaMatriz(
@@ -832,7 +851,7 @@ final class EstadoZona
     }
 
     /** «— Ana Pérez, hace 2 días». Se guarda desde siempre y no se enseñaba. */
-    private function firma(Model $evaluacion): string
+    public static function firma(Model $evaluacion): string
     {
         $quien   = $evaluacion->user?->name;
         $cuando  = $evaluacion->updated_at?->diffForHumans();

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
 use App\Models\Zona;
+use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -46,12 +47,12 @@ class DashboardController extends Controller
         // costaba una consulta por matriz Y por zona — correcto pero no
         // escalaba con la lista de zonas del jefe.
         $progreso = EstadoZona::progresoDe($zonas);
+        $producto = EstadoProducto::progresoDe($zonas);
 
         // Las cifras de conjunto, calculadas aquí y no en un @php de la vista:
         // el panel de admin ya recibe su $resumen así, y las dos portadas del
         // sistema se parecen también por dentro.
-        $resumen = [
-            'zonas'      => $zonas->count(),
+        $deModulo = fn(array $progreso) => [
             'validadas'  => array_sum(array_column($progreso, 'hechas')),
             'matrices'   => array_sum(array_column($progreso, 'total')),
             'terminadas' => count(array_filter(
@@ -59,6 +60,7 @@ class DashboardController extends Controller
                 fn(array $p) => $p['total'] > 0 && $p['hechas'] === $p['total']
             )),
         ];
+        $resumen = ['zonas' => $zonas->count(), 'producto' => $deModulo($producto)] + $deModulo($progreso);
 
         // proximoPaso() recibe $progreso ya calculado -pedirlo dos veces
         // duplicaría las consultas de progresoDe() sin ganar nada- y la
@@ -70,14 +72,15 @@ class DashboardController extends Controller
         $proximoPaso = EstadoZona::proximoPaso(
             $user,
             $this->ordenar($zonas, $progreso, self::ORDEN_POR_DEFECTO, self::DIRECCION_POR_DEFECTO),
-            $progreso
+            $progreso,
+            $producto
         );
 
         [$orden, $dir] = $this->ordenPedido($request);
 
         $zonas = $this->ordenar($zonas, $progreso, $orden, $dir);
 
-        return view('operativo.dashboard', compact('zonas', 'progreso', 'proximoPaso', 'resumen', 'orden', 'dir'));
+        return view('operativo.dashboard', compact('zonas', 'progreso', 'producto', 'proximoPaso', 'resumen', 'orden', 'dir'));
     }
 
     /**

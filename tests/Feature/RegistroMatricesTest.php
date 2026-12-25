@@ -73,6 +73,10 @@ class RegistroMatricesTest extends TestCase
             'operativo.zona.ficha',
         ];
 
+        // Las de Producto no están en este Registro sino en su Catalogo, y
+        // todas comparten las mismas rutas: las cubre ProductoTest.
+        $esDeProducto = fn(string $nombre) => str_starts_with($nombre, 'operativo.producto.');
+
         // El espacio de nombres de una ruta: lo que queda entre 'operativo.'
         // y su último segmento (la acción). Sin acción que quitar -como en
         // 'operativo.dashboard'- el espacio de nombres es la ruta entera.
@@ -103,7 +107,7 @@ class RegistroMatricesTest extends TestCase
                 continue;
             }
 
-            if (in_array($nombre, $noSonDeMatriz, true)) {
+            if (in_array($nombre, $noSonDeMatriz, true) || $esDeProducto($nombre)) {
                 continue;
             }
 

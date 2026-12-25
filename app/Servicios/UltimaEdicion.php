@@ -3,6 +3,7 @@
 namespace App\Servicios;
 
 use App\Matrices\Registro;
+use App\Models\EvaluacionProducto;
 use App\Models\Inventario;
 use App\Models\Involucrado;
 use App\Models\SitioFrecuentacion;
@@ -42,8 +43,10 @@ final class UltimaEdicion
         };
 
         // toBase(): interesan tres columnas, no diez modelos con sus casts.
-        foreach (Registro::matrices() as $entrada) {
-            $filas = $entrada['modelo']::whereIn('zona_id', $ids)->toBase()->get(['zona_id', 'user_id', 'updated_at']);
+        $modelos = [...array_column(Registro::matrices(), 'modelo'), EvaluacionProducto::class];
+
+        foreach ($modelos as $modelo) {
+            $filas = $modelo::whereIn('zona_id', $ids)->toBase()->get(['zona_id', 'user_id', 'updated_at']);
 
             foreach ($filas as $fila) {
                 $anotar($fila->zona_id, $fila->updated_at, $fila->user_id);

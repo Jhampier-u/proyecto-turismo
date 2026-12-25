@@ -11,14 +11,17 @@ use App\Http\Controllers\Operativo\EvaluacionIrritacionController;
 use App\Http\Controllers\Operativo\EvaluacionPaisajeController;
 use App\Http\Controllers\Operativo\EvaluacionPercepcionController;
 use App\Http\Controllers\Operativo\EvaluacionPotencialidadController;
+use App\Http\Controllers\Operativo\EvaluacionProductoController;
 use App\Http\Controllers\Operativo\EvaluacionValoracionTerritorialController;
 use App\Http\Controllers\Operativo\FichaZonaController;
 use App\Http\Controllers\Operativo\FrecuentacionController;
 use App\Http\Controllers\Operativo\InventarioController;
 use App\Http\Controllers\Operativo\InvolucradosController;
+use App\Http\Controllers\Operativo\ProductoController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\ProfileController;
+use App\Matrices\Producto\Catalogo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -138,6 +141,25 @@ Route::middleware(['auth', 'personal'])->group(function () {
         Route::get('/frecuentacion/{sitio}/editar',  [FrecuentacionController::class, 'edit'])->name('frecuentacion.edit');
         Route::put('/frecuentacion/{sitio}',         [FrecuentacionController::class, 'update'])->name('frecuentacion.update');
         Route::delete('/frecuentacion/{sitio}',      [FrecuentacionController::class, 'destroy'])->name('frecuentacion.destroy');
+
+        // ── Módulo Producto ──────────────────────────────────────────────────
+        // Todas las matrices comparten rutas. Las que admiten varias por zona
+        // añaden el id de la evaluación; sin él, su dirección es la lista.
+        Route::get('/producto',           [ProductoController::class, 'show'])->name('producto.panel');
+        Route::get('/producto/ficha.pdf', [ProductoController::class, 'ficha'])->name('producto.ficha');
+
+        Route::prefix('producto/{matriz}')->whereIn('matriz', array_keys(Catalogo::ENTRADAS))->group(function () {
+            Route::get('/',           [EvaluacionProductoController::class, 'edit'])->name('producto.matriz.edit');
+            Route::post('/',          [EvaluacionProductoController::class, 'update'])->name('producto.matriz.update');
+            Route::get('/resultados', [EvaluacionProductoController::class, 'resultados'])->name('producto.matriz.resultados');
+
+            Route::prefix('{evaluacion}')->whereNumber('evaluacion')->group(function () {
+                Route::get('/',           [EvaluacionProductoController::class, 'edit'])->name('producto.evaluacion.edit');
+                Route::post('/',          [EvaluacionProductoController::class, 'update'])->name('producto.evaluacion.update');
+                Route::delete('/',        [EvaluacionProductoController::class, 'destroy'])->name('producto.evaluacion.destroy');
+                Route::get('/resultados', [EvaluacionProductoController::class, 'resultados'])->name('producto.evaluacion.resultados');
+            });
+        });
     });
 });
 

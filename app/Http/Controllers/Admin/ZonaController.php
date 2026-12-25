@@ -7,6 +7,7 @@ use App\Models\Lugar;
 use App\Models\User;
 use App\Models\InventarioImagen;
 use App\Models\Role;
+use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -44,8 +45,9 @@ class ZonaController extends Controller
         // zona dentro de un map costaría 6 consultas por fila: un N+1 con las
         // 10 zonas de cada página.
         $progreso = EstadoZona::progresoDe($zonas->getCollection());
+        $producto = EstadoProducto::progresoDe($zonas->getCollection());
 
-        return view('admin.zonas.index', compact('zonas', 'progreso'));
+        return view('admin.zonas.index', compact('zonas', 'progreso', 'producto'));
     }
 
     public function create() {

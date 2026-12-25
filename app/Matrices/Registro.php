@@ -14,7 +14,8 @@ use App\Models\FrecuentacionConfig;
 use App\Models\InvolucradosConfig;
 
 /**
- * Única lista de matrices del sistema.
+ * Única lista de matrices del módulo Diagnóstico. Las de Producto están en
+ * App\Matrices\Producto\Catalogo, que funciona distinto: ver su comentario.
  *
  * Antes, «qué matrices existen» estaba repartido entre el dashboard operativo,
  * la tabla del admin y las rutas, sin nada que lo comprobara. El resultado fue
@@ -25,6 +26,12 @@ use App\Models\InvolucradosConfig;
  */
 final class Registro
 {
+    /** Los módulos de una zona, en el orden de sus pestañas, y la página de cada uno. */
+    public const MODULOS = [
+        'diagnostico' => ['nombre' => 'Diagnóstico', 'ruta' => 'operativo.zona.panel'],
+        'producto'    => ['nombre' => 'Producto', 'ruta' => 'operativo.producto.panel'],
+    ];
+
     /**
      * Fases del estudio, en el orden en que se recorren.
      *

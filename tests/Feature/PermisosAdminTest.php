@@ -182,6 +182,10 @@ class PermisosAdminTest extends TestCase
                 'operativo.frecuentacion.update',
                 'operativo.frecuentacion.destroy',
                 'operativo.frecuentacion.superficie',
+                // Producto: las mismas reglas en un solo controlador.
+                'operativo.producto.matriz.update',
+                'operativo.producto.evaluacion.update',
+                'operativo.producto.evaluacion.destroy',
             ],
             // Validar, y la única acción de Potencialidad que no pasa por
             // update(): reconfigurar reescribe en silencio la selección de

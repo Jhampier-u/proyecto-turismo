@@ -2,6 +2,7 @@
     use App\Matrices\Irritacion;
     use App\Matrices\Percepcion;
     use App\Matrices\Potencialidad;
+    use App\Matrices\Producto\Catalogo;
     use App\Matrices\Registro;
     use App\Models\VocacionTuristicaTerritorio;
 
@@ -15,11 +16,16 @@
         ['Irritación turística', '2.17 · 2.83', Irritacion::clasificar(2.83), 'bg-green-500'],
     ];
 
+    $modulos = [
+        ['Diagnóstico', 'Cómo es el territorio y qué vocación tiene, además del inventario de sus recursos.', Registro::GRUPOS, Registro::deGrupo(...)],
+        ['Producto', 'Qué ofrece la zona, qué vive quien la visita y a qué mercado se dirige.', Catalogo::GRUPOS, Catalogo::deGrupo(...)],
+    ];
+
     $pasos = [
         ['Se crea la zona', 'El administrador la da de alta con su jefe de zona y su equipo.'],
         ['El equipo llena las matrices', 'Entre todos, y guardando a medias cuando haga falta: el avance se ve criterio a criterio.'],
         ['El jefe de zona valida', 'Revisa cada matriz y la cierra. Si hay que corregir algo, puede reabrirla.'],
-        ['La zona tiene su ficha', 'Un PDF con el resultado de cada matriz validada, listo para compartir.'],
+        ['La zona tiene sus fichas', 'Un PDF por módulo con el resultado de cada matriz validada, listo para compartir.'],
     ];
 
     $redes = [
@@ -35,7 +41,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>UDAExplore · Evaluación del potencial turístico</title>
-    <meta name="description" content="Herramienta de la Universidad del Azuay para evaluar el potencial turístico de un territorio con diez matrices, un equipo por zona y una ficha de resultados.">
+    <meta name="description" content="Herramienta de la Universidad del Azuay para evaluar el potencial turístico de un territorio con treinta matrices en dos módulos, Diagnóstico y Producto, un equipo por zona y fichas de resultados.">
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
     @vite(['resources/css/app.css'])
@@ -66,7 +72,7 @@
                 <div>
                     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">Evalúa el potencial turístico de un territorio</h1>
                     <p class="mt-5 text-lg text-gray-600 max-w-xl">
-                        Diez matrices, un equipo por zona y un resultado listo para compartir.
+                        Treinta matrices en dos módulos, un equipo por zona y un resultado listo para compartir.
                     </p>
                     <div class="mt-8 flex flex-wrap gap-3">
                         @auth
@@ -106,16 +112,19 @@
 
         <section id="matrices" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 scroll-mt-4">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Qué se evalúa</h2>
-            <p class="mt-3 text-gray-600 max-w-2xl">Además del inventario de recursos de la zona, cada matriz mira el territorio desde un ángulo distinto y da su propio resultado.</p>
+            <p class="mt-3 text-gray-600 max-w-2xl">Cada matriz mira la zona desde un ángulo distinto y da su propio resultado.</p>
 
-            {{-- Del Registro y no escritas a mano: una matriz nueva aparece
+            {{-- Del Registro y del Catálogo, no escritas a mano: una matriz nueva aparece
                  aquí sola, y ninguna puede llamarse distinto que dentro. --}}
-            <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
-                @foreach(Registro::GRUPOS as $clave => $grupo)
+            @foreach($modulos as [$modulo, $resumen, $grupos, $deGrupo])
+            <h3 class="mt-10 text-xl font-bold">{{ $modulo }}</h3>
+            <p class="mt-1 text-gray-600">{{ $resumen }}</p>
+            <div class="mt-4 divide-y divide-gray-200 border-y border-gray-200">
+                @foreach($grupos as $clave => $grupo)
                     <div class="py-6 grid sm:grid-cols-3 gap-4">
-                        <h3 class="font-semibold">{{ $grupo['titulo'] }}</h3>
+                        <h4 class="font-semibold">{{ $grupo['titulo'] }}</h4>
                         <ul class="sm:col-span-2 grid sm:grid-cols-2 gap-3">
-                            @foreach(Registro::deGrupo($clave) as $entrada)
+                            @foreach($deGrupo($clave) as $entrada)
                                 <li class="flex items-center gap-3 text-gray-700">
                                     <x-icono :nombre="$entrada['icono']" class="w-5 h-5 shrink-0 text-indigo-600" />
                                     {{ $entrada['nombre'] }}
@@ -125,6 +134,7 @@
                     </div>
                 @endforeach
             </div>
+            @endforeach
         </section>
 
         <section id="proceso" class="bg-white border-y border-gray-200 scroll-mt-4">
