@@ -1,13 +1,32 @@
 @props(['zona', 'activo', 'progreso'])
 
-{{-- Los módulos de una zona. $progreso va por clave de Registro::MODULOS. --}}
-<nav aria-label="Módulos de la zona" class="border-b border-gray-200 mb-6 flex gap-6 overflow-x-auto">
+{{-- Los módulos de una zona. $progreso va por clave de Registro::MODULOS.
+     Son tarjetas, y no pestañas de texto, para que no se confundan con las de
+     Formulario y Resultados de cada matriz. --}}
+<nav aria-label="Módulos de la zona" class="grid grid-cols-2 gap-3 sm:gap-4 mb-6">
     @foreach(\App\Matrices\Registro::MODULOS as $clave => $modulo)
+        @php
+            $actual = $clave === $activo;
+            ['hechas' => $hechas, 'total' => $total] = $progreso[$clave];
+        @endphp
         <a href="{{ route($modulo['ruta'], $zona->id) }}"
-           @if($clave === $activo) aria-current="page" @endif
-           class="pb-3 border-b-2 text-lg whitespace-nowrap {{ $clave === $activo ? 'border-indigo-600 text-indigo-700 font-medium' : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300' }}">
-            {{ $modulo['nombre'] }}
-            <span class="ml-1 text-sm font-normal text-gray-500">{{ $progreso[$clave]['hechas'] }} de {{ $progreso[$clave]['total'] }}</span>
+           @if($actual) aria-current="page" @endif
+           class="flex flex-col rounded-xl border p-3 sm:p-4 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 {{ $actual ? 'border-indigo-600 ring-1 ring-indigo-600 bg-white shadow-sm' : 'border-gray-200 bg-gray-50 hover:bg-white hover:border-gray-400' }}">
+            <span class="flex items-center gap-3">
+                <span class="hidden sm:flex shrink-0 w-10 h-10 items-center justify-center rounded-lg {{ $actual ? 'bg-indigo-600 text-white' : 'bg-gray-200 text-gray-600' }}">
+                    <x-icono :nombre="$modulo['icono']" class="w-5 h-5" />
+                </span>
+                <span class="min-w-0">
+                    <span class="block text-base sm:text-lg font-semibold leading-tight {{ $actual ? 'text-indigo-700' : 'text-gray-800' }}">{{ $modulo['nombre'] }}</span>
+                    <span class="hidden md:block text-sm text-gray-600">{{ $modulo['descripcion'] }}</span>
+                </span>
+            </span>
+            <span class="mt-auto pt-3">
+                <span class="block h-1.5 bg-gray-200 rounded-full overflow-hidden" aria-hidden="true">
+                    <span class="block h-full bg-green-500 rounded-full" style="width: {{ $total > 0 ? round($hechas / $total * 100) : 0 }}%"></span>
+                </span>
+                <span class="block mt-1.5 text-sm text-gray-600">{{ $hechas }} de {{ $total }}<span class="sr-only"> matrices validadas</span></span>
+            </span>
         </a>
     @endforeach
 </nav>

@@ -28,8 +28,10 @@ final class Registro
 {
     /** Los módulos de una zona, en el orden de sus pestañas, y la página de cada uno. */
     public const MODULOS = [
-        'diagnostico' => ['nombre' => 'Diagnóstico', 'ruta' => 'operativo.zona.panel'],
-        'producto'    => ['nombre' => 'Producto', 'ruta' => 'operativo.producto.panel'],
+        'diagnostico' => ['nombre' => 'Diagnóstico', 'ruta' => 'operativo.zona.panel',
+            'icono' => 'mapa', 'descripcion' => 'Cómo es el territorio y qué vocación tiene.'],
+        'producto'    => ['nombre' => 'Producto', 'ruta' => 'operativo.producto.panel',
+            'icono' => 'tienda', 'descripcion' => 'Qué ofrece la zona y a qué mercado se dirige.'],
     ];
 
     /**
