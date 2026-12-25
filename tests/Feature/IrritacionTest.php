@@ -37,29 +37,23 @@ class IrritacionTest extends TestCase
     }
 
     /**
-     * La escala es inversa y el desplegable tiene que decirlo: un 7 suelto no
+     * La escala es inversa y el control tiene que decirlo: un 7 suelto no
      * significa nada, «7 — Crítico» sí. Es lo que evita tener que consultar la
      * tabla de rangos del instrumento aparte.
      */
-    public function test_el_desplegable_etiqueta_cada_valor_con_su_clasificacion(): void
+    public function test_cada_boton_dice_su_clasificacion(): void
     {
         $this->withViewErrors([]);
 
-        $html = (string) $this->blade('<x-select-irritacion label="Congestión" name="c" :val="null" />');
+        $html = (string) $this->blade('<x-escala-irritacion campo="c" etiqueta="Congestión" />');
 
-        $this->assertStringContainsString('0 — Bajo', $html);
-        $this->assertStringContainsString('2 — Bajo', $html);
-        $this->assertStringContainsString('3 — Moderado', $html);
-        $this->assertStringContainsString('6 — Moderado', $html);
-        $this->assertStringContainsString('7 — Crítico', $html);
-        $this->assertStringContainsString('10 — Crítico', $html);
+        preg_match_all('/<input type="radio"[^>]*value="(\d+)"[^>]*aria-label="([^"]+)"/s', $html, $m);
 
-        // Un "<=" mal escrito en el bucle del componente pasaría igual las
-        // aserciones de arriba (contains, no cuenta); esto lo delata. Once
-        // valores más el hueco, ni uno más: el servidor validará 0..10 y una
-        // opción de sobra dejaría elegir algo que el backend rechazaría sin
-        // explicar por qué.
-        $this->assertSame(12, substr_count($html, '<option '), 'La escala no tiene once valores más el hueco.');
+        // Once valores, ni uno más: el servidor valida 0..10.
+        $this->assertSame(array_map('strval', range(0, 10)), $m[1]);
+        foreach ($m[2] as $n => $nombre) {
+            $this->assertSame("{$n} — " . Irritacion::clasificar($n), $nombre);
+        }
     }
 
     /**
@@ -203,6 +197,14 @@ class IrritacionTest extends TestCase
         return "/operativo/zona/{$this->zona->id}/irritacion{$sufijo}";
     }
 
+    private function radiosDeshabilitados(string $html): int
+    {
+        preg_match_all('/<input type="radio"[^>]*>/s', $html, $radios);
+        $this->assertCount(count(Irritacion::ETIQUETAS) * 11, $radios[0]);
+
+        return count(array_filter($radios[0], fn(string $tag) => str_contains($tag, 'disabled')));
+    }
+
     /** Los doce atributos al mismo valor. */
     private function todosEn(int $valor): array
     {
@@ -332,17 +334,9 @@ class IrritacionTest extends TestCase
     /**
      * Invertido en la Tarea 2 de permisos-y-navegación: el admin ya no es de
      * solo lectura, así que un índice en borrador le llega editable, con el
-     * botón "Guardar borrador" y los doce <select> habilitados que ve el
+     * botón "Guardar borrador" y los botones habilitados que ve el
      * jefe. Antes este test comprobaba justo lo contrario, y era lo correcto
      * mientras el admin no podía escribir.
-     *
-     * select-irritacion.blade.php lleva "disabled:bg-gray-100
-     * disabled:text-gray-500" en la clase de forma incondicional, así que la
-     * subcadena "disabled" a secas no prueba nada -aparece igual con el
-     * formulario abierto de par en par-. "disabled>" sí es inequívoco: solo
-     * lo emite {{ $disabled ? 'disabled' : '' }} pegado al cierre de la
-     * etiqueta. Se aíslan primero las etiquetas <select ...> una a una y
-     * solo entonces se mira cuántas terminan en "disabled>".
      */
     public function test_el_admin_recibe_el_formulario_editable_estando_en_borrador(): void
     {
@@ -359,22 +353,18 @@ class IrritacionTest extends TestCase
 
         $respuesta->assertSee('Guardar borrador');
 
-        preg_match_all('/<select\b[^>]*>/s', $respuesta->getContent(), $selects);
-        $selectsDeshabilitados = count(array_filter(
-            $selects[0],
-            fn(string $tag) => str_ends_with(rtrim($tag), 'disabled>')
-        ));
+        $deshabilitados = $this->radiosDeshabilitados($respuesta->getContent());
 
         $this->assertSame(
             0,
-            $selectsDeshabilitados,
-            'Los doce <select> deberían llegar habilitados al admin en borrador.'
+            $deshabilitados,
+            'Los botones deberían llegar habilitados al admin en borrador.'
         );
     }
 
     /**
      * El hermano que conserva la regla que sigue viva: con la matriz
-     * validada, el admin la recibe bloqueada -los doce <select>
+     * validada, el admin la recibe bloqueada -los botones
      * deshabilitados-, igual que el equipo.
      */
     public function test_el_admin_recibe_el_formulario_bloqueado_cuando_la_matriz_esta_validada(): void
@@ -392,16 +382,12 @@ class IrritacionTest extends TestCase
 
         $respuesta->assertDontSee('Guardar borrador');
 
-        preg_match_all('/<select\b[^>]*>/s', $respuesta->getContent(), $selects);
-        $selectsDeshabilitados = count(array_filter(
-            $selects[0],
-            fn(string $tag) => str_ends_with(rtrim($tag), 'disabled>')
-        ));
+        $deshabilitados = $this->radiosDeshabilitados($respuesta->getContent());
 
         $this->assertSame(
-            count(Irritacion::ETIQUETAS),
-            $selectsDeshabilitados,
-            'Los doce <select> deberían llegar deshabilitados al admin con la matriz validada.'
+            count(Irritacion::ETIQUETAS) * 11,
+            $deshabilitados,
+            'Los botones deberían llegar deshabilitados al admin con la matriz validada.'
         );
     }
 

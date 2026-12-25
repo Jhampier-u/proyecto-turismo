@@ -148,7 +148,6 @@ class DescripcionesDeNivelTest extends TestCase
         $this->assertStringNotContainsString('data-descripciones', $html);
         $this->assertStringNotContainsString('mirado', $html);
         $this->assertStringNotContainsString('enfocado', $html);
-        $this->assertStringNotContainsString('has-[:focus-visible]', $html);
     }
 
     private function afirmarDescripciones(string $clase, string $ruta, User $quien): \DOMXPath

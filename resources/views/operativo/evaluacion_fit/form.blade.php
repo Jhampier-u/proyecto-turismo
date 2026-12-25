@@ -40,21 +40,7 @@
                 <x-aviso-cambios />
 
                 @php
-                    // Un campo sin responder llega como null y así tiene que
-                    // quedarse: (int) null lo convertiría en 0, que aquí es
-                    // una puntuación real -«Nulo»- y no un hueco.
-                    //
-                    // old() manda sobre lo guardado: si validar se rechaza
-                    // por un criterio que falta, el formulario tiene que
-                    // devolver los otros diecisiete tal como estaban, no lo
-                    // último que se llegó a guardar.
-                    $inicial = fn($criterios) => collect($criterios)->mapWithKeys(
-                        function ($c, $campo) use ($evaluacion) {
-                            $valor = old($campo, $evaluacion->$campo);
-
-                            return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                        }
-                    );
+                    $inicial = fn($criterios) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($criterios));
                 @endphp
 
                 @foreach($bloques as $clave => $bloque)

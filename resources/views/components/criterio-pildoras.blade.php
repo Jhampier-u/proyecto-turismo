@@ -1,4 +1,4 @@
-@props(['campo', 'criterio', 'bloqueado' => false, 'activoExpr' => null])
+@props(['campo', 'criterio', 'bloqueado' => false, 'activoExpr' => null, 'paleta' => 'valoracion'])
 
 {{--
     Variante compacta de <x-criterio-escala> para criterios cuyas opciones son
@@ -29,6 +29,10 @@
     HTML, apiladas en la misma celda de una rejilla y con `invisible` en vez
     de ocultas con x-show: así el hueco mide siempre lo que la más larga, y
     pasar el ratón por los botones no hace saltar los criterios de abajo.
+
+    paleta="neutra" pinta todos los niveles del mismo color. Es para escalas
+    que describen en vez de valorar: en Involucrados, un actor con poco poder
+    no está «mal», y el rojo diría que sí.
 --}}
 
 @php
@@ -59,7 +63,10 @@
     $niveles = $criterio['niveles'];
     ksort($niveles);
 
-    $estilos = $paletas[count($niveles)] ?? $paletas[3];
+    $neutro  = ['franja' => 'border-l-indigo-400', 'activo' => 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-2 ring-indigo-500', 'numero' => 'text-indigo-700'];
+    $estilos = $paleta === 'neutra'
+        ? array_fill(0, count($niveles), $neutro)
+        : ($paletas[count($niveles)] ?? $paletas[3]);
 
     $descripciones = $criterio['descripciones'] ?? null;
     $fuente        = $criterio['fuente'] ?? null;
@@ -87,7 +94,7 @@
         @foreach($niveles as $valor => $etiqueta)
             @php $e = $estilos[$loop->index]; @endphp
 
-            <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer{{ $descripciones ? ' has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600' : '' }}"
+            <label class="inline-flex items-center gap-2 border border-l-4 {{ $e['franja'] }} rounded-lg px-4 py-2 transition cursor-pointer has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600"
                    :class="valores['{{ $campo }}'] === {{ $valor }}
                        ? '{{ $e['activo'] }}'
                        : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'"

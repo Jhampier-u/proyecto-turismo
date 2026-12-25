@@ -89,7 +89,7 @@
                                      por el controlador y no por App\Matrices\Irritacion
                                      directo. El único sitio que sigue llamando a
                                      Irritacion::clasificar() por su cuenta es
-                                     select-irritacion.blade.php, que no tiene
+                                     escala-irritacion.blade.php, que no tiene
                                      controlador detrás. --}}
                                 @foreach($bloque['campos'] as $campo)
                                     <tr>

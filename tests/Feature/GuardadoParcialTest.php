@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Matrices\Fet;
-use App\Matrices\Involucrados;
 use App\Matrices\Paisaje;
 use App\Matrices\Percepcion;
 use App\Matrices\Potencialidad;
@@ -13,6 +12,7 @@ use App\Models\EvaluacionPaisaje;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Zona;
+use App\Servicios\RespuestasIniciales;
 use Database\Seeders\SystemSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -281,70 +281,38 @@ class GuardadoParcialTest extends TestCase
     }
 
     /**
-     * El formulario tiene que repintar la diferencia, no solo guardarla: un 0
-     * que vuelve como «sin responder» se pierde en cuanto el usuario guarda
-     * otra vez, y un hueco que vuelve como 0 se convierte en una puntuación que
-     * nadie eligió. Es el paso que el plan dejaba en verificación manual.
-     *
-     * select-involucrados entra en los dos bucles junto a select-irritacion:
-     * también empieza en 0, y es justo la matriz donde ese 0 significa más
-     * —"no lo posee", una valoración explícita, no el peor valor de una
-     * escala—. A diferencia de select-irritacion necesita :etiquetas —el
-     * vocabulario de la escala no es fijo, cambia por campo—, así que se le
-     * pasa aparte en vez de forzarlo en la firma común de los demás.
-     *
-     * select-0-3, select-0-2 y select-percepcion —los <select> que usaban
-     * FIT/FET, Potencialidad y Percepción antes de migrar a
-     * <x-criterio-pildoras>— pasaron por aquí mientras existieron y se
-     * borraron con el resto de componentes muertos al terminar esa
-     * migración. No hace falta llevar su cobertura a este test: la selección
-     * de <x-criterio-pildoras> no vive en un atributo HTML que este método
-     * pueda inspeccionar —vive en el `x-data` de Alpine de la sección que lo
-     * envuelve—, así que la distinción hueco/cero para las cuatro matrices
-     * que migraron ya se comprueba de punta a punta, vía HTTP y leyendo ese
-     * `x-data`, en los test_un_error_al_validar_no_borra_lo_ya_respondido*
-     * de más abajo.
+     * Un 0 que vuelve como «sin responder» se pierde en cuanto el usuario
+     * guarda otra vez, y un hueco que vuelve como 0 se convierte en una
+     * puntuación que nadie eligió. Lo comparten todos los formularios de
+     * botones.
      */
-    public function test_los_desplegables_distinguen_el_hueco_del_cero(): void
+    public function test_las_respuestas_iniciales_distinguen_el_hueco_del_cero(): void
     {
-        // El bag de errores no existe fuera de una petición y los componentes
-        // llevan @error.
-        $this->withViewErrors([]);
+        $modelo = (new EvaluacionFit)->forceFill(['a' => 0, 'b' => null, 'c' => '3']);
 
-        $etiquetas = Involucrados::etiquetasEscala('pod_poder');
-        $extraDe   = fn(string $componente) => $componente === 'select-involucrados' ? ' :etiquetas="$etiquetas"' : '';
+        $this->assertSame(['a' => 0, 'b' => null, 'c' => 3], RespuestasIniciales::de($modelo, ['a', 'b', 'c']));
+    }
 
-        foreach (['select-irritacion', 'select-involucrados'] as $componente) {
-            $extra = $extraDe($componente);
+    /**
+     * Borrar una respuesta guardada y validar: el grupo de radios vacío no
+     * viaja en la petición, y al repintar no puede volver la respuesta vieja.
+     */
+    public function test_una_respuesta_borrada_no_reaparece_si_la_validacion_se_rechaza(): void
+    {
+        $url = "/operativo/zona/{$this->zona->id}/evaluacion-fit";
 
-            $sinResponder = (string) $this->blade(
-                "<x-{$componente} label=\"Criterio\" name=\"c\" :val=\"null\"{$extra} />",
-                ['etiquetas' => $etiquetas]
-            );
-            $conValor = (string) $this->blade(
-                "<x-{$componente} label=\"Criterio\" name=\"c\" :val=\"\$val\"{$extra} />",
-                ['val' => 0, 'etiquetas' => $etiquetas]
-            );
+        $this->actingAs($this->jefe)->post($url, array_fill_keys(self::CAMPOS_FIT, 3))->assertSessionHasNoErrors();
 
-            $this->assertStringContainsString(
-                '<option value="" selected>', $sinResponder, "{$componente}: el hueco no se marca"
-            );
-            $this->assertStringNotContainsString(
-                '<option value="" selected>', $conValor, "{$componente}: un valor se repinta como hueco"
-            );
-        }
+        $datos = array_fill_keys(self::CAMPOS_FIT, 2) + ['accion_estado' => 'confirmado'];
+        unset($datos['recursos_culturales']);
 
-        // El caso que de verdad importa, y solo lo tienen las escalas que
-        // empiezan en 0: un cero guardado tiene que volver marcado como cero.
-        foreach (['select-irritacion', 'select-involucrados'] as $componente) {
-            $extra = $extraDe($componente);
+        $this->from($url)->post($url, $datos)->assertSessionHasErrors('recursos_culturales');
 
-            $this->assertStringContainsString(
-                '<option value="0" selected>',
-                (string) $this->blade("<x-{$componente} label=\"C\" name=\"c\" :val=\"0\"{$extra} />", ['etiquetas' => $etiquetas]),
-                "{$componente}: un cero guardado no vuelve marcado"
-            );
-        }
+        $estado = $this->estadoInicial($this->get($url)->assertOk()->getContent());
+
+        $this->assertNull($estado['recursos_culturales']);
+        unset($estado['recursos_culturales']);
+        $this->assertSame([2], array_values(array_unique($estado)));
     }
 
     /**
@@ -469,7 +437,7 @@ class GuardadoParcialTest extends TestCase
      * Mismo caso que FIT, para FET. Antes de fit-fet-componentes las dos
      * compartían select-0-3, así que la única prueba que protegía este
      * contrato para FET era la genérica de ese componente
-     * -test_los_desplegables_distinguen_el_hueco_del_cero-, no una propia:
+     * -la de los desplegables, ya retirados-, no una propia:
      * ningún test de este fichero mencionaba FET hasta este. Al borrar
      * select-0-3 con el resto de desplegables muertos, FET se habría quedado
      * sin ninguna cobertura de la distinción hueco/cero si no se trasladaba

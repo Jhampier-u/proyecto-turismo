@@ -39,16 +39,7 @@
                 <x-aviso-cambios />
 
                 @php
-                    // Ver evaluacion_fit/form.blade.php: mismo criterio para
-                    // el null de "sin responder" y para que old() mande sobre
-                    // lo guardado tras un error de validación.
-                    $inicial = fn($criterios) => collect($criterios)->mapWithKeys(
-                        function ($c, $campo) use ($evaluacion) {
-                            $valor = old($campo, $evaluacion->$campo);
-
-                            return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                        }
-                    );
+                    $inicial = fn($criterios) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($criterios));
                 @endphp
 
                 @foreach($bloques as $clave => $bloque)

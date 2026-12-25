@@ -453,11 +453,10 @@ class InvolucradosController extends Controller
     }
 
     /**
-     * Los criterios llegan como cadena vacía cuando el desplegable se deja en
-     * "— sin responder —"; ConvertEmptyStringsToNull ya los convierte a null
-     * antes de llegar aquí, pero el resto sigue el mismo patrón explícito que
-     * MatrizPonderadaController::prepararDatos() para que update() reciba
-     * siempre las once claves, incluida la que el usuario acaba de vaciar.
+     * Un criterio sin responder no llega en la petición: es un grupo de radios
+     * sin marcar. Se recorren las once claves y no lo recibido, como en
+     * MatrizPonderadaController::prepararDatos(), para que update() guarde
+     * también el hueco de la que el usuario acaba de borrar.
      *
      * @return array<string, mixed>
      */
@@ -470,7 +469,7 @@ class InvolucradosController extends Controller
             $datos[$campo] = $bruto === null ? null : (int) $bruto;
         }
 
-        // Casillas, no desplegables: una sin marcar no llega en la petición.
+        // Casillas: una sin marcar no llega en la petición.
         // request()->boolean() ya trata esa ausencia como false, que es el
         // valor correcto (no posee el atributo), así que no hace falta
         // distinguir "no marcada" de "sin responder" como con los criterios.

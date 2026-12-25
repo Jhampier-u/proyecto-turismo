@@ -34,8 +34,8 @@
 
             <x-flash-exito />
 
-            {{-- La escala es inversa: hay que decirlo aquí y no solo en el
-                 desplegable, porque quien viene de rellenar Paisaje trae la
+            {{-- La escala es inversa: hay que decirlo aquí y no solo en los
+                 botones, porque quien viene de rellenar Paisaje trae la
                  escala al revés en la cabeza y puntuaría los doce atributos
                  invertidos si solo se fiara de la memoria. --}}
             <div class="mb-6 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 text-sm rounded">
@@ -79,19 +79,14 @@
                      corregido— había que tocarlo dos veces sin que nada
                      avisara si se olvidaba una. --}}
                 @foreach($bloques as $clave => $bloque)
-                    <x-tarjeta id="{{ $clave }}" class="mb-6 border-l-4 {{ $bordesPorBloque[$clave] }}">
+                    <x-tarjeta id="{{ $clave }}" class="mb-6 border-l-4 {{ $bordesPorBloque[$clave] }}"
+                               x-data="{ valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($evaluacion, $bloque['campos'])) }} }">
                         <h3 class="text-xl font-bold text-gray-900 mb-1">{{ $bloque['titulo'] }}</h3>
-                        <p class="text-sm text-gray-500 mb-5">{{ $bloque['subtitulo'] }}</p>
+                        <p class="text-sm text-gray-500 mb-2">{{ $bloque['subtitulo'] }}</p>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            @foreach($bloque['campos'] as $campo)
-                                <x-select-irritacion
-                                    :label="$etiquetas[$campo]"
-                                    :name="$campo"
-                                    :val="$evaluacion->$campo"
-                                    :disabled="$bloqueado" />
-                            @endforeach
-                        </div>
+                        @foreach($bloque['campos'] as $campo)
+                            <x-escala-irritacion :campo="$campo" :etiqueta="$etiquetas[$campo]" :bloqueado="$bloqueado" />
+                        @endforeach
                     </x-tarjeta>
                 @endforeach
 

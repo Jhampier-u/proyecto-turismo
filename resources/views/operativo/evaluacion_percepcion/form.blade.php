@@ -44,21 +44,7 @@
                         'NO' => ['bg' => 'bg-purple-50',  'border' => 'border-purple-400',  'title' => 'text-purple-800'],
                     ];
 
-                    // Un campo sin responder llega como null y así tiene que
-                    // quedarse: (int) null lo convertiría en 0, que aquí es
-                    // una puntuación real -«Negativo»- y no un hueco.
-                    //
-                    // old() manda sobre lo guardado: si validar se rechaza
-                    // por un criterio que falta, el formulario tiene que
-                    // devolver los otros quince tal como estaban, no lo
-                    // último que se llegó a guardar.
-                    $inicial = fn($items) => collect($items)->mapWithKeys(
-                        function ($etiqueta, $campo) use ($evaluacion) {
-                            $valor = old($campo, $evaluacion->$campo);
-
-                            return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                        }
-                    );
+                    $inicial = fn($items) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($items));
                 @endphp
 
                 <x-tarjeta class="overflow-hidden mb-6">
