@@ -170,7 +170,7 @@ class ConcentracionTest extends TestCase
     /**
      * Invertido en la Tarea 2 de permisos-y-navegación: el admin ya no es de
      * solo lectura, así que un índice en borrador le llega editable, con el
-     * mismo botón "Guardar Borrador" que ve el jefe. Antes este test
+     * mismo botón "Guardar borrador" que ve el jefe. Antes este test
      * comprobaba justo lo contrario -que el botón no aparecía-, y era lo
      * correcto mientras el admin no podía escribir; ese comportamiento
      * cambió por decisión del responsable, así que el test se invierte con
@@ -188,7 +188,7 @@ class ConcentracionTest extends TestCase
 
         $this->actingAs($admin)->get($this->url())
             ->assertOk()
-            ->assertSee('Guardar Borrador');
+            ->assertSee('Guardar borrador');
     }
 
     /**
@@ -211,7 +211,7 @@ class ConcentracionTest extends TestCase
 
         $this->actingAs($admin)->get($this->url())
             ->assertOk()
-            ->assertDontSee('Guardar Borrador');
+            ->assertDontSee('Guardar borrador');
     }
 
     /**

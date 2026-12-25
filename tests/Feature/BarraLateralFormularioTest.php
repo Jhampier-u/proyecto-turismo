@@ -87,14 +87,14 @@ class BarraLateralFormularioTest extends TestCase
     {
         $html = $this->renderizar([['ancla' => 'rtt', 'etiqueta' => 'R', 'respondidos' => 1, 'total' => 1]], bloqueado: true);
 
-        $this->assertStringNotContainsString('Guardar Borrador', $html);
+        $this->assertStringNotContainsString('Guardar borrador', $html);
     }
 
     public function test_sin_bloquear_ofrece_el_boton_de_guardar_ligado_al_formulario_real(): void
     {
         $html = $this->renderizar([['ancla' => 'rtt', 'etiqueta' => 'R', 'respondidos' => 1, 'total' => 1]], bloqueado: false);
 
-        $this->assertStringContainsString('Guardar Borrador', $html);
+        $this->assertStringContainsString('Guardar borrador', $html);
         $this->assertStringContainsString('form="form-fit"', $html);
     }
 
@@ -172,7 +172,7 @@ class BarraLateralFormularioTest extends TestCase
 
     /**
      * El hueco que encontró el diseño de la Fase 4: la barra lateral tiene su
-     * propio «Guardar Borrador» -el que está siempre a la vista- y no avisaba
+     * propio «Guardar borrador» -el que está siempre a la vista- y no avisaba
      * de que guardar una matriz validada la devuelve a borrador. El aviso
      * estaba solo junto a los botones del pie del formulario.
      */

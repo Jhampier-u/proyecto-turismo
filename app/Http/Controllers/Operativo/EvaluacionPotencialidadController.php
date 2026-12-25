@@ -85,18 +85,9 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         return 'Evaluación cerrada. No puedes editar.';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function rutaValidada(): string
     {
-        // Un total puede estar sin calcular aunque la evaluación esté completa:
-        // basta con que no haya ningún campo activo de ese bloque. Pasarle ese
-        // null a number_format() lo pintaría como «0,00», que es exactamente el
-        // resultado inventado que esta rama quita de en medio.
-        $cifra = fn(?float $valor) => $valor === null ? 'sin calcular' : number_format($valor, 2);
-
-        return $estado === 'confirmado'
-            ? 'Evaluación CONFIRMADA. FN: ' . $cifra($datos['fn_total'])
-              . ' | FX: ' . $cifra($datos['fx_total'])
-            : 'Borrador guardado correctamente.';
+        return 'operativo.evaluacion_potencialidad.ponderacion';
     }
 
     protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array

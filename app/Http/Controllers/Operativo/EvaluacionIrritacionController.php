@@ -66,14 +66,12 @@ class EvaluacionIrritacionController extends MatrizPonderadaController
         ];
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
         $vis = number_format($datos['visitantes_promedio'], 2);
         $res = number_format($datos['residentes_promedio'], 2);
 
-        return $estado === 'confirmado'
-            ? "Índice de Irritación VALIDADO. Visitantes: {$vis} | Residentes: {$res}"
-            : "Borrador guardado. Visitantes: {$vis} | Residentes: {$res}";
+        return "Borrador guardado. Visitantes: {$vis} | Residentes: {$res}";
     }
 
     protected function mensajeCerrada(): string

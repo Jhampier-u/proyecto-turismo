@@ -150,11 +150,6 @@
 
         /* Footer */
         .pt-footer { background:#fff; border:1.5px solid #e2e8f0; border-radius:14px; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); margin-top:16px; }
-        /* color: slate-700. Era #374151, gray-700 de la paleta anterior. */
-        .pt-btn-draft   { background:#f8fafc; color:#334155; font-weight:700; font-size:.84rem; padding:10px 20px; border-radius:10px; border:1.5px solid #e2e8f0; cursor:pointer; display:flex; align-items:center; gap:7px; }
-        .pt-btn-confirm { background:linear-gradient(135deg,#15803d,#16a34a); color:#fff; font-weight:700; font-size:.84rem; padding:10px 20px; border-radius:10px; border:none; cursor:pointer; display:flex; align-items:center; gap:7px; box-shadow:0 4px 12px rgba(22,163,74,.3); }
-        .pt-btn-draft:hover   { background:#f1f5f9; }
-        .pt-btn-confirm:hover { opacity:.9; }
 
     </style>
 
@@ -176,16 +171,7 @@
         <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
 
         {{-- Mensajes ─────────────────────────────────────────────────────── --}}
-        @if(session('success'))
-        <div style="background:#f0fdf4;border:1.5px solid #86efac;color:#15803d;padding:11px 16px;border-radius:11px;margin-bottom:14px;font-size:.84rem;font-weight:500;display:flex;align-items:center;gap:8px;">
-            ✅ {{ session('success') }}
-        </div>
-        @endif
-        @if(session('error'))
-        <div style="background:#fef2f2;border:1.5px solid #fecaca;color:#b91c1c;padding:11px 16px;border-radius:11px;margin-bottom:14px;font-size:.84rem;">
-            ⚠️ {{ session('error') }}
-        </div>
-        @endif
+        <x-flash-exito />
 
         @if($user->esEquipo() && !$isConfirmado)
         <div style="background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;padding:11px 16px;border-radius:11px;margin-bottom:14px;font-size:.82rem;display:flex;align-items:center;gap:8px;">
@@ -447,24 +433,16 @@
                   </div>
                 </div>
                 <div style="display:flex;gap:10px;">
-                  <button type="submit" name="accion_estado" value="borrador" class="pt-btn-draft">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
-                    </svg>
+                  <x-boton variante="secundario" name="accion_estado" value="borrador">
                     Guardar borrador
-                  </button>
+                  </x-boton>
                   @if($user->esJefe())
-                  <button type="submit" name="accion_estado" value="confirmado" class="pt-btn-confirm"
-                          data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                          data-confirmar-titulo="¿Validar esta matriz?"
-                          data-confirmar-boton="Validar">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    Confirmar evaluación
-                  </button>
+                  <x-boton name="accion_estado" value="confirmado"
+                           data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
+                           data-confirmar-titulo="¿Validar esta matriz?"
+                           data-confirmar-boton="Validar">
+                    Validar
+                  </x-boton>
                   @endif
                 </div>
               </div>

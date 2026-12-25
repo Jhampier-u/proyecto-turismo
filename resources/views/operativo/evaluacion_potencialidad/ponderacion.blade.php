@@ -38,6 +38,8 @@
             <x-migas :zona="$zona" clave="potencialidad" actual="Resultados" />
             <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="resultados" />
 
+            <x-flash-exito />
+
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                 <h3 class="text-center font-bold text-xl text-gray-700 mb-8 uppercase tracking-wide">

@@ -153,8 +153,8 @@ class ResumenListaTest extends TestCase
     {
         $html = $this->renderizar(['puedeValidar' => true, 'incompletos' => 0]);
 
-        $this->assertStringContainsString('Validar y Cerrar la Lista', $html);
-        $this->assertStringContainsString('/validar', $html);
+        $this->assertStringContainsString('action="/validar"', $html);
+        $this->assertMatchesRegularExpression('#<button[^>]*>\s*Validar\s*</button>#', $html);
     }
 
     /**
@@ -179,7 +179,7 @@ class ResumenListaTest extends TestCase
     {
         $html = $this->renderizar(['puedeValidar' => false]);
 
-        $this->assertStringNotContainsString('Validar y Cerrar la Lista', $html);
+        $this->assertStringNotContainsString('action="/validar"', $html);
     }
 
     /**
@@ -194,7 +194,7 @@ class ResumenListaTest extends TestCase
             'incompletos'     => 0,
         ]);
 
-        $this->assertStringNotContainsString('Validar y Cerrar la Lista', $html);
+        $this->assertStringNotContainsString('action="/validar"', $html);
         $this->assertStringContainsString('avísale a Ana Pérez', $html);
     }
 

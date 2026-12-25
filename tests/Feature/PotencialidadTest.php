@@ -338,7 +338,7 @@ class PotencialidadTest extends TestCase
     /**
      * Mismo motivo por el que las siete matrices hermanas atan el botón de
      * la barra a $bloqueado: una matriz confirmada, vista por quien no es
-     * Jefe, no debe ofrecer un "Guardar Borrador" en la barra que no exista
+     * Jefe, no debe ofrecer un "Guardar borrador" en la barra que no exista
      * también abajo.
      */
     public function test_la_barra_lateral_no_ofrece_guardar_si_la_evaluacion_esta_confirmada_y_no_es_el_jefe(): void
@@ -357,7 +357,7 @@ class PotencialidadTest extends TestCase
         $this->assertStringContainsString('<aside', $html, 'No se encontró <aside>: la barra lateral no se está pintando.');
         $fragmento = Str::between($html, '<aside', '</aside>');
 
-        $this->assertStringNotContainsString('Guardar Borrador', $fragmento);
+        $this->assertStringNotContainsString('Guardar borrador', $fragmento);
     }
 
     /** El Jefe siempre puede seguir guardando, aunque la evaluación ya esté confirmada. */
@@ -367,7 +367,7 @@ class PotencialidadTest extends TestCase
         $this->assertStringContainsString('<aside', $html, 'No se encontró <aside>: la barra lateral no se está pintando.');
         $fragmento = Str::between($html, '<aside', '</aside>');
 
-        $this->assertStringContainsString('Guardar Borrador', $fragmento);
+        $this->assertStringContainsString('Guardar borrador', $fragmento);
         $this->assertStringContainsString('form="pt-form"', $fragmento);
     }
 }

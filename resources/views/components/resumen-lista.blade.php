@@ -92,10 +92,7 @@
                   data-confirmar-titulo="¿Validar y cerrar la lista?"
                   data-confirmar-boton="Validar">
                 @csrf
-                <button type="submit"
-                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded shadow">
-                    Validar y Cerrar la Lista
-                </button>
+                <x-boton>Validar</x-boton>
             </form>
         @elseif($avisoValidacion)
             {{-- El equipo no recibe un botón gris sino el texto que dice quién

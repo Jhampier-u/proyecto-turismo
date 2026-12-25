@@ -67,13 +67,6 @@ class EvaluacionFetController extends MatrizPonderadaController
         return 'operativo.evaluacion_fet.ponderacion';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
-    {
-        return $estado === 'confirmado'
-            ? 'Evaluación FET VALIDADA y CERRADA correctamente.'
-            : 'Borrador FET guardado. El Jefe de Zona debe validarlo.';
-    }
-
     protected function mensajeCerrada(): string
     {
         return 'Esta evaluación FET ya fue validada por el Jefe. No puedes editarla.';

@@ -121,7 +121,7 @@
 
             <button type="submit" form="{{ $formulario }}" name="accion_estado" value="borrador"
                     class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded shadow-sm text-sm">
-                Guardar Borrador
+                Guardar borrador
             </button>
         @endunless
     </x-tarjeta>

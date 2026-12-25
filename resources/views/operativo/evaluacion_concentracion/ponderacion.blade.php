@@ -64,9 +64,9 @@
             <x-migas :zona="$zona" clave="concentracion" actual="Resultados" />
             <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="resultados" />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
+            <x-flash-exito />
 
-                <x-flash-exito />
+            <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                 @if($evaluacion?->exists && $evaluacion->user)
                     <p class="text-sm text-gray-500 mb-4">

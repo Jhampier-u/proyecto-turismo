@@ -25,13 +25,13 @@
                 <x-migas :zona="$zona" clave="frecuentacion" actual="Resultados" />
                 <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="resultados" />
 
+                <x-flash-exito />
+
                 <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                     <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario" class="mb-4">
                         ← Volver al listado
                     </x-boton>
-
-                    <x-flash-exito />
 
                     {{-- Igual que index.blade.php: quién tocó esto por última
                          vez vive en FrecuentacionConfig -el estado del

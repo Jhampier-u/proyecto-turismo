@@ -16,6 +16,8 @@
                 <x-migas :zona="$zona" clave="involucrados" actual="Resultados" />
                 <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="resultados" />
 
+                <x-flash-exito />
+
                 <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                     <x-boton :href="route('operativo.involucrados.index', $zona->id)" variante="secundario" class="mb-4">

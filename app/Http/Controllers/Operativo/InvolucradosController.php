@@ -207,7 +207,7 @@ class InvolucradosController extends Controller
         );
 
         return redirect()->route('operativo.involucrados.resultados', $zonaId)
-            ->with('success', 'Lista de actores VALIDADA y CERRADA correctamente.');
+            ->with('success', EvaluacionZonaController::VALIDADA);
     }
 
     /**

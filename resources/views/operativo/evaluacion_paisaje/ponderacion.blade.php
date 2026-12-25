@@ -38,6 +38,8 @@
             <x-migas :zona="$zona" clave="paisaje" actual="Resultados" />
             <x-pestanas-matriz clave="paisaje" :zona="$zona" activa="resultados" />
 
+            <x-flash-exito />
+
             @if($evaluacion?->exists && $evaluacion->user)
                 <p class="text-sm text-gray-500 mb-4">
                     Última edición: {{ $evaluacion->user->name }},

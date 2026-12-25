@@ -22,6 +22,8 @@
             <x-migas :zona="$zona" clave="fet" actual="Resultados" />
             <x-pestanas-matriz clave="fet" :zona="$zona" activa="resultados" />
 
+            <x-flash-exito />
+
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                 @if($fet?->exists && $fet->user)

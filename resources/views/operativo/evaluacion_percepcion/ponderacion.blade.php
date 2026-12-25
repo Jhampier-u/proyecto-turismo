@@ -40,11 +40,7 @@
             <x-migas :zona="$zona" clave="percepcion" actual="Resultados" />
             <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="resultados" />
 
-            @if(session('success'))
-                <div class="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 

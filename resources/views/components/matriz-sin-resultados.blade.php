@@ -13,6 +13,9 @@
 
 <div class="py-12">
     <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+        {{-- Aquí se llega también al guardar o validar: el aviso no se puede perder. --}}
+        <x-flash-exito />
+
         <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded shadow">
             <h3 class="font-bold text-lg mb-2">{{ $nombre }} sin resultados</h3>
             <p class="text-base">

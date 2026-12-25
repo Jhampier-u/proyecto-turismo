@@ -77,13 +77,11 @@ class EvaluacionPaisajeController extends MatrizPonderadaController
         return 'Esta Matriz de Paisaje ya fue validada por el Jefe de Zona. No puedes editarla.';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
         $total = number_format($datos['paisaje_total'], 2);
 
-        return $estado === 'confirmado'
-            ? "Matriz de Paisaje VALIDADA. Resultado: {$total} / 5.00"
-            : "Borrador guardado. Resultado: {$total} / 5.00";
+        return "Borrador guardado. Resultado: {$total} / 5.00";
     }
 
     public function edit($zonaId)
