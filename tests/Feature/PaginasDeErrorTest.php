@@ -55,7 +55,7 @@ class PaginasDeErrorTest extends TestCase
     /** Volver atrás y reintentar es lo que arregla un formulario caducado. */
     public function test_las_demas_se_pintan(): void
     {
-        foreach ([419 => 'La página ha caducado', 503 => 'Estamos en mantenimiento'] as $codigo => $titulo) {
+        foreach ([419 => 'La página ha caducado', 429 => 'Demasiados intentos', 503 => 'Estamos en mantenimiento'] as $codigo => $titulo) {
             Route::get("/_error{$codigo}", fn () => abort($codigo));
             $this->get("/_error{$codigo}")->assertStatus($codigo)->assertSee($titulo);
         }

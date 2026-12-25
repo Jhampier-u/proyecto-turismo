@@ -63,7 +63,7 @@
                             <thead class="bg-gray-50">
                                 <tr>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Nombre</th>
-                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Email</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Correo electrónico</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Rol</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Teléfono</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Zonas</th>
