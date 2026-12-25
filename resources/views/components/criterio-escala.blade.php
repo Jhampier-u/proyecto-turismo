@@ -40,7 +40,9 @@
 @endphp
 
 <fieldset class="py-5">
-    <legend class="mb-3">
+    {{-- Flotada: la leyenda de un fieldset se monta sobre su borde, y aquí el
+         borde es la línea que separa un criterio del siguiente. --}}
+    <legend class="float-left w-full mb-3">
         <span class="block text-base font-medium text-gray-900 leading-snug">
             {{ $criterio['nombre'] }}
         </span>
@@ -54,7 +56,7 @@
         </span>
     </legend>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+    <div class="clear-both grid grid-cols-1 md:grid-cols-3 gap-3">
         @foreach($criterio['niveles'] as $nivel => $descripcion)
             @php $e = $estilos[$nivel]; @endphp
 

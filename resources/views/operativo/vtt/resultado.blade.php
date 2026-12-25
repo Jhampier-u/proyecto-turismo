@@ -180,7 +180,7 @@
                         <tbody>
                             <tr>
                                 <td class="border border-gray-200 p-3 font-semibold">{{ $zona->nombre }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-blue-600">{{ number_format($vtt->fit, 2) }}</td>
+                                <td class="border border-gray-200 p-3 font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</td>
                                 <td class="border border-gray-200 p-3 font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</td>
                                 <td class="border border-gray-200 p-3 font-semibold text-lg
                                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
@@ -195,11 +195,11 @@
                 {{-- DETALLE --}}
                 <h4 class="text-lg font-semibold text-gray-900 mb-6">Detalle de Factores</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
-                        <h5 class="text-lg font-bold text-blue-800 mb-2">Factor Intrínseco (FIT)</h5>
-                        <p class="text-5xl font-semibold text-blue-600">{{ number_format($vtt->fit, 2) }}</p>
+                    <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
+                        <h5 class="text-lg font-bold text-indigo-800 mb-2">Factor Intrínseco (FIT)</h5>
+                        <p class="text-5xl font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</p>
                         <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Oferta, Infraestructura y Facilidades Turísticas.</p>
-                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-blue-600 hover:underline text-sm font-semibold">Ver Tabla FIT →</a>
+                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-indigo-600 hover:underline text-sm font-semibold">Ver Tabla FIT →</a>
                     </div>
                     <div class="bg-green-50 p-6 rounded-lg border border-green-200">
                         <h5 class="text-lg font-bold text-green-800 mb-2">Factor Extrínseco (FET)</h5>

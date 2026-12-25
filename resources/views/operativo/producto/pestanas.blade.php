@@ -6,7 +6,7 @@
 @endphp
 
 {{-- El margen negativo las apoya en el borde inferior de la cabecera. --}}
-<div class="mt-4 -mb-4 flex flex-wrap gap-x-6">
+<div class="mt-4 -mb-4 flex gap-x-6">
     <a href="{{ $evaluacion->ruta('edit') }}"
        class="pb-3 border-b-2 text-base {{ $activa === 'formulario' ? $estiloActiva : $estiloInactiva }}">Formulario</a>
 
@@ -17,7 +17,7 @@
         <span class="pb-3 border-b-2 border-transparent text-base text-gray-400 flex items-center gap-2">
             <x-icono nombre="candado" class="w-4 h-4" />
             Resultados
-            <span class="text-sm">— {{ $avance['respondidos'] }} de {{ $avance['total'] }} respondidos</span>
+            <span class="text-sm leading-tight">— {{ $avance['respondidos'] }} de {{ $avance['total'] }} respondidos</span>
         </span>
     @endif
 </div>

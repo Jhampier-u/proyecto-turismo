@@ -42,7 +42,7 @@
                     $estilos = [
                         'Territorio a Priorizar para el Turismo IV' => ['caja' => 'bg-green-50 border-green-500',  'texto' => 'text-green-700',  'emoji' => '🟢', 'lectura' => 'Apto en ambas dimensiones: contenido territorial y conectividad.'],
                         'Territorio con Limitación II'              => ['caja' => 'bg-yellow-50 border-yellow-500','texto' => 'text-yellow-700', 'emoji' => '🟡', 'lectura' => 'Bien conectado, pero sin base territorial suficiente.'],
-                        'Territorio con Limitación III'             => ['caja' => 'bg-blue-50 border-blue-500',    'texto' => 'text-blue-700',   'emoji' => '🔵', 'lectura' => 'Con base territorial, pero aislado.'],
+                        'Territorio con Limitación III'             => ['caja' => 'bg-indigo-50 border-indigo-500',    'texto' => 'text-indigo-700',   'emoji' => '🔵', 'lectura' => 'Con base territorial, pero aislado.'],
                         'Territorio No Apto para el Turismo'        => ['caja' => 'bg-red-50 border-red-500',      'texto' => 'text-red-700',    'emoji' => '🔴', 'lectura' => 'Ni contenido territorial ni conectividad.'],
                     ][$evaluacion->cuadrante];
                 @endphp
@@ -89,7 +89,7 @@
                             <strong>Territorio No Apto para el Turismo</strong><br>
                             <span class="text-gray-500">UC &lt; 1 · CT &lt; 1</span>
                         </div>
-                        <div class="bg-blue-50 border border-blue-300 rounded p-2">
+                        <div class="bg-indigo-50 border border-indigo-300 rounded p-2">
                             <strong>Territorio con Limitación III</strong><br>
                             <span class="text-gray-500">UC &lt; 1 · CT ≥ 1</span>
                         </div>

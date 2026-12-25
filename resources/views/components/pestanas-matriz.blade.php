@@ -63,7 +63,7 @@
 @endphp
 
 {{-- El margen negativo las apoya en el borde inferior de la cabecera. --}}
-<div class="mt-4 -mb-4 flex flex-wrap gap-x-6">
+<div class="mt-4 -mb-4 flex gap-x-6">
     <a href="{{ route($entrada['rutas']['editar'], $zona->id) }}"
        class="pb-3 border-b-2 text-base {{ $activa === 'formulario' ? $estiloActiva : $estiloInactiva }}">
         Formulario
@@ -78,7 +78,7 @@
         <span class="pb-3 border-b-2 border-transparent text-base text-gray-400 flex items-center gap-2">
             <x-icono nombre="candado" class="w-4 h-4" />
             Resultados
-            <span class="text-sm">— sin actores completos</span>
+            <span class="text-sm leading-tight">— sin actores completos</span>
         </span>
     @elseif($entrada['tipo'] === 'sitios')
         <span class="pb-3 border-b-2 border-transparent text-base text-gray-400 flex items-center gap-2">
@@ -90,13 +90,13 @@
                 motivo real es el mismo que bloquea la validación, así que se
                 nombra en vez de repetir una frase que ya no aplica.
             --}}
-            <span class="text-sm">— {{ $sitiosCompletos && ! $stDefinida ? 'falta la Superficie Territorial' : 'sin sitios completos' }}</span>
+            <span class="text-sm leading-tight">— {{ $sitiosCompletos && ! $stDefinida ? 'falta la Superficie Territorial' : 'sin sitios completos' }}</span>
         </span>
     @else
         <span class="pb-3 border-b-2 border-transparent text-base text-gray-400 flex items-center gap-2">
             <x-icono nombre="candado" class="w-4 h-4" />
             Resultados
-            <span class="text-sm">— {{ $respondidos }} de {{ $total }} criterios</span>
+            <span class="text-sm leading-tight">— {{ $respondidos }} de {{ $total }} criterios</span>
         </span>
     @endif
 </div>

@@ -97,9 +97,9 @@
                                     @endforeach
                                     <td class="px-6 py-4">
                                         @if($actor->estaCompleto())
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-green-100 text-green-800">Completo</span>
                                         @else
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-amber-100 text-amber-800">A medias</span>
                                         @endif
                                     </td>
                                     @if($puedeEditar)

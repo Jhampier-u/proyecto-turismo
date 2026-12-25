@@ -63,7 +63,7 @@
                                 @endif
 
                                 <input type="file" name="imagen" accept="image/*"
-                                       class="w-full text-base text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-base file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                       class="w-full text-base text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-base file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
                                 {{-- Antes de 12px: por debajo del mínimo de 14px del proyecto. --}}
                                 <p class="text-sm text-gray-400 mt-1">JPG, PNG, WEBP · máx. 3 MB</p>
                                 <x-input-error :messages="$errors->get('imagen')" class="mt-2" />
@@ -72,11 +72,11 @@
 
                         {{-- Columna derecha: Equipo --}}
                         <div>
-                            <h3 class="text-lg font-bold text-blue-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
+                            <h3 class="text-lg font-bold text-indigo-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
 
-                            <div class="mb-6 bg-blue-50 p-4 rounded border border-blue-200">
-                                <label class="block text-sm text-blue-900 font-bold mb-2">Jefe de Zona</label>
-                                <select name="jefe_user_id" class="w-full border-blue-300 rounded-md shadow-sm text-base" required>
+                            <div class="mb-6 bg-indigo-50 p-4 rounded border border-indigo-200">
+                                <label class="block text-sm text-indigo-900 font-bold mb-2">Jefe de Zona</label>
+                                <select name="jefe_user_id" class="w-full border-indigo-300 rounded-md shadow-sm text-base" required>
                                     <option value="" disabled selected>Seleccione responsable...</option>
                                     @foreach($jefes as $jefe)
                                         <option value="{{ $jefe->id }}" {{ old('jefe_user_id', $zona->jefe_user_id) == $jefe->id ? 'selected' : '' }}>
@@ -95,7 +95,7 @@
                                     @foreach($estudiantes as $est)
                                         <div class="flex items-center mb-2 p-2 hover:bg-white rounded transition">
                                             <input type="checkbox" name="equipo[]" value="{{ $est->id }}" id="user_{{ $est->id }}"
-                                                   class="rounded border-gray-300 text-blue-600 shadow-sm focus:ring-blue-500"
+                                                   class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
                                                    {{ (is_array(old('equipo')) && in_array($est->id, old('equipo'))) || ($zona->exists && $zona->equipo->contains($est->id)) ? 'checked' : '' }}>
                                             <label for="user_{{ $est->id }}" class="ms-2 text-sm text-gray-700 cursor-pointer w-full">
                                                 {{ $est->name }}

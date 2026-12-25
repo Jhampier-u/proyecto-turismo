@@ -66,9 +66,6 @@
         @endif
 
         @if($puedeConfigurar)
-        {{-- Nota "Modo Jefe": la misma que vivía en su propia tarjeta de la
-             .pt-sidebar, reubicada aquí con las mismas utilidades Tailwind
-             que ya usa el aviso del equipo justo arriba. --}}
         <div class="bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-4 mb-6 text-sm">
             <strong class="font-semibold">Modo Jefe:</strong> usa los interruptores para activar o
             desactivar un campo según la realidad de tu zona. Solo los campos activos se incluyen
@@ -143,8 +140,10 @@
                     <button type="button" @click="open = !open" :aria-expanded="open"
                             class="w-full flex items-center gap-3 px-4 sm:px-6 py-4 text-left hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">
                       <span aria-hidden="true" class="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-50 text-sm font-semibold text-indigo-700">{{ $numeroArea }}</span>
-                      <span class="flex-1 min-w-0 text-lg font-semibold text-gray-900 leading-snug">{{ $areaName }}</span>
-                      <span class="text-sm text-gray-600 tabular-nums">{{ $activosArea }} activos · {{ $totalArea }} campos</span>
+                      <span class="flex-1 min-w-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                        <span class="block text-lg font-semibold text-gray-900 leading-snug">{{ $areaName }}</span>
+                        <span class="block shrink-0 text-sm text-gray-600 tabular-nums">{{ $activosArea }} activos · {{ $totalArea }} campos</span>
+                      </span>
                       <svg aria-hidden="true" class="shrink-0 w-5 h-5 text-gray-500 transition-transform" :class="{ 'rotate-180': open }"
                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -203,12 +202,12 @@
 
                         <div class="px-4 sm:px-6 divide-y divide-gray-200">
                         @foreach($camposSeccion as $campo => $label)
-                          <div class="flex items-start md:items-center gap-3"
+                          <div class="relative md:flex md:items-center md:gap-3"
                                :class="{ 'opacity-60': !states['{{ $campo }}'] }">
 
                             {{-- ── JEFE: toggle switch interactivo ────── --}}
                             @if($puedeConfigurar)
-                              <label class="relative shrink-0 mt-3 md:mt-0 cursor-pointer" title="Activar / desactivar campo">
+                              <label class="absolute left-0 top-3 md:relative md:top-0 shrink-0 cursor-pointer" title="Activar / desactivar campo">
                                 <input type="checkbox"
                                        name="campos[]"
                                        value="{{ $campo }}"
@@ -228,14 +227,14 @@
                             @elseif(!$soloLectura)
                               @if(in_array($campo, $camposActivos))
                                 <input type="hidden" name="campos[]" value="{{ $campo }}">
-                                <span class="shrink-0 mt-5 md:mt-0 w-2.5 h-2.5 rounded-full bg-green-500" title="Campo activo"></span>
+                                <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-green-500" title="Campo activo"></span>
                               @else
-                                <span class="shrink-0 mt-5 md:mt-0 w-2.5 h-2.5 rounded-full bg-gray-300" title="Campo inactivo"></span>
+                                <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-gray-300" title="Campo inactivo"></span>
                               @endif
 
                             {{-- ── ADMIN: dot indicador ────────────────── --}}
                             @else
-                              <span class="shrink-0 mt-5 md:mt-0 w-2.5 h-2.5 rounded-full {{ in_array($campo, $camposActivos) ? 'bg-green-500' : 'bg-gray-300' }}"
+                              <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full {{ in_array($campo, $camposActivos) ? 'bg-green-500' : 'bg-gray-300' }}"
                                     title="{{ in_array($campo, $camposActivos) ? 'Campo activo' : 'Campo inactivo' }}">
                               </span>
                             @endif

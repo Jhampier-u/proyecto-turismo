@@ -119,8 +119,8 @@
 @endphp
 
 <div class="py-3" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
-    <div class="{{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_32rem] md:gap-6 md:items-center' : '' }}">
-        <div>
+    <div class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_32rem] md:gap-6 md:items-center' : '' }}">
+        <div class="pr-9 {{ $enFila ? 'md:pr-0' : '' }} {{ $activoExpr ? 'pl-12 md:pl-0' : '' }}">
             <p id="criterio-{{ $campo }}" class="text-base font-medium text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
 
             @isset($criterio['detalle'])
@@ -137,7 +137,7 @@
                 @foreach($niveles as $valor => $etiqueta)
                     @php $e = $estilos[$loop->index]; @endphp
 
-                    <label class="flex items-center justify-center min-h-10 rounded-md border px-1.5 py-1.5 text-center text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
+                    <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 sm:px-1.5 py-1.5 text-center text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
                            :class="valores['{{ $campo }}'] === {{ $valor }}
                                ? 'font-semibold shadow-sm {{ $e['activo'] }}'
                                : 'border-transparent text-gray-700{{ $bloqueado ? '' : ' hover:bg-white hover:border-gray-300' }}'"
@@ -163,14 +163,15 @@
 
             {{-- Un grupo de radios no se puede desmarcar por sí solo. Con
                  `invisible` y no x-show: su hueco está siempre, y al contestar
-                 no se estrechan las respuestas. --}}
+                 no se estrechan las respuestas. Si van debajo de la pregunta,
+                 se coloca arriba a la derecha para dejarles todo el ancho. --}}
             @unless($bloqueado)
                 <button type="button"
                         :class="{ 'invisible': valores['{{ $campo }}'] === null }"
                         @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
                         @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                         title="Borrar respuesta"
-                        class="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+                        class="absolute -top-1 right-0 {{ $enFila ? 'md:static' : '' }} shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
                     <x-icono nombre="cerrar" class="w-4 h-4" />
                     <span class="sr-only">Borrar respuesta</span>
                 </button>

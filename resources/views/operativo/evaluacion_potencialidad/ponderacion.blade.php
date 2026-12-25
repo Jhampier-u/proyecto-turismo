@@ -65,7 +65,7 @@
                         'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-400', 'bg-gray-50', 'text-gray-700', '⚪'],
                         $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-500', 'bg-green-50', 'text-green-700', '🟢'],
                         $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-500', 'bg-yellow-50', 'text-yellow-700', '🟡'],
-                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-blue-500', 'bg-blue-50', 'text-blue-700', '🔵'],
+                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-indigo-500', 'bg-indigo-50', 'text-indigo-700', '🔵'],
                         $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-500', 'bg-red-50', 'text-red-700', '🔴'],
                     ];
 

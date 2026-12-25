@@ -117,7 +117,7 @@
                     <div class="mb-6">
                         <h3 class="text-lg font-bold text-gray-700 mb-4">4. Evidencia Fotográfica</h3>
                         
-                        <div class="mb-4 p-3 bg-blue-50 text-blue-800 rounded text-sm">
+                        <div class="mb-4 p-3 bg-indigo-50 text-indigo-800 rounded text-sm">
                             Fotos guardadas: <strong>{{ $inventario->imagenes->count() }}</strong>. 
                             Las fotos que subas aquí se <strong>agregarán</strong> a las existentes.
                         </div>

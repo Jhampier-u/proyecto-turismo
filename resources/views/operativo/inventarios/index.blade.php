@@ -12,7 +12,7 @@
          x-init="$watch('vista', v => localStorage.setItem('inventario_vista', v))">
 
 
-            <div class="mb-4 flex items-center justify-between">
+            <div class="mb-4 flex justify-end">
                 <x-conmutador-vista modelo="vista" />
             </div>
 
@@ -138,7 +138,7 @@
                             @endif
 
                             @if($inv->imagenes->count() > 1)
-                            <p class="text-xs text-blue-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
+                            <p class="text-xs text-indigo-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
                             @endif
 
                             <div class="mt-3 pt-3 border-t flex gap-2">

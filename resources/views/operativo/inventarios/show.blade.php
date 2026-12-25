@@ -6,7 +6,7 @@
 
     <div class="py-6 sm:py-8">
             <div class="mb-6 flex justify-between">
-                <a href="{{ route('operativo.inventarios.index', $zona->id) }}" class="text-blue-600 hover:underline">&larr; Volver al listado</a>
+                <a href="{{ route('operativo.inventarios.index', $zona->id) }}" class="text-indigo-600 hover:underline">&larr; Volver al listado</a>
                 
                 <div class="flex gap-2">
                     <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inventario->id])">

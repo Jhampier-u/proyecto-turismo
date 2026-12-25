@@ -58,7 +58,7 @@
                                     @if($lugar->zonas_count === 0)
                                         <span class="text-sm text-gray-400">Sin uso</span>
                                     @else
-                                        <span class="text-sm bg-blue-100 text-blue-800 px-2 py-1 rounded">
+                                        <span class="whitespace-nowrap text-sm font-medium bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full">
                                             {{ $lugar->zonas_count }} {{ $lugar->zonas_count === 1 ? 'zona' : 'zonas' }}
                                         </span>
                                     @endif

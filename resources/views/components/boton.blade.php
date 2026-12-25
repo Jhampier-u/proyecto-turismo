@@ -27,7 +27,7 @@
     ];
 
     $tamanos = [
-        'compacto' => 'px-3 py-1.5 text-sm',
+        'compacto' => 'whitespace-nowrap px-3 py-1.5 text-sm',
         'normal' => 'px-4 py-2 text-sm',
         'grande' => 'px-6 py-3 text-base',
     ];

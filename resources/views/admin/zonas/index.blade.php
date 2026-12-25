@@ -44,7 +44,7 @@
             </div>
 
             {{-- ═══ VISTA LISTA ══════════════════════════════════════════════════ --}}
-            <x-tarjeta x-show="vista === 'lista'" class="overflow-hidden">
+            <x-tarjeta :padding="false" x-show="vista === 'lista'" class="overflow-hidden">
                 <x-tabla-desplazable>
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
@@ -66,7 +66,7 @@
                                             <x-foto :ruta="$zona->imagen_path" alt=""
                                                     class="w-10 h-10 flex-shrink-0 rounded-full object-cover border shadow-sm" />
                                         @else
-                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
+                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-semibold text-sm">
                                                 {{ $zona->iniciales() }}
                                             </div>
                                         @endif
@@ -76,7 +76,7 @@
                                 <td class="px-6 py-4 text-sm text-gray-600">{{ $zona->lugar->nombre ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 text-sm text-gray-900">{{ $zona->jefe->name ?? 'Sin Asignar' }}</td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="bg-gray-100 text-gray-700 text-sm font-medium px-2.5 py-0.5 rounded-full">
+                                    <span class="whitespace-nowrap bg-gray-100 text-gray-700 text-sm font-medium px-2.5 py-0.5 rounded-full">
                                         {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                                     </span>
                                 </td>
@@ -86,7 +86,7 @@
                                     <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-1 whitespace-nowrap" />
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <div class="flex justify-end gap-2">
+                                    <div class="flex justify-end items-center gap-2">
                                         <x-boton :href="route('operativo.zona.panel', $zona->id)" variante="primario" tamano="compacto">Abrir zona</x-boton>
                                         <x-boton :href="route('admin.zonas.edit', $zona->id)" variante="secundario" tamano="compacto">Editar</x-boton>
                                         <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"

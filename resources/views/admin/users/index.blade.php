@@ -98,9 +98,9 @@
                                         @if($suyas->isEmpty())
                                             <span class="text-sm text-gray-400">Sin zonas</span>
                                         @else
-                                            <div class="flex flex-wrap gap-1">
+                                            <div class="flex min-w-40 flex-wrap gap-1">
                                                 @foreach($suyas as $zona)
-                                                    <span class="text-sm bg-gray-100 text-gray-700 px-2 py-1 rounded">
+                                                    <span class="text-sm bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-lg">
                                                         {{ $zona->nombre }}
                                                     </span>
                                                 @endforeach
