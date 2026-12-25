@@ -63,4 +63,12 @@ abstract class Instrumento
     {
         return $this->completa($respuestas) ? new Resultado($this->calcular($respuestas)) : null;
     }
+
+    /** «a», «a y b», «a, b y c». */
+    protected static function enumerar(array $nombres): string
+    {
+        $ultimo = array_pop($nombres);
+
+        return $nombres === [] ? $ultimo : implode(', ', $nombres) . ' y ' . $ultimo;
+    }
 }

@@ -1,6 +1,6 @@
 <?php
 
-// Textos y pesos tomados de los Excel entregados el 25/12/2025; las erratas
+// Textos y pesos tomados de los Excel entregados el 25/12/2026; las erratas
 // corregidas están en docs/superpowers/specs/2026-12-25-modulo-producto-design.md.
 return [
     'competitividad' => [
@@ -9,6 +9,7 @@ return [
             'competitividad_1' => [
                 'nombre' => 'Recursos y Atractores Principales',
                 'peso' => 0.3,
+                'descripcion' => 'Los recursos principales constituyen el núcleo de la atracción turística de un destino. Son aquellos elementos que motivan el desplazamiento del turista y determinan la elección del destino frente a otros. Incluyen tanto recursos naturales (paisajes, biodiversidad, clima, playas, montañas) como recursos culturales (patrimonio histórico, tradiciones, gastronomía, eventos y festividades). También abarcan experiencias turísticas únicas y elementos simbólicos que configuran la identidad del destino. Desde una perspectiva de competitividad, estos recursos representan una ventaja comparativa, ya que suelen ser difíciles de replicar. Sin embargo, por sí solos no garantizan el éxito turístico si no están acompañados de una adecuada gestión y accesibilidad.',
                 'items' => [
                     'ct_1_1' => ['codigo' => '1.1', 'titulo' => 'Recursos Turísticos Naturales', 'texto' => 'Los recursos turísticos naturales son aquellos elementos del entorno físico y biológico que existen de manera espontánea en la naturaleza, como paisajes, ecosistemas, biodiversidad, clima o cuerpos de agua, y que poseen potencial para ser aprovechados con fines turísticos. Estos recursos constituyen la base del turismo de naturaleza, pero no necesariamente están preparados para la visita, por lo que requieren procesos de planificación, gestión y puesta en valor para su aprovechamiento sostenible.'],
                     'ct_1_2' => ['codigo' => '1.2', 'titulo' => 'Recursos turísticos Culturales', 'texto' => 'Los recursos turísticos culturales son manifestaciones materiales e inmateriales creadas por el ser humano que reflejan la identidad, historia y tradiciones de una sociedad, incluyendo patrimonio tangible como monumentos y sitios históricos, así como patrimonio intangible como festividades, gastronomía y saberes ancestrales. Estos recursos representan un potencial turístico que debe ser organizado y gestionado para su adecuada valorización y uso.'],
@@ -30,6 +31,7 @@ return [
             'competitividad_3' => [
                 'nombre' => 'Gestión del Destino',
                 'peso' => 0.2,
+                'descripcion' => 'La gestión del destino se refiere al conjunto de acciones, estrategias y procesos orientados a planificar, organizar, promover y controlar el desarrollo turístico de un territorio. Incluye: Marketing y posicionamiento del destino, Gestión de la calidad del servicio, Coordinación entre actores públicos y privados, Innovación y uso de tecnologías (ej. DTI), Gestión de la experiencia del visitante. Una gestión eficiente permite transformar los recursos en productos turísticos competitivos, optimizar el uso de los recursos y garantizar la sostenibilidad. Es un factor clave que diferencia destinos con características similares.',
                 'items' => [
                     'ct_3_1' => ['codigo' => '3.1', 'titulo' => 'Gobernanza', 'texto' => 'La gobernanza en turismo se refiere al conjunto de procesos, mecanismos y relaciones mediante los cuales actores públicos, privados y comunitarios participan en la toma de decisiones, la coordinación y la gestión del desarrollo turístico de un destino. Implica un enfoque colaborativo y multinivel que busca articular intereses, promover la transparencia y garantizar una gestión eficiente, sostenible e inclusiva del turismo.'],
                     'ct_3_2' => ['codigo' => '3.2', 'titulo' => 'Marketing Turístico', 'texto' => 'El marketing turístico comprende el conjunto de estrategias y acciones orientadas a promocionar, posicionar y diferenciar un destino en los mercados nacionales e internacionales, mediante la identificación de segmentos de demanda, el diseño de productos turísticos y la construcción de una marca destino. Su objetivo es atraer visitantes, incrementar la competitividad y generar valor económico y reputacional para el territorio.'],

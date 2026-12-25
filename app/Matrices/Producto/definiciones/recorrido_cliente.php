@@ -1,6 +1,6 @@
 <?php
 
-// Hoja «Customer Journey Map» de Análisis de la Demanda (25/12/2025).
+// Hoja «Customer Journey Map» de Análisis de la Demanda (25/12/2026).
 return [
     'recorrido' => [
         'nombre' => 'Recorrido del cliente',

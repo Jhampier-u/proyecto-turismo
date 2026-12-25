@@ -1,6 +1,6 @@
 <?php
 
-// Textos y pesos tomados de los Excel entregados el 25/12/2025; las erratas
+// Textos y pesos tomados de los Excel entregados el 25/12/2026; las erratas
 // corregidas están en docs/superpowers/specs/2026-12-25-modulo-producto-design.md.
 return [
     'ciclo_vida' => [

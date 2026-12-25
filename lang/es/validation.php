@@ -41,6 +41,8 @@ return [
     'required' => 'El campo :attribute es obligatorio.',
     'string' => 'El campo :attribute debe ser una cadena de texto.',
     'integer' => 'El campo :attribute debe ser un número entero.',
+    'numeric' => 'El campo :attribute debe ser un número.',
+    'date_format' => 'El campo :attribute debe ser una fecha válida.',
     'email' => 'El campo :attribute debe ser una dirección de correo electrónico válida.',
     'confirmed' => 'La confirmación de :attribute no coincide.',
     'image' => 'El campo :attribute debe ser una imagen.',

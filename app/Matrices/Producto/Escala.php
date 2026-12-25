@@ -60,8 +60,10 @@ abstract class Escala extends Instrumento
         $limpias = [];
         foreach (array_keys($this->items()) as $campo) {
             $valor = $entrada[$campo] ?? null;
-            // Lo que no sea un entero se deja tal cual para que lo rechace la regla.
-            $limpias[$campo] = is_string($valor) && ctype_digit($valor) ? (int) $valor : $valor;
+            // El mismo filtro que la regla «integer»: lo que ella acepta («+2») se
+            // guarda como entero, y el resto se deja tal cual para que lo rechace.
+            $entero          = is_string($valor) ? filter_var($valor, FILTER_VALIDATE_INT) : false;
+            $limpias[$campo] = $entero === false ? $valor : $entero;
         }
 
         return $limpias;

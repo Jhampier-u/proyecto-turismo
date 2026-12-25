@@ -153,7 +153,8 @@ Route::middleware(['auth', 'personal'])->group(function () {
             Route::post('/',          [EvaluacionProductoController::class, 'update'])->name('producto.matriz.update');
             Route::get('/resultados', [EvaluacionProductoController::class, 'resultados'])->name('producto.matriz.resultados');
 
-            Route::prefix('{evaluacion}')->whereNumber('evaluacion')->group(function () {
+            // Hasta 18 cifras: con más, PostgreSQL se sale de bigint y da un 500.
+            Route::prefix('{evaluacion}')->where(['evaluacion' => '[0-9]{1,18}'])->group(function () {
                 Route::get('/',           [EvaluacionProductoController::class, 'edit'])->name('producto.evaluacion.edit');
                 Route::post('/',          [EvaluacionProductoController::class, 'update'])->name('producto.evaluacion.update');
                 Route::delete('/',        [EvaluacionProductoController::class, 'destroy'])->name('producto.evaluacion.destroy');

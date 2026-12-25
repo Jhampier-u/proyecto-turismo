@@ -58,7 +58,7 @@ final class Ansoff extends Formulario
             titulo:    'Matriz de Ansoff',
             veredicto: new Veredicto(
                 $n . ($n === 1 ? ' producto' : ' productos'),
-                'Predomina ' . mb_strtolower(implode(' y ', $frecuente)),
+                (count($frecuente) > 1 ? 'Predominan ' : 'Predomina ') . mb_strtolower(self::enumerar($frecuente)),
                 'neutro'
             ),
             columnas:  ['Producto', 'Expectativa de satisfacción', 'Mercado', 'Producto', 'Cuadrante'],

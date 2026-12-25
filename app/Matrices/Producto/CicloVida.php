@@ -40,7 +40,7 @@ final class CicloVida extends Escala
             )),
             barras:      $this->barras($parte, $medias),
             explicacion: count($etapas) > 1
-                ? 'Empatan ' . implode(', ', array_slice($etapas, 0, -1)) . ' y ' . end($etapas) . ': el instrumento toma la primera.'
+                ? 'Empatan ' . self::enumerar($etapas) . ': el instrumento toma la primera.'
                 : null,
             detalle:     $this->detalle($parte, $respuestas),
         )];

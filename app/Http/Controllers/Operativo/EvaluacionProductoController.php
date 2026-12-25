@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
 use App\Matrices\Producto\Catalogo;
+use App\Matrices\Producto\Formulario;
 use App\Models\EvaluacionProducto;
 use App\Models\Zona;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -58,14 +60,21 @@ class EvaluacionProductoController extends Controller
     {
         abort_unless($this->varias($matriz), 404);
 
+        $request->merge(['nombre' => Formulario::valor($request->input('nombre'))]);
         $datos = $request->validate(['nombre' => $this->reglasNombre($zonaId, $matriz)], [], ['nombre' => 'nombre']);
 
-        $evaluacion = EvaluacionProducto::create([
-            'zona_id' => $zonaId,
-            'matriz'  => $matriz,
-            'user_id' => Auth::id(),
-            'nombre'  => $datos['nombre'],
-        ]);
+        try {
+            $evaluacion = EvaluacionProducto::create([
+                'zona_id' => $zonaId,
+                'matriz'  => $matriz,
+                'user_id' => Auth::id(),
+                'nombre'  => $datos['nombre'],
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            // Otra petición la creó entre la validación y el insert: ahora la
+            // validación ya la ve y responde lo de siempre.
+            return $this->store($request, $zonaId, $matriz);
+        }
 
         return redirect($evaluacion->ruta('edit'));
     }
@@ -84,12 +93,15 @@ class EvaluacionProductoController extends Controller
             return back()->with('error', self::CERRADA);
         }
 
-        $request->validate(['accion_estado' => 'nullable|in:borrador,confirmado']);
-        $estado = $user->esJefe() ? $request->input('accion_estado', 'borrador') : 'borrador';
-
         // Antes de validar: si se rechaza, lo que se repinta es esto mismo, con
         // las filas numeradas igual que en los errores.
-        $request->merge($instrumento->limpiar($request->all()));
+        $request->merge(array_map(
+            Formulario::valor(...),
+            $request->only(['nombre', 'observaciones', 'acciones_mejora', 'accion_estado'])
+        ) + $instrumento->limpiar($request->all()));
+
+        $request->validate(['accion_estado' => 'nullable|in:borrador,confirmado']);
+        $estado = $user->esJefe() ? ($request->input('accion_estado') ?? 'borrador') : 'borrador';
 
         $generales = [
             'observaciones'   => 'nullable|string|max:5000',
@@ -113,7 +125,13 @@ class EvaluacionProductoController extends Controller
         ] + $request->only(array_keys($generales)));
 
         // Guardar sin cambios también cuenta como «última edición».
-        $evaluacion->exists && ! $evaluacion->isDirty() ? $evaluacion->touch() : $evaluacion->save();
+        try {
+            $evaluacion->exists && ! $evaluacion->isDirty() ? $evaluacion->touch() : $evaluacion->save();
+        } catch (UniqueConstraintViolationException) {
+            // Otra persona la creó mientras tanto. Se repite entero, y no solo el
+            // guardado, para volver a mirar si ya está validada.
+            return $this->update($request, $zonaId, $matriz, $evaluacionId);
+        }
 
         if (! $instrumento->completa($respuestas)) {
             $avance = $instrumento->avance($respuestas);

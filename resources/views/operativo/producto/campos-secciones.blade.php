@@ -99,6 +99,17 @@
                 @endunless
             </div>
         @else
+            {{-- En la celda no cabe el mensaje. Primero lo escrito que no vale; lo que falta ya se ve vacío. --}}
+            @php
+                $fallos = collect($errors->get("{$clave}.*"))->map(fn($mensajes) => $mensajes[0])
+                    ->sortBy(fn($mensaje, $ruta) => blank(data_get($datos, \Illuminate\Support\Str::after($ruta, '.'))));
+            @endphp
+            @if($fallos->isNotEmpty())
+                <ul class="mt-3 text-sm text-red-600 font-medium">
+                    @foreach($fallos->take(5) as $mensaje)<li>{{ $mensaje }}</li>@endforeach
+                    @if($fallos->count() > 5)<li>Y {{ $fallos->count() - 5 }} más, señaladas en la tabla.</li>@endif
+                </ul>
+            @endif
             <x-tabla-desplazable class="mt-4">
                 <table class="min-w-full text-sm">
                     <thead>

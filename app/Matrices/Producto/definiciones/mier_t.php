@@ -1,6 +1,6 @@
 <?php
 
-// Textos y pesos tomados de los Excel entregados el 25/12/2025; las erratas
+// Textos y pesos tomados de los Excel entregados el 25/12/2026; las erratas
 // corregidas están en docs/superpowers/specs/2026-12-25-modulo-producto-design.md.
 return [
     'mier' => [
@@ -9,6 +9,7 @@ return [
             'mier_1' => [
                 'nombre' => 'Atractivo Turístico',
                 'peso' => 0.2,
+                'descripcion' => 'Capacidad intrínseca del recurso para motivar el desplazamiento del turista, basada en sus valores naturales, culturales o simbólicos.',
                 'items' => [
                     'mt_1_1' => ['codigo' => '1.1', 'titulo' => 'Singularidad', 'texto' => 'Grado en que el recurso es único o poco común en relación con otros destinos.'],
                     'mt_1_2' => ['codigo' => '1.2', 'titulo' => 'Valor Escénico', 'texto' => 'Calidad estética del paisaje o entorno visual.'],
@@ -19,6 +20,7 @@ return [
             'mier_2' => [
                 'nombre' => 'Accesibilidad',
                 'peso' => 0.1,
+                'descripcion' => 'Facilidad con la que los visitantes pueden llegar y desplazarse dentro del recurso turístico.',
                 'items' => [
                     'mt_2_1' => ['codigo' => '2.1', 'titulo' => 'Vías de Acceso', 'texto' => 'Calidad y disponibilidad de rutas (terrestres, aéreas, fluviales).'],
                     'mt_2_2' => ['codigo' => '2.2', 'titulo' => 'Señalización', 'texto' => 'Existencia y claridad de señalética turística.'],
@@ -29,6 +31,7 @@ return [
             'mier_3' => [
                 'nombre' => 'Planta Turística',
                 'peso' => 0.15,
+                'descripcion' => 'Conjunto de actores, empresas y organizaciones que proveen servicios directos al turista, determinando la calidad de la experiencia y el nivel de competitividad del destino.',
                 'items' => [
                     'mt_3_1' => ['codigo' => '3.1', 'titulo' => 'Alojamiento', 'texto' => 'Disponibilidad, diversidad, calidad y categorización de establecimientos de hospedaje.'],
                     'mt_3_2' => ['codigo' => '3.2', 'titulo' => 'Restauración', 'texto' => 'Oferta gastronómica, calidad del servicio, identidad culinaria y condiciones sanitarias.'],
@@ -41,6 +44,7 @@ return [
             'mier_4' => [
                 'nombre' => 'Estado de Conservación',
                 'peso' => 0.1,
+                'descripcion' => 'Condición física, ambiental y funcional del recurso en relación con su preservación y mantenimiento.',
                 'items' => [
                     'mt_4_1' => ['codigo' => '4.1', 'titulo' => 'Integridad Física', 'texto' => 'Estado estructural o material del recurso.'],
                     'mt_4_2' => ['codigo' => '4.2', 'titulo' => 'Conservación Ambiental', 'texto' => 'Nivel de protección de ecosistemas y biodiversidad.'],
@@ -50,6 +54,7 @@ return [
             'mier_5' => [
                 'nombre' => 'Uso Turístico',
                 'peso' => 0.15,
+                'descripcion' => 'Capacidad del recurso/atractivo turístico para ser aprovechado de manera efectiva, organizada y sostenible, considerando las condiciones operativas, la diversificación de actividades y la preparación del espacio para recibir visitantes.',
                 'items' => [
                     'mt_5_1' => ['codigo' => '5.1', 'titulo' => 'Diversificación de Actividades', 'texto' => 'Capacidad para ofrecer múltiples experiencias turísticas (naturaleza, cultura, aventura, educación, etc.), que amplíen su atractivo y reduzcan la dependencia de un solo tipo de uso.'],
                     'mt_5_2' => ['codigo' => '5.2', 'titulo' => 'Estacionalidad', 'texto' => 'Grado de variación en la afluencia de visitantes a lo largo del año y su impacto en la gestión del recurso (concentración y flujos).'],
@@ -60,6 +65,7 @@ return [
             'mier_6' => [
                 'nombre' => 'Gestión y Gobernanza',
                 'peso' => 0.1,
+                'descripcion' => 'Nivel de articulación, organización y capacidad institucional para la planificación, regulación y gestión del recurso turístico, incluyendo el marco de políticas públicas, la participación de actores y los mecanismos de control que orientan su desarrollo sostenible.',
                 'items' => [
                     'mt_6_1' => ['codigo' => '6.1', 'titulo' => 'Planificación Turística', 'texto' => 'Existencia y calidad de instrumentos de planificación (planes de desarrollo turístico, planes de manejo, ordenamiento territorial).'],
                     'mt_6_2' => ['codigo' => '6.2', 'titulo' => 'Política Turística', 'texto' => 'Grado de existencia, coherencia y aplicación de políticas públicas turísticas a nivel local, regional o nacional que inciden en el recurso.'],
@@ -71,6 +77,7 @@ return [
             'mier_7' => [
                 'nombre' => 'Sostenibilidad Turística',
                 'peso' => 0.05,
+                'descripcion' => 'Capacidad del recurso/atractivo turístico para mantenerse y evolucionar en el tiempo, asegurando el equilibrio entre la conservación ambiental, el bienestar sociocultural y la viabilidad económica, incorporando además principios de turismo regenerativo y economía circular.',
                 'items' => [
                     'mt_7_1' => ['codigo' => '7.1', 'titulo' => 'Sostenibilidad Ambiental', 'texto' => 'Uso responsable de los recursos naturales y conservación de los ecosistemas.'],
                     'mt_7_2' => ['codigo' => '7.2', 'titulo' => 'Sostenibilidad Sociocultural', 'texto' => 'Respeto, valorización y fortalecimiento de la identidad cultural y el tejido social local.'],
@@ -82,6 +89,7 @@ return [
             'mier_8' => [
                 'nombre' => 'Innovación y Experiencia Turística',
                 'peso' => 0.1,
+                'descripcion' => 'Capacidad del recurso para integrar innovación, tecnología y diseño de experiencias memorables, alineadas con el modelo de destinos turísticos inteligentes.',
                 'items' => [
                     'mt_8_1' => ['codigo' => '8.1', 'titulo' => 'Experiencia Turística', 'texto' => 'Nivel de satisfacción, emoción e inmersión del visitante.'],
                     'mt_8_2' => ['codigo' => '8.2', 'titulo' => 'Digitalización', 'texto' => 'Uso de herramientas digitales en promoción y gestión.'],
@@ -92,6 +100,7 @@ return [
             'mier_9' => [
                 'nombre' => 'Infraestructura de Soporte',
                 'peso' => 0.05,
+                'descripcion' => 'Conjunto de elementos físicos y sistemas estructurales que sustentan el funcionamiento del destino, garantizando condiciones básicas y de apoyo para el desarrollo de la actividad turística.',
                 'items' => [
                     'mt_9_1' => ['codigo' => '9.1', 'titulo' => 'Básica', 'texto' => 'Corresponde a los sistemas esenciales que permiten la habitabilidad y operación del territorio (servicios básicos y seguridad).'],
                     'mt_9_2' => ['codigo' => '9.2', 'titulo' => 'De Apoyo', 'texto' => 'Conjunto de equipamientos y facilidades que complementan la actividad turística y mejoran la experiencia del visitante (aeropuertos, terminales de pasajeros, hospitales, entre otros).'],

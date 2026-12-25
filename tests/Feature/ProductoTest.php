@@ -274,6 +274,84 @@ class ProductoTest extends TestCase
         $this->assertDatabaseCount('evaluaciones_producto', 0);
     }
 
+    /** «+2» pasa la regla integer, y Rule::in daba «03» por «3»: guardados tal cual rompían resultados, panel y ficha. */
+    public function test_un_numero_escrito_raro_se_normaliza_o_se_rechaza(): void
+    {
+        $this->actingAs($this->jefe);
+
+        $datos = self::completas('autenticidad');
+        $campo = array_key_first($datos);
+        $this->post(route('operativo.producto.matriz.update', [$this->zona, 'autenticidad']), [$campo => '+2', 'accion_estado' => 'confirmado'] + $datos)
+            ->assertSessionHasNoErrors();
+        $this->assertSame(2, EvaluacionProducto::sole()->respuestas[$campo]);
+
+        foreach (['matriz.resultados' => ['autenticidad'], 'panel' => [], 'ficha' => []] as $ruta => $mas) {
+            $this->get(route("operativo.producto.{$ruta}", [$this->zona, ...$mas]))->assertOk();
+        }
+
+        $fila = self::completas('oportunidades')['oportunidades'][0];
+        foreach (['03', '3.0', '+3', '3e0'] as $malo) {
+            $this->post(route('operativo.producto.matriz.update', [$this->zona, 'oportunidades']), ['oportunidades' => [['impacto' => $malo] + $fila]])
+                ->assertSessionHasErrors('oportunidades.0.impacto');
+        }
+    }
+
+    public function test_dos_primeros_guardados_a_la_vez_no_fallan(): void
+    {
+        // La fila rival aparece justo antes del insert, una sola vez.
+        $rival = function (string $estado) {
+            $pendiente = true;
+            EvaluacionProducto::creating(function (EvaluacionProducto $nueva) use (&$pendiente, $estado) {
+                if ($pendiente) {
+                    $pendiente = false;
+                    \Illuminate\Support\Facades\DB::table('evaluaciones_producto')->insert([
+                        'zona_id' => $nueva->zona_id, 'matriz' => $nueva->matriz, 'nombre' => $nueva->nombre ?? '',
+                        'user_id' => $this->jefe->id, 'estado' => $estado, 'respuestas' => '{}',
+                    ]);
+                }
+            });
+        };
+        $this->actingAs($this->equipo);
+        $datos = self::completas('experiencia');
+
+        $rival('borrador');
+        $this->post(route('operativo.producto.matriz.update', [$this->zona, 'experiencia']), $datos)->assertSessionHas('success');
+        $this->assertSame($datos, EvaluacionProducto::sole()->respuestas);
+
+        $rival('confirmado');
+        $this->post(route('operativo.producto.matriz.update', [$this->zona, 'porter']), self::completas('porter'))->assertSessionHas('error');
+        $this->assertTrue(EvaluacionProducto::where('matriz', 'porter')->sole()->validada());
+
+        $rival('borrador');
+        $this->post(route('operativo.producto.matriz.update', [$this->zona, 'food']), ['nombre' => 'Hostal'])->assertSessionHasErrors('nombre');
+    }
+
+    public function test_una_lista_o_un_texto_roto_donde_va_un_texto_no_rompen_nada(): void
+    {
+        $this->actingAs($this->jefe);
+        $ruta = route('operativo.producto.matriz.edit', [$this->zona, 'arquetipo']);
+
+        foreach (['observaciones' => ['x'], 'accion_estado' => ['x'], 'persona' => ['nombre' => "a\xffb\0"]] as $campo => $malo) {
+            $this->from($ruta)->post($ruta, [$campo => $malo])->assertRedirect();
+            $this->get($ruta)->assertOk();
+        }
+
+        $lista = route('operativo.producto.matriz.edit', [$this->zona, 'food']);
+        $this->from($lista)->post($lista, ['nombre' => ['x']])->assertSessionHasErrors('nombre');
+        $this->get($lista)->assertOk();
+    }
+
+    public function test_los_errores_dicen_que_pasa_y_en_espanol(): void
+    {
+        $this->actingAs($this->jefe);
+        $enviar = fn(string $clave, array $datos) => $this->followingRedirects()
+            ->from($ruta = route('operativo.producto.matriz.edit', [$this->zona, $clave]))->post($ruta, $datos);
+
+        $enviar('pronostico', ['historico' => ['ene' => ['a1' => '-5']]])->assertSee('debe ser como mínimo 0');
+        $enviar('bcg', ['productos' => [['lider' => 'x']]])
+            ->assertSee('debe ser un n')->assertDontSee('must be');
+    }
+
     /** Las filas vacías se descartan antes de validar, así el error señala la fila que se repinta. */
     public function test_las_filas_vacias_no_cuentan_y_el_error_cae_en_la_suya(): void
     {

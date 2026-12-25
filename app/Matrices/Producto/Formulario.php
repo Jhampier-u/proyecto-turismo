@@ -2,7 +2,7 @@
 
 namespace App\Matrices\Producto;
 
-use Illuminate\Validation\Rule;
+use Closure;
 
 /**
  * Matrices que no puntúan una escala: textos, listas de filas y rejillas.
@@ -58,7 +58,7 @@ abstract class Formulario extends Instrumento
             $valor = $bruto[$nombre] ?? null;
 
             $fila[$nombre] = $campo['tipo'] === 'casillas'
-                ? array_values(array_filter((array) $valor, 'is_string'))
+                ? array_values(array_unique(array_filter((array) $valor, 'is_string')))
                 : self::valor($valor);
         }
 
@@ -78,10 +78,11 @@ abstract class Formulario extends Instrumento
         return $rejilla;
     }
 
-    private static function valor(mixed $valor): string|int|float|null
+    /** Un valor suelto o null. Ni JSON admite UTF-8 roto ni PostgreSQL bytes nulos. */
+    public static function valor(mixed $valor): string|int|float|null
     {
         if (is_string($valor)) {
-            $valor = trim($valor);
+            $valor = mb_check_encoding($valor, 'UTF-8') ? trim(str_replace("\0", '', $valor)) : null;
         }
 
         return is_scalar($valor) && ! is_bool($valor) && $valor !== '' ? $valor : null;
@@ -109,7 +110,7 @@ abstract class Formulario extends Instrumento
                 $reglas["{$prefijo}.{$nombre}"] = $this->reglasDe($campo, $exigir);
 
                 if ($campo['tipo'] === 'casillas') {
-                    $reglas["{$prefijo}.{$nombre}.*"] = [Rule::in(array_keys($campo['opciones']))];
+                    $reglas["{$prefijo}.{$nombre}.*"] = [self::unaDe($campo['opciones'])];
                 }
             }
         }
@@ -125,7 +126,7 @@ abstract class Formulario extends Instrumento
             'texto'    => ['string', 'max:255'],
             'parrafo'  => ['string', 'max:5000'],
             'fecha'    => ['date_format:Y-m-d'],
-            'opcion'   => [Rule::in(array_keys($campo['opciones']))],
+            'opcion'   => [self::unaDe($campo['opciones'])],
             'casillas' => ['array'],
             'numero'   => [
                 ($campo['entero'] ?? false) ? 'integer' : 'numeric',
@@ -133,6 +134,16 @@ abstract class Formulario extends Instrumento
                 'max:' . ($campo['max'] ?? 999999999999),
             ],
         });
+    }
+
+    /** Rule::in compara «03» con «3» como números y daría por buena una clave que no existe. */
+    private static function unaDe(array $opciones): Closure
+    {
+        return function (string $campo, mixed $valor, Closure $falla) use ($opciones) {
+            if (! is_scalar($valor) || ! array_key_exists((string) $valor, $opciones)) {
+                $falla('validation.in')->translate();
+            }
+        };
     }
 
     public function etiquetas(): array
