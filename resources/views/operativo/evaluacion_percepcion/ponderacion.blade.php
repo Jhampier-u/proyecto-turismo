@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Resultados Matriz de Percepción — {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     @php
@@ -23,16 +21,10 @@
     @endphp
 
     @if($sinDatos)
-        <div class="py-12">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-yellow-50 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded shadow">
-                    <h3 class="font-bold text-lg mb-2">Matriz de Percepción no disponible</h3>
-                    <p>Esta zona aún no cuenta con una Matriz de Percepción registrada. El Jefe de Zona o el Equipo operativo deben completarla primero.</p>
-                </div>
-                <div class="mt-6 text-center">
-                </div>
-            </div>
-        </div>
+        <x-matriz-sin-resultados
+            nombre="Percepción de la localidad"
+            :zona="$zona"
+            ruta-formulario="operativo.evaluacion_percepcion.edit" />
     @else
 
     <div class="py-12">
@@ -40,11 +32,7 @@
             <x-migas :zona="$zona" clave="percepcion" actual="Resultados" />
             <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="resultados" />
 
-            @if(session('success'))
-                <div class="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 

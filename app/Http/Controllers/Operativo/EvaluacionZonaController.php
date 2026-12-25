@@ -20,6 +20,9 @@ use Illuminate\Support\Facades\Auth;
  */
 abstract class EvaluacionZonaController extends Controller
 {
+    /** El mismo aviso en todas: lo que cambia al validar no depende de la matriz. */
+    public const VALIDADA = 'Matriz validada. El equipo ya no puede editarla.';
+
     /** FQCN del modelo de la evaluación. */
     abstract protected function modelo(): string;
 
@@ -59,11 +62,15 @@ abstract class EvaluacionZonaController extends Controller
         return 'Esta evaluación ya fue validada por el Jefe de Zona. No puedes editarla.';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
-        return $estado === 'confirmado'
-            ? 'Evaluación VALIDADA y CERRADA correctamente.'
-            : 'Borrador guardado. El Jefe de Zona debe validarlo.';
+        return 'Borrador guardado. El Jefe de Zona debe validarlo.';
+    }
+
+    /** Adónde se llega al validar. */
+    protected function rutaValidada(): string
+    {
+        return $this->rutaResultados();
     }
 
     public function update(Request $request, $zonaId)
@@ -104,8 +111,10 @@ abstract class EvaluacionZonaController extends Controller
             return back()->with('success', $this->mensajeIncompleto($datos));
         }
 
-        return redirect()
-            ->route($this->rutaResultados(), $zonaId)
-            ->with('success', $this->mensajeExito($estado, $datos));
+        if ($estado === 'confirmado') {
+            return redirect()->route($this->rutaValidada(), $zonaId)->with('success', self::VALIDADA);
+        }
+
+        return redirect()->route($this->rutaResultados(), $zonaId)->with('success', $this->mensajeBorrador($datos));
     }
 }

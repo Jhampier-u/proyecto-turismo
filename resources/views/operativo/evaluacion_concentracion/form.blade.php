@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Índice de Concentración Turística — {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Formulario" />
     </x-slot>
 
     <div class="py-12">
@@ -167,14 +165,14 @@
                 @unless($bloqueado)
                     {{-- El jefe siempre pasa por aquí (nunca está $bloqueado
                          para él), así que es el único sitio donde puede
-                         pulsar "Guardar Borrador" sobre una matriz ya
+                         pulsar "Guardar borrador" sobre una matriz ya
                          validada sin saber que la reabre. --}}
                     @if($estaConfirmado && $esJefe)
                         <x-aviso-reapertura class="mb-3" />
                     @endif
                     <div class="flex justify-end gap-3">
                         <x-boton variante="secundario">
-                            Guardar Borrador
+                            Guardar borrador
                         </x-boton>
 
                         @if($esJefe)
@@ -182,7 +180,7 @@
                                     data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
                                     data-confirmar-titulo="¿Validar esta matriz?"
                                     data-confirmar-boton="Validar">
-                                Validar y Finalizar
+                                Validar
                             </x-boton>
                         @endif
                     </div>

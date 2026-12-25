@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Registrar Nuevo Recurso en: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="inventario" :zona="$zona" apartado="Nuevo recurso" />
     </x-slot>
 
     <div class="py-12">

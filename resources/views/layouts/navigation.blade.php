@@ -11,7 +11,8 @@
             ['texto' => 'Panel Admin', 'destino' => route('admin.dashboard'),     'activa' => request()->routeIs('admin.dashboard')],
             ['texto' => 'Usuarios',    'destino' => route('admin.users.index'),   'activa' => request()->routeIs('admin.users.*')],
             ['texto' => 'Lugares',     'destino' => route('admin.lugares.index'), 'activa' => request()->routeIs('admin.lugares.*')],
-            ['texto' => 'Zonas',       'destino' => route('admin.zonas.index'),   'activa' => request()->routeIs('admin.zonas.*')],
+            // Un admin entra a las pantallas de una zona desde aquí.
+            ['texto' => 'Zonas',       'destino' => route('admin.zonas.index'),   'activa' => request()->routeIs('admin.zonas.*', 'operativo.*')],
         ]
         : [
             ['texto' => 'Mis Zonas',   'destino' => route('operativo.dashboard'), 'activa' => request()->routeIs('operativo.dashboard')],
@@ -66,7 +67,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                       <img src="{{ asset('images/ecuador.png') }}" alt="Mi Logo" class="h-12 w-auto">
+                       <img src="{{ asset('images/ecuador.png') }}" alt="Ir al inicio" class="h-12 w-auto">
                     </a>
                 </div>
 

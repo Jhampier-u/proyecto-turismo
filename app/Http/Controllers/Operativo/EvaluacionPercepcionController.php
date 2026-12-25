@@ -87,13 +87,11 @@ class EvaluacionPercepcionController extends MatrizPonderadaController
         return $this->calcularPercepcion($valores);
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
-        $pct = number_format($datos['percepcion_total'] * 100, 2);
+        $pct = number_format($datos['percepcion_total'] * 100, 1);
 
-        return $estado === 'confirmado'
-            ? "Matriz de Percepción VALIDADA correctamente. Percepción total: {$pct}%"
-            : "Borrador guardado. Percepción total: {$pct}%";
+        return "Borrador guardado. Percepción total: {$pct}%";
     }
 
     protected function mensajeCerrada(): string

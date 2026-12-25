@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Involucrados Turísticos — Resultados: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     @if(! $completa)
@@ -15,6 +13,8 @@
 
                 <x-migas :zona="$zona" clave="involucrados" actual="Resultados" />
                 <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="resultados" />
+
+                <x-flash-exito />
 
                 <x-tarjeta :padding="false" class="overflow-hidden p-8">
 

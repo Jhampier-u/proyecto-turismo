@@ -11,7 +11,7 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         {{--
             La misma fuente que layouts/app: `fontFamily.sans` es global, así
-            que estas cinco páginas de autenticación ya pedían Inter por CSS
+            que las páginas de autenticación ya pedían Inter por CSS
             mientras descargaban Figtree, que ya no referencia ninguna regla.
             El resultado no era Figtree ni Inter, sino la fuente del sistema.
         --}}
@@ -29,8 +29,9 @@
         --}}
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-50">
             <div>
-                <a href="/">
+                <a href="/" class="block">
                     <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                    <span class="block text-center text-lg font-semibold text-gray-800">{{ config('app.name') }}</span>
                 </a>
             </div>
 

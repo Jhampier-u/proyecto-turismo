@@ -7,24 +7,23 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Pulido visual (bloque 4 de las propuestas)
+# Progreso — Incoherencias de la auditoría (§2)
 
-Origen: `docs/AUDITORIA-UX-2026-12.md`, §3.6, §3.7 y §3.9.
-Spec: `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`
-Plan: `docs/superpowers/plans/2026-12-24-pulido-visual.md`
-Rama: pulido-visual, sobre `main` (fusionada el 24 de diciembre de 2026: `1cbf0b4`)
-Suite en la base: 788 tests
+Origen: `docs/AUDITORIA-UX-2026-12.md`, §2.
+Planes: `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md` y
+`docs/superpowers/plans/2026-12-25-una-sola-forma.md`
+Ramas: `espanol-y-usuarios` sobre `main`, y `una-sola-forma` sobre ella
+Suite en la base: 812 tests
 
 ## Hecho
 
-Suite en la rama: **812 tests**. Detalle en `pulido-visual-report.md`.
+Suite en la segunda rama: **847 tests**. Detalle en `incoherencias-report.md`.
 
-- T1 `6153419`, `2d7bc1e` — tablas desplazables.
-- T2 `023ae0a` — zonas sin foto.
-- T3 `e908cc8` — confirmaciones propias.
-- Revisión `f04c5f2`.
+- Español `f8b83f2`, errores `72e4657`, usuarios `9da023c`, remate `ed3b19e`.
+- Cifras `ed88f8c`, Validar `0f5d829`, títulos `9c777bc`.
+- Revisión de las dos `2fce927`.
 
 ## Pendiente
 
-- Nada de esta rama. Suite sobre `main` fusionada: **812 tests**.
-- Siguen las incoherencias de §2 de la auditoría: aún sin diseño ni rama.
+- Fusionar en `main` (se pregunta), correr allí la suite y subir.
+- Decidir con el usuario el redondeo de Paisaje y Potencialidad.

@@ -158,7 +158,7 @@ class FranjaEnLosOchoTest extends TestCase
                 "{$clave}: ofrece «Actualizar Datos» a quien no puede pulsarlo."
             );
             $this->assertStringNotContainsString(
-                'Guardar Borrador',
+                'Guardar borrador',
                 $html,
                 "{$clave}: ofrece guardar sobre una matriz cerrada para quien mira."
             );

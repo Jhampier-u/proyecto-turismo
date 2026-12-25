@@ -18,7 +18,7 @@ use Tests\TestCase;
  * diseño, sin implementar». No lo estaba: la máquina de estados vive en
  * accion_estado, dentro del propio formulario, y
  * EvaluacionZonaController::update() solo bloquea a quien no sea jefe sobre
- * una matriz confirmada — nada bloquea al jefe, y el botón "Guardar Borrador"
+ * una matriz confirmada — nada bloquea al jefe, y el botón "Guardar borrador"
  * ya está en la vista, sin deshabilitar para él, exactamente en ese caso.
  * (Antes de que el admin escribiera, la guarda comprobaba $user->esEquipo();
  * ver PermisosAdminTest para por qué cambió a ! $user->esJefe().)
@@ -101,7 +101,7 @@ class ReabrirMatrizTest extends TestCase
         $this->assertSame('confirmado', EvaluacionFit::where('zona_id', $this->zona->id)->value('estado'));
 
         // Reenvío del MISMO formulario con accion_estado=borrador: es
-        // exactamente lo que hace el botón "Guardar Borrador", visible y sin
+        // exactamente lo que hace el botón "Guardar borrador", visible y sin
         // deshabilitar para el jefe aunque la matriz esté confirmada -ver
         // $bloqueado en evaluacion_fit/form.blade.php-.
         $this->actingAs($this->jefe)->post(
@@ -176,7 +176,7 @@ class ReabrirMatrizTest extends TestCase
         $this->actingAs($admin)
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fit")
             ->assertOk()
-            ->assertDontSee('Guardar Borrador');
+            ->assertDontSee('Guardar borrador');
 
         // Y si intenta escribir directamente: desde que el admin escribe,
         // el middleware de zona ya no lo corta -entra como cualquier rol
@@ -281,6 +281,6 @@ class ReabrirMatrizTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fit")
             ->assertOk()
             ->assertDontSee('Validada · solo lectura')
-            ->assertSee('Guardar Borrador');
+            ->assertSee('Guardar borrador');
     }
 }

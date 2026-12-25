@@ -74,7 +74,7 @@
 
         {{--
             Sin color fijo: la ranura la usa hoy Frecuentación para la ST, que
-            a veces es un dato neutro («ST: 1200») y a veces la única cosa que
+            a veces es un dato neutro («ST: 1 200») y a veces la única cosa que
             falta para poder validar («falta la Superficie Territorial»). El
             color es de quien conoce ese significado -la vista que llena la
             ranura-, no de este componente, que no deriva nada y no sabe
@@ -89,13 +89,10 @@
         @if($puedeValidar)
             <form action="{{ $rutaValidar }}" method="POST"
                   data-confirmar="El equipo ya no podrá cambiarla. Si tú la modificas después, vuelve a borrador."
-                  data-confirmar-titulo="¿Validar y cerrar la lista?"
+                  data-confirmar-titulo="¿Validar esta lista?"
                   data-confirmar-boton="Validar">
                 @csrf
-                <button type="submit"
-                        class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-5 rounded shadow">
-                    Validar y Cerrar la Lista
-                </button>
+                <x-boton>Validar</x-boton>
             </form>
         @elseif($avisoValidacion)
             {{-- El equipo no recibe un botón gris sino el texto que dice quién

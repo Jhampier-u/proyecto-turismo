@@ -194,7 +194,7 @@ class EvaluacionesTest extends TestCase
     /**
      * Invertido en la Tarea 2 de permisos-y-navegación: el admin ya no es de
      * solo lectura, así que un borrador de FIT le llega editable, con el
-     * botón "Guardar Borrador" y los 72 radios (18 criterios × 4 niveles)
+     * botón "Guardar borrador" y los 72 radios (18 criterios × 4 niveles)
      * habilitados, igual que ve el jefe. Antes este test comprobaba justo lo
      * contrario, y era lo correcto mientras el admin no podía escribir.
      *
@@ -218,7 +218,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fit")
             ->assertOk();
 
-        $respuesta->assertSee('Guardar Borrador');
+        $respuesta->assertSee('Guardar borrador');
         $this->assertSame(0, $this->contarDeshabilitados($respuesta->getContent()));
     }
 
@@ -240,7 +240,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fit")
             ->assertOk();
 
-        $respuesta->assertDontSee('Guardar Borrador');
+        $respuesta->assertDontSee('Guardar borrador');
         $this->assertSame(18 * 4, $this->contarDeshabilitados($respuesta->getContent()));
     }
 
@@ -310,7 +310,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fet")
             ->assertOk();
 
-        $respuesta->assertSee('Guardar Borrador');
+        $respuesta->assertSee('Guardar borrador');
         $this->assertSame(0, $this->contarDeshabilitados($respuesta->getContent()));
     }
 
@@ -332,7 +332,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-fet")
             ->assertOk();
 
-        $respuesta->assertDontSee('Guardar Borrador');
+        $respuesta->assertDontSee('Guardar borrador');
         $this->assertSame(9 * 4, $this->contarDeshabilitados($respuesta->getContent()));
     }
 
@@ -382,7 +382,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-percepcion")
             ->assertOk();
 
-        $respuesta->assertSee('Guardar Borrador');
+        $respuesta->assertSee('Guardar borrador');
 
         preg_match_all('/<input type="radio"[^>]*>/', $respuesta->getContent(), $radios);
         $this->assertCount(48, $radios[0], 'deberían existir 48 radios (16 × 3 niveles)');
@@ -411,7 +411,7 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-percepcion")
             ->assertOk();
 
-        $respuesta->assertDontSee('Guardar Borrador');
+        $respuesta->assertDontSee('Guardar borrador');
 
         preg_match_all('/<input type="radio"[^>]*>/', $respuesta->getContent(), $radios);
         $this->assertCount(48, $radios[0], 'deberían existir 48 radios (16 × 3 niveles)');
@@ -446,8 +446,8 @@ class EvaluacionesTest extends TestCase
      * correcto ("red de seguridad")-. Ahora $soloLectura solo depende de
      * $isConfirmado && !esJefe(), así que un borrador le llega editable.
      *
-     * Potencialidad no tiene un botón "Guardar Borrador" con B mayúscula: el
-     * suyo es "Guardar borrador" (con b minúscula).
+     * Potencialidad tiene su propio botón al pie, aparte del de la barra
+     * lateral, y los dos dicen «Guardar borrador»: se mira el del pie.
      */
     public function test_el_admin_recibe_el_formulario_potencialidad_editable_estando_en_borrador(): void
     {
@@ -465,7 +465,10 @@ class EvaluacionesTest extends TestCase
             ->get("/operativo/zona/{$this->zona->id}/evaluacion-potencialidad")
             ->assertOk();
 
-        $respuesta->assertSee('Guardar borrador');
+        $this->assertStringContainsString(
+            'Guardar borrador',
+            \Illuminate\Support\Str::after($respuesta->getContent(), 'class="pt-footer"')
+        );
 
         // Cuenta los radios reales dentro de <input type="radio">, no la
         // palabra "disabled" suelta en la página -las clases `disabled:` de

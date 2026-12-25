@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Resultados — Potencialidad Turística: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     @php
@@ -37,6 +35,8 @@
 
             <x-migas :zona="$zona" clave="potencialidad" actual="Resultados" />
             <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="resultados" />
+
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 

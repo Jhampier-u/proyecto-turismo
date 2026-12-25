@@ -37,7 +37,7 @@ final class AvisosAdmin
 
             if ($p['borradores'] > 0) {
                 $cuantas = $p['borradores'] === 1 ? '1 matriz' : "{$p['borradores']} matrices";
-                $porTipo['por_validar'][] = self::aviso('por_validar', $zona, "{$cuantas} por validar · jefe {$zona->jefe->name}");
+                $porTipo['por_validar'][] = self::aviso('por_validar', $zona, "{$cuantas} en borrador · jefe {$zona->jefe->name}");
             }
 
             $empezada = $p['hechas'] + $p['borradores'] > 0;

@@ -15,6 +15,18 @@ use InvalidArgumentException;
  */
 final class Frecuentacion
 {
+    /** ST y DET como se registraron: hasta cuatro decimales, sin ceros de relleno. */
+    public static function dato(float $valor): string
+    {
+        return rtrim(rtrim(self::indice($valor), '0'), '.');
+    }
+
+    /** ÍETP e ÍEFT. Los miles van con espacio: con coma o punto se confunden con los decimales. */
+    public static function indice(float $valor): string
+    {
+        return number_format($valor, 4, '.', "\u{00A0}");
+    }
+
     /**
      * ÍETP de un sitio: DET ÷ ST.
      *

@@ -230,7 +230,7 @@ class FrecuentacionController extends Controller
         );
 
         return redirect()->route('operativo.frecuentacion.resultados', $zonaId)
-            ->with('success', 'Lista de sitios VALIDADA y CERRADA correctamente.');
+            ->with('success', EvaluacionZonaController::VALIDADA);
     }
 
     /**

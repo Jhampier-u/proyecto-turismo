@@ -61,14 +61,12 @@ class EvaluacionValoracionTerritorialController extends MatrizPonderadaControlle
         return $totales;
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
         $ct = number_format($datos['ct_total'], 2);
         $uc = number_format($datos['uc_total'], 2);
 
-        return $estado === 'confirmado'
-            ? "Valoración Territorial VALIDADA. CT: {$ct} | UC: {$uc}"
-            : "Borrador guardado. CT: {$ct} | UC: {$uc}";
+        return "Borrador guardado. CT: {$ct} | UC: {$uc}";
     }
 
     protected function mensajeCerrada(): string

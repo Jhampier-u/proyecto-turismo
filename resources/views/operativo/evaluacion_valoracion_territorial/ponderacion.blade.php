@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Resultados — Valoración Territorial: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     @php
@@ -13,39 +11,18 @@
     @endphp
 
     @if($sinDatos)
-        <div class="py-12">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg shadow">
-                    <div class="flex items-center gap-4">
-                        <span class="text-4xl">🗺️</span>
-                        <div>
-                            <h3 class="font-bold text-yellow-800 text-lg">Evaluación aún no realizada</h3>
-                            <p class="text-yellow-700 mt-1">
-                                El equipo de la zona <strong>{{ $zona->nombre }}</strong> todavía no ha completado la
-                                Matriz de Valoración Territorial.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex gap-3">
-                        {{-- Ahora todos pueden ir al formulario, admin
-                             incluido: el enlace ya no depende del rol. --}}
-                        {{-- Era el único botón amarillo del sistema. El amarillo
-                             era del panel de aviso que lo rodea, no del botón:
-                             ir al formulario es la misma acción aquí que en las
-                             otras nueve matrices, y ahora se pinta igual. --}}
-                        <x-boton :href="route('operativo.evaluacion_valoracion_territorial.edit', $zona->id)">
-                            Ver Formulario de Evaluación
-                        </x-boton>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <x-matriz-sin-resultados
+            nombre="Valoración territorial"
+            :zona="$zona"
+            ruta-formulario="operativo.evaluacion_valoracion_territorial.edit" />
     @else
 
     <div class="py-12">
 
             <x-migas :zona="$zona" clave="valoracion_territorial" actual="Resultados" />
             <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="resultados" />
+
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
@@ -99,11 +76,11 @@
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mb-2">
                         <div class="bg-yellow-50 border border-yellow-300 rounded p-2">
                             <strong>Territorio con Limitación II</strong><br>
-                            <span class="text-gray-500">UC &gt; 1 · CT &lt; 1</span>
+                            <span class="text-gray-500">UC ≥ 1 · CT &lt; 1</span>
                         </div>
                         <div class="bg-green-50 border border-green-300 rounded p-2">
                             <strong>Territorio a Priorizar para el Turismo IV</strong><br>
-                            <span class="text-gray-500">CT &gt; 1 · UC &gt; 1</span>
+                            <span class="text-gray-500">CT ≥ 1 · UC ≥ 1</span>
                         </div>
                     </div>
 
@@ -116,7 +93,7 @@
                         </div>
                         <div class="bg-blue-50 border border-blue-300 rounded p-2">
                             <strong>Territorio con Limitación III</strong><br>
-                            <span class="text-gray-500">UC &lt; 1 · CT &gt; 1</span>
+                            <span class="text-gray-500">UC &lt; 1 · CT ≥ 1</span>
                         </div>
                     </div>
                 </div>

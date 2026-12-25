@@ -1,18 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Frecuentación Turística: {{ $zona->nombre }}
-                </h2>
-                <p class="text-sm text-gray-500">Cuánto concentra cada sitio la frecuentación del territorio</p>
-            </div>
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario">
             @if($puedeEditar)
             <x-boton :href="route('operativo.frecuentacion.create', $zona->id)">
                 + Nuevo sitio
             </x-boton>
             @endif
-        </div>
+        </x-cabecera-matriz>
     </x-slot>
 
     <div class="py-12">
@@ -86,7 +80,7 @@
                     no tener dos redacciones del mismo hecho.
                 --}}
                 @if($stDefinida)
-                    <span class="text-gray-600">ST: {{ $config->st }}</span>
+                    <span class="text-gray-600">ST: {{ \App\Matrices\Frecuentacion::dato($config->st) }}</span>
                 @else
                     <span class="text-amber-700">falta la Superficie Territorial</span>
                 @endif
@@ -146,7 +140,7 @@
                                 <tr class="hover:bg-gray-50">
                                     <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
                                     <td class="px-6 py-4 text-sm text-gray-600">
-                                        {{ $sitio->det !== null ? $sitio->det : '— sin responder —' }}
+                                        {{ $sitio->det !== null ? \App\Matrices\Frecuentacion::dato($sitio->det) : '— sin responder —' }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($sitio->estaCompleto())

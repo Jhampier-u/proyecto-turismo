@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class EvaluacionPotencialidadController extends EvaluacionZonaController
 {
@@ -85,18 +86,9 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         return 'Evaluación cerrada. No puedes editar.';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function rutaValidada(): string
     {
-        // Un total puede estar sin calcular aunque la evaluación esté completa:
-        // basta con que no haya ningún campo activo de ese bloque. Pasarle ese
-        // null a number_format() lo pintaría como «0,00», que es exactamente el
-        // resultado inventado que esta rama quita de en medio.
-        $cifra = fn(?float $valor) => $valor === null ? 'sin calcular' : number_format($valor, 2);
-
-        return $estado === 'confirmado'
-            ? 'Evaluación CONFIRMADA. FN: ' . $cifra($datos['fn_total'])
-              . ' | FX: ' . $cifra($datos['fx_total'])
-            : 'Borrador guardado correctamente.';
+        return 'operativo.evaluacion_potencialidad.ponderacion';
     }
 
     protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array
@@ -123,6 +115,12 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         // Validar solo los campos activos. Solo se exige responderlos todos al
         // confirmar: con 156 criterios, perder el avance por no tenerlos todos
         // era lo que más dolía al usar esto de verdad.
+        // Sin ningún campo activo no falta ninguna respuesta, así que pasaría
+        // por completa y quedaría validada una matriz sin resultado.
+        if ($estado === 'confirmado' && $camposActivos === []) {
+            throw ValidationException::withMessages(['campos' => 'Activa al menos un campo antes de validar.']);
+        }
+
         $obligatoriedad = $estado === 'confirmado' ? 'required' : 'nullable';
 
         $reglas = [];

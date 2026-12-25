@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Reporte Final de Vocación Turística — {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="vtt" :zona="$zona" />
     </x-slot>
 
     <div class="py-12">
@@ -44,40 +42,46 @@
                         $tailY = $cy + 22 * sin($rad);
                     @endphp
 
-                    <svg width="560" height="310" viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg">
+                    @php
+                        $media = \App\Models\VocacionTuristicaTerritorio::UMBRAL_MEDIA;
+                        $alta  = \App\Models\VocacionTuristicaTerritorio::UMBRAL_ALTA;
 
-                        {{-- SECTOR ROJO  0→1  outer sweep=1, inner sweep=0 --}}
-                        <path d="M 60,260 A 220,220 0 0,1 170,69.47 L 215,147.42 A 130,130 0 0,0 150,260 Z"
-                              fill="#ef4444" stroke="white" stroke-width="2"/>
+                        // valor 0 → izquierda, 3 → derecha
+                        $punto = function (float $valor, float $radio) use ($cx, $cy): string {
+                            $angulo = deg2rad(180 - $valor / 3 * 180);
 
-                        {{-- SECTOR AMARILLO  1→2 --}}
-                        <path d="M 170,69.47 A 220,220 0 0,1 390,69.47 L 345,147.42 A 130,130 0 0,0 215,147.42 Z"
-                              fill="#facc15" stroke="white" stroke-width="2"/>
+                            return round($cx + $radio * cos($angulo), 2) . ',' . round($cy - $radio * sin($angulo), 2);
+                        };
 
-                        {{-- SECTOR VERDE  2→3 --}}
-                        <path d="M 390,69.47 A 220,220 0 0,1 500,260 L 410,260 A 130,130 0 0,0 345,147.42 Z"
-                              fill="#22c55e" stroke="white" stroke-width="2"/>
+                        $sectores = [
+                            ['de' => 0,      'a' => $media, 'nombre' => 'Baja',    'fondo' => '#ef4444', 'letra' => '#7f1d1d'],
+                            ['de' => $media, 'a' => $alta,  'nombre' => 'Mediana', 'fondo' => '#facc15', 'letra' => '#92400e'],
+                            ['de' => $alta,  'a' => 3,      'nombre' => 'Alta',    'fondo' => '#22c55e', 'letra' => '#14532d'],
+                        ];
+                    @endphp
 
-                        {{-- Etiquetas en cada sector --}}
-                        <text transform="translate(128,172) rotate(-60)" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">
-                            <tspan x="0" dy="-16">Baja</tspan><tspan x="0" dy="17">Vocación</tspan><tspan x="0" dy="17">Turística</tspan>
-                        </text>
-                        <text transform="translate(280,84)" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">
-                            <tspan x="0" dy="0">Mediana</tspan><tspan x="0" dy="17">Vocación</tspan><tspan x="0" dy="17">Turística</tspan>
-                        </text>
-                        <text transform="translate(432,172) rotate(60)" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">
-                            <tspan x="0" dy="-16">Alta</tspan><tspan x="0" dy="17">Vocación</tspan><tspan x="0" dy="17">Turística</tspan>
-                        </text>
+                    {{-- Sin ancho fijo: en un teléfono la tarjeta lo recortaba. --}}
+                    <svg class="w-full max-w-[560px] h-auto" viewBox="0 0 560 325" xmlns="http://www.w3.org/2000/svg">
 
-                        {{-- Ticks y números 0, 1, 2, 3 --}}
-                        <line x1="55"  y1="260" x2="36"  y2="260" stroke="#374151" stroke-width="2.5"/>
-                        <text x="20"  y="260" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="#374151">0</text>
-                        <line x1="167" y1="64"  x2="158" y2="49"  stroke="#374151" stroke-width="2.5"/>
-                        <text x="150" y="34"  text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="#374151">1</text>
-                        <line x1="393" y1="64"  x2="402" y2="49"  stroke="#374151" stroke-width="2.5"/>
-                        <text x="410" y="34"  text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="#374151">2</text>
-                        <line x1="505" y1="260" x2="524" y2="260" stroke="#374151" stroke-width="2.5"/>
-                        <text x="540" y="260" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="#374151">3</text>
+                        @foreach($sectores as $s)
+                            <path d="M {{ $punto($s['de'], $Ro) }} A {{ $Ro }},{{ $Ro }} 0 0,1 {{ $punto($s['a'], $Ro) }} L {{ $punto($s['a'], $Ri) }} A {{ $Ri }},{{ $Ri }} 0 0,0 {{ $punto($s['de'], $Ri) }} Z"
+                                  fill="{{ $s['fondo'] }}" stroke="white" stroke-width="2"/>
+                            @php $centro = ($s['de'] + $s['a']) / 2; @endphp
+                            <text transform="translate({{ $punto($centro, ($Ro + $Ri) / 2) }}) rotate({{ round($centro / 3 * 180 - 90, 2) }})"
+                                  text-anchor="middle" font-size="13" font-weight="bold" fill="{{ $s['letra'] }}">
+                                <tspan x="0" dy="-16">{{ $s['nombre'] }}</tspan><tspan x="0" dy="17">Vocación</tspan><tspan x="0" dy="17">Turística</tspan>
+                            </text>
+                        @endforeach
+
+                        @foreach([0, $media, $alta, 3] as $corte)
+                            @php
+                                [$x1, $y1] = explode(',', $punto($corte, $Ro + 5));
+                                [$x2, $y2] = explode(',', $punto($corte, $Ro + 22));
+                                [$tx, $ty] = explode(',', $punto($corte, $Ro + 40));
+                            @endphp
+                            <line x1="{{ $x1 }}" y1="{{ $y1 }}" x2="{{ $x2 }}" y2="{{ $y2 }}" stroke="#374151" stroke-width="2.5"/>
+                            <text x="{{ $tx }}" y="{{ $ty }}" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="bold" fill="#374151">{{ $corte }}</text>
+                        @endforeach
 
                         {{-- Aguja --}}
                         <polygon points="{{ round($tipX,2) }},{{ round($tipY,2) }} {{ round($lx,2) }},{{ round($ly,2) }} {{ round($tailX,2) }},{{ round($tailY,2) }} {{ round($rx,2) }},{{ round($ry,2) }}"
@@ -88,21 +92,23 @@
                         <circle cx="{{ $cx }}" cy="{{ $cy }}" r="11" fill="white"/>
 
                         {{-- Valor --}}
-                        <text x="{{ $cx }}" y="{{ $cy + 28 }}" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
-                            {{ number_format($vtt->vtt, 4) }}
+                        <text x="{{ $cx }}" y="{{ $cy + 46 }}" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
+                            {{ number_format($vtt->vtt, 2) }}
                         </text>
 
                     </svg>
 
-                    <div class="flex gap-8 mt-2">
+                    @php $rangos = \App\Models\VocacionTuristicaTerritorio::rangos(); @endphp
+
+                    <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-2">
                         <span class="flex items-center gap-2 text-sm font-semibold text-red-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación (0 – 1)
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
                         </span>
                         <span class="flex items-center gap-2 text-sm font-semibold text-yellow-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación (1.1 – 2)
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
                         </span>
                         <span class="flex items-center gap-2 text-sm font-semibold text-green-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación (2.1 – 3)
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación ({{ $rangos['alta'] }})
                         </span>
                     </div>
                 </div>
@@ -116,16 +122,18 @@
                     <p class="text-7xl font-black mb-3
                         {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
                           ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-500') }}">
-                        {{ number_format($vtt->vtt, 6) }}
+                        {{ number_format($vtt->vtt, 2) }}
                     </p>
                     <p class="text-3xl font-extrabold uppercase tracking-wide
                         {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-700' :
                           ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-700'   : 'text-yellow-700') }}">
                         {{ $vtt->vocacion_texto }}
                     </p>
+                    @if($vtt->exists)
                     <p class="text-sm text-gray-400 mt-4">
                         Reporte finalizado por {{ $vtt->user->name ?? 'Sistema' }} el {{ $vtt->created_at->format('d/m/Y') }}
                     </p>
+                    @endif
                 </div>
 
                 {{-- TABLA RANGOS --}}
@@ -140,17 +148,17 @@
                         </thead>
                         <tbody>
                             <tr class="bg-red-50">
-                                <td class="border border-gray-200 p-3 font-bold">De 0 a 1</td>
+                                <td class="border border-gray-200 p-3 font-bold">{{ ucfirst($rangos['baja']) }}</td>
                                 <td class="border border-gray-200 p-3 font-bold text-red-600">Baja Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">El territorio no presenta las condiciones necesarias para desarrollar actividades turísticas.</td>
                             </tr>
                             <tr class="bg-yellow-50">
-                                <td class="border border-gray-200 p-3 font-bold">De 1.1 a 2</td>
+                                <td class="border border-gray-200 p-3 font-bold">{{ ucfirst($rangos['mediana']) }}</td>
                                 <td class="border border-gray-200 p-3 font-bold text-yellow-600">Mediana Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">Cuenta con limitaciones para el desarrollo turístico, pero pueden trabajarse de manera conjunta.</td>
                             </tr>
                             <tr class="bg-green-50">
-                                <td class="border border-gray-200 p-3 font-bold">De 2.1 a 3</td>
+                                <td class="border border-gray-200 p-3 font-bold">{{ ucfirst($rangos['alta']) }}</td>
                                 <td class="border border-gray-200 p-3 font-bold text-green-600">Alta Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">Presenta las condiciones necesarias para desarrollar actividades turísticas de forma eficiente.</td>
                             </tr>
@@ -172,12 +180,12 @@
                         <tbody>
                             <tr>
                                 <td class="border border-gray-200 p-3 font-bold">{{ $zona->nombre }}</td>
-                                <td class="border border-gray-200 p-3 font-bold text-blue-600">{{ number_format($vtt->fit, 6) }}</td>
-                                <td class="border border-gray-200 p-3 font-bold text-green-600">{{ number_format($vtt->fet, 6) }}</td>
+                                <td class="border border-gray-200 p-3 font-bold text-blue-600">{{ number_format($vtt->fit, 2) }}</td>
+                                <td class="border border-gray-200 p-3 font-bold text-green-600">{{ number_format($vtt->fet, 2) }}</td>
                                 <td class="border border-gray-200 p-3 font-black text-lg
                                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
                                       ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-500') }}">
-                                    {{ number_format($vtt->vtt, 6) }}
+                                    {{ number_format($vtt->vtt, 2) }}
                                 </td>
                             </tr>
                         </tbody>
@@ -189,13 +197,13 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                     <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
                         <h5 class="text-lg font-bold text-blue-800 mb-2">Factor Intrínseco (FIT)</h5>
-                        <p class="text-5xl font-extrabold text-blue-600">{{ number_format($vtt->fit, 6) }}</p>
+                        <p class="text-5xl font-extrabold text-blue-600">{{ number_format($vtt->fit, 2) }}</p>
                         <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Oferta, Infraestructura y Facilidades Turísticas.</p>
                         <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-blue-600 hover:underline text-sm font-semibold">Ver Tabla FIT →</a>
                     </div>
                     <div class="bg-green-50 p-6 rounded-lg border border-green-200">
                         <h5 class="text-lg font-bold text-green-800 mb-2">Factor Extrínseco (FET)</h5>
-                        <p class="text-5xl font-extrabold text-green-600">{{ number_format($vtt->fet, 6) }}</p>
+                        <p class="text-5xl font-extrabold text-green-600">{{ number_format($vtt->fet, 2) }}</p>
                         <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Demanda, Superestructura e Imagen del Sitio.</p>
                         <a href="{{ route('operativo.evaluacion_fet.ponderacion', $zona->id) }}" class="mt-3 inline-block text-green-600 hover:underline text-sm font-semibold">Ver Tabla FET →</a>
                     </div>

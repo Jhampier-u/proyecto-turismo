@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Resultados — Paisaje: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="paisaje" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     {{-- Dos casos, un mismo aviso: la matriz no existe (el admin puede abrir
@@ -37,6 +35,8 @@
 
             <x-migas :zona="$zona" clave="paisaje" actual="Resultados" />
             <x-pestanas-matriz clave="paisaje" :zona="$zona" activa="resultados" />
+
+            <x-flash-exito />
 
             @if($evaluacion?->exists && $evaluacion->user)
                 <p class="text-sm text-gray-500 mb-4">

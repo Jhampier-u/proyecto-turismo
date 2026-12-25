@@ -76,7 +76,7 @@
                                 <td class="px-6 py-4 text-sm text-gray-900">{{ $zona->jefe->name ?? 'Sin Asignar' }}</td>
                                 <td class="px-6 py-4 text-center">
                                     <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-2.5 py-0.5 rounded">
-                                        {{ $zona->equipo_count }} miembros
+                                        {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-center text-sm text-gray-600">
@@ -127,7 +127,7 @@
                         <p class="text-sm text-gray-900 mt-1">{{ $zona->jefe->name ?? 'Sin Asignar' }}</p>
 
                         <span class="inline-block mt-2 bg-purple-100 text-purple-800 text-sm font-semibold px-2.5 py-0.5 rounded">
-                            {{ $zona->equipo_count }} miembros
+                            {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                         </span>
 
                         @php $p = $progreso[$zona->id]; @endphp

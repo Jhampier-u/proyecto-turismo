@@ -270,7 +270,7 @@ class FichaZonaTest extends TestCase
         // Involucrados: grados y tipo de Mitchell por actor.
         $this->assertSame('Definitivo', $secciones['involucrados']['filas'][0][4]);
         // Frecuentación: ÍETP de cada sitio y el ÍEFT al final.
-        $this->assertSame(['Sitio 1', '30.00', '0.2500'], $secciones['frecuentacion']['filas'][0]);
+        $this->assertSame(['Sitio 1', '30', '0.2500'], $secciones['frecuentacion']['filas'][0]);
         $this->assertSame('0.3542', $secciones['frecuentacion']['filas'][2][2]);
 
         $this->actingAs($this->jefe)->get(route('operativo.zona.ficha', $this->zona->id))->assertOk();

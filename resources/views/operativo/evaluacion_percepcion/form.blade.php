@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Matriz de Percepción de la Localidad — {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Formulario" />
     </x-slot>
 
     <div class="py-12">
@@ -13,12 +11,6 @@
 
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            @if(session('error'))
-                <div class="mb-4 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded">
-                    {{ session('error') }}
-                </div>
-            @endif
 
             <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
 
@@ -136,14 +128,14 @@
                         @if(!$bloqueado)
                             {{-- El jefe siempre pasa por aquí (nunca está
                                  $bloqueado para él), así que es el único
-                                 sitio donde puede pulsar "Guardar Borrador"
+                                 sitio donde puede pulsar "Guardar borrador"
                                  sobre una matriz ya validada sin saber que
                                  la reabre. --}}
                             @if($estaConfirmado && $esJefe)
                                 <x-aviso-reapertura class="w-full mb-1" />
                             @endif
                             <x-boton variante="secundario" tamano="grande" name="accion_estado" value="borrador">
-                                Guardar Borrador
+                                Guardar borrador
                             </x-boton>
 
                             @if($esJefe)
@@ -151,7 +143,7 @@
                                         data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
                                         data-confirmar-titulo="¿Validar esta matriz?"
                                         data-confirmar-boton="Validar">
-                                    Validar y Finalizar
+                                    Validar
                                 </x-boton>
                             @endif
                         @endif

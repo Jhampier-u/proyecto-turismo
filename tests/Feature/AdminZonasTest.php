@@ -230,4 +230,23 @@ class AdminZonasTest extends TestCase
             ->assertSee('Se borrarán también sus matrices (0 de 10 validadas). Esta acción no se puede deshacer.')
             ->assertDontSee('los 0 recursos');
     }
+
+    public function test_un_solo_miembro_va_en_singular(): void
+    {
+        $zona = Zona::create($this->datosZona());
+        $zona->equipo()->attach($this->usuarioCon('equipo')->id, ['asignado_at' => now()]);
+
+        $this->actingAs($this->admin)->get('/admin/zonas')->assertOk()
+            ->assertSee('1 miembro')->assertDontSee('1 miembros');
+    }
+
+    /** El admin entra a una zona desde «Zonas»: la barra no debe perderlo. */
+    public function test_dentro_de_una_zona_la_barra_marca_zonas(): void
+    {
+        $zona = Zona::create($this->datosZona());
+        $html = $this->actingAs($this->admin)->get(route('operativo.zona.panel', $zona->id))->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('/border-indigo-600 text-gray-900">\s*Zonas\s*</', $html);
+        $this->assertSame(1, substr_count($html, 'border-indigo-600 text-gray-900'));
+    }
 }

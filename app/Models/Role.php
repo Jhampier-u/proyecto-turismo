@@ -12,4 +12,15 @@ class Role extends Model
     public function users() {
         return $this->hasMany(User::class);
     }
+
+    /** Cómo se llama el rol en pantalla; `nombre` es el código interno. */
+    public function etiqueta(): string
+    {
+        return match ($this->nombre) {
+            'admin'     => 'Administrador',
+            'jefe_zona' => 'Jefe de zona',
+            'equipo'    => 'Equipo de campo',
+            default     => $this->nombre,
+        };
+    }
 }

@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Frecuentación Turística — Resultados: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     {{--
@@ -25,13 +23,13 @@
                 <x-migas :zona="$zona" clave="frecuentacion" actual="Resultados" />
                 <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="resultados" />
 
+                <x-flash-exito />
+
                 <x-tarjeta :padding="false" class="overflow-hidden p-8">
 
                     <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario" class="mb-4">
                         ← Volver al listado
                     </x-boton>
-
-                    <x-flash-exito />
 
                     {{-- Igual que index.blade.php: quién tocó esto por última
                          vez vive en FrecuentacionConfig -el estado del
@@ -47,7 +45,7 @@
                         Índice Espacial de Frecuentación Turística
                     </h3>
                     <p class="text-sm text-gray-500 text-center mb-8">
-                        Superficie Territorial (ST): {{ number_format($config->st, 4) }}
+                        Superficie Territorial (ST): {{ \App\Matrices\Frecuentacion::dato($config->st) }}
                         <x-ayuda termino="ST" />
                     </p>
 
@@ -75,10 +73,10 @@
                                             {{ $fila['sitio']->nombre }}
                                         </td>
                                         <td class="border border-gray-300 p-2 text-center">
-                                            {{ number_format($fila['sitio']->det, 4) }}
+                                            {{ \App\Matrices\Frecuentacion::dato($fila['sitio']->det) }}
                                         </td>
                                         <td class="border border-gray-300 p-2 text-center font-bold">
-                                            {{ number_format($fila['ietp'], 4) }}
+                                            {{ \App\Matrices\Frecuentacion::indice($fila['ietp']) }}
                                         </td>
                                     </tr>
                                 @endforeach
@@ -97,7 +95,7 @@
                             ÍEFT — Índice Espacial de Frecuentación Turística del territorio
                             <x-ayuda termino="ÍEFT" />
                         </span>
-                        <span class="text-2xl font-bold text-indigo-900">{{ number_format($ieft, 4) }}</span>
+                        <span class="text-2xl font-bold text-indigo-900">{{ \App\Matrices\Frecuentacion::indice($ieft) }}</span>
                     </div>
 
                 </x-tarjeta>

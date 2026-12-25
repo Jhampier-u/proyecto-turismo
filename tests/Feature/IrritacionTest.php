@@ -332,7 +332,7 @@ class IrritacionTest extends TestCase
     /**
      * Invertido en la Tarea 2 de permisos-y-navegación: el admin ya no es de
      * solo lectura, así que un índice en borrador le llega editable, con el
-     * botón "Guardar Borrador" y los doce <select> habilitados que ve el
+     * botón "Guardar borrador" y los doce <select> habilitados que ve el
      * jefe. Antes este test comprobaba justo lo contrario, y era lo correcto
      * mientras el admin no podía escribir.
      *
@@ -357,7 +357,7 @@ class IrritacionTest extends TestCase
 
         $respuesta = $this->actingAs($admin)->get($this->url())->assertOk();
 
-        $respuesta->assertSee('Guardar Borrador');
+        $respuesta->assertSee('Guardar borrador');
 
         preg_match_all('/<select\b[^>]*>/s', $respuesta->getContent(), $selects);
         $selectsDeshabilitados = count(array_filter(
@@ -390,7 +390,7 @@ class IrritacionTest extends TestCase
 
         $respuesta = $this->actingAs($admin)->get($this->url())->assertOk();
 
-        $respuesta->assertDontSee('Guardar Borrador');
+        $respuesta->assertDontSee('Guardar borrador');
 
         preg_match_all('/<select\b[^>]*>/s', $respuesta->getContent(), $selects);
         $selectsDeshabilitados = count(array_filter(

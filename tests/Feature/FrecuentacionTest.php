@@ -98,7 +98,7 @@ class FrecuentacionTest extends TestCase
             ->get($this->urlIndex($this->zona))
             ->assertOk()
             ->assertSee('1 sitio')
-            ->assertDontSee('Validar y Cerrar la Lista')
+            ->assertDontSee('action="' . $this->urlValidar(), false)
             ->assertDontSee('avísale a');
     }
 
@@ -132,7 +132,7 @@ class FrecuentacionTest extends TestCase
             ->assertOk()
             ->assertSee('1 sitio')
             ->assertSee('avísale a')
-            ->assertDontSee('Validar y Cerrar la Lista');
+            ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 
     /**
@@ -159,7 +159,7 @@ class FrecuentacionTest extends TestCase
         $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertSee('ST: 1200')
+            ->assertSee("ST: 1\u{00A0}200")
             ->assertDontSee('falta la Superficie Territorial');
     }
 
@@ -223,7 +223,7 @@ class FrecuentacionTest extends TestCase
         $html = $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertDontSee('Validar y Cerrar la Lista')
+            ->assertDontSee('action="' . $this->urlValidar(), false)
             ->getContent();
 
         $this->assertStringContainsString('text-amber-700">falta la Superficie Territorial', $html);
@@ -255,7 +255,7 @@ class FrecuentacionTest extends TestCase
         $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertDontSee('Validar y Cerrar la Lista');
+            ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 
     public function test_no_queda_un_segundo_boton_de_validar_al_final(): void
@@ -280,7 +280,7 @@ class FrecuentacionTest extends TestCase
 
         // Con la lista completa el botón existe una sola vez. Dos botones que
         // hacen lo mismo es la duplicación que se está quitando.
-        $this->assertSame(1, substr_count($html, 'Validar y Cerrar la Lista'));
+        $this->assertSame(1, substr_count($html, 'action="' . $this->urlValidar() . '"'));
     }
 
     public function test_se_puede_crear_editar_y_borrar_un_sitio(): void
@@ -500,7 +500,9 @@ class FrecuentacionTest extends TestCase
 
     private function urlValidar(): string
     {
-        return "{$this->urlIndex($this->zona)}/validar";
+        // Absoluta, como la escribe el action del formulario: con la ruta
+        // relativa, los assertDontSee de action="…" pasarían siempre.
+        return route('operativo.frecuentacion.validar', $this->zona->id);
     }
 
     /**
@@ -779,7 +781,7 @@ class FrecuentacionTest extends TestCase
 
         // El botón de validar es del Jefe de Zona, aunque la lista esté
         // completa: mismo criterio que Involucrados.
-        $this->assertStringNotContainsString('Validar y Cerrar la Lista', $html);
+        $this->assertStringNotContainsString('action="' . $this->urlValidar(), $html);
 
         // El campo lleva la clase Tailwind "disabled:bg-gray-100" en TODOS
         // los casos, activo o no: buscar la palabra "disabled" a secas no

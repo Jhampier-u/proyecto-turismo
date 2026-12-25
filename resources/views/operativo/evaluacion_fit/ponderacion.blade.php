@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Ponderación Variable (FIT) - {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="fit" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     {{-- Desde el guardado parcial, una FIT puede existir con criterios sin
@@ -21,6 +19,8 @@
 
             <x-migas :zona="$zona" clave="fit" actual="Resultados" />
             <x-pestanas-matriz clave="fit" :zona="$zona" activa="resultados" />
+
+            <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-8">
 

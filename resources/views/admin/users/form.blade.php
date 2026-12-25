@@ -35,7 +35,7 @@
                             <option value="" disabled {{ old('role_id', $user->role_id) ? '' : 'selected' }}>Selecciona un rol</option>
                             @foreach($roles as $role)
                                 <option value="{{ $role->id }}" {{ old('role_id', $user->role_id) == $role->id ? 'selected' : '' }}>
-                                    {{ $role->nombre }}
+                                    {{ $role->etiqueta() }}
                                 </option>
                             @endforeach
                         </select>

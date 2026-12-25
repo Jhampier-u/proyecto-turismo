@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
@@ -92,6 +93,19 @@ class UserController extends Controller
         // Si la contraseña viene vacía, se omite del update (no se sobreescribe)
         if (empty($validado['password'])) {
             unset($validado['password']);
+        }
+
+        // Quien valida es el jefe con rol de jefe: quitárselo mientras dirige
+        // una zona la deja sin nadie que pueda hacerlo.
+        if ($user->esJefe() && Role::whereKey($validado['role_id'])->value('nombre') !== 'jefe_zona') {
+            $zonas = $user->zonasComoJefe()->orderBy('nombre')->pluck('nombre');
+
+            if ($zonas->isNotEmpty()) {
+                throw ValidationException::withMessages([
+                    'role_id' => 'Dirige ' . $zonas->join(', ', ' y ') . '. '
+                        . ($zonas->count() === 1 ? 'Asígnale' : 'Asígnales') . ' antes otro jefe.',
+                ]);
+            }
         }
 
         $user->fill(Arr::except($validado, 'role_id'));

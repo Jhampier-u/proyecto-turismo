@@ -72,11 +72,9 @@ class EvaluacionFitController extends MatrizPonderadaController
         return 'operativo.evaluacion_fit.ponderacion';
     }
 
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
-        return $estado === 'confirmado'
-            ? 'Evaluación FIT VALIDADA y CERRADA correctamente.'
-            : 'Borrador FIT guardado. Total: ' . number_format($datos['fit'], 2);
+        return 'Borrador FIT guardado. Total: ' . number_format($datos['fit'], 2);
     }
 
     protected function mensajeCerrada(): string

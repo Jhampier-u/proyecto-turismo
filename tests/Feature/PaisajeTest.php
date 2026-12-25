@@ -365,7 +365,7 @@ class PaisajeTest extends TestCase
     /**
      * Invertido en la Tarea 2 de permisos-y-navegación: el admin ya no es de
      * solo lectura, así que un borrador de Paisaje le llega editable, con el
-     * botón "Guardar Borrador" y ninguna tarjeta deshabilitada, igual que ve
+     * botón "Guardar borrador" y ninguna tarjeta deshabilitada, igual que ve
      * el jefe. Antes este test comprobaba justo lo contrario, y era lo
      * correcto mientras el admin no podía escribir.
      *
@@ -386,7 +386,7 @@ class PaisajeTest extends TestCase
 
         $respuesta = $this->actingAs($admin)->get($this->url())->assertOk();
 
-        $respuesta->assertSee('Guardar Borrador');
+        $respuesta->assertSee('Guardar borrador');
         $this->assertSame(0, $this->contarDeshabilitados($respuesta->getContent()));
     }
 
@@ -408,7 +408,7 @@ class PaisajeTest extends TestCase
 
         $respuesta = $this->actingAs($admin)->get($this->url())->assertOk();
 
-        $respuesta->assertDontSee('Guardar Borrador');
+        $respuesta->assertDontSee('Guardar borrador');
         $this->assertGreaterThan(0, $this->contarDeshabilitados($respuesta->getContent()));
     }
 

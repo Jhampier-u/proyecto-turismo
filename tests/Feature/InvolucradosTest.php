@@ -256,6 +256,11 @@ class InvolucradosTest extends TestCase
         return "/operativo/zona/{$zona->id}/involucrados";
     }
 
+    private function urlValidar(): string
+    {
+        return route('operativo.involucrados.validar', $this->zona->id);
+    }
+
     /** Dos actores, uno de ellos a medias. */
     private function dosActoresUnoIncompleto(): void
     {
@@ -301,7 +306,7 @@ class InvolucradosTest extends TestCase
 
         // Con la lista completa el botón existe una sola vez. Dos botones que
         // hacen lo mismo es la duplicación que se está quitando.
-        $this->assertSame(1, substr_count($html, 'Validar y Cerrar la Lista'));
+        $this->assertSame(1, substr_count($html, 'action="' . $this->urlValidar() . '"'));
     }
 
     /**
@@ -328,7 +333,7 @@ class InvolucradosTest extends TestCase
         $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertDontSee('Validar y Cerrar la Lista');
+            ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 
     /**
@@ -350,7 +355,7 @@ class InvolucradosTest extends TestCase
             ->get($this->urlIndex($this->zona))
             ->assertOk()
             ->assertSee('1 actor')
-            ->assertDontSee('Validar y Cerrar la Lista')
+            ->assertDontSee('action="' . $this->urlValidar(), false)
             ->assertDontSee('avísale a');
     }
 
@@ -380,7 +385,7 @@ class InvolucradosTest extends TestCase
             ->assertOk()
             ->assertSee('1 actor')
             ->assertSee('avísale a')
-            ->assertDontSee('Validar y Cerrar la Lista');
+            ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 
     public function test_se_puede_crear_editar_y_borrar_un_actor(): void

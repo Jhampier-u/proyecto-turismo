@@ -97,7 +97,7 @@ class EvaluacionConcentracionController extends MatrizPonderadaController
      * cuántos establecimientos de planta lleva contados la zona, una simple
      * suma de lo que el usuario ya tecleó, no una fórmula del instrumento.
      */
-    protected function mensajeExito(string $estado, array $datos): string
+    protected function mensajeBorrador(array $datos): string
     {
         $criterios = $this->criterios();
 
@@ -113,9 +113,7 @@ class EvaluacionConcentracionController extends MatrizPonderadaController
         $totalAtractivos = array_sum(array_map(fn(string $c) => $datos[$c], $camposAtractivos));
         $totalPlanta     = array_sum(array_map(fn(string $c) => $datos[$c], $camposPlanta));
 
-        return $estado === 'confirmado'
-            ? "Índice de Concentración VALIDADO. {$totalAtractivos} atractivos y {$totalPlanta} establecimientos de planta turística contados."
-            : "Borrador guardado. {$totalAtractivos} atractivos y {$totalPlanta} establecimientos de planta turística contados.";
+        return "Borrador guardado. {$totalAtractivos} atractivos y {$totalPlanta} establecimientos de planta turística contados.";
     }
 
     protected function mensajeCerrada(): string

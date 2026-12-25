@@ -2,7 +2,7 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Gestión de Usuarios') }}
+                Gestión de Usuarios
             </h2>
             <x-boton :href="route('admin.users.create')">
                 + Nuevo Usuario
@@ -42,7 +42,7 @@
                             <option value="">Todos los roles</option>
                             @foreach($roles as $unRol)
                                 <option value="{{ $unRol->id }}" @selected((string) $rol === (string) $unRol->id)>
-                                    {{ ucfirst(str_replace('_', ' ', $unRol->nombre)) }}
+                                    {{ $unRol->etiqueta() }}
                                 </option>
                             @endforeach
                         </select>
@@ -63,7 +63,7 @@
                             <thead class="bg-gray-50">
                                 <tr>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Nombre</th>
-                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Email</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Correo electrónico</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Rol</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Teléfono</th>
                                     <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Zonas</th>
@@ -81,13 +81,13 @@
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         @if($user->esAdmin())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Admin</span>
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">Administrador</span>
                                         @elseif($user->esJefe())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Jefe Zona</span>
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">Jefe de zona</span>
                                         @elseif($user->esEquipo())
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Equipo</span>
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Equipo de campo</span>
                                         @else
-                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin Rol</span>
+                                            <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Sin rol</span>
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-base text-gray-600">
@@ -128,17 +128,19 @@
                                                 Editar
                                             </a>
 
-                                            <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                                  data-confirmar="Perderá el acceso a la aplicación.{{ $sinJefe }} Esta acción no se puede deshacer."
-                                                  data-confirmar-titulo="¿Eliminar a {{ $user->name }}?"
-                                                  data-confirmar-boton="Eliminar"
-                                                  data-confirmar-peligro>
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
-                                                    Eliminar
-                                                </button>
-                                            </form>
+                                            @unless($user->is(auth()->user()))
+                                                <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
+                                                      data-confirmar="Perderá el acceso a la aplicación.{{ $sinJefe }} Esta acción no se puede deshacer."
+                                                      data-confirmar-titulo="¿Eliminar a {{ $user->name }}?"
+                                                      data-confirmar-boton="Eliminar"
+                                                      data-confirmar-peligro>
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="bg-red-100 text-red-700 hover:bg-red-200 py-1 px-3 rounded text-sm font-semibold transition">
+                                                        Eliminar
+                                                    </button>
+                                                </form>
+                                            @endunless
 
                                         </div>
                                     </td>
