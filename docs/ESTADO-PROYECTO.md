@@ -1,11 +1,11 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `dos-columnas`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `interruptor-potencialidad`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `dos-columnas` (merge
-`aa3ea0b`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **965 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `interruptor-potencialidad` (merge
+`263da96`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **966 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.

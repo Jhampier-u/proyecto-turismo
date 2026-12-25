@@ -17,4 +17,4 @@ Rama: `interruptor-potencialidad` sobre `main`. Suite: 965 → **966 tests**.
 
 ## Pendiente
 
-- Fusionar.
+- Nada de esta rama: fusionada en `263da96`, **966 tests** sobre `main`.
