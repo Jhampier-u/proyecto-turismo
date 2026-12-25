@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-volver :href="route('admin.zonas.index')" a="Zonas" class="mb-3" />
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $zona->exists ? 'Editar Zona: ' . $zona->nombre : 'Crear Nueva Zona' }}
         </h2>

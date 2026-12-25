@@ -41,6 +41,18 @@ class NavegacionCompletaTest extends TestCase
         }
     }
 
+    /** El botón «Volver»: en operativo lo ponen las migas; el resto lo lleva a mano. */
+    public function test_toda_pagina_trae_boton_de_volver_salvo_las_de_inicio(): void
+    {
+        foreach ($this->paginas() as $ruta => $contenido) {
+            if (in_array($ruta, ['operativo/dashboard.blade.php', 'admin/dashboard.blade.php'], true)) {
+                continue;
+            }
+
+            $this->assertMatchesRegularExpression('/<x-(volver|migas) /', $contenido, "{$ruta} no tiene botón de volver.");
+        }
+    }
+
     /**
      * Escritorio y móvil ofrecen los mismos destinos.
      *

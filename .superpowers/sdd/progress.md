@@ -7,18 +7,15 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Estilo ordenado
+# Progreso — Botón «Volver»
 
-Diseño: `docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`.
-Rama: `estilo-ordenado` sobre `main`. Suite: 958 → **961 tests**
+Rama: `boton-volver` sobre `main`. Suite: 961 → **963 tests**. Regla 10 del diseño
+`docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`.
 
 ## Hecho
 
-- Pestañas de módulo como tarjetas, cabecera única y formularios en filas.
-- Negrita solo en títulos; fuera fuentes, pesos, siglas y avisos repetidos.
-- Definiciones largas plegadas; resultados lado a lado.
-- Chrome a 375, 1280 y 1440 px como jefe, equipo y admin.
+- `<x-volver>` en todas las pantallas menos las dos de inicio; visto a 375 y 1280 px.
 
 ## Pendiente
 
-- Nada de esta rama: fusionada en `13852c8`, **961 tests** sobre `main`.
+- Decidir la fusión.

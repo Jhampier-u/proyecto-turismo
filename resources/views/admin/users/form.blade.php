@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-volver :href="route('admin.users.index')" a="Usuarios" class="mb-3" />
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $user->exists ? 'Editar Usuario: ' . $user->name : 'Crear Nuevo Usuario' }}
         </h2>

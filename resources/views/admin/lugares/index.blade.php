@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-volver :href="route('admin.dashboard')" a="Panel de administración" class="mb-3" />
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
                 Catálogo de Lugares Geográficos

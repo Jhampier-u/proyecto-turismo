@@ -179,7 +179,7 @@ class MigasTest extends TestCase
         // tramo: el único enlace que queda por encima es el de la zona.
         $this->assertSame(
             2,
-            substr_count($html, '<a href'),
+            substr_count($this->rastro($html), '<a href'),
             'La miga de una matriz derivada enlaza a algo, y no debería: solo la raíz y la zona son enlaces.'
         );
     }
@@ -275,5 +275,22 @@ class MigasTest extends TestCase
         $this->expectExceptionMessage(':zona es obligatoria cuando se da una clave');
 
         $this->actingAs($this->jefe)->blade('<x-migas clave="fit" />');
+    }
+
+    public function test_volver_lleva_a_la_pantalla_de_la_que_cuelga(): void
+    {
+        $destino = function (string $ruta): string {
+            $html = $this->actingAs($this->jefe)->get($ruta)->assertOk()->getContent();
+            $this->assertSame(1, preg_match_all('/<a href="([^"]+)"[^>]*data-volver/', $html, $botones), $ruta);
+
+            return $botones[1][0];
+        };
+        $z = $this->zona->id;
+
+        $this->assertSame(route('operativo.dashboard'), $destino(route('operativo.zona.panel', $z)));
+        $this->assertSame(route('operativo.zona.panel', $z), $destino(route('operativo.evaluacion_fit.edit', $z)));
+        $this->assertSame(route('operativo.zona.panel', $z), $destino(route('operativo.producto.panel', $z)));
+        $this->assertSame(route('operativo.producto.panel', $z), $destino(route('operativo.producto.matriz.edit', [$z, 'porter'])));
+        $this->assertSame(route('operativo.involucrados.index', $z), $destino(route('operativo.involucrados.create', $z)));
     }
 }

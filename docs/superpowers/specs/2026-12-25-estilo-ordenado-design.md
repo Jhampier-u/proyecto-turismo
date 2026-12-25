@@ -29,5 +29,8 @@ No cambian preguntas, cálculos, permisos, rutas, color principal ni tipografía
    letras va en «Qué significa». Si el texto es la propia pregunta, solo se pliega la
    explicación que la sigue («Más detalle»).
 9. **Aprovechar el ancho.** Tablas y gráficas lado a lado desde 1280 px, listas cortas en
-   columnas, y una sola columna en el móvil. Los botones de volver sobran: están las
-   migas y las pestañas.
+   columnas, y una sola columna en el móvil. 
+10. **«Volver», siempre.** Toda pantalla menos las dos de inicio lleva arriba un botón
+    «← Volver» (`<x-volver>`; en las de zona lo ponen las migas). Sube a la pantalla de
+    la que cuelga, no a la última visitada: tras guardar, el historial llevaría al mismo
+    formulario.
