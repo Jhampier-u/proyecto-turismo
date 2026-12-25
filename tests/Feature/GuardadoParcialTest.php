@@ -283,8 +283,8 @@ class GuardadoParcialTest extends TestCase
     /**
      * Un 0 que vuelve como «sin responder» se pierde en cuanto el usuario
      * guarda otra vez, y un hueco que vuelve como 0 se convierte en una
-     * puntuación que nadie eligió. Lo comparten todos los formularios de
-     * botones.
+     * puntuación que nadie eligió. Lo comparten los formularios de botones
+     * menos Potencialidad, que tiene campos desactivados.
      */
     public function test_las_respuestas_iniciales_distinguen_el_hueco_del_cero(): void
     {

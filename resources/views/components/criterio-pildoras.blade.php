@@ -83,8 +83,8 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="border-b border-gray-200 py-4" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
-    <p class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
+<div class="border-b border-gray-200 py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
+    <p id="criterio-{{ $campo }}" class="text-base font-semibold text-gray-900 {{ $fuente ? 'mb-0.5' : 'mb-2' }} leading-snug">{{ $criterio['nombre'] }}</p>
 
     @if($fuente)
         <p class="text-xs text-gray-500 mb-2" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>

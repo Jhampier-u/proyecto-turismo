@@ -494,6 +494,11 @@ class InvolucradosTest extends TestCase
 
         preg_match_all('/<input type="radio"[^>]*>/', $nuevo->getContent(), $radios);
         $this->assertCount(count(Involucrados::campos()) * 4, $radios[0]);
+
+        // Sin nombre de grupo, un lector de pantalla diría «1 Poca» sin decir de qué.
+        $nuevo->assertSee('role="radiogroup" aria-labelledby="criterio-pod_poder"', false)
+            ->assertSee('id="criterio-pod_poder"', false);
+
         foreach ($radios[0] as $radio) {
             $this->assertStringNotContainsString('disabled', $radio);
         }

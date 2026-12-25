@@ -375,8 +375,10 @@
     @endphp
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script>
-        const fn = @json($eval->fn_total);
-        const fx = @json($eval->fx_total);
+        // Redondeado en PHP: toFixed() redondea distinto los empates y el
+        // gráfico diría 0.99 donde la tabla dice 1.00.
+        const fn = @json($eval->fn_total === null ? null : round($eval->fn_total, 2));
+        const fx = @json($eval->fx_total === null ? null : round($eval->fx_total, 2));
 
         const ctx = document.getElementById('cuadranteChart').getContext('2d');
         new Chart(ctx, {

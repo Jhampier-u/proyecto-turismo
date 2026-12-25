@@ -16,9 +16,9 @@
 @php
     // Clases completas: Tailwind purga las que no aparezcan literales.
     $colores = [
-        'Bajo'     => ['titulo' => 'text-green-700', 'normal' => 'border-b-green-500 hover:bg-green-50', 'activo' => 'bg-green-100 border-green-600 text-green-900 ring-2 ring-green-500'],
-        'Moderado' => ['titulo' => 'text-amber-700', 'normal' => 'border-b-amber-500 hover:bg-amber-50', 'activo' => 'bg-amber-100 border-amber-600 text-amber-900 ring-2 ring-amber-500'],
-        'Crítico'  => ['titulo' => 'text-red-700',   'normal' => 'border-b-red-500 hover:bg-red-50',     'activo' => 'bg-red-100 border-red-600 text-red-900 ring-2 ring-red-500'],
+        'Bajo'     => ['titulo' => 'text-green-700', 'normal' => 'border-b-green-500' . ($bloqueado ? '' : ' hover:bg-green-50'), 'activo' => 'bg-green-100 border-green-600 text-green-900 ring-2 ring-green-500'],
+        'Moderado' => ['titulo' => 'text-amber-700', 'normal' => 'border-b-amber-500' . ($bloqueado ? '' : ' hover:bg-amber-50'), 'activo' => 'bg-amber-100 border-amber-600 text-amber-900 ring-2 ring-amber-500'],
+        'Crítico'  => ['titulo' => 'text-red-700',   'normal' => 'border-b-red-500' . ($bloqueado ? '' : ' hover:bg-red-50'), 'activo' => 'bg-red-100 border-red-600 text-red-900 ring-2 ring-red-500'],
     ];
 
     $clasificacion = collect(range(\App\Matrices\Irritacion::ESCALA_MIN, \App\Matrices\Irritacion::ESCALA_MAX))

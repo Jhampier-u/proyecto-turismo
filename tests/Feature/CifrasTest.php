@@ -75,6 +75,20 @@ class CifrasTest extends TestCase
         $this->assertSame(Potencialidad::CUADRANTES['bajo'], Potencialidad::cuadrante(0.9949, 0.9949));
     }
 
+    /** JS redondea 0.995 a «0.99» y PHP a «1.00»: el gráfico recibe la cifra hecha. */
+    public function test_el_grafico_de_potencialidad_recibe_la_cifra_redondeada(): void
+    {
+        \App\Models\EvaluacionPotencialidad::forceCreate([
+            'zona_id' => $this->zona->id, 'user_id' => $this->jefe->id, 'estado' => 'borrador',
+            'fn_total' => 1.234, 'fx_total' => 0.995,
+        ]);
+
+        $html = $this->pagina('operativo.evaluacion_potencialidad.ponderacion');
+
+        $this->assertStringContainsString('const fn = 1.23;', $html);
+        $this->assertMatchesRegularExpression('/const fx = 1(\.0)?;/', $html);
+    }
+
     public function test_valoracion_se_clasifica_con_los_decimales_que_se_ensenan(): void
     {
         $this->assertSame('Territorio a Priorizar para el Turismo IV', EvaluacionValoracionTerritorial::cuadranteDe(0.9951, 0.9951));

@@ -106,7 +106,7 @@
 
         <section id="matrices" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 scroll-mt-4">
             <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Qué se evalúa</h2>
-            <p class="mt-3 text-gray-600 max-w-2xl">Todo parte del inventario de recursos de la zona. Cada matriz mira el territorio desde un ángulo distinto y da su propio resultado.</p>
+            <p class="mt-3 text-gray-600 max-w-2xl">Además del inventario de recursos de la zona, cada matriz mira el territorio desde un ángulo distinto y da su propio resultado.</p>
 
             {{-- Del Registro y no escritas a mano: una matriz nueva aparece
                  aquí sola, y ninguna puede llamarse distinto que dentro. --}}
