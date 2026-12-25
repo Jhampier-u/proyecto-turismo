@@ -2045,9 +2045,18 @@ bitácora en `.superpowers/sdd/progress.md`. Suite **847 → 856**.
   **Involucrados**: `<x-criterio-pildoras paleta="neutra">`, sin rojo ni verde,
   porque sus grados describen y no valoran. Ya no quedan desplegables de escala.
 - **`RespuestasIniciales`**: una respuesta borrada ya no reaparece cuando la
-  validación se rechaza. Potencialidad no lo usa (punto 24).
+  validación se rechaza. Potencialidad se sumó en la rama siguiente.
 - **Portada**: cuenta lo que hace la herramienta, con el estilo de la app y el
   contacto que publica la web de la universidad. `estilo.css` se retiró.
+
+### Rama `potencialidad-borrada` — pendiente de fusionar (25 de diciembre de 2026)
+
+Suite **856 → 857**. Cuando la validación de Potencialidad se rechaza:
+
+- Una respuesta borrada ya no reaparece; la de un campo desactivado se conserva,
+  como al guardar (tercer argumento de `RespuestasIniciales::de()`).
+- El jefe tampoco pierde los campos que acababa de activar o desactivar: se
+  repinta la selección enviada, que sigue sin guardarse hasta que se acepte.
 
 ## 4. Lo que hay que saber para continuar
 
@@ -2656,10 +2665,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     - `post_max_size` está en el `Dockerfile` sin construir la imagen (punto 19).
     - Los correos se comprobaron en un test, no enviándolos: falta el SMTP.
 
-24. **Cabo de `controles-y-portada`**: en Potencialidad, si se borra una
-    respuesta guardada y la validación se rechaza, la vieja reaparece. No usa
-    `RespuestasIniciales` porque un campo desactivado tampoco viaja en la
-    petición y su respuesta se conserva a propósito: hay que distinguir los dos.
+24. ~~**Cabo de `controles-y-portada`**: en Potencialidad reaparecía una respuesta
+    borrada~~ — hecho en `potencialidad-borrada`.
 
 ### Fuera de código, en Render
 

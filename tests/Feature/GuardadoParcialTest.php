@@ -283,8 +283,8 @@ class GuardadoParcialTest extends TestCase
     /**
      * Un 0 que vuelve como «sin responder» se pierde en cuanto el usuario
      * guarda otra vez, y un hueco que vuelve como 0 se convierte en una
-     * puntuación que nadie eligió. Lo comparten los formularios de botones
-     * menos Potencialidad, que tiene campos desactivados.
+     * puntuación que nadie eligió. Lo comparten todos los formularios de
+     * botones.
      */
     public function test_las_respuestas_iniciales_distinguen_el_hueco_del_cero(): void
     {
@@ -313,6 +313,32 @@ class GuardadoParcialTest extends TestCase
         $this->assertNull($estado['recursos_culturales']);
         unset($estado['recursos_culturales']);
         $this->assertSame([2], array_values(array_unique($estado)));
+    }
+
+    /**
+     * En Potencialidad hay dos ausencias distintas: la respuesta borrada, que
+     * no puede volver, y la de un campo desactivado, que se conserva por si
+     * vuelve a activarse. Y la selección recién hecha tampoco se pierde.
+     */
+    public function test_potencialidad_repinta_lo_borrado_y_conserva_lo_desactivado(): void
+    {
+        $url = "/operativo/zona/{$this->zona->id}/evaluacion-potencialidad";
+        [$borrado, $desactivado, $cambiado] = array_keys(Potencialidad::SECCIONES['Afluencia Turística']);
+        $campos = [$borrado, $desactivado, $cambiado];
+
+        $this->actingAs($this->jefe)->post($url, ['campos' => $campos] + array_fill_keys($campos, 2))
+            ->assertSessionHasNoErrors();
+
+        $this->from($url)->post($url, [
+            'campos' => [$borrado, $cambiado], $cambiado => 1, 'accion_estado' => 'confirmado',
+        ])->assertSessionHasErrors($borrado);
+
+        $pagina = $this->get($url)->assertOk()->assertViewHas('camposActivos', [$borrado, $cambiado]);
+        $estado = $this->estadoInicial($pagina->getContent());
+
+        $this->assertNull($estado[$borrado]);
+        $this->assertSame(2, $estado[$desactivado]);
+        $this->assertSame(1, $estado[$cambiado]);
     }
 
     /**

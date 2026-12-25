@@ -7,24 +7,16 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Redondeo, botones y portada
+# Progreso — Potencialidad y la respuesta borrada
 
-Origen: `docs/AUDITORIA-UX-2026-12.md` (2.8 y 2.17) y el redondeo pendiente.
-Diseño: `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md`
-Rama: `controles-y-portada` sobre `main`. Suite: 847 → **856 tests**
+Origen: punto 24 del traspaso.
+Rama: `potencialidad-borrada` sobre `main`. Suite: 856 → **857 tests**
 
 ## Hecho
 
-- Redondeo `54e8bae`, portada `b2ca602`, botones `678c051`, y un remate para el
-  teléfono.
-- Revisión de la rama entera: cinco hallazgos corregidos. El mayor, que los
-  botones de Involucrados no decían a un lector de pantalla de qué criterio
-  eran; el arreglo alcanza a todas las matrices con píldoras.
-- Probado en Chrome sin ventana a 375 y 1280 px (dos filas también a 360).
+- Repintado tras una validación rechazada: respuesta borrada, campo desactivado
+  y selección del jefe. Test que fallaba antes, y recorrido en Chrome.
 
 ## Pendiente
 
-- Nada de la rama: fusionada en `a456e50`, **856 tests** sobre `main`.
-- Sin probar: Safari, Firefox, un teléfono real, un lector de pantalla,
-  PostgreSQL.
-- Punto 24 del traspaso: Potencialidad y la respuesta borrada.
+- Fusionar, con permiso del usuario, y correr la suite sobre `main`.

@@ -291,23 +291,14 @@
                           // Calificación inicial de cada criterio de la
                           // sección, para el x-data que lee el componente de
                           // criterio (pildoras).
-                          // old() manda sobre lo guardado -si la validación
-                          // falla, el formulario tiene que devolver los demás
-                          // criterios tal como estaban, no lo último guardado-,
-                          // y un hueco llega como null, no como 0: (int) null
-                          // lo convertiría en «Ausencia», que es una
-                          // calificación real. Mismo criterio que FIT, FET y
-                          // Percepción; antes de este cambio el <select> de
-                          // Potencialidad preseleccionaba 0 con `?? 0`, así que
-                          // un criterio activo nunca visitado se enviaba como
-                          // «Ausencia» en vez de quedar sin responder.
-                          $valoresIniciales = collect($camposSeccion)->mapWithKeys(
-                              function ($lbl, $campo) use ($evaluacion) {
-                                  $valor = old($campo, $evaluacion->$campo);
-
-                                  return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                              }
-                          )->all();
+                          // Un campo desactivado no viaja en la petición, y
+                          // al repintar conserva lo guardado por si vuelve a
+                          // activarse, igual que al guardar.
+                          $valoresIniciales = \App\Servicios\RespuestasIniciales::de(
+                              $evaluacion,
+                              array_keys($camposSeccion),
+                              array_diff(array_keys($camposSeccion), $camposActivos)
+                          );
                       @endphp
 
                       {{-- Sección ──────────────────────────────────────── --}}
