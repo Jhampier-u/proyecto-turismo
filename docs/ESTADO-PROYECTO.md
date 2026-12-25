@@ -1,6 +1,6 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 24 de diciembre de 2026 (actualizado al fusionar `pulido-visual`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al terminar `una-sola-forma`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`),
@@ -10,8 +10,8 @@ fusionadas el 24 de diciembre de 2026 y subidas a `origin`, árbol limpio,
 las ramas.
 
 Los cuatro bloques de propuestas de la auditoría de diciembre están hechos y
-no queda ninguna rama abierta. Lo siguiente de la auditoría son las
-incoherencias de su §2.
+las incoherencias de su §2 también, en dos ramas apiladas **pendientes de
+fusionar**: `espanol-y-usuarios` y, encima, `una-sola-forma` (**847 tests**).
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
@@ -2007,6 +2007,35 @@ Plan `docs/superpowers/plans/2026-12-24-pulido-visual.md`, informe
   el formulario o en su botón. Un test impide `confirm()` sueltos y borrados
   sin confirmar. Si el bundle no carga, pregunta el navegador.
 
+### Rama `espanol-y-usuarios` — incoherencias de la auditoría, primera parte, terminada (25 de diciembre de 2026)
+
+Plan `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md`. Suite **812 → 825**.
+
+- **`lang/es.json`, `auth`, `passwords` y `pagination`**: login, perfil, menú,
+  paginación y correos en español. Un test recorre `__()` y falla si una frase
+  no tiene traducción.
+- **`<x-pagina-error>`** y las páginas 403, 404, 419, 429, 500 y 503.
+- **Usuarios**: no se le puede quitar el rol a un jefe mientras dirige una zona;
+  los roles salen de `Role::etiqueta()`; el admin no ve «Eliminar» en su fila.
+
+### Rama `una-sola-forma` — incoherencias, segunda parte, terminada (25 de diciembre de 2026)
+
+Plan `docs/superpowers/plans/2026-12-25-una-sola-forma.md`, informe de las dos
+en `.superpowers/sdd/incoherencias-report.md`. Suite **825 → 847**. Sale de la
+anterior.
+
+- **VTT**: se clasifica con los dos decimales que se enseñan (decisión del
+  usuario), los rangos salen de `VocacionTuristicaTerritorio::rangos()` y el
+  medidor corta en 1.1 y 2.1, no en 1 y 2.
+- **Validar**: un solo botón y un solo aviso (`EvaluacionZonaController::VALIDADA`)
+  en las ocho matrices y las dos listas; todas llevan a Resultados. FIT, FET,
+  Paisaje, Valoración Territorial y Potencialidad no enseñaban el aviso en esa página.
+- **`<x-cabecera-matriz>`**: «Matriz · Apartado» y debajo la zona.
+- **Miles con espacio** («1 500»), porque «1.500» se confunde con un decimal.
+- Potencialidad ya no se valida sin ningún campo activo.
+- **`Dockerfile`**: `post_max_size` pasa a 36 MB. Con los 8 MB de fábrica no
+  cabían las 15 fotos de 2 MB que admite el inventario.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2210,6 +2239,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/plans/2026-12-24-ayuda-al-llenar.md` | Plan del bloque 2, ejecutado en la rama `ayuda-al-llenar` |
 | `docs/superpowers/plans/2026-12-24-panel-admin.md` | Plan del bloque 3, ejecutado en la rama `panel-admin` |
 | `docs/superpowers/plans/2026-12-24-pulido-visual.md` | Plan del bloque 4, ejecutado en la rama `pulido-visual` |
+| `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md` | Plan de las incoherencias, primera parte |
+| `docs/superpowers/plans/2026-12-25-una-sola-forma.md` | Plan de las incoherencias, segunda parte |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2558,16 +2589,15 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 
 18. **El resto de la auditoría de diciembre** (`docs/AUDITORIA-UX-2026-12.md`).
     Los cuatro errores de su §1 están arreglados en `fix/errores-auditoria`.
-    Quedan las incoherencias de §2 —partes en inglés (login, perfil, menú,
-    páginas de error), formatos de número distintos para un mismo valor,
-    rangos del VTT con huecos, nombres de botón y títulos dispares— y las
-    propuestas de §3, con el orden sugerido en su §5. Las propuestas se
-    hacen en cuatro bloques según
-    `docs/superpowers/specs/2026-12-16-propuestas-auditoria-design.md`:
-    ~~bloque 1, resultados de la zona y ficha PDF~~ — hecho en
-    `resultados-zona`; el 2 (`ayuda-al-llenar`) y el 3 (`panel-admin`), y
-    el 4 (`pulido-visual`), hechos y fusionados. De la
-    auditoría quedan solo las incoherencias de §2. ~~El README y los
+    Las propuestas de §3 están hechas en cuatro bloques y las incoherencias
+    de §2 en `espanol-y-usuarios` y `una-sola-forma`. De §2 quedan dos:
+    - **2.8**: Irritación (0–10) e Involucrados (0–3) se rellenan con
+      desplegables; el resto, con botones. Pide diseño.
+    - **2.17**: la portada pública tiene textos de plantilla, enlaces sociales
+      vacíos y un teléfono distinto del informe de pasantía. Pide los datos de
+      contacto reales al usuario.
+
+    ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
     matrices~~ — corregido el 16 de diciembre: el admin llena borradores, solo
     el jefe valida; y donde decían que una matriz validada «ya no se puede
@@ -2578,15 +2608,6 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       Desktop no estaba arrancado. Revisado sobre el Dockerfile: dompdf va en
       `require`, la imagen trae `mbstring`, `dom` y `gd`. Probarlo con
       `docker build` + `docker run --rm` (regla 1 de `CLAUDE.md`).
-    - **Borde de coma flotante en el VTT**, anterior a esta rama: FIT 1.5 y
-      FET 0.5 dan 1.0999999999999999 en `VocacionTuristicaTerritorio::calcular()`
-      y se lee «Baja» mientras la cifra impresa dice 1.10. La pantalla y la
-      ficha coinciden entre sí. Arreglo probable: redondear dentro de
-      `calcular()`; decidirlo con el usuario.
-    - **La pantalla del VTT** (`operativo/vtt/resultado.blade.php`) escribe a
-      mano «Baja (0 – 1) · Mediana (1.1 – 2) · Alta (2.1 – 3)», con huecos; la
-      ficha ya deriva los rangos de las constantes. Es la incoherencia «rangos
-      del VTT con huecos» de la auditoría (§2).
     - En la ficha, Involucrados va sin relevancia (vive en un método privado de
       `InvolucradosController`) y Potencialidad sin el desglose por factor.
     - `Veredictos` escribe con literales los nombres de las lecturas de VT,
@@ -2601,14 +2622,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     - Sin probar: Safari, Firefox, móvil táctil real y lectores de pantalla.
 
 21. **Cabos de `panel-admin`**, ninguno bloqueante:
-    - «n matrices por validar» cuenta también los borradores a medias, que el
-      jefe aún no puede validar. Es lo que dice la spec; decidirlo con el
-      usuario.
-    - Cambiar de rol a quien dirige una zona sigue permitido en Usuarios. El
-      panel ahora lo avisa, pero nada lo impide.
     - Borrar una fila, o reconfigurar los campos de Potencialidad, no mueve la
       «última edición».
-    - La paginación sale en inglés, aquí y en Zonas (punto 18).
     - El `title` con la hora exacta de «Última edición» está en UTC.
 
 22. **Cabos de `pulido-visual`**, ninguno bloqueante:
@@ -2621,6 +2636,19 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       FLORES» da PL.
     - Eliminar un lugar en uso sigue ofreciendo el botón, aunque el diálogo ya
       dice que no se puede.
+
+23. **Cabos de `espanol-y-usuarios` y `una-sola-forma`**, ninguno bloqueante:
+    - **La cifra y la clasificación solo cuadran en el VTT.** En Paisaje un
+      2.999 se lee «3.00» y sale «Neutro»; en Potencialidad un 0.997 se lee
+      «1.00» y cae en el lado bajo; en Valoración Territorial, solo con
+      SQLite, una suma exacta de 1 puede quedar en 0.9999999999999999. Se
+      arregla con `round(…, 2)` al clasificar, pero cambia veredictos: decidirlo
+      con el usuario.
+    - Un admin puede quitarse a sí mismo el rol de admin.
+    - Una cuenta sin rol llega a la 403 y no tiene cómo cerrar sesión. Usuarios
+      ya no crea cuentas así.
+    - `post_max_size` está en el `Dockerfile` sin construir la imagen (punto 19).
+    - Los correos se comprobaron en un test, no enviándolos: falta el SMTP.
 
 ### Fuera de código, en Render
 
