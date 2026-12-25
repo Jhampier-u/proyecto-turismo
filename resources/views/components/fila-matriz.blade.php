@@ -39,7 +39,7 @@
         {{-- Sin botones desactivados: donde el equipo no puede validar, va el
              texto que dice quién lo hace. --}}
         @if($fila->avisoValidacion)
-            <p class="mt-0.5 text-sm font-medium {{ $estilos['detalle'] }}">{{ $fila->avisoValidacion }}</p>
+            <p class="mt-0.5 text-sm {{ $estilos['detalle'] }}">{{ $fila->avisoValidacion }}</p>
         @endif
 
         {{-- La máquina de estados vive en el formulario de la matriz
@@ -47,7 +47,7 @@
              así que al jefe se le da la pista, no un botón que no lleva a
              ningún sitio. --}}
         @if($fila->puedeValidar)
-            <p class="mt-0.5 text-sm font-medium {{ $estilos['detalle'] }}">Lista para validar</p>
+            <p class="mt-0.5 text-sm {{ $estilos['detalle'] }}">Lista para validar</p>
         @endif
     </div>
 

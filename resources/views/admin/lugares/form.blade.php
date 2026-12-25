@@ -17,14 +17,14 @@
                     @if($lugar->exists) @method('PUT') @endif
 
                     <div class="mb-4">
-                        <label class="block text-sm text-gray-700 font-bold mb-2">Nombre del Lugar</label>
+                        <label class="block text-sm text-gray-700 mb-2">Nombre del Lugar</label>
                         <input type="text" name="nombre" class="w-full border-gray-300 rounded-md shadow-sm text-base" 
                                value="{{ old('nombre', $lugar->nombre) }}" required placeholder="Ej: San Fernando">
                         <x-input-error :messages="$errors->get('nombre')" class="mt-2" />
                     </div>
 
                     <div class="mb-4">
-                        <label class="block text-sm text-gray-700 font-bold mb-2">Provincia</label>
+                        <label class="block text-sm text-gray-700 mb-2">Provincia</label>
                         <select name="provincia_id" class="w-full border-gray-300 rounded-md shadow-sm text-base">
                             <option value="" disabled selected>Seleccione provincia...</option>
                             @foreach($provincias as $prov)
@@ -37,7 +37,7 @@
                     </div>
 
                     <div class="mb-6">
-                        <label class="block text-sm text-gray-700 font-bold mb-2">Descripción (Opcional)</label>
+                        <label class="block text-sm text-gray-700 mb-2">Descripción (Opcional)</label>
                         <textarea name="descripcion" rows="3" class="w-full border-gray-300 rounded-md shadow-sm text-base">{{ old('descripcion', $lugar->descripcion) }}</textarea>
                     </div>
 

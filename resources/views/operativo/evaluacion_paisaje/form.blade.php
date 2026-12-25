@@ -37,19 +37,19 @@
                 <dl class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                     <div>
                         <dt class="text-gray-500">Región geográfica</dt>
-                        <dd class="font-semibold text-gray-900">{{ $region?->nombre ?? '—' }}</dd>
+                        <dd class="text-gray-900">{{ $region?->nombre ?? '—' }}</dd>
                     </div>
                     <div>
                         <dt class="text-gray-500">Provincia</dt>
-                        <dd class="font-semibold text-gray-900">{{ $provincia?->nombre ?? '—' }}</dd>
+                        <dd class="text-gray-900">{{ $provincia?->nombre ?? '—' }}</dd>
                     </div>
                     <div>
                         <dt class="text-gray-500">Lugar</dt>
-                        <dd class="font-semibold text-gray-900">{{ $lugar?->nombre ?? '—' }}</dd>
+                        <dd class="text-gray-900">{{ $lugar?->nombre ?? '—' }}</dd>
                     </div>
                     <div>
                         <dt class="text-gray-500">Sitio / Territorio</dt>
-                        <dd class="font-semibold text-gray-900">{{ $zona->nombre }}</dd>
+                        <dd class="text-gray-900">{{ $zona->nombre }}</dd>
                     </div>
                 </dl>
             </x-tarjeta>
@@ -90,8 +90,8 @@
                                 },
                              }">
                         <x-slot:cifras>
-                            <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($categoria['criterios']) }} respondidos</span>
-                            <span>Promedio <span class="font-semibold text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 5.00</span>
+                            <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($categoria['criterios']) }} respondidos</span>
+                            <span>Promedio <span class="text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 5.00</span>
                         </x-slot>
 
                         @foreach($categoria['criterios'] as $campo => $criterio)

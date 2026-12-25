@@ -118,10 +118,10 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="py-3" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
+<div class="py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
     <div class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_32rem] md:gap-6 md:items-center' : '' }}">
         <div class="pr-9 {{ $enFila ? 'md:pr-0' : '' }} {{ $activoExpr ? 'pl-12 md:pl-0' : '' }}">
-            <p id="criterio-{{ $campo }}" class="text-base font-medium text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
+            <p id="criterio-{{ $campo }}" class="text-base text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
 
             @isset($criterio['detalle'])
                 <p class="mt-0.5 text-sm text-gray-600 max-w-prose">{{ $criterio['detalle'] }}</p>
@@ -139,7 +139,7 @@
 
                     <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 sm:px-1.5 py-1.5 text-center text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
                            :class="valores['{{ $campo }}'] === {{ $valor }}
-                               ? 'font-semibold shadow-sm {{ $e['activo'] }}'
+                               ? 'shadow-sm {{ $e['activo'] }}'
                                : 'border-transparent text-gray-700{{ $bloqueado ? '' : ' hover:bg-white hover:border-gray-300' }}'"
                            @if($descripciones)
                                x-on:mouseenter="mirado = {{ $valor }}"
@@ -156,7 +156,7 @@
                                @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                                class="sr-only">
 
-                        <span class="min-w-0"><span class="mr-1 font-semibold tabular-nums">{{ $valor }}</span> {{ $etiqueta }}</span>
+                        <span class="min-w-0"><span class="mr-1 tabular-nums">{{ $valor }}</span> {{ $etiqueta }}</span>
                     </label>
                 @endforeach
             </div>
@@ -188,13 +188,13 @@
                 <p id="nivel-{{ $campo }}-{{ $valor }}"
                    class="[grid-area:1/1] text-gray-700 invisible"
                    :class="{ 'invisible': {{ $visible }} !== {{ $valor }} }">
-                    <span class="font-semibold">{{ $etiqueta }}.</span> {{ $descripciones[$valor] }}
+                    <span>{{ $etiqueta }}.</span> {{ $descripciones[$valor] }}
                 </p>
             @endforeach
         </div>
     @endif
 
     @error($campo)
-        <p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>
+        <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
     @enderror
 </div>

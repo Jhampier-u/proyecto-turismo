@@ -11,10 +11,10 @@
 
         @isset($seccion['glosario'])
             <details class="mb-5 text-sm">
-                <summary class="cursor-pointer font-medium text-indigo-700">Qué es cada descriptor</summary>
+                <summary class="cursor-pointer text-indigo-700">Qué es cada descriptor</summary>
                 <dl class="mt-2 grid sm:grid-cols-2 gap-x-6 gap-y-3">
                     @foreach($seccion['glosario'] as $termino)
-                        <div><dt class="font-semibold text-gray-900">{{ $termino['nombre'] }}</dt><dd class="text-gray-600">{{ $termino['texto'] }}</dd></div>
+                        <div><dt class="text-gray-900">{{ $termino['nombre'] }}</dt><dd class="text-gray-600">{{ $termino['texto'] }}</dd></div>
                     @endforeach
                 </dl>
             </details>
@@ -45,22 +45,22 @@
                 }
             @endphp
             <div x-data="filasRepetibles(@js($filas), @js($vacia), {{ $seccion['maximo'] }})">
-                @error($clave)<p class="text-sm text-red-600 mb-3 font-medium">{{ $message }}</p>@enderror
+                @error($clave)<p class="text-sm text-red-600 mb-3">{{ $message }}</p>@enderror
 
                 <template x-for="(fila, i) in filas" :key="fila._id">
                     <fieldset data-fila class="bg-white border border-gray-200 rounded-lg p-4 mb-4">
                         <legend class="sr-only" x-text="'{{ $seccion['fila'] }} ' + (i + 1)"></legend>
                         <div class="flex items-center justify-between gap-3 mb-3">
-                            <p class="font-semibold text-gray-900" aria-hidden="true" x-text="'{{ $seccion['fila'] }} ' + (i + 1)"></p>
+                            <p class="text-gray-900" aria-hidden="true" x-text="'{{ $seccion['fila'] }} ' + (i + 1)"></p>
                             @unless($bloqueado)
                                 <button type="button" @click="quitar(fila._id)" :aria-label="'Quitar {{ mb_strtolower($seccion['fila']) }} ' + (i + 1)"
-                                        class="text-sm font-medium text-red-700 underline hover:text-red-900">Quitar</button>
+                                        class="text-sm text-red-700 underline hover:text-red-900">Quitar</button>
                             @endunless
                         </div>
                         <div class="grid sm:grid-cols-2 gap-4">
                             @foreach($seccion['campos'] as $nombre => $campo)
                                 <div class="{{ $campo['tipo'] === 'parrafo' ? 'sm:col-span-2' : '' }}">
-                                    <label :for="'{{ $clave }}-' + fila._id + '-{{ $nombre }}'" class="block text-sm font-medium text-gray-700">
+                                    <label :for="'{{ $clave }}-' + fila._id + '-{{ $nombre }}'" class="block text-sm text-gray-700">
                                         {{ $campo['etiqueta'] }}@if($campo['opcional'] ?? false) <span class="font-normal text-gray-500">(opcional)</span>@endif
                                     </label>
                                     @if($campo['ayuda'] ?? null)<p class="text-sm text-gray-500">{{ $campo['ayuda'] }}</p>@endif
@@ -79,7 +79,7 @@
                                     @else
                                         <input type="text" maxlength="255" {!! $ligado !!} @disabled($bloqueado) class="mt-1 {{ $claseCampo }}">
                                     @endif
-                                    <p x-show="fila._errores.{{ $nombre }}" x-text="fila._errores.{{ $nombre }}" class="text-sm text-red-600 mt-1 font-medium"></p>
+                                    <p x-show="fila._errores.{{ $nombre }}" x-text="fila._errores.{{ $nombre }}" class="text-sm text-red-600 mt-1"></p>
                                 </div>
                             @endforeach
                         </div>
@@ -89,7 +89,7 @@
                 @unless($bloqueado)
                     <div class="flex flex-wrap items-center gap-3">
                         <button type="button" x-ref="anadir" @click="anadir()" x-bind:disabled="filas.length >= maximo"
-                                class="px-4 py-2 rounded-lg border border-dashed border-gray-400 text-sm font-semibold text-gray-700 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="px-4 py-2 rounded-lg border border-dashed border-gray-400 text-sm text-gray-700 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed">
                             + Añadir {{ mb_strtolower($seccion['fila']) }}
                         </button>
                         <span class="text-sm text-gray-500"><span x-text="filas.length"></span> de {{ $seccion['maximo'] }} como máximo</span>
@@ -103,7 +103,7 @@
                     ->sortBy(fn($mensaje, $ruta) => blank(data_get($datos, \Illuminate\Support\Str::after($ruta, '.'))));
             @endphp
             @if($fallos->isNotEmpty())
-                <ul class="mb-4 text-sm text-red-600 font-medium">
+                <ul class="mb-4 text-sm text-red-600">
                     @foreach($fallos->take(5) as $mensaje)<li>{{ $mensaje }}</li>@endforeach
                     @if($fallos->count() > 5)<li>Y {{ $fallos->count() - 5 }} más, señaladas en la tabla.</li>@endif
                 </ul>

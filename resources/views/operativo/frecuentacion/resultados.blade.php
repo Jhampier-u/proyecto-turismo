@@ -67,13 +67,13 @@
                                 --}}
                                 @foreach($filas as $fila)
                                     <tr class="hover:bg-gray-50">
-                                        <td class="border border-gray-200 p-2 font-semibold text-gray-900">
+                                        <td class="border border-gray-200 p-2 text-gray-900">
                                             {{ $fila['sitio']->nombre }}
                                         </td>
                                         <td class="border border-gray-200 p-2 text-center">
                                             {{ \App\Matrices\Frecuentacion::dato($fila['sitio']->det) }}
                                         </td>
-                                        <td class="border border-gray-200 p-2 text-center font-semibold">
+                                        <td class="border border-gray-200 p-2 text-center">
                                             {{ \App\Matrices\Frecuentacion::indice($fila['ietp']) }}
                                         </td>
                                     </tr>
@@ -89,11 +89,11 @@
                         TERRITORIO, no de un sitio.
                     --}}
                     <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 flex items-center justify-between flex-wrap gap-2">
-                        <span class="text-base font-bold text-indigo-900">
+                        <span class="text-base text-indigo-900">
                             ÍEFT — Índice Espacial de Frecuentación Turística del territorio
                             <x-ayuda termino="ÍEFT" />
                         </span>
-                        <span class="text-2xl font-bold text-indigo-900">{{ \App\Matrices\Frecuentacion::indice($ieft) }}</span>
+                        <span class="text-2xl font-semibold text-indigo-900">{{ \App\Matrices\Frecuentacion::indice($ieft) }}</span>
                     </div>
 
                 </x-tarjeta>

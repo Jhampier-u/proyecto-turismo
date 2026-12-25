@@ -50,7 +50,7 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @foreach ($lugares as $lugar)
                             <tr class="hover:bg-gray-50">
-                                <td class="px-6 py-4 text-base font-semibold text-gray-900">{{ $lugar->nombre }}</td>
+                                <td class="px-6 py-4 text-base text-gray-900">{{ $lugar->nombre }}</td>
                                 <td class="px-6 py-4 text-base text-gray-600">{{ $lugar->provincia->nombre }}</td>
                                 <td class="px-6 py-4 text-base text-gray-600">{{ Str::limit($lugar->descripcion, 50) }}</td>
 
@@ -58,13 +58,13 @@
                                     @if($lugar->zonas_count === 0)
                                         <span class="text-sm text-gray-400">Sin uso</span>
                                     @else
-                                        <span class="whitespace-nowrap text-sm font-medium bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full">
+                                        <span class="whitespace-nowrap text-sm bg-gray-100 text-gray-700 px-2.5 py-0.5 rounded-full">
                                             {{ $lugar->zonas_count }} {{ $lugar->zonas_count === 1 ? 'zona' : 'zonas' }}
                                         </span>
                                     @endif
                                 </td>
 
-                                <td class="px-6 py-4 text-right text-sm font-medium">
+                                <td class="px-6 py-4 text-right text-sm">
                                     <div class="flex justify-end gap-2">
                                         <x-boton :href="route('admin.lugares.edit', $lugar)" variante="secundario" tamano="compacto">Editar</x-boton>
                                         {{-- Borrar un lugar en uso lo rechaza el controlador, pero el

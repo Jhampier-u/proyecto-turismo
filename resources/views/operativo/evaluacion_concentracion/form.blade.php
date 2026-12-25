@@ -75,7 +75,7 @@
                  aquí ocupara dos líneas no la encontraría un assertSee() que
                  buscara la frase entera. --}}
             <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
-                <p class="font-bold mb-1">Esto no puntúa: cuenta</p>
+                <p class="mb-1">Esto no puntúa: cuenta</p>
                 <p>Cada campo es una cantidad de atractivos o de establecimientos, sin tope ni desplegable: el 0 es un dato -"no hay ninguno"-, la casilla vacía es "todavía no lo he contado".</p>
             </div>
 
@@ -90,7 +90,7 @@
                              ninguno", es un dato-, distinto de la casilla
                              vacía: el JavaScript de más abajo cuenta así, no
                              como "valor mayor que cero". --}}
-                        <span>Respondidos: <span id="contador-atractivos" class="font-semibold text-gray-900">0</span> / {{ $totalAtractivos }}</span>
+                        <span>Respondidos: <span id="contador-atractivos" class="text-gray-900">0</span> / {{ $totalAtractivos }}</span>
                     </x-slot>
 
                     @foreach($atractivos as $categoria => $tipos)
@@ -118,7 +118,7 @@
                 {{-- ═══════════════════ PLANTA TURÍSTICA (36) ═══════════════════ --}}
                 <x-seccion-formulario id="planta" numero="2" titulo="Planta Turística" ayuda="Diez sectores de establecimientos, cada uno con su propio subtotal." relleno>
                     <x-slot:cifras>
-                        <span>Respondidos: <span id="contador-planta" class="font-semibold text-gray-900">0</span> / {{ $totalPlanta }}</span>
+                        <span>Respondidos: <span id="contador-planta" class="text-gray-900">0</span> / {{ $totalPlanta }}</span>
                     </x-slot>
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">

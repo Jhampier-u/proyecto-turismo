@@ -34,8 +34,8 @@
                     @endif
 
                     @foreach($estado->grupos() as $grupo)
-                        <x-tarjeta :padding="false" class="mb-6 px-4 sm:px-6 pt-5 pb-2">
-                            <h3 class="text-lg font-semibold text-gray-900 mb-3">{{ $grupo['titulo'] }}</h3>
+                        <x-tarjeta :padding="false" class="mb-6 px-4 sm:px-6 pt-6 pb-3">
+                            <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ $grupo['titulo'] }}</h3>
 
                             @foreach($grupo['filas'] as $fila)
                                 <x-fila-matriz :fila="$fila" :veredicto="$veredictos[$fila->clave] ?? null" />

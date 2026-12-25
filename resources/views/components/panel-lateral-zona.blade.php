@@ -15,7 +15,7 @@
                 'equipo' => ['texto' => 'Equipo',         'clase' => 'bg-teal-100 text-teal-800'],
             ][$papel];
         @endphp
-        <span class="inline-flex text-sm font-medium px-3 py-1 rounded-full {{ $etiquetaPapel['clase'] }}">
+        <span class="inline-flex text-sm px-3 py-1 rounded-full {{ $etiquetaPapel['clase'] }}">
             {{ $etiquetaPapel['texto'] }} · {{ auth()->user()->name }}
         </span>
 

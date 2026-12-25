@@ -58,8 +58,8 @@
                                 },
                              }">
                             <x-slot:cifras>
-                                <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($cat['items']) }} respondidos</span>
-                                <span>Media <span class="font-semibold text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
+                                <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($cat['items']) }} respondidos</span>
+                                <span>Media <span class="text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
                             </x-slot>
 
                             @foreach($cat['items'] as $campo => $etiqueta)
@@ -73,7 +73,7 @@
 
                     {{-- Acciones de mejora --}}
                     <x-tarjeta class="mb-6">
-                        <label for="acciones_mejora" class="block text-sm font-bold text-gray-700 mb-2">
+                        <label for="acciones_mejora" class="block text-sm text-gray-700 mb-2">
                             Acciones de Mejora Propuestas
                         </label>
                         <textarea name="acciones_mejora" id="acciones_mejora" rows="4"

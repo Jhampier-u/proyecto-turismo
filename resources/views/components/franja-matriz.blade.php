@@ -83,14 +83,14 @@
     }
 @endphp
 
-<div data-franja="{{ $estado }}" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-    <span class="inline-flex items-center border rounded-full px-2.5 py-0.5 font-medium {{ $estilos['insignia'] }}">{{ $estilos['etiqueta'] }}</span>
+<div data-franja="{{ $estado }}" class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+    <span class="inline-flex items-center border rounded-full px-2.5 py-0.5 {{ $estilos['insignia'] }}">{{ $estilos['etiqueta'] }}</span>
 
     @if($niveles !== null)
         @foreach($niveles as $nivel => $etiqueta)
             <span class="flex items-center gap-1.5 text-gray-700">
                 <span class="w-2.5 h-2.5 rounded-full {{ $colores[$loop->index] }}" aria-hidden="true"></span>
-                <span class="font-semibold">{{ $nivel }}</span>
+                <span>{{ $nivel }}</span>
                 <span>{{ $etiqueta }}</span>
             </span>
         @endforeach

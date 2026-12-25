@@ -21,11 +21,11 @@
                 
                 <div class="md:col-span-2 space-y-6">
                     <x-tarjeta>
-                        <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Información General</h3>
+                        <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Información General</h3>
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                             <div>
-                                <p class="text-gray-500 font-bold">Categoría</p>
+                                <p class="text-gray-500">Categoría</p>
                                 <p>
                                     @if($inventario->categoria?->padre)
                                         {{ $inventario->categoria->padre->nombre }} ›
@@ -34,16 +34,16 @@
                                 </p>
                             </div>
                             <div>
-                                <p class="text-gray-500 font-bold">Propietario</p>
+                                <p class="text-gray-500">Propietario</p>
                                 <p>{{ $inventario->propietario?->nombre ?? 'No especificado' }}</p>
                             </div>
                             <div>
-                                <p class="text-gray-500 font-bold">Ubicación</p>
+                                <p class="text-gray-500">Ubicación</p>
                                 <p>{{ $inventario->ubicacion_detallada ?: 'No especificada' }}</p>
                             </div>
                             <div>
-                                <p class="text-gray-500 font-bold">Estado Conservación</p>
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
+                                <p class="text-gray-500">Estado Conservación</p>
+                                <span class="px-2 inline-flex text-xs leading-5 rounded-full 
                                     {{ $inventario->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-800' : '' }}
                                     {{ $inventario->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-800' : '' }}
                                     {{ $inventario->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-800' : '' }}">
@@ -54,15 +54,15 @@
 
                         <div class="mt-6 space-y-4">
                             <div>
-                                <p class="text-gray-500 font-bold">Descripción</p>
+                                <p class="text-gray-500">Descripción</p>
                                 <p class="text-gray-700 whitespace-pre-line">{{ $inventario->descripcion }}</p>
                             </div>
                             <div>
-                                <p class="text-gray-500 font-bold">Accesibilidad</p>
+                                <p class="text-gray-500">Accesibilidad</p>
                                 <p class="text-gray-700 whitespace-pre-line">{{ $inventario->accesibilidad ?? 'No especificado' }}</p>
                             </div>
                             <div>
-                                <p class="text-gray-500 font-bold">Equipamiento y Servicios</p>
+                                <p class="text-gray-500">Equipamiento y Servicios</p>
                                 <p class="text-gray-700 whitespace-pre-line">{{ $inventario->equipamiento_servicios ?? 'No especificado' }}</p>
                             </div>
                         </div>
@@ -71,7 +71,7 @@
 
                 <div class="md:col-span-1">
                     <x-tarjeta>
-                        <h3 class="text-lg font-bold text-gray-800 border-b pb-2 mb-4">Evidencia Fotográfica</h3>
+                        <h3 class="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Evidencia Fotográfica</h3>
                         
                         @if($inventario->imagenes->isEmpty())
                             <div class="text-center py-8 bg-gray-50 rounded border border-dashed">

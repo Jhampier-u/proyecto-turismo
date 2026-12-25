@@ -52,7 +52,7 @@
                     --}}
                     <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
                         <p>
-                            <strong class="font-bold">Los valores normalizados son relativos a este conjunto de actores.</strong>
+                            <strong>Los valores normalizados son relativos a este conjunto de actores.</strong>
                             En el caso general, el normalizado de un actor reparte su grado frente al del resto:
                             es su grado dividido entre la suma de los grados de todos los actores, multiplicado
                             por el número de actores. Añadir o quitar un actor recalcula los normalizados de
@@ -60,7 +60,7 @@
                         </p>
                         <p class="mt-2">
                             Cuando un atributo no diferencia a ningún actor de este conjunto —porque hay un
-                            único actor, o porque ninguno puntúa nada en él— se marca con <strong>—</strong> en
+                            único actor, o porque ninguno puntúa nada en él— se marca con — en
                             vez de un número. La relevancia final es el producto de los atributos que sí
                             diferencian a los actores del conjunto.
                         </p>
@@ -98,7 +98,7 @@
                                 --}}
                                 @foreach($filas as $fila)
                                     <tr class="hover:bg-gray-50">
-                                        <td class="border border-gray-200 p-2 font-semibold text-gray-900">
+                                        <td class="border border-gray-200 p-2 text-gray-900">
                                             {{ $fila['actor']->nombre }}
                                         </td>
                                         @foreach(array_keys($atributos) as $clave)
@@ -116,7 +116,7 @@
                                                 @endif
                                             </td>
                                         @endforeach
-                                        <td class="border border-gray-200 p-2 text-center font-semibold">
+                                        <td class="border border-gray-200 p-2 text-center">
                                             {{ number_format($fila['relevancia'], 4) }}
                                         </td>
                                         <td class="border border-gray-200 p-2 text-center">

@@ -44,7 +44,7 @@
             @endif
 
             <div class="w-full p-5 sm:p-8 rounded-xl border text-center mb-8 {{ $estilos['caja'] }}">
-                <p class="text-sm font-medium text-gray-600">Escenario</p>
+                <p class="text-sm text-gray-600">Escenario</p>
                 <p class="text-3xl font-semibold {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
                 <p class="text-lg font-semibold text-gray-700 mt-2">
                     {{ number_format($evaluacion->paisaje_total, 2) }} / 5.00
@@ -81,7 +81,7 @@
                                         {{ $categoria['nombre'] }}
                                         <span class="text-gray-400">({{ strtoupper($clave) }})</span>
                                     </td>
-                                    <td class="border border-gray-200 p-2 text-center font-semibold">{{ number_format($promedio, 2) }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ number_format($promedio, 2) }}</td>
                                     <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->lecturaDe($clave) }}</td>
                                     <td class="border border-gray-200 p-2 text-center">{{ rtrim(rtrim(number_format($categoria['peso'] * 100, 1), '0'), '.') }}%</td>
                                     <td class="border border-gray-200 p-2 text-center">{{ number_format($promedio * $categoria['peso'], 3) }}</td>
@@ -108,7 +108,7 @@
                                 @foreach($categoria['criterios'] as $campo => $criterio)
                                     <tr>
                                         <td class="border border-gray-200 p-2">{{ $criterio['nombre'] }}</td>
-                                        <td class="border border-gray-200 p-2 text-center font-semibold w-16">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center w-16">{{ $evaluacion->$campo }}</td>
                                         <td class="border border-gray-200 p-2 w-48">{{ $criterio['niveles'][$evaluacion->$campo] ?? '—' }}</td>
                                     </tr>
                                 @endforeach

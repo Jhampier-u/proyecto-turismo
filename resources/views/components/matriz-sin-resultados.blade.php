@@ -17,9 +17,9 @@
         <x-flash-exito />
 
         <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 p-6 rounded-xl">
-            <h3 class="font-bold text-lg mb-2">{{ $nombre }} sin resultados</h3>
+            <h3 class="font-semibold text-lg mb-2">{{ $nombre }} sin resultados</h3>
             <p class="text-base">
-                <strong>{{ $zona->nombre }}</strong>:
+                {{ $zona->nombre }}:
                 {{-- En una sola línea a propósito: hay un test que busca esta
                      frase literal, y un salto la partiría en el HTML. --}}
                 esta matriz todavía no está completa, así que no hay resultado que calcular.

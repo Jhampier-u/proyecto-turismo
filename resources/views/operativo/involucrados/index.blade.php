@@ -18,7 +18,7 @@
                 <div class="mb-6 bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl">
                     <div class="flex justify-between items-center flex-wrap gap-3">
                         <div>
-                            <strong class="font-bold text-lg">Lista de actores validada</strong>
+                            <strong class="font-semibold text-lg">Lista de actores validada</strong>
                             <p>El Jefe de Zona confirmó esta lista. Los normalizados y el tipo de Mitchell ya se pueden consultar.</p>
                             {{--
                                 El jefe no debería enterarse de la reapertura recién
@@ -46,7 +46,7 @@
                 </div>
             @else
                 <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 p-4 rounded-xl">
-                    <strong class="font-bold">Modo Borrador</strong>
+                    <strong>Modo Borrador</strong>
                     <p>La lista sigue abierta: se pueden añadir, editar y borrar actores.</p>
                 </div>
             @endif
@@ -89,7 +89,7 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($actores as $actor)
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $actor->nombre }}</td>
+                                    <td class="px-6 py-4 text-gray-900">{{ $actor->nombre }}</td>
                                     @foreach($atributos as $clave => $atributo)
                                         <td class="px-6 py-4 text-sm text-gray-600">
                                             {{ $actor->grado($clave) ?? '—' }}
@@ -97,9 +97,9 @@
                                     @endforeach
                                     <td class="px-6 py-4">
                                         @if($actor->estaCompleto())
-                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-green-100 text-green-800">Completo</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-green-100 text-green-800">Completo</span>
                                         @else
-                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-amber-100 text-amber-800">A medias</span>
                                         @endif
                                     </td>
                                     @if($puedeEditar)

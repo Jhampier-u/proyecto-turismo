@@ -61,13 +61,13 @@
 
         @if($user->esEquipo() && !$isConfirmado)
         <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-4 text-sm">
-            Solo el <strong>Jefe de Zona</strong> puede activar o desactivar campos. Tú puedes calificar los campos activos.
+            Solo el Jefe de Zona puede activar o desactivar campos. Tú puedes calificar los campos activos.
         </div>
         @endif
 
         @if($puedeConfigurar)
         <div class="bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-4 mb-6 text-sm">
-            <strong class="font-semibold">Modo Jefe:</strong> usa los interruptores para activar o
+            <strong>Modo Jefe:</strong> usa los interruptores para activar o
             desactivar un campo según la realidad de tu zona. Solo los campos activos se incluyen
             en el cálculo final.
         </div>
@@ -135,10 +135,10 @@
                 @endphp
 
                 <section id="area-{{ Str::slug($areaName) }}" x-data="{ open: true }"
-                         class="mb-6 scroll-mt-4 bg-white border border-gray-200/80 rounded-xl shadow-sm overflow-hidden">
+                         class="mb-8 scroll-mt-4 bg-white border border-gray-200/80 rounded-xl shadow-sm overflow-hidden">
                   <h3>
                     <button type="button" @click="open = !open" :aria-expanded="open"
-                            class="w-full flex items-center gap-3 px-4 sm:px-6 py-4 text-left hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">
+                            class="w-full flex items-center gap-4 px-4 sm:px-6 py-5 sm:py-6 text-left hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">
                       <span aria-hidden="true" class="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-50 text-sm font-semibold text-indigo-700">{{ $numeroArea }}</span>
                       <span class="flex-1 min-w-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
                         <span class="block text-lg font-semibold text-gray-900 leading-snug">{{ $areaName }}</span>
@@ -185,13 +185,13 @@
                       {{-- Sección ──────────────────────────────────────── --}}
                       <div x-data="ptSection({{ $camposJson }}, {{ $activosJson }}, @js($valoresIniciales))"
                            x-init="init()">
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-6 py-2.5 bg-gray-50 border-y border-gray-200">
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-6 py-3.5 bg-gray-50 border-y border-gray-200">
                           <h4 class="flex-1 min-w-0 text-sm font-semibold text-gray-800">
                             {{ $nombreCorto }}
                             <span class="ml-1 font-normal text-gray-600 tabular-nums" x-text="activosCount + '/{{ $totalSec }}'"></span>
                           </h4>
                           @if($puedeConfigurar)
-                          <div class="flex gap-4 text-sm font-medium text-indigo-700">
+                          <div class="flex gap-4 text-sm text-indigo-700">
                             <button type="button" class="hover:underline" aria-label="Activar todos los campos de {{ $nombreCorto }}"
                                     @click="selectAll(true); $dispatch('formulario-cambiado')">Todos</button>
                             <button type="button" class="hover:underline" aria-label="Desactivar todos los campos de {{ $nombreCorto }}"
@@ -207,7 +207,7 @@
 
                             {{-- ── JEFE: toggle switch interactivo ────── --}}
                             @if($puedeConfigurar)
-                              <label class="absolute left-0 top-3 md:relative md:top-0 shrink-0 cursor-pointer" title="Activar / desactivar campo">
+                              <label class="absolute left-0 top-4 md:relative md:top-0 shrink-0 cursor-pointer" title="Activar / desactivar campo">
                                 <input type="checkbox"
                                        name="campos[]"
                                        value="{{ $campo }}"
@@ -227,14 +227,14 @@
                             @elseif(!$soloLectura)
                               @if(in_array($campo, $camposActivos))
                                 <input type="hidden" name="campos[]" value="{{ $campo }}">
-                                <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-green-500" title="Campo activo"></span>
+                                <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-green-500" title="Campo activo"></span>
                               @else
-                                <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-gray-300" title="Campo inactivo"></span>
+                                <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-gray-300" title="Campo inactivo"></span>
                               @endif
 
                             {{-- ── ADMIN: dot indicador ────────────────── --}}
                             @else
-                              <span class="absolute left-0 top-[1.125rem] md:static shrink-0 w-2.5 h-2.5 rounded-full {{ in_array($campo, $camposActivos) ? 'bg-green-500' : 'bg-gray-300' }}"
+                              <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full {{ in_array($campo, $camposActivos) ? 'bg-green-500' : 'bg-gray-300' }}"
                                     title="{{ in_array($campo, $camposActivos) ? 'Campo activo' : 'Campo inactivo' }}">
                               </span>
                             @endif

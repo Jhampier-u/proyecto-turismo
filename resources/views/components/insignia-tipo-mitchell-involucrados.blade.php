@@ -39,6 +39,6 @@
     ];
 @endphp
 
-<span {{ $attributes->merge(['class' => 'inline-flex items-center px-2 py-1 rounded text-sm font-semibold ' . ($colores[$valor] ?? 'bg-gray-100 text-gray-800')]) }}>
+<span {{ $attributes->merge(['class' => 'inline-flex items-center px-2 py-1 rounded text-sm ' . ($colores[$valor] ?? 'bg-gray-100 text-gray-800')]) }}>
     {{ $valor }}
 </span>

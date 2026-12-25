@@ -62,7 +62,7 @@
         {{-- (int) porque un total="1" en cadena -viajando por un atributo
              Blade sin ":"- no es === 1, y el singular se perdería en «1
              actores». --}}
-        <span class="font-medium">{{ $total }} {{ (int) $total === 1 ? $sustantivo : $plural }}</span>
+        <span>{{ $total }} {{ (int) $total === 1 ? $sustantivo : $plural }}</span>
 
         @if($incompletos > 0)
             <span class="text-amber-700">{{ $incompletos }} {{ $faltante }}</span>

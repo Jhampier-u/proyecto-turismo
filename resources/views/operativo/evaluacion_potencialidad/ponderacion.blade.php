@@ -77,12 +77,12 @@
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $descripcion }}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-sm font-medium text-gray-600">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
+                            <p class="text-sm text-gray-600">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ $cifra($fn, 2) }}</p>
                             <p class="text-xs text-gray-500">Oferta + Infraestructura</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-sm font-medium text-gray-600">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
+                            <p class="text-sm text-gray-600">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
                             <p class="text-4xl font-semibold text-teal-600">{{ $cifra($fx, 2) }}</p>
                             <p class="text-xs text-gray-500">Demanda + Superestructura</p>
                         </x-tarjeta>
@@ -118,88 +118,88 @@
                         <tbody class="text-gray-800">
                             {{-- Recursos Turísticos --}}
                             <tr class="bg-gray-50">
-                                <td rowspan="7" class="border border-gray-200 p-2 font-semibold align-middle text-left">
+                                <td rowspan="7" class="border border-gray-200 p-2 align-middle text-left">
                                     Recursos Turísticos (RT) — 40%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">RN — Zonas de Litoral</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rn_litoral, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_litoral, 3) }}</td>
                                 <td rowspan="4" class="border border-gray-200 p-2">RN 50%</td>
-                                <td rowspan="4" class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $cifra($eval->val_recursos_naturales, 3) }}</td>
+                                <td rowspan="4" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_recursos_naturales, 3) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">RN — Zonas de Montaña</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rn_montana, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_montana, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
                                 <td class="border border-gray-200 p-2 text-left">RN — Áreas Naturales Protegidas</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rn_anp, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_anp, 3) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">RN — Cuerpos de Agua</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rn_agua, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_agua, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
                                 <td class="border border-gray-200 p-2 text-left">RC — Artístico-Monumental</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rc_am, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_am, 3) }}</td>
                                 <td rowspan="3" class="border border-gray-200 p-2">RC 50%</td>
-                                <td rowspan="3" class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $cifra($eval->val_recursos_culturales, 3) }}</td>
+                                <td rowspan="3" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_recursos_culturales, 3) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">RC — Nacionalidades y Pueblos</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rc_np, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_np, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
                                 <td class="border border-gray-200 p-2 text-left">RC — Expresiones Contemporáneas</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_rc_ec, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_ec, 3) }}</td>
                             </tr>
                             {{-- Planta Turística --}}
                             <tr>
-                                <td rowspan="5" class="border border-gray-200 p-2 font-semibold align-middle text-left bg-gray-50">
+                                <td rowspan="5" class="border border-gray-200 p-2 align-middle text-left bg-gray-50">
                                     Planta Turística (PT) — 20%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Alojamiento</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_pt_alojamiento, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_alojamiento, 3) }}</td>
                                 <td rowspan="5" class="border border-gray-200 p-2">20%</td>
-                                <td rowspan="5" class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $cifra($eval->val_planta_turistica, 3) }}</td>
+                                <td rowspan="5" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_planta_turistica, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
                                 <td class="border border-gray-200 p-2 text-left">Restauración</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_pt_restauracion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_restauracion, 3) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Intermediación</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_pt_intermediacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_intermediacion, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
                                 <td class="border border-gray-200 p-2 text-left">Transportación</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_pt_transportacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_transportacion, 3) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Interpretación / Guianza</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_pt_interpretacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_interpretacion, 3) }}</td>
                             </tr>
                             {{-- Tipologías --}}
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-200 p-2 font-semibold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Tipologías de Turismo (TT) — 20%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">10 tipologías turísticas</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_tipologias, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
                                 <td class="border border-gray-200 p-2">20%</td>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
                             </tr>
                             {{-- Infraestructura --}}
                             <tr>
-                                <td class="border border-gray-200 p-2 font-semibold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Infraestructura (I) — 20%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">6 elementos de infraestructura</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_infraestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
                                 <td class="border border-gray-200 p-2">20%</td>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
                             </tr>
                         </tbody>
-                        <tfoot class="bg-indigo-600 text-white font-bold">
+                        <tfoot class="bg-indigo-600 text-white font-semibold">
                             <tr>
                                 <td colspan="4" class="border border-gray-200 p-3 text-right text-lg">
                                     CALIFICACIÓN TOTAL FACTORES ENDÓGENOS (FN):
@@ -254,36 +254,36 @@
                         <tbody class="text-gray-800">
                             {{-- Afluencia --}}
                             <tr>
-                                <td class="border border-gray-200 p-2 font-semibold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Afluencia Turística (AT) — 40%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Flujos Local, Regional, Nacional, Internacional</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_afluencia, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_afluencia, 3) }}</td>
                                 <td class="border border-gray-200 p-2">40%</td>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $ponderado($eval->val_afluencia, 0.40) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_afluencia, 0.40) }}</td>
                             </tr>
                             {{-- Marketing --}}
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-200 p-2 font-semibold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Marketing Turístico (MK) — 30%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Promotor, Plan, Tendencias, Investigación, Digital</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_marketing, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_marketing, 3) }}</td>
                                 <td class="border border-gray-200 p-2">30%</td>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $ponderado($eval->val_marketing, 0.30) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_marketing, 0.30) }}</td>
                             </tr>
                             {{-- Superestructura --}}
                             <tr>
-                                <td class="border border-gray-200 p-2 font-semibold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Superestructura del Turismo (ST) — 30%
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Política, Gestión, Actores, Normativa, Planificación</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $cifra($eval->val_superestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_superestructura, 3) }}</td>
                                 <td class="border border-gray-200 p-2">30%</td>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50">{{ $ponderado($eval->val_superestructura, 0.30) }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_superestructura, 0.30) }}</td>
                             </tr>
                         </tbody>
-                        <tfoot class="bg-teal-600 text-white font-bold">
+                        <tfoot class="bg-teal-600 text-white font-semibold">
                             <tr>
                                 <td colspan="4" class="border border-gray-200 p-3 text-right text-lg">
                                     CALIFICACIÓN TOTAL FACTORES EXÓGENOS (FX):
@@ -317,22 +317,22 @@
                         </thead>
                         <tbody>
                             <tr class="bg-red-50">
-                                <td class="border border-gray-200 p-2 font-semibold">0.00 – 0.99</td>
+                                <td class="border border-gray-200 p-2">0.00 – 0.99</td>
                                 <td class="border border-gray-200 p-2">Bajo</td>
                                 <td class="border border-gray-200 p-2 text-left">Ausencia o graves deficiencias. Requiere desarrollo desde cero.</td>
                             </tr>
                             <tr class="bg-yellow-50">
-                                <td class="border border-gray-200 p-2 font-semibold">1.00 – 1.49</td>
+                                <td class="border border-gray-200 p-2">1.00 – 1.49</td>
                                 <td class="border border-gray-200 p-2">Medio-Bajo</td>
                                 <td class="border border-gray-200 p-2 text-left">Elementos frágiles. Necesita fortalecimiento y gestión.</td>
                             </tr>
                             <tr class="bg-lime-50">
-                                <td class="border border-gray-200 p-2 font-semibold">1.50 – 1.99</td>
+                                <td class="border border-gray-200 p-2">1.50 – 1.99</td>
                                 <td class="border border-gray-200 p-2">Medio-Alto</td>
                                 <td class="border border-gray-200 p-2 text-left">Condiciones favorables pero con brechas por cubrir.</td>
                             </tr>
                             <tr class="bg-green-50">
-                                <td class="border border-gray-200 p-2 font-semibold">2.00</td>
+                                <td class="border border-gray-200 p-2">2.00</td>
                                 <td class="border border-gray-200 p-2">Alto</td>
                                 <td class="border border-gray-200 p-2 text-left">Máximo potencial. Condiciones óptimas para el turismo.</td>
                             </tr>

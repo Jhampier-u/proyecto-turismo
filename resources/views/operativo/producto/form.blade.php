@@ -40,10 +40,10 @@
 
                     @if($entrada['varias'] !== null)
                         <x-tarjeta class="mb-6">
-                            <label for="nombre" class="block text-sm font-semibold text-gray-900 mb-2">Nombre del {{ $entrada['varias']['uno'] }}</label>
+                            <label for="nombre" class="block text-sm text-gray-900 mb-2">Nombre del {{ $entrada['varias']['uno'] }}</label>
                             <input type="text" name="nombre" id="nombre" maxlength="150" value="{{ old('nombre', $evaluacion->nombre) }}" @disabled($bloqueado)
                                    class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100">
-                            @error('nombre')<p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>@enderror
+                            @error('nombre')<p class="text-sm text-red-600 mt-2">{{ $message }}</p>@enderror
                         </x-tarjeta>
                     @endif
 
@@ -52,11 +52,11 @@
                     <x-tarjeta class="mb-6 grid gap-6 xl:grid-cols-2">
                         @foreach(['observaciones' => ['Observaciones', 'Lo que convenga recordar de esta evaluación.'], 'acciones_mejora' => ['Acciones de mejora propuestas', 'Qué se propone hacer a partir de estos resultados.']] as $campo => [$etiqueta, $ayuda])
                             <div>
-                                <label for="{{ $campo }}" class="block text-sm font-semibold text-gray-900">{{ $etiqueta }}</label>
+                                <label for="{{ $campo }}" class="block text-sm text-gray-900">{{ $etiqueta }}</label>
                                 <p class="text-sm text-gray-600 mb-2">{{ $ayuda }} Opcional.</p>
                                 <textarea name="{{ $campo }}" id="{{ $campo }}" rows="4" maxlength="5000" @disabled($bloqueado)
                                           class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100">{{ old($campo, $evaluacion->$campo) }}</textarea>
-                                @error($campo)<p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>@enderror
+                                @error($campo)<p class="text-sm text-red-600 mt-2">{{ $message }}</p>@enderror
                             </div>
                         @endforeach
                     </x-tarjeta>

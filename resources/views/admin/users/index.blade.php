@@ -61,20 +61,20 @@
                                 @foreach ($users as $user)
                                 <tr class="hover:bg-gray-50 transition">
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-base font-medium text-gray-900">{{ $user->name }}</div>
+                                        <div class="text-base text-gray-900">{{ $user->name }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-base text-gray-600">{{ $user->email }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         @if($user->esAdmin())
-                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-blue-100 text-blue-800">Administrador</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm bg-blue-100 text-blue-800">Administrador</span>
                                         @elseif($user->esJefe())
-                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-purple-100 text-purple-800">Jefe de zona</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm bg-purple-100 text-purple-800">Jefe de zona</span>
                                         @elseif($user->esEquipo())
-                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-teal-100 text-teal-800">Equipo de campo</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm bg-teal-100 text-teal-800">Equipo de campo</span>
                                         @else
-                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm font-medium bg-gray-100 text-gray-800">Sin rol</span>
+                                            <span class="inline-flex rounded-full px-2.5 py-0.5 text-sm bg-gray-100 text-gray-800">Sin rol</span>
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-base text-gray-600">
@@ -108,7 +108,7 @@
                                         @endif
                                     </td>
 
-                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
                                         <div class="flex justify-end items-center gap-2">
                                             
                                             <x-boton :href="route('admin.users.edit', $user)" variante="secundario" tamano="compacto">Editar</x-boton>

@@ -84,7 +84,7 @@
 <aside class="hidden lg:block lg:sticky lg:top-6 lg:self-start w-64 shrink-0">
     <x-tarjeta :padding="false" class="p-4">
 
-        <p class="text-sm font-medium text-gray-900">
+        <p class="text-sm text-gray-900">
             {{ $respondidos }} de {{ $total }} respondidos
         </p>
         <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2 mb-4">

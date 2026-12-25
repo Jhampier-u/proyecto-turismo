@@ -66,17 +66,17 @@
                                             <x-foto :ruta="$zona->imagen_path" alt=""
                                                     class="w-10 h-10 flex-shrink-0 rounded-full object-cover border shadow-sm" />
                                         @else
-                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 font-semibold text-sm">
+                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 text-sm">
                                                 {{ $zona->iniciales() }}
                                             </div>
                                         @endif
-                                        <div class="text-base font-medium text-gray-900">{{ $zona->nombre }}</div>
+                                        <div class="text-base text-gray-900">{{ $zona->nombre }}</div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-600">{{ $zona->lugar->nombre ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 text-sm text-gray-900">{{ $zona->jefe->name ?? 'Sin Asignar' }}</td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="whitespace-nowrap bg-gray-100 text-gray-700 text-sm font-medium px-2.5 py-0.5 rounded-full">
+                                    <span class="whitespace-nowrap bg-gray-100 text-gray-700 text-sm px-2.5 py-0.5 rounded-full">
                                         {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                                     </span>
                                 </td>
@@ -119,7 +119,7 @@
                         <p class="text-sm text-gray-600 mt-1">📍 {{ $zona->lugar->nombre ?? 'N/A' }}</p>
                         <p class="text-sm text-gray-900 mt-1">{{ $zona->jefe->name ?? 'Sin Asignar' }}</p>
 
-                        <span class="inline-block mt-2 bg-gray-100 text-gray-700 text-sm font-medium px-2.5 py-0.5 rounded-full">
+                        <span class="inline-block mt-2 bg-gray-100 text-gray-700 text-sm px-2.5 py-0.5 rounded-full">
                             {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                         </span>
 

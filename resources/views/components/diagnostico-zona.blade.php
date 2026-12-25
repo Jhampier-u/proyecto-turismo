@@ -31,7 +31,7 @@
             @foreach($casillas as $clave => $titulo)
                 @php $v = $veredictos[$clave]; @endphp
                 <div class="rounded-lg bg-gray-50 border border-gray-200 px-4 py-3">
-                    <p class="text-sm font-medium text-gray-600">{{ $titulo }}</p>
+                    <p class="text-sm text-gray-600">{{ $titulo }}</p>
                     <p class="mt-0.5 text-xl font-semibold text-gray-900 tabular-nums">{{ $v->cifra }}</p>
                     @if($v->lectura)
                         <x-veredicto :veredicto="$v" solo-lectura class="mt-1" />
@@ -50,6 +50,6 @@
     @endif
 
     @if($pendientes !== '')
-        <p class="mt-3 text-sm text-gray-600"><span class="font-medium">Resultado pendiente:</span> {{ $pendientes }}.</p>
+        <p class="mt-3 text-sm text-gray-600"><span>Resultado pendiente:</span> {{ $pendientes }}.</p>
     @endif
 </x-tarjeta>

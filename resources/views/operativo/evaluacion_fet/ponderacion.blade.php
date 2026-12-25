@@ -46,51 +46,51 @@
                         <tbody class="text-gray-800">
 
                             <tr>
-                                <td rowspan="2" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="2" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Demanda Turística
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Flujos Turísticos</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->demanda_flujos }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->demanda_flujos }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Estadía Promedio</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->demanda_estadia }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->demanda_estadia }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="3" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="3" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Superestructura
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Institucionalidad Turística</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->super_institucionalidad }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_institucionalidad }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Organización Comunitaria en Turismo</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->super_organizacion }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_organizacion }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Planificación Turística</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->super_planificacion }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_planificacion }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="4" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="4" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Imagen del Sitio
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Grado de Apertura de la Comunidad Local</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->imagen_apertura }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_apertura }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Seguridad del Destino o Sitio de Visita</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->imagen_seguridad }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_seguridad }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Imagen Percibida del Visitante</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->imagen_percibida }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_percibida }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Marketing Turístico</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fet->imagen_marketing }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_marketing }}</td>
                             </tr>
 
                         </tbody>
@@ -118,21 +118,21 @@
                                 <td class="border border-gray-200 p-2 text-left">Demanda Turística</td>
                                 <td class="border border-gray-200 p-2">20%</td>
                                 <td class="border border-gray-200 p-2">{{ $fet->media_demanda }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ $fet->fet_demanda }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_demanda }}</td>
                             </tr>
 
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Superestructura</td>
                                 <td class="border border-gray-200 p-2">40%</td>
                                 <td class="border border-gray-200 p-2">{{ $fet->media_super }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ $fet->fet_super }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_super }}</td>
                             </tr>
 
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Imagen del Sitio</td>
                                 <td class="border border-gray-200 p-2">40%</td>
                                 <td class="border border-gray-200 p-2">{{ $fet->media_imagen }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ $fet->fet_imagen }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_imagen }}</td>
                             </tr>
 
                         </tbody>

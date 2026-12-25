@@ -75,8 +75,8 @@
                         públicas. Para elementos culturales y espacios naturales, visitas in
                         situ y documentos públicos.</x-slot>
                     <x-slot:cifras>
-                        <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($ct) }} respondidos</span>
-                        <span>Subtotal <span class="font-semibold text-gray-900" x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span> / 2.00</span>
+                        <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($ct) }} respondidos</span>
+                        <span>Subtotal <span class="text-gray-900" x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span> / 2.00</span>
                     </x-slot>
 
                     @foreach($ct as $campo => $criterio)
@@ -110,8 +110,8 @@
                     <x-slot:ayuda>Fuente sugerida: PDOT, fuentes de información primaria y secundaria,
                         visitas in situ y documentos oficiales.</x-slot>
                     <x-slot:cifras>
-                        <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($uc) }} respondidos</span>
-                        <span>Subtotal <span class="font-semibold text-gray-900" x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span> / 2.00</span>
+                        <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($uc) }} respondidos</span>
+                        <span>Subtotal <span class="text-gray-900" x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span> / 2.00</span>
                     </x-slot>
 
                     @foreach($uc as $campo => $criterio)

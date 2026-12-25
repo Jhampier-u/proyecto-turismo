@@ -64,8 +64,8 @@
                                 },
                              }">
                         <x-slot:cifras>
-                            <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($bloque['criterios']) }} respondidos</span>
-                            <span>Media <span class="font-semibold text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
+                            <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($bloque['criterios']) }} respondidos</span>
+                            <span>Media <span class="text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
                         </x-slot>
 
                         @foreach($bloque['criterios'] as $campo => $criterio)

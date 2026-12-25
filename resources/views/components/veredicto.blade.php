@@ -24,6 +24,6 @@
     $texto = $soloLectura ? ($veredicto->lectura ?? $veredicto->cifra) : $veredicto->texto();
 @endphp
 
-<span {{ $attributes->merge(['class' => "inline-flex items-center text-sm font-semibold px-2.5 py-0.5 {$forma} {$clase}"]) }}>
+<span {{ $attributes->merge(['class' => "inline-flex items-center text-sm px-2.5 py-0.5 {$forma} {$clase}"]) }}>
     {{ $texto }}
 </span>

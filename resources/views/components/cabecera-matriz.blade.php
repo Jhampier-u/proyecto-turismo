@@ -8,7 +8,7 @@
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $nombre ?? \App\Matrices\Registro::ENTRADAS[$clave]['nombre'] }}{{ $apartado ? " · {$apartado}" : '' }}
         </h2>
-        <p class="mt-0.5 text-sm text-gray-600">{{ $zona->nombre }}</p>
+        <p class="mt-1.5 text-sm text-gray-600">{{ $zona->nombre }}</p>
     </div>
 
     @if($slot->isNotEmpty())

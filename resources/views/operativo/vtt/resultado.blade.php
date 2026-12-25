@@ -101,13 +101,13 @@
                     @php $rangos = \App\Models\VocacionTuristicaTerritorio::rangos(); @endphp
 
                     <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-2">
-                        <span class="flex items-center gap-2 text-sm font-semibold text-red-600">
+                        <span class="flex items-center gap-2 text-sm text-red-600">
                             <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
                         </span>
-                        <span class="flex items-center gap-2 text-sm font-semibold text-yellow-700">
+                        <span class="flex items-center gap-2 text-sm text-yellow-700">
                             <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
                         </span>
-                        <span class="flex items-center gap-2 text-sm font-semibold text-green-600">
+                        <span class="flex items-center gap-2 text-sm text-green-600">
                             <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación ({{ $rangos['alta'] }})
                         </span>
                     </div>
@@ -118,7 +118,7 @@
                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística'  ? 'border-green-200 bg-green-50'  :
                       ($vtt->vocacion_texto == 'Baja Vocación Turística'  ? 'border-red-200 bg-red-50'      :
                                                                             'border-yellow-200 bg-yellow-50') }}">
-                    <p class="text-base font-medium text-gray-600 mb-1">Valor de Vocación Turística (VTT)</p>
+                    <p class="text-base text-gray-600 mb-1">Valor de Vocación Turística (VTT)</p>
                     <p class="text-5xl sm:text-6xl font-semibold mb-3
                         {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
                           ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-700') }}">
@@ -148,18 +148,18 @@
                         </thead>
                         <tbody>
                             <tr class="bg-red-50">
-                                <td class="border border-gray-200 p-3 font-semibold">{{ ucfirst($rangos['baja']) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-red-600">Baja Vocación Turística</td>
+                                <td class="border border-gray-200 p-3">{{ ucfirst($rangos['baja']) }}</td>
+                                <td class="border border-gray-200 p-3 text-red-600">Baja Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">El territorio no presenta las condiciones necesarias para desarrollar actividades turísticas.</td>
                             </tr>
                             <tr class="bg-yellow-50">
-                                <td class="border border-gray-200 p-3 font-semibold">{{ ucfirst($rangos['mediana']) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-yellow-700">Mediana Vocación Turística</td>
+                                <td class="border border-gray-200 p-3">{{ ucfirst($rangos['mediana']) }}</td>
+                                <td class="border border-gray-200 p-3 text-yellow-700">Mediana Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">Cuenta con limitaciones para el desarrollo turístico, pero pueden trabajarse de manera conjunta.</td>
                             </tr>
                             <tr class="bg-green-50">
-                                <td class="border border-gray-200 p-3 font-semibold">{{ ucfirst($rangos['alta']) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-green-600">Alta Vocación Turística</td>
+                                <td class="border border-gray-200 p-3">{{ ucfirst($rangos['alta']) }}</td>
+                                <td class="border border-gray-200 p-3 text-green-600">Alta Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">Presenta las condiciones necesarias para desarrollar actividades turísticas de forma eficiente.</td>
                             </tr>
                         </tbody>
@@ -179,9 +179,9 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="border border-gray-200 p-3 font-semibold">{{ $zona->nombre }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</td>
+                                <td class="border border-gray-200 p-3">{{ $zona->nombre }}</td>
+                                <td class="border border-gray-200 p-3 text-indigo-600">{{ number_format($vtt->fit, 2) }}</td>
+                                <td class="border border-gray-200 p-3 text-green-600">{{ number_format($vtt->fet, 2) }}</td>
                                 <td class="border border-gray-200 p-3 font-semibold text-lg
                                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
                                       ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-700') }}">
@@ -196,16 +196,16 @@
                 <h4 class="text-lg font-semibold text-gray-900 mb-6">Detalle de Factores</h4>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                     <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
-                        <h5 class="text-lg font-bold text-indigo-800 mb-2">Factor Intrínseco (FIT)</h5>
+                        <h5 class="text-lg font-semibold text-indigo-800 mb-2">Factor Intrínseco (FIT)</h5>
                         <p class="text-5xl font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</p>
                         <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Oferta, Infraestructura y Facilidades Turísticas.</p>
-                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-indigo-600 hover:underline text-sm font-semibold">Ver Tabla FIT →</a>
+                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-indigo-600 hover:underline text-sm">Ver Tabla FIT →</a>
                     </div>
                     <div class="bg-green-50 p-6 rounded-lg border border-green-200">
-                        <h5 class="text-lg font-bold text-green-800 mb-2">Factor Extrínseco (FET)</h5>
+                        <h5 class="text-lg font-semibold text-green-800 mb-2">Factor Extrínseco (FET)</h5>
                         <p class="text-5xl font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</p>
                         <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Demanda, Superestructura e Imagen del Sitio.</p>
-                        <a href="{{ route('operativo.evaluacion_fet.ponderacion', $zona->id) }}" class="mt-3 inline-block text-green-600 hover:underline text-sm font-semibold">Ver Tabla FET →</a>
+                        <a href="{{ route('operativo.evaluacion_fet.ponderacion', $zona->id) }}" class="mt-3 inline-block text-green-600 hover:underline text-sm">Ver Tabla FET →</a>
                     </div>
                 </div>
 

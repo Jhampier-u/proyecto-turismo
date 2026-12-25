@@ -18,17 +18,17 @@
 
                         {{-- Columna izquierda --}}
                         <div>
-                            <h3 class="text-lg font-bold text-gray-700 mb-4 border-b pb-2">Datos Generales</h3>
+                            <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b pb-2">Datos Generales</h3>
 
                             <div class="mb-4">
-                                <label class="block text-sm text-gray-700 font-bold mb-2">Nombre de la Zona</label>
+                                <label class="block text-sm text-gray-700 mb-2">Nombre de la Zona</label>
                                 <input type="text" name="nombre" class="w-full border-gray-300 rounded-md shadow-sm text-base"
                                        value="{{ old('nombre', $zona->nombre) }}" required>
                                 <x-input-error :messages="$errors->get('nombre')" class="mt-2" />
                             </div>
 
                             <div class="mb-4">
-                                <label class="block text-sm text-gray-700 font-bold mb-2">Ubicación (Lugar)</label>
+                                <label class="block text-sm text-gray-700 mb-2">Ubicación (Lugar)</label>
                                 <select name="lugar_id" class="w-full border-gray-300 rounded-md shadow-sm text-base" required>
                                     <option value="" disabled selected>Seleccione...</option>
                                     @foreach($lugares as $lugar)
@@ -40,13 +40,13 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="block text-sm text-gray-700 font-bold mb-2">Descripción</label>
+                                <label class="block text-sm text-gray-700 mb-2">Descripción</label>
                                 <textarea name="descripcion" rows="4" class="w-full border-gray-300 rounded-md shadow-sm text-base">{{ old('descripcion', $zona->descripcion) }}</textarea>
                             </div>
 
                             {{-- IMAGEN DE ZONA --}}
                             <div class="mb-4">
-                                <label class="block text-sm text-gray-700 font-bold mb-2">Imagen de la Zona</label>
+                                <label class="block text-sm text-gray-700 mb-2">Imagen de la Zona</label>
 
                                 @if($zona->exists && $zona->imagen_path)
                                     <div class="mb-3">
@@ -72,10 +72,10 @@
 
                         {{-- Columna derecha: Equipo --}}
                         <div>
-                            <h3 class="text-lg font-bold text-indigo-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
+                            <h3 class="text-lg font-semibold text-indigo-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
 
                             <div class="mb-6 bg-indigo-50 p-4 rounded border border-indigo-200">
-                                <label class="block text-sm text-indigo-900 font-bold mb-2">Jefe de Zona</label>
+                                <label class="block text-sm text-indigo-900 mb-2">Jefe de Zona</label>
                                 <select name="jefe_user_id" class="w-full border-indigo-300 rounded-md shadow-sm text-base" required>
                                     <option value="" disabled selected>Seleccione responsable...</option>
                                     @foreach($jefes as $jefe)
@@ -87,7 +87,7 @@
                             </div>
 
                             <div class="mb-4">
-                                <label class="block text-sm text-gray-700 font-bold mb-2">Estudiantes Asignados</label>
+                                <label class="block text-sm text-gray-700 mb-2">Estudiantes Asignados</label>
                                 <div class="max-h-64 overflow-y-auto border border-gray-200 rounded p-3 bg-gray-50">
                                     @if($estudiantes->isEmpty())
                                         <p class="text-sm text-red-500">No hay estudiantes registrados.</p>

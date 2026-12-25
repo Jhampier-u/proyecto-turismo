@@ -42,7 +42,7 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
                     <div class="bg-sky-50 border border-sky-200 rounded-lg p-6 text-center">
-                        <p class="text-sm text-sky-700 font-bold">Visitantes</p>
+                        <p class="text-sm text-sky-700">Visitantes</p>
                         <p class="text-4xl font-semibold text-sky-700 mt-1">
                             {{ number_format($evaluacion->visitantes_promedio, 2) }}
                         </p>
@@ -52,7 +52,7 @@
                         </p>
                     </div>
                     <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 text-center">
-                        <p class="text-sm text-amber-700 font-bold">Residentes</p>
+                        <p class="text-sm text-amber-700">Residentes</p>
                         <p class="text-4xl font-semibold text-amber-700 mt-1">
                             {{ number_format($evaluacion->residentes_promedio, 2) }}
                         </p>
@@ -89,7 +89,7 @@
                                 @foreach($bloque['campos'] as $campo)
                                     <tr>
                                         <td class="border border-gray-200 p-2">{{ $etiquetas[$campo] }}</td>
-                                        <td class="border border-gray-200 p-2 text-center font-semibold">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
                                         <td class="border border-gray-200 p-2 text-center">
                                             <x-insignia-clasificacion-irritacion :valor="$evaluacion->clasificacionDe($campo)" />
                                         </td>

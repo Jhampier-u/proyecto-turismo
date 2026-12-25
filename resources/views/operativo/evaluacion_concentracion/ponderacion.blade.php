@@ -80,7 +80,7 @@
                 <p class="text-sm text-gray-500 mb-5">Cantidad y porcentaje de cada subtipo sobre el total de su propia tabla: manifestaciones culturales y atractivos naturales no se mezclan.</p>
 
                 @foreach($atractivos as $categoria => $tipos)
-                    <h5 class="font-bold text-gray-700 mt-6 mb-2 border-b border-gray-200 pb-1">{{ $categoria }}</h5>
+                    <h5 class="font-semibold text-gray-700 mt-6 mb-2 border-b border-gray-200 pb-1">{{ $categoria }}</h5>
                     <x-tabla-desplazable class="mb-6">
                         <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <thead class="bg-gray-50 text-gray-600">
@@ -93,12 +93,12 @@
                             <tbody>
                                 @foreach($tipos as $tipo => $camposDelTipo)
                                     <tr class="bg-gray-50">
-                                        <td colspan="3" class="border border-gray-200 p-2 font-semibold text-gray-600">{{ $tipo }}</td>
+                                        <td colspan="3" class="border border-gray-200 p-2 text-gray-600">{{ $tipo }}</td>
                                     </tr>
                                     @foreach($camposDelTipo as $campo => $etiqueta)
                                         <tr>
                                             <td class="border border-gray-200 p-2 pl-6">{{ $etiqueta }}</td>
-                                            <td class="border border-gray-200 p-2 text-center font-semibold">{{ $evaluacion->$campo }}</td>
+                                            <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
                                             <td class="border border-gray-200 p-2 text-center">{{ number_format($porcentajesAtractivos[$categoria][$campo], 2) }}%</td>
                                         </tr>
                                     @endforeach
@@ -132,7 +132,7 @@
                             @foreach($resultadosPlanta as $sector => $resultado)
                                 <tr>
                                     <td class="border border-gray-200 p-2">{{ $sector }}</td>
-                                    <td class="border border-gray-200 p-2 text-center font-semibold">{{ $resultado['sia'] }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ $resultado['sia'] }}</td>
                                     <td class="border border-gray-200 p-2 text-center">
                                         @if($resultado['pi'] === null)
                                             {{-- Ni un cero ni un guion suelto: un sector sin

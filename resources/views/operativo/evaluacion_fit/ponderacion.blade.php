@@ -45,71 +45,71 @@
 
                         <tbody class="text-gray-800">
                             <tr>
-                                <td rowspan="2" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="2" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Recursos Turísticos Territoriales
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Recursos Turísticos Territoriales Culturales</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->recursos_culturales }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->recursos_culturales }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Recursos Turísticos Territoriales Naturales</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->recursos_naturales }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->recursos_naturales }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="2" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="2" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Atractivos Turísticos
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Manifestaciones Culturales</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->atractivos_manifestaciones }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->atractivos_manifestaciones }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Sitios Naturales</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->atractivos_sitios }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->atractivos_sitios }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="3" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="3" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Prestadores de Servicios
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Alojamiento</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->prestadores_alojamiento }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->prestadores_alojamiento }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Restauración</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->prestadores_restauracion }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->prestadores_restauracion }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Guianza e Interpretación</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->prestadores_guianza }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->prestadores_guianza }}</td>
                             </tr>
 
                             <tr>
-                                <td class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Producto Turístico
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Producto Turístico Territorial</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->productos_territoriales }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->productos_territoriales }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="2" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="2" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Infraestructura
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Básica</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->infraestructura_basica }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->infraestructura_basica }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Apoyo</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->infraestructura_apoyo }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->infraestructura_apoyo }}</td>
                             </tr>
 
                             <tr>
-                                <td rowspan="8" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle">
+                                <td rowspan="8" class="border border-gray-200 p-2 bg-gray-50 align-middle">
                                     Facilidades Turísticas
                                 </td>
                                 <td class="border border-gray-200 p-2 text-left">Señalética</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_senaletica }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_senaletica }}</td>
                             </tr>
                             {{-- Estas seis faltaban. El rowspan="8" de arriba ya
                                  las contaba, así que la tabla prometía ocho
@@ -119,31 +119,31 @@
                                  que las declara App\Matrices\Fit. --}}
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Recepción Visitantes</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_recepcion }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_recepcion }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Centros Interpretación</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_interpretacion }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_interpretacion }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Senderos</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_senderos }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_senderos }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Estacionamientos</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_estacionamientos }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_estacionamientos }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Campamentos</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_campamentos }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_campamentos }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Miradores</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_miradores }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_miradores }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Baterías Sanitarias</td>
-                                <td class="border border-gray-200 p-2 bg-gray-50 font-semibold">{{ $fit->facilidades_sanitarios }}</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fit->facilidades_sanitarios }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -169,37 +169,37 @@
                                 <td class="border border-gray-200 p-2 text-left">Recursos Turísticos Territoriales (RTt)</td>
                                 <td class="border border-gray-200 p-2">30%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_rtt, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_rtt, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_rtt, 2) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Atractivos Turísticos (At)</td>
                                 <td class="border border-gray-200 p-2">5%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_at, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_at, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_at, 2) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Prestadores de Servicios (PSt)</td>
                                 <td class="border border-gray-200 p-2">20%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_pst, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_pst, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_pst, 2) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Producto Turístico (PTt)</td>
                                 <td class="border border-gray-200 p-2">5%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_ptt, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_ptt, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ptt, 2) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Infraestructura (I)</td>
                                 <td class="border border-gray-200 p-2">20%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_i, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_i, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_i, 2) }}</td>
                             </tr>
                             <tr>
                                 <td class="border border-gray-200 p-2 text-left">Facilidades Turísticas (Ft)</td>
                                 <td class="border border-gray-200 p-2">20%</td>
                                 <td class="border border-gray-200 p-2">{{ number_format($fit->media_ft, 2) }}</td>
-                                <td class="border border-gray-200 p-2 font-semibold">{{ number_format($fit->fit_ft, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ft, 2) }}</td>
                             </tr>
                         </tbody>
 

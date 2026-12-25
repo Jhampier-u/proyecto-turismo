@@ -18,7 +18,7 @@
 @endphp
 
 <div>
-    <label for="{{ $name }}" class="block text-sm font-medium text-gray-700 mb-1">{{ $label }}</label>
+    <label for="{{ $name }}" class="block text-sm text-gray-700 mb-1">{{ $label }}</label>
     {{-- value="" y no value="0" cuando $val es null: la casilla vacía es
          "todavía no lo he contado", distinto del 0 que sí es un dato -"no
          hay ninguno"-. Por eso tampoco hay un valor por defecto aquí. --}}

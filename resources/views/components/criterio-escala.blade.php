@@ -39,15 +39,15 @@
     ];
 @endphp
 
-<fieldset class="py-5">
+<fieldset class="py-6">
     {{-- Flotada: la leyenda de un fieldset se monta sobre su borde, y aquí el
          borde es la línea que separa un criterio del siguiente. --}}
-    <legend class="float-left w-full mb-3">
-        <span class="block text-base font-medium text-gray-900 leading-snug">
+    <legend class="float-left w-full mb-4">
+        <span class="block text-base text-gray-900 leading-snug">
             {{ $criterio['nombre'] }}
         </span>
         <span class="inline-flex items-center gap-2 mt-1 text-sm">
-            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-mono text-xs font-semibold">
+            <span class="px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-mono text-xs">
                 {{ $criterio['sigla'] }}
             </span>
             <span class="text-gray-500">
@@ -72,7 +72,7 @@
                        class="sr-only">
 
                 <span class="flex items-center gap-2 mb-2">
-                    <span class="text-lg font-bold {{ $e['numero'] }}">{{ $nivel }}</span>
+                    <span class="text-lg font-semibold {{ $e['numero'] }}">{{ $nivel }}</span>
                     <span class="w-4 h-4 rounded-full border-2 flex-shrink-0"
                           :class="valores['{{ $campo }}'] === {{ $nivel }}
                               ? 'border-current bg-current'
@@ -103,6 +103,6 @@
     @endunless
 
     @error($campo)
-        <p class="text-sm text-red-600 mt-3 font-medium">{{ $message }}</p>
+        <p class="text-sm text-red-600 mt-3">{{ $message }}</p>
     @enderror
 </fieldset>

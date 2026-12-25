@@ -15,7 +15,7 @@
             </div>
         </fieldset>
     @else
-        <label for="{{ $id }}" class="block text-sm font-medium text-gray-700">
+        <label for="{{ $id }}" class="block text-sm text-gray-700">
             {{ $campo['etiqueta'] }}@if($campo['opcional'] ?? false) <span class="font-normal text-gray-500">(opcional)</span>@endif
         </label>
         @if($campo['ayuda'] ?? null)<p class="text-sm text-gray-500">{{ $campo['ayuda'] }}</p>@endif
@@ -30,5 +30,5 @@
         @endif
     @endif
 
-    @if($error)<p class="text-sm text-red-600 mt-1 font-medium">{{ $error }}</p>@endif
+    @if($error)<p class="text-sm text-red-600 mt-1">{{ $error }}</p>@endif
 </div>

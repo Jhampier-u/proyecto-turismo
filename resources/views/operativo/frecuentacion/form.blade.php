@@ -37,7 +37,7 @@
 
                 <x-tarjeta class="mb-6">
                     <div class="mb-4">
-                        <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">
+                        <label for="nombre" class="block text-sm text-gray-700 mb-1">
                             Nombre del sitio
                         </label>
                         <input type="text" name="nombre" id="nombre" maxlength="200" required
@@ -62,7 +62,7 @@
                         {{-- El «?» va fuera del <label>: dentro, pulsarlo
                              enfocaría el campo. --}}
                         <div class="flex items-center gap-2 mb-1">
-                            <label for="det" class="block text-sm font-medium text-gray-700">
+                            <label for="det" class="block text-sm text-gray-700">
                                 DET (Densidad Espacial Turística)
                             </label>
                             <x-ayuda termino="DET" />

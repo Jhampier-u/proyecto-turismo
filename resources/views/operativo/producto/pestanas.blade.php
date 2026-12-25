@@ -1,12 +1,12 @@
 {{-- Las dos caras de una evaluación, como <x-pestanas-matriz> en Diagnóstico.
      Recibe $evaluacion, $avance y $activa. --}}
 @php
-    $estiloActiva   = 'border-indigo-600 text-indigo-700 font-medium';
+    $estiloActiva   = 'border-indigo-600 text-indigo-700';
     $estiloInactiva = 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300';
 @endphp
 
 {{-- El margen negativo las apoya en el borde inferior de la cabecera. --}}
-<div class="mt-4 -mb-4 flex gap-x-6">
+<div class="mt-6 -mb-5 flex gap-x-6">
     <a href="{{ $evaluacion->ruta('edit') }}"
        class="pb-3 border-b-2 text-base {{ $activa === 'formulario' ? $estiloActiva : $estiloInactiva }}">Formulario</a>
 

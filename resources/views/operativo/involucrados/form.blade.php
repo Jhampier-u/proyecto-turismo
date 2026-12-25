@@ -34,7 +34,7 @@
                 --}}
 
                 <x-tarjeta class="mb-6">
-                    <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">
+                    <label for="nombre" class="block text-sm text-gray-700 mb-1">
                         Nombre del actor
                     </label>
                     <input type="text" name="nombre" id="nombre" maxlength="200" required
@@ -93,19 +93,19 @@
                         marcas —no de los grados— sale el tipo de Mitchell del actor.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-6">
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_poder" value="1"
                                    @checked($marcado('tiene_poder'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">
                             Tiene poder
                         </label>
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_legitimidad" value="1"
                                    @checked($marcado('tiene_legitimidad'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">
                             Tiene legitimidad
                         </label>
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_urgencia" value="1"
                                    @checked($marcado('tiene_urgencia'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">

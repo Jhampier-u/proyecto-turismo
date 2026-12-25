@@ -30,8 +30,8 @@
                      },
                  }">
             <x-slot:cifras>
-                <span><span x-text="respondidos" class="font-semibold text-gray-900"></span> de {{ count($categoria['items']) }} respondidos</span>
-                <span>Media <span class="font-semibold text-gray-900" x-text="media === null ? '—' : media.toFixed(2)"></span> / {{ $instrumento->maximo() }}</span>
+                <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($categoria['items']) }} respondidos</span>
+                <span>Media <span class="text-gray-900" x-text="media === null ? '—' : media.toFixed(2)"></span> / {{ $instrumento->maximo() }}</span>
             </x-slot>
 
             @foreach($categoria['items'] as $campo => $item)

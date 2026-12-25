@@ -25,16 +25,16 @@
         ->mapWithKeys(fn(int $n) => [$n => \App\Matrices\Irritacion::clasificar($n)]);
 @endphp
 
-<div class="py-4" role="radiogroup" aria-labelledby="escala-{{ $campo }}">
-    <p id="escala-{{ $campo }}" class="text-base font-medium text-gray-900 mb-2 leading-snug">{{ $etiqueta }}</p>
+<div class="py-5" role="radiogroup" aria-labelledby="escala-{{ $campo }}">
+    <p id="escala-{{ $campo }}" class="text-base text-gray-900 mb-3 leading-snug">{{ $etiqueta }}</p>
 
     <div class="flex flex-wrap gap-x-3 sm:gap-x-4 gap-y-3">
         @foreach($clasificacion->groupBy(fn($tramo) => $tramo, preserveKeys: true) as $tramo => $numeros)
             <div>
-                <p class="text-xs font-semibold mb-1 {{ $colores[$tramo]['titulo'] }}" aria-hidden="true">{{ $tramo }}</p>
+                <p class="text-xs mb-1 {{ $colores[$tramo]['titulo'] }}" aria-hidden="true">{{ $tramo }}</p>
                 <div class="flex gap-0.5 sm:gap-1">
                     @foreach($numeros->keys() as $n)
-                        <label class="relative inline-flex items-center justify-center w-9 sm:w-10 h-10 border border-b-4 rounded-lg text-base font-bold transition {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600"
+                        <label class="relative inline-flex items-center justify-center w-9 sm:w-10 h-10 border border-b-4 rounded-lg text-base transition {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-indigo-600"
                                :class="valores['{{ $campo }}'] === {{ $n }}
                                    ? '{{ $colores[$tramo]['activo'] }}'
                                    : 'bg-white border-gray-200 text-gray-700 {{ $colores[$tramo]['normal'] }}'">
@@ -58,7 +58,7 @@
              aquí el 0 es el mejor resultado posible, no un hueco. --}}
         <span x-show="valores['{{ $campo }}'] === null" class="text-gray-500">Sin responder</span>
         @foreach($clasificacion as $n => $tramo)
-            <span x-show="valores['{{ $campo }}'] === {{ $n }}" style="display: none" class="font-semibold {{ $colores[$tramo]['titulo'] }}">{{ $n }} · {{ $tramo }}</span>
+            <span x-show="valores['{{ $campo }}'] === {{ $n }}" style="display: none" class="{{ $colores[$tramo]['titulo'] }}">{{ $n }} · {{ $tramo }}</span>
         @endforeach
 
         @unless($bloqueado)
@@ -73,6 +73,6 @@
     </div>
 
     @error($campo)
-        <p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>
+        <p class="text-sm text-red-600 mt-2">{{ $message }}</p>
     @enderror
 </div>

@@ -24,7 +24,7 @@
             <!-- Page Heading -->
             @isset($header)
                 <header class="bg-white border-b border-gray-200">
-                    <x-contenedor class="py-4">
+                    <x-contenedor class="py-5">
                         {{ $header }}
                     </x-contenedor>
                 </header>

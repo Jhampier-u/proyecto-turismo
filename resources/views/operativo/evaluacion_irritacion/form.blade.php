@@ -34,7 +34,7 @@
                  escala al revés en la cabeza y puntuaría los doce atributos
                  invertidos si solo se fiara de la memoria. --}}
             <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
-                <p class="font-bold mb-1">Escala inversa: cuanto más alto, peor</p>
+                <p class="mb-1">Escala inversa: cuanto más alto, peor</p>
                 <p class="mb-3">
                     0 es el mejor resultado posible y 10 la irritación crítica. Sin pesos: cada
                     bloque promedia por igual sus seis atributos.

@@ -48,7 +48,7 @@
                                                 </div>
                                             @endif
                                             <div>
-                                                <div class="font-bold text-gray-900">{{ $inv->nombre_recurso }}</div>
+                                                <div class="text-gray-900">{{ $inv->nombre_recurso }}</div>
                                                 <div class="text-xs text-gray-500">{{ Str::limit($inv->descripcion, 45) }}</div>
                                             </div>
                                         </div>
@@ -58,7 +58,7 @@
                                         <br><span class="text-xs text-gray-400">{{ $inv->categoria?->padre?->nombre ?? '' }}</span>
                                     </td>
                                     <td class="px-6 py-4">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                                        <span class="px-2 inline-flex text-xs leading-5 rounded-full
                                             {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-800' : '' }}
                                             {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-800' : '' }}
                                             {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-800' : '' }}">
@@ -116,8 +116,8 @@
 
                         <div class="p-4 flex flex-col flex-1">
                             <div class="flex justify-between items-start gap-2 mb-1">
-                                <h4 class="font-bold text-gray-800 text-sm leading-tight">{{ $inv->nombre_recurso }}</h4>
-                                <span class="px-1.5 py-0.5 text-xs font-semibold rounded-full flex-shrink-0
+                                <h4 class="font-semibold text-gray-800 text-sm leading-tight">{{ $inv->nombre_recurso }}</h4>
+                                <span class="px-1.5 py-0.5 text-xs rounded-full flex-shrink-0
                                     {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-700' : '' }}
                                     {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-700' : '' }}
                                     {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-700' : '' }}">
@@ -125,7 +125,7 @@
                                 </span>
                             </div>
 
-                            <p class="text-xs text-indigo-600 font-medium mb-2">
+                            <p class="text-xs text-indigo-600 mb-2">
                                 {{ $inv->categoria?->padre?->nombre ?? '' }}
                                 @if($inv->categoria?->padre) › @endif
                                 {{ $inv->categoria?->nombre ?? 'N/A' }}

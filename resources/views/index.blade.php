@@ -49,11 +49,11 @@
 <body class="font-sans text-gray-900 antialiased bg-gray-50">
     <header class="bg-white border-b border-gray-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-            <a href="{{ url('/') }}" class="flex items-center gap-2 text-lg font-bold">
+            <a href="{{ url('/') }}" class="flex items-center gap-2 text-lg font-semibold">
                 <img src="{{ asset('images/ecuador.png') }}" alt="" class="h-9 w-auto">
                 UDAExplore
             </a>
-            <nav class="flex items-center gap-6 text-sm font-medium text-gray-600" aria-label="Principal">
+            <nav class="flex items-center gap-6 text-sm text-gray-600" aria-label="Principal">
                 <a href="#matrices" class="hidden sm:inline hover:text-gray-900">Qué se evalúa</a>
                 <a href="#proceso" class="hidden sm:inline hover:text-gray-900">Cómo se trabaja</a>
                 <a href="#contacto" class="hidden sm:inline hover:text-gray-900">Contacto</a>
@@ -70,7 +70,7 @@
         <section class="bg-white border-b border-gray-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">Evalúa el potencial turístico de un territorio</h1>
+                    <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight text-balance">Evalúa el potencial turístico de un territorio</h1>
                     <p class="mt-5 text-lg text-gray-600 max-w-xl">
                         Treinta matrices en dos módulos, un equipo por zona y un resultado listo para compartir.
                     </p>
@@ -89,7 +89,7 @@
 
                 <x-tarjeta :padding="false" class="overflow-hidden">
                     <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between text-sm">
-                        <span class="font-semibold">Resultados de una zona</span>
+                        <span>Resultados de una zona</span>
                         <span class="text-gray-500">Ejemplo</span>
                     </div>
                     <dl class="divide-y divide-gray-100">
@@ -99,7 +99,7 @@
                                     <span>{{ $matriz }}</span>
                                     <span class="tabular-nums">{{ $cifra }}</span>
                                 </dt>
-                                <dd class="mt-1 flex items-center gap-2 font-semibold">
+                                <dd class="mt-1 flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full shrink-0 {{ $punto }}" aria-hidden="true"></span>
                                     {{ $lectura }}
                                 </dd>
@@ -111,13 +111,13 @@
         </section>
 
         <section id="matrices" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 scroll-mt-4">
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Qué se evalúa</h2>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Qué se evalúa</h2>
             <p class="mt-3 text-gray-600 max-w-2xl">Cada matriz mira la zona desde un ángulo distinto y da su propio resultado.</p>
 
             {{-- Del Registro y del Catálogo, no escritas a mano: una matriz nueva aparece
                  aquí sola, y ninguna puede llamarse distinto que dentro. --}}
             @foreach($modulos as [$modulo, $resumen, $grupos, $deGrupo])
-            <h3 class="mt-10 text-xl font-bold">{{ $modulo }}</h3>
+            <h3 class="mt-10 text-xl font-semibold">{{ $modulo }}</h3>
             <p class="mt-1 text-gray-600">{{ $resumen }}</p>
             <div class="mt-4 divide-y divide-gray-200 border-y border-gray-200">
                 @foreach($grupos as $clave => $grupo)
@@ -139,11 +139,11 @@
 
         <section id="proceso" class="bg-white border-y border-gray-200 scroll-mt-4">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Cómo se trabaja</h2>
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight">Cómo se trabaja</h2>
                 <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     @foreach($pasos as [$titulo, $texto])
                         <li>
-                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 text-white text-sm font-bold" aria-hidden="true">{{ $loop->iteration }}</span>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 text-white text-sm" aria-hidden="true">{{ $loop->iteration }}</span>
                             <h3 class="mt-4 font-semibold">{{ $titulo }}</h3>
                             <p class="mt-1 text-sm text-gray-600 leading-relaxed">{{ $texto }}</p>
                         </li>

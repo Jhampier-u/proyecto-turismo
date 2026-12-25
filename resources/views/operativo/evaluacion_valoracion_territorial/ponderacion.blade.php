@@ -52,12 +52,12 @@
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $estilos['lectura'] }}</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-sm font-medium text-gray-600">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
+                            <p class="text-sm text-gray-600">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
                             <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-sm font-medium text-gray-600">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
+                            <p class="text-sm text-gray-600">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
                             <p class="text-4xl font-semibold text-teal-600">{{ number_format($evaluacion->uc_total, 2) }}</p>
                             <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
@@ -114,7 +114,7 @@
                                 @foreach($grupo as $campo => $criterio)
                                     <tr>
                                         <td class="border border-gray-200 p-2">{{ $criterio['nombre'] }}</td>
-                                        <td class="border border-gray-200 p-2 text-center font-semibold">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
                                         <td class="border border-gray-200 p-2 text-center">{{ $criterio['peso'] * 100 }}%</td>
                                         <td class="border border-gray-200 p-2 text-center">{{ number_format($evaluacion->$campo * $criterio['peso'], 3) }}</td>
                                     </tr>

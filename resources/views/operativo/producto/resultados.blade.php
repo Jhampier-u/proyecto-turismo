@@ -28,7 +28,7 @@
                         <h3 class="text-lg font-semibold text-gray-800">{{ $bloque->titulo }}</h3>
                         @if($bloque->veredicto)
                         <p class="mt-1 flex flex-wrap items-center gap-3">
-                            <span class="text-3xl font-bold text-gray-900 tabular-nums">{{ $bloque->veredicto->cifra }}</span>
+                            <span class="text-3xl font-semibold text-gray-900 tabular-nums">{{ $bloque->veredicto->cifra }}</span>
                             @if($bloque->veredicto->lectura)<x-veredicto :veredicto="$bloque->veredicto" solo-lectura />@endif
                         </p>
                         @endif
@@ -47,7 +47,7 @@
 
                         @if($bloque->detalle)
                             <details class="mt-6">
-                                <summary class="cursor-pointer text-sm font-medium text-indigo-700">Ver las {{ count($bloque->detalle['filas']) }} respuestas</summary>
+                                <summary class="cursor-pointer text-sm text-indigo-700">Ver las {{ count($bloque->detalle['filas']) }} respuestas</summary>
                                 @include('operativo.producto.tabla', $bloque->detalle)
                             </details>
                         @endif

@@ -50,7 +50,7 @@
 @endphp
 
 <span {{ $attributes->merge([
-    'class' => 'inline-flex items-center border rounded-full px-2.5 py-0.5 text-sm font-medium '
+    'class' => 'inline-flex items-center border rounded-full px-2.5 py-0.5 text-sm '
         . $estilos[$estado]['insignia'],
 ]) }}>
     {{ $slot->isEmpty() ? \App\Servicios\EstadoZona::NOMBRES_ESTADO[$estado] : $slot }}

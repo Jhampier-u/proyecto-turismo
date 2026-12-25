@@ -63,16 +63,16 @@
                                 @foreach($items as $campo => $etiqueta)
                                     <tr>
                                         @if($i === 0)
-                                            <td rowspan="{{ $count }}" class="border border-gray-200 p-2 font-semibold bg-gray-50 align-middle text-center">
+                                            <td rowspan="{{ $count }}" class="border border-gray-200 p-2 bg-gray-50 align-middle text-center">
                                                 {{ $cat['nombre'] }}<br>
                                                 <span class="text-xs text-gray-500">({{ $codigo }})</span>
                                             </td>
                                         @endif
                                         <td class="border border-gray-200 p-2 text-center font-mono">{{ $codigo }}{{ $i + 1 }}</td>
                                         <td class="border border-gray-200 p-2">{{ $etiqueta }}</td>
-                                        <td class="border border-gray-200 p-2 text-center font-semibold">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
                                         <td class="border border-gray-200 p-2 text-center">
-                                            <span class="inline-block px-2 py-1 rounded text-xs font-semibold {{ $colorValor($evaluacion->$campo) }}">
+                                            <span class="inline-block px-2 py-1 rounded text-xs {{ $colorValor($evaluacion->$campo) }}">
                                                 {{ $etiquetaValor($evaluacion->$campo) }}
                                             </span>
                                         </td>
@@ -110,10 +110,10 @@
                                     $cumpl     = ($media / 3) * 100;
                                 @endphp
                                 <tr>
-                                    <td class="border border-gray-200 p-2 text-left font-semibold">{{ $cat['nombre'] }} ({{ $codigo }})</td>
+                                    <td class="border border-gray-200 p-2 text-left">{{ $cat['nombre'] }} ({{ $codigo }})</td>
                                     <td class="border border-gray-200 p-2">{{ number_format($cat['peso'] * 100, 0) }}%</td>
                                     <td class="border border-gray-200 p-2">{{ number_format($media, 2) }}</td>
-                                    <td class="border border-gray-200 p-2 font-semibold">{{ number_format($pond, 3) }}</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($pond, 3) }}</td>
                                     <td class="border border-gray-200 p-2">{{ number_format($cumpl, 1) }}%</td>
                                 </tr>
                             @endforeach
@@ -130,9 +130,9 @@
 
                 {{-- Banner interpretación --}}
                 <div class="{{ $interp[1] }} text-center border rounded-xl p-5 sm:p-8 mb-10">
-                    <p class="text-sm font-medium text-gray-600">Interpretación global</p>
+                    <p class="text-sm text-gray-600">Interpretación global</p>
                     <p class="text-3xl font-semibold mt-1">{{ $interp[0] }}</p>
-                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: <b>{{ number_format($totalPct, 1) }}%</b></p>
+                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: {{ number_format($totalPct, 1) }}%</p>
                 </div>
 
                 {{-- Gráfica de Radar --}}

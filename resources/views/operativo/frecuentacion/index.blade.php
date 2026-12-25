@@ -16,7 +16,7 @@
 
             @if($confirmada)
                 <div class="mb-6 bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl">
-                    <strong class="font-bold text-lg">Lista de sitios validada</strong>
+                    <strong class="font-semibold text-lg">Lista de sitios validada</strong>
                     <p>El Jefe de Zona confirmó esta lista. El ÍETP de cada sitio y el ÍEFT del territorio ya se pueden consultar.</p>
                     {{--
                         Igual que Involucrados: el aviso de que tocar la lista
@@ -39,7 +39,7 @@
                 </div>
             @else
                 <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 p-4 rounded-xl">
-                    <strong class="font-bold">Modo Borrador</strong>
+                    <strong>Modo Borrador</strong>
                     <p>La lista sigue abierta: se pueden añadir, editar y borrar sitios, y actualizar la Superficie Territorial.</p>
                 </div>
             @endif
@@ -94,7 +94,7 @@
                 resumen.
             --}}
             <x-tarjeta class="mb-6">
-                <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-bold text-gray-900 mb-1">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
+                <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-semibold text-gray-900 mb-1">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
                 <p class="text-sm text-gray-500 mb-4">
                     Un solo valor para todo el territorio: sin él, ningún sitio tiene ÍETP, aunque todos tengan su DET respondido.
                 </p>
@@ -102,7 +102,7 @@
                       class="flex flex-wrap items-end gap-4">
                     @csrf
                     <div>
-                        <label for="st" class="block text-sm font-medium text-gray-700 mb-1">Superficie Territorial</label>
+                        <label for="st" class="block text-sm text-gray-700 mb-1">Superficie Territorial</label>
                         <input type="number" step="any" min="0" name="st" id="st"
                                value="{{ old('st', $config?->st) }}"
                                placeholder="— sin responder —"
@@ -136,15 +136,15 @@
                         <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($sitios as $sitio)
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
+                                    <td class="px-6 py-4 text-gray-900">{{ $sitio->nombre }}</td>
                                     <td class="px-6 py-4 text-sm text-gray-600">
                                         {{ $sitio->det !== null ? \App\Matrices\Frecuentacion::dato($sitio->det) : '— sin responder —' }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($sitio->estaCompleto())
-                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-green-100 text-green-800">Completo</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-green-100 text-green-800">Completo</span>
                                         @else
-                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm font-medium rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-amber-100 text-amber-800">A medias</span>
                                         @endif
                                     </td>
                                     @if($puedeEditar)
