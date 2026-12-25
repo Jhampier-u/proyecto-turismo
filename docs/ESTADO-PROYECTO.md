@@ -8,7 +8,9 @@
 limpio, **857 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
+La auditoría de diciembre está hecha entera. **Hay una rama abierta, `modulos`**
+(módulos Diagnóstico y Producto): terminada, revisada y con **958 tests** en
+verde, pendiente solo de que el usuario apruebe la fusión.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2058,6 +2060,30 @@ Suite **856 → 857**. Cuando la validación de Potencialidad se rechaza:
 - El jefe tampoco pierde los campos que acababa de activar o desactivar: se
   repinta la selección enviada, que sigue sin guardarse hasta que se acepte.
 
+### Rama `modulos` — módulos Diagnóstico y Producto (25 de diciembre de 2026)
+
+Diseño `docs/superpowers/specs/2026-12-25-modulo-producto-design.md` (§6 explica
+la arquitectura). Suite **857 → 958**.
+
+- **Cada zona tiene dos pestañas.** Diagnóstico es todo lo anterior, sin cambios
+  de contenido ni de direcciones. Producto son **veinte matrices** nuevas, con su
+  progreso, su validación y su ficha PDF (`/producto/ficha.pdf`).
+- **Producto no usa el `Registro`**: tiene `App\Matrices\Producto\Catalogo`, una
+  sola tabla (`evaluaciones_producto`, respuestas en JSON), un controlador y un
+  formulario. Los resultados se calculan al leer; no se guardan.
+- **Añadir una matriz de escala** es un fichero en `definiciones/` y una entrada
+  en el catálogo; los tests que recorren el catálogo la cubren solos.
+- MIER-T, Emprendimientos, Alimentación e Indicadores admiten varias evaluaciones
+  por zona, cada una con su nombre.
+- Los errores de los Excel se corrigieron, no se copiaron: la tabla está en §3.4
+  del diseño.
+- **La ficha pone los textos largos en párrafos y no en tablas**: dompdf recorta,
+  sin avisar, una fila más alta que la página.
+- **La revisión de la rama encontró** valores que pasaban la validación y luego
+  daban 500 («+2» en una escala, «03» en una opción), un 500 cuando dos personas
+  guardaban a la vez por primera vez, y definiciones de los Excel que faltaban.
+  Está todo arreglado y con tests, salvo los textos, que se cotejaron a mano.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2264,6 +2290,9 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md` | Plan de las incoherencias, primera parte |
 | `docs/superpowers/plans/2026-12-25-una-sola-forma.md` | Plan de las incoherencias, segunda parte |
 | `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md` | Diseño del redondeo, los botones y la portada |
+| `docs/superpowers/specs/2026-12-25-modulo-producto-design.md` | Diseño de los módulos y de las veinte matrices de Producto |
+| `docs/superpowers/plans/2026-12-25-modulos.md` | Su plan, ejecutado en la rama `modulos` |
+| `Documentación/Producto/` | Los once Excel originales |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2667,6 +2696,19 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 
 24. ~~**Cabo de `controles-y-portada`**: en Potencialidad reaparecía una respuesta
     borrada~~ — hecho en `potencialidad-borrada`.
+
+25. **Cabos de `modulos`**, ninguno bloqueante. Para quien hizo las matrices:
+    - Economía social: la primera pregunta de «Innovación social» repite el texto
+      de «Educación». Falta el correcto.
+    - Porter: «Sin evidencia» cuenta como 0 y baja la media. ¿Es lo que se quiere?
+    - Ciclo de vida: el Excel no da lectura para «Declive»; se puso «Destino en
+      declive».
+    - Los cortes de lectura (70 % y 40 %) en las matrices de cumplimiento son los
+      de Percepción: esos Excel no traen ninguno.
+    - Indicadores, fase dos: ¿un 50 % justo aprueba? Ahora sí.
+    - Si el jefe valida justo mientras alguien del equipo guarda, puede quedar en
+      borrador. Diagnóstico hace lo mismo.
+    - Sin comprobar: PostgreSQL, la imagen de Docker y un móvil real.
 
 ### Fuera de código, en Render
 

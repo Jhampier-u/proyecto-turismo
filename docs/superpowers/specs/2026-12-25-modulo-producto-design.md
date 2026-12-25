@@ -1,6 +1,7 @@
 # Módulos: Diagnóstico y Producto — diseño
 
-Fecha: 25 de diciembre de 2026. Estado: **pendiente de aprobación**.
+Fecha: 25 de diciembre de 2026. Estado: **aprobado y construido** en la
+rama `modulos`, los cinco bloques seguidos. §6 dice qué quedó distinto.
 
 La aplicación pasa a tener dos módulos dentro de cada zona. **Diagnóstico** es
 todo lo que ya existe y no cambia de contenido. **Producto** es nuevo y recoge
@@ -102,8 +103,8 @@ no se inventa una nota conjunta que el instrumento no define.
 | Emprendimientos | Categoría de Comunidades con el nombre de otra | «Compartir los beneficios con los propietarios tradicionales» |
 | MIER-T | Infraestructura no suma «De apoyo» | Se suman las tres |
 | Pronóstico | El índice de 2020 usa los datos de 2021 | Cada año usa los suyos |
-| Ciclo de vida | «Declive» no tiene lectura | Se decide en la rama 4 |
-| Porter | «Sin información» no puntúa: la fórmula espera «Sin evidencia» | Se decide en la rama 4 |
+| Ciclo de vida | «Declive» no tiene lectura | «Destino en declive», tono bajo; **confirmar con quien hizo la matriz** |
+| Porter | «Sin información» no puntúa: la fórmula espera «Sin evidencia» | Se usa «Sin evidencia», que vale 0; **confirmar** |
 
 ## 4. Pruebas
 
@@ -120,3 +121,48 @@ no se inventa una nota conjunta que el instrumento no define.
 
 Las otras matrices; encuestas a visitantes con varias respuestas por persona;
 copiar resultados de Diagnóstico a Producto.
+
+## 6. Lo que quedó distinto de este diseño
+
+**El catálogo va aparte.** Producto no entra en `Registro`: tiene
+`App\Matrices\Producto\Catalogo`. El Registro describe matrices con modelo,
+tabla, rutas y recuento propios; las de Producto comparten las cuatro cosas, y
+meterlas allí obligaba a cada código que recorre el Registro a distinguirlas.
+`Registro::MODULOS` solo nombra los dos módulos y su página.
+
+**Instrumentos.** Todo pasa por `Instrumento` (limpiar, reglas, avance,
+resultado). Hay dos familias:
+
+- `Escala`: criterios puntuados, con los textos en `definiciones/{clave}.php`.
+  Subclases según cómo se lee el total: `Cumplimiento`, `IndicadoresSostenibilidad`,
+  `Rango` (MIER-T, Competitividad), `Porter`, `CicloVida`, `Recorrido`.
+- `Formulario`: secciones de campos sueltos, filas que se añaden y se quitan, o
+  una rejilla de números. Subclases: `Bcg`, `Ansoff`, `Oportunidades`,
+  `Segmentacion`, `PerfilSegmento`, `Arquetipo`, `PropuestaValor`, `Pronostico`.
+
+**La tabla** es única por zona, matriz y **nombre**: vacío en las que admiten una
+sola evaluación, porque dos `null` no chocan en un índice único.
+
+**Son veinte matrices**, en cinco grupos: experiencia del visitante, gestión y
+sostenibilidad, oferta turística, análisis de mercado y análisis de la demanda.
+
+**Decisiones de Mercado y Demanda:**
+
+- Porter y Ciclo de vida se pintan en un color neutro: puntuar alto no es mejor.
+- En Ciclo de vida gana la etapa con la media más alta; en un empate, la primera,
+  como hace la fórmula, y se dice que hay empate.
+- Los cortes de Competitividad son los de la fórmula, no los de su tabla, que
+  deja huecos entre rangos.
+- MIER-T, Competitividad y Porter clasifican con los dos decimales que se
+  enseñan, como las de Diagnóstico: 4,099 se ve como 4.10 y cae en el rango de
+  4.10, aunque la fórmula del Excel no redondee.
+- Indicadores: el Excel pide «igual o superar» el 50 % en la fase uno y «superar»
+  en la dos. Se usa «igual o superar» en las dos; **confirmar**.
+- BCG, Ansoff y las de Demanda no tienen un resultado bueno o malo: su lectura es
+  neutra.
+- El Pronóstico admite meses a cero; sin ocupación el primer año no hay tasa, y
+  se dice.
+- Una matriz con varias evaluaciones cuenta como validada cuando lo están todas.
+
+**El siguiente paso** del dashboard propone Producto cuando no queda nada
+pendiente de Diagnóstico en ninguna zona; «sigue por aquí» sí mira los dos.
