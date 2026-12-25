@@ -76,7 +76,7 @@ final class Segmentacion extends Formulario
         if ($analisis !== []) {
             $bloques[] = new Bloque(
                 titulo:    'Análisis de los datos',
-                veredicto: new Veredicto(count($analisis) . ' de 3 pasos', null, 'neutro'),
+                veredicto: null,
                 columnas:  ['Paso', 'Contenido'],
                 filas:     $analisis,
             );

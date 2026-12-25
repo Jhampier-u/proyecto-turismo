@@ -17,6 +17,9 @@
 </table>
 
 <h2>Resumen</h2>
+@if($resumen === [])
+    <p>Todavía no hay ninguna matriz validada.</p>
+@else
 <table>
     <thead>
         <tr><th style="width: 38%">Matriz</th><th style="width: 32%">Resultado</th><th>Lectura</th></tr>
@@ -24,24 +27,38 @@
     @foreach($resumen as $r)
         <tr>
             <td>{{ $r['nombre'] }}</td>
-            <td>{{ $r['veredicto'] ? $r['veredicto']->cifra : 'pendiente' }}</td>
-            <td>@if($r['veredicto']?->lectura)<span class="tono {{ $r['veredicto']->tono }}">{{ $r['veredicto']->lectura }}</span>@endif</td>
+            <td>{{ $r['veredicto']->cifra }}</td>
+            <td>@if($r['veredicto']->lectura)<span class="tono {{ $r['veredicto']->tono }}">{{ $r['veredicto']->lectura }}</span>@endif</td>
         </tr>
     @endforeach
 </table>
+@endif
 
 @foreach($secciones as $s)
     @foreach($s['bloques'] as $bloque)
         <div class="seccion @if($loop->parent->first && $loop->first) salto @endif">
             @if($loop->first)<h2>{{ $s['nombre'] }}</h2>@endif
-            <p><strong>@if(count($s['bloques']) > 1){{ $bloque->titulo }}: @endif{{ $bloque->veredicto->cifra }}</strong>
-                @if($bloque->veredicto->lectura) — <span class="tono {{ $bloque->veredicto->tono }}">{{ $bloque->veredicto->lectura }}</span>@endif
+            <p><strong>@if(count($s['bloques']) > 1){{ $bloque->titulo }}@if($bloque->veredicto): @endif @endif{{ $bloque->veredicto?->cifra }}</strong>
+                @if($bloque->veredicto?->lectura) — <span class="tono {{ $bloque->veredicto->tono }}">{{ $bloque->veredicto->lectura }}</span>@endif
             </p>
             @if($bloque->explicacion)<p>{{ $bloque->explicacion }}</p>@endif
 
-            @if($bloque->filas)
+            {{-- dompdf recorta, sin avisar, una fila más alta que la página: un
+                 texto largo va en párrafos, que sí se parten. --}}
+            @if(collect($bloque->filas)->flatten()->contains(fn($celda) => mb_strlen($celda) > 300 || substr_count($celda, "\n") > 8))
+                @foreach($bloque->filas as $fila)
+                    @if(count($fila) === 2)
+                        <p><strong>{{ $fila[0] }}</strong><br>{!! nl2br(e($fila[1])) !!}</p>
+                    @else
+                        <p><strong>{{ $fila[0] }}</strong></p>
+                        @foreach(array_slice($fila, 1, null, true) as $i => $celda)
+                            <p style="margin: 0 0 4pt 10pt">{{ $bloque->columnas[$i] }}: {!! nl2br(e($celda)) !!}</p>
+                        @endforeach
+                    @endif
+                @endforeach
+            @elseif($bloque->filas)
                 <table>
-                    <thead><tr>@foreach($bloque->columnas as $columna)<th>{{ $columna }}</th>@endforeach</tr></thead>
+                    <thead><tr>@foreach($bloque->columnas as $columna)<th @if($loop->first && $loop->count === 2) style="width: 34%" @endif>{{ $columna }}</th>@endforeach</tr></thead>
                     @foreach($bloque->filas as $fila)
                         <tr>@foreach($fila as $celda)<td>{!! nl2br(e($celda)) !!}</td>@endforeach</tr>
                     @endforeach

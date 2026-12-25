@@ -21,7 +21,7 @@ final class Resultado
             return $this->resumen;
         }
 
-        $conVeredicto = array_values(array_filter($this->bloques, fn(Bloque $b) => $b->veredicto->tono !== 'neutro'));
+        $conVeredicto = array_values(array_filter($this->bloques, fn(Bloque $b) => ($b->veredicto?->tono ?? 'neutro') !== 'neutro'));
         $principales  = $conVeredicto ?: array_slice($this->bloques, 0, 1);
 
         if (count($principales) === 1) {

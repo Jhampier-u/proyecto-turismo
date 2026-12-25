@@ -142,13 +142,13 @@ final class Pronostico extends Formulario
             ),
             new Bloque(
                 titulo:    'Histórico',
-                veredicto: new Veredicto('5 años', null, 'neutro'),
+                veredicto: null,
                 columnas:  ['Año', 'Total', 'Media mensual', 'Ocupación', 'Media sin estacionalidad'],
                 filas:     $anios,
             ),
             new Bloque(
                 titulo:      "Meses de {$siguiente}",
-                veredicto:   new Veredicto('12 meses', null, 'neutro'),
+                veredicto:   null,
                 columnas:    ['Mes', 'Índice de estacionalidad', 'Con la tendencia (a)', 'Con el objetivo (c)'],
                 filas:       $meses,
                 barras:      $barras,

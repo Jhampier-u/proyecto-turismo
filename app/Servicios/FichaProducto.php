@@ -23,7 +23,6 @@ final class FichaProducto
 
             if ($validadas->isEmpty()) {
                 $pendientes[] = $entrada['nombre'];
-                $resumen[]    = ['nombre' => $entrada['nombre'], 'veredicto' => null];
 
                 continue;
             }

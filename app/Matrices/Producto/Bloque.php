@@ -8,6 +8,7 @@ use App\Servicios\Veredicto;
 final class Bloque
 {
     /**
+     * @param  ?Veredicto  $veredicto  null en un bloque que solo aporta datos
      * @param  list<string>  $columnas
      * @param  list<list<string>>  $filas
      * @param  list<array{nombre: string, proporcion: float, texto: string}>  $barras  proporcion de 0 a 1
@@ -15,7 +16,7 @@ final class Bloque
      */
     public function __construct(
         public readonly string $titulo,
-        public readonly Veredicto $veredicto,
+        public readonly ?Veredicto $veredicto,
         public readonly array $columnas = [],
         public readonly array $filas = [],
         public readonly array $barras = [],

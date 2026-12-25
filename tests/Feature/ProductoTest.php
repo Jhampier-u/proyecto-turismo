@@ -374,6 +374,19 @@ class ProductoTest extends TestCase
         $this->assertStringContainsString('Matriz BCG', substr($html, strpos($html, 'Pendientes')));
     }
 
+    /** dompdf recorta una fila más alta que la página: un texto largo no puede ir en una tabla. */
+    public function test_un_texto_largo_no_va_en_una_fila_de_la_ficha(): void
+    {
+        $datos = self::completas('arquetipo');
+        $datos['persona']['descripcion'] = str_repeat('palabra ', 600) . 'FINAL';
+        $this->crear('arquetipo', 'confirmado', $datos);
+
+        $html = view('operativo.producto.ficha-pdf', \App\Servicios\FichaProducto::datos($this->zona->fresh(), $this->jefe))->render();
+
+        $this->assertMatchesRegularExpression('#<p>(?:(?!</p>).)*FINAL</p>#s', $html);
+        $this->assertDoesNotMatchRegularExpression('#<td>(?:(?!</td>).)*FINAL#s', $html);
+    }
+
     public function test_borrar_la_zona_se_lleva_sus_evaluaciones(): void
     {
         $this->crear('porter');

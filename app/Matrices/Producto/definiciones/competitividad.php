@@ -9,7 +9,6 @@ return [
             'competitividad_1' => [
                 'nombre' => 'Recursos y Atractores Principales',
                 'peso' => 0.3,
-                'descripcion' => 'Recursos Turísticos Naturales',
                 'items' => [
                     'ct_1_1' => ['codigo' => '1.1', 'titulo' => 'Recursos Turísticos Naturales', 'texto' => 'Los recursos turísticos naturales son aquellos elementos del entorno físico y biológico que existen de manera espontánea en la naturaleza, como paisajes, ecosistemas, biodiversidad, clima o cuerpos de agua, y que poseen potencial para ser aprovechados con fines turísticos. Estos recursos constituyen la base del turismo de naturaleza, pero no necesariamente están preparados para la visita, por lo que requieren procesos de planificación, gestión y puesta en valor para su aprovechamiento sostenible.'],
                     'ct_1_2' => ['codigo' => '1.2', 'titulo' => 'Recursos turísticos Culturales', 'texto' => 'Los recursos turísticos culturales son manifestaciones materiales e inmateriales creadas por el ser humano que reflejan la identidad, historia y tradiciones de una sociedad, incluyendo patrimonio tangible como monumentos y sitios históricos, así como patrimonio intangible como festividades, gastronomía y saberes ancestrales. Estos recursos representan un potencial turístico que debe ser organizado y gestionado para su adecuada valorización y uso.'],
@@ -31,7 +30,6 @@ return [
             'competitividad_3' => [
                 'nombre' => 'Gestión del Destino',
                 'peso' => 0.2,
-                'descripcion' => 'Gobernanza',
                 'items' => [
                     'ct_3_1' => ['codigo' => '3.1', 'titulo' => 'Gobernanza', 'texto' => 'La gobernanza en turismo se refiere al conjunto de procesos, mecanismos y relaciones mediante los cuales actores públicos, privados y comunitarios participan en la toma de decisiones, la coordinación y la gestión del desarrollo turístico de un destino. Implica un enfoque colaborativo y multinivel que busca articular intereses, promover la transparencia y garantizar una gestión eficiente, sostenible e inclusiva del turismo.'],
                     'ct_3_2' => ['codigo' => '3.2', 'titulo' => 'Marketing Turístico', 'texto' => 'El marketing turístico comprende el conjunto de estrategias y acciones orientadas a promocionar, posicionar y diferenciar un destino en los mercados nacionales e internacionales, mediante la identificación de segmentos de demanda, el diseño de productos turísticos y la construcción de una marca destino. Su objetivo es atraer visitantes, incrementar la competitividad y generar valor económico y reputacional para el territorio.'],

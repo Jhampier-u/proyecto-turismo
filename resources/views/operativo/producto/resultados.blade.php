@@ -28,10 +28,12 @@
                     @php $conRadar = $instrumento instanceof \App\Matrices\Producto\Escala && count($bloque->barras) >= 3; @endphp
                     <x-tarjeta class="mb-6">
                         <h3 class="text-lg font-semibold text-gray-800">{{ $bloque->titulo }}</h3>
+                        @if($bloque->veredicto)
                         <p class="mt-1 flex flex-wrap items-center gap-3">
                             <span class="text-3xl font-bold text-gray-900 tabular-nums">{{ $bloque->veredicto->cifra }}</span>
                             @if($bloque->veredicto->lectura)<x-veredicto :veredicto="$bloque->veredicto" solo-lectura />@endif
                         </p>
+                        @endif
                         @if($bloque->explicacion)<p class="mt-3 text-gray-700 max-w-prose">{{ $bloque->explicacion }}</p>@endif
 
                         @if($bloque->barras)
