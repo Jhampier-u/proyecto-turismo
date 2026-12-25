@@ -4,20 +4,15 @@
         <x-cabecera-matriz clave="vtt" :zona="$zona" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             {{-- Sin `actual`: la Vocación del territorio ES esta página, no un
                  apartado suyo. Y sin enlace, porque es una matriz derivada de
                  FIT y FET que no tiene formulario al que llevar. --}}
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                <h3 class="text-lg font-semibold text-gray-900 mb-4">Dictamen final</h3>
-
-                <div class="flex flex-col items-center mb-10">
-                    <p class="text-base font-semibold text-gray-900 mb-6 text-center">
-                        Gráfica de Vocación Turística del Territorio
-                    </p>
-
+                <div class="grid lg:grid-cols-2 gap-8 items-center mb-8">
+                <div>
                     @php
                         $vttVal  = (float) $vtt->vtt;
                         $cx = 280; $cy = 260;
@@ -61,7 +56,7 @@
                     @endphp
 
                     {{-- Sin ancho fijo: en un teléfono la tarjeta lo recortaba. --}}
-                    <svg class="w-full max-w-[560px] h-auto" viewBox="0 0 560 325" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-full max-w-[480px] h-auto mx-auto" viewBox="0 0 560 325" xmlns="http://www.w3.org/2000/svg">
 
                         @foreach($sectores as $s)
                             <path d="M {{ $punto($s['de'], $Ro) }} A {{ $Ro }},{{ $Ro }} 0 0,1 {{ $punto($s['a'], $Ro) }} L {{ $punto($s['a'], $Ri) }} A {{ $Ri }},{{ $Ri }} 0 0,0 {{ $punto($s['de'], $Ri) }} Z"
@@ -98,23 +93,10 @@
 
                     </svg>
 
-                    @php $rangos = \App\Models\VocacionTuristicaTerritorio::rangos(); @endphp
-
-                    <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-2">
-                        <span class="flex items-center gap-2 text-sm text-red-600">
-                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
-                        </span>
-                        <span class="flex items-center gap-2 text-sm text-yellow-700">
-                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
-                        </span>
-                        <span class="flex items-center gap-2 text-sm text-green-600">
-                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación ({{ $rangos['alta'] }})
-                        </span>
-                    </div>
                 </div>
 
                 {{-- RESULTADO --}}
-                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10
+                <div class="p-5 sm:p-8 rounded-xl border text-center
                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística'  ? 'border-green-200 bg-green-50'  :
                       ($vtt->vocacion_texto == 'Baja Vocación Turística'  ? 'border-red-200 bg-red-50'      :
                                                                             'border-yellow-200 bg-yellow-50') }}">
@@ -136,8 +118,27 @@
                     @endif
                 </div>
 
+                </div>
+
+                {{-- DETALLE --}}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-indigo-50 p-5 rounded-lg border border-indigo-200">
+                        <h5 class="text-lg font-semibold text-indigo-800 mb-2">Factor Intrínseco (FIT)</h5>
+                        <p class="text-4xl font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</p>
+                        <p class="text-sm text-gray-600 mt-2">Promedio ponderado de Oferta, Infraestructura y Facilidades Turísticas.</p>
+                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-indigo-600 hover:underline text-sm">Ver Tabla FIT →</a>
+                    </div>
+                    <div class="bg-green-50 p-5 rounded-lg border border-green-200">
+                        <h5 class="text-lg font-semibold text-green-800 mb-2">Factor Extrínseco (FET)</h5>
+                        <p class="text-4xl font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</p>
+                        <p class="text-sm text-gray-600 mt-2">Promedio ponderado de Demanda, Superestructura e Imagen del Sitio.</p>
+                        <a href="{{ route('operativo.evaluacion_fet.ponderacion', $zona->id) }}" class="mt-3 inline-block text-green-600 hover:underline text-sm">Ver Tabla FET →</a>
+                    </div>
+                </div>
+
                 {{-- TABLA RANGOS --}}
-                <x-tabla-desplazable class="border border-gray-200 rounded-lg overflow-hidden mb-10 max-w-2xl mx-auto">
+                @php $rangos = \App\Models\VocacionTuristicaTerritorio::rangos(); @endphp
+                <x-tabla-desplazable class="border border-gray-200 rounded-lg overflow-hidden">
                     <table class="min-w-full text-sm text-center">
                         <thead class="bg-gray-50 text-gray-600">
                             <tr>
@@ -165,51 +166,6 @@
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                {{-- TABLA FINAL --}}
-                <x-tabla-desplazable class="border border-gray-200 rounded-lg overflow-hidden mb-10 max-w-2xl mx-auto">
-                    <table class="min-w-full text-sm text-center">
-                        <thead class="bg-gray-50 text-gray-600">
-                            <tr>
-                                <th class="border border-gray-200 p-3 font-medium">Lugar</th>
-                                <th class="border border-gray-200 p-3 font-medium">Factores Intrínsecos</th>
-                                <th class="border border-gray-200 p-3 font-medium">Factores Extrínsecos</th>
-                                <th class="border border-gray-200 p-3 font-medium">Vocación Turística</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="border border-gray-200 p-3">{{ $zona->nombre }}</td>
-                                <td class="border border-gray-200 p-3 text-indigo-600">{{ number_format($vtt->fit, 2) }}</td>
-                                <td class="border border-gray-200 p-3 text-green-600">{{ number_format($vtt->fet, 2) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-lg
-                                    {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
-                                      ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-700') }}">
-                                    {{ number_format($vtt->vtt, 2) }}
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </x-tabla-desplazable>
-
-                {{-- DETALLE --}}
-                <h4 class="text-lg font-semibold text-gray-900 mb-6">Detalle de Factores</h4>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-                    <div class="bg-indigo-50 p-6 rounded-lg border border-indigo-200">
-                        <h5 class="text-lg font-semibold text-indigo-800 mb-2">Factor Intrínseco (FIT)</h5>
-                        <p class="text-5xl font-semibold text-indigo-600">{{ number_format($vtt->fit, 2) }}</p>
-                        <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Oferta, Infraestructura y Facilidades Turísticas.</p>
-                        <a href="{{ route('operativo.evaluacion_fit.ponderacion', $zona->id) }}" class="mt-3 inline-block text-indigo-600 hover:underline text-sm">Ver Tabla FIT →</a>
-                    </div>
-                    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
-                        <h5 class="text-lg font-semibold text-green-800 mb-2">Factor Extrínseco (FET)</h5>
-                        <p class="text-5xl font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</p>
-                        <p class="text-sm text-gray-600 mt-3">Promedio ponderado de Demanda, Superestructura e Imagen del Sitio.</p>
-                        <a href="{{ route('operativo.evaluacion_fet.ponderacion', $zona->id) }}" class="mt-3 inline-block text-green-600 hover:underline text-sm">Ver Tabla FET →</a>
-                    </div>
-                </div>
-
-
             </x-tarjeta>
     </div>
 </x-app-layout>

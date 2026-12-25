@@ -91,10 +91,8 @@ class FranjaEnLosOchoTest extends TestCase
      * que se reescriba copiando de una versión vieja los reintroduciría sin
      * que ningún otro test lo viera.
      *
-     * Dos de los tres textos siguen vivos fuera de las matrices, y a
-     * propósito: 'Modo Borrador' sigue en frecuentacion/index.blade.php e
-     * involucrados/index.blade.php, y 'Última edición' sigue en las vistas
-     * ponderacion.blade.php de cada matriz. Este test es seguro solo
+     * 'Última edición' sigue vivo fuera de los formularios, y a propósito: en
+     * las vistas ponderacion.blade.php de cada matriz. Este test es seguro solo
      * porque formularios() filtra a tipo === 'matriz' -esas otras vistas
      * quedan fuera del recorrido-; si algún día se ampliara a otro tipo,
      * esta aserción dejaría de ser válida sin más aviso que este comentario.
@@ -104,7 +102,7 @@ class FranjaEnLosOchoTest extends TestCase
         foreach ($this->formularios() as $clave => $url) {
             $html = $this->actingAs($this->jefe)->get($url)->assertOk()->getContent();
 
-            foreach (['Modo Borrador', 'Escala de valoración', 'Última edición'] as $retirado) {
+            foreach (['Modo Borrador', 'Escala de valoración', 'Última edición', 'Fuente:', 'Fuente sugerida', 'Elige la descripción', 'del resultado final'] as $retirado) {
                 $this->assertStringNotContainsString(
                     $retirado,
                     $html,
@@ -165,43 +163,22 @@ class FranjaEnLosOchoTest extends TestCase
         }
     }
 
-    /**
-     * Seis llevan escala y dos no, y eso es cableado de cada vista: el test
-     * del componente no puede verlo. Sin esto, pasarle :niveles a
-     * Concentración -o olvidárselo a Paisaje- no rompería nada visible.
-     *
-     * La frase de método es el testigo: el componente solo la pinta cuando
-     * hay escala, así que su presencia y su ausencia dicen exactamente cuál
-     * de los dos casos se cableó.
-     */
-    public function test_las_seis_con_escala_la_pintan_y_las_dos_sin_escala_no(): void
+    /** Validar es del Jefe, y se confirma antes: no puede faltar en ninguna ni ofrecerse al equipo. */
+    public function test_solo_el_jefe_ve_el_boton_de_validar_en_todos_los_formularios(): void
     {
-        // No se deriva de Registro::ENTRADAS: esa lista no lleva metadato
-        // de escala, así que esta lista se mantiene a mano. El supuesto por
-        // defecto es "tiene escala" -la rama else de abajo-, así que una
-        // matriz nueva que se olvide de añadir aquí falla ruidoso (se le
-        // exige la frase y no la tiene) en vez de pasar en silencio.
-        $sinEscala = ['concentracion', 'irritacion'];
-        $frase     = 'Elige la descripción que coincide con el territorio, no el número.';
+        $equipo = User::factory()->create(['role_id' => Role::where('nombre', 'equipo')->value('id')]);
+        $this->zona->equipo()->attach($equipo->id);
 
-        foreach ($this->formularios() as $clave => $url) {
-            $html = $this->actingAs($this->jefe)->get($url)->assertOk()->getContent();
+        $rutas = $this->formularios() + ['porter' => route('operativo.producto.matriz.edit', [$this->zona->id, 'porter'])];
+        $this->assertCount(9, $rutas);
 
-            if (in_array($clave, $sinEscala, true)) {
-                $this->assertStringNotContainsString(
-                    $frase,
-                    $html,
-                    "{$clave} no tiene escala 0-3, así que no debería pintarla."
-                );
+        foreach ($rutas as $clave => $ruta) {
+            $html = $this->actingAs($this->jefe)->get($ruta)->assertOk()->getContent();
+            $this->assertStringContainsString('value="confirmado"', $html, $clave);
+            $this->assertStringContainsString('data-confirmar', $html, $clave);
 
-                continue;
-            }
-
-            $this->assertStringContainsString(
-                $frase,
-                $html,
-                "{$clave} tiene escala y no la está pintando."
-            );
+            $html = $this->actingAs($equipo)->get($ruta)->assertOk()->getContent();
+            $this->assertStringNotContainsString('value="confirmado"', $html, $clave);
         }
     }
 }

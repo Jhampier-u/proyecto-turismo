@@ -27,10 +27,10 @@
     </div>
 
     @if($casillas)
-        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3">
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
             @foreach($casillas as $clave => $titulo)
                 @php $v = $veredictos[$clave]; @endphp
-                <div class="rounded-lg bg-gray-50 border border-gray-200 px-4 py-3">
+                <div class="rounded-lg bg-gray-50 px-4 py-3">
                     <p class="text-sm text-gray-600">{{ $titulo }}</p>
                     <p class="mt-0.5 text-xl font-semibold text-gray-900 tabular-nums">{{ $v->cifra }}</p>
                     @if($v->lectura)

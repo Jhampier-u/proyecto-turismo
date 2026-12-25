@@ -1,12 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="irritacion" actual="Formulario" />
-        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Formulario" />
-        <x-franja-matriz :evaluacion="$evaluacion" />
+        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             @php
                 $esJefe         = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -33,25 +32,7 @@
                  botones, porque quien viene de rellenar Paisaje trae la
                  escala al revés en la cabeza y puntuaría los doce atributos
                  invertidos si solo se fiara de la memoria. --}}
-            <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
-                <p class="mb-1">Escala inversa: cuanto más alto, peor</p>
-                <p class="mb-3">
-                    0 es el mejor resultado posible y 10 la irritación crítica. Sin pesos: cada
-                    bloque promedia por igual sus seis atributos.
-                </p>
-                {{-- Los tres tramos y su rango viven en el instrumento
-                     (Irritacion::TRAMOS) y llegan aquí como $tramos, ya
-                     resueltos por el controlador: son los mismos que
-                     clasifican la tabla de resultados, y duplicarlos dejaría
-                     dos sitios que corregir el día que el instrumento cambie
-                     uno. El color es aparte, en
-                     <x-insignia-clasificacion-irritacion>. --}}
-                <div class="flex flex-wrap gap-2">
-                    @foreach($tramos as $clasificacion => $tramo)
-                        <x-insignia-clasificacion-irritacion :valor="$clasificacion">{{ $tramo['rango'] }}: {{ $clasificacion }}</x-insignia-clasificacion-irritacion>
-                    @endforeach
-                </div>
-            </div>
+            <p class="mb-4 text-sm text-gray-700">Escala inversa: 0 es lo mejor y 10, lo peor.</p>
 
             <form method="POST" action="{{ route('operativo.evaluacion_irritacion.update', $zona->id) }}" id="form-irritacion">
                 @csrf
@@ -63,7 +44,7 @@
                      corregido— había que tocarlo dos veces sin que nada
                      avisara si se olvidaba una. --}}
                 @foreach($bloques as $clave => $bloque)
-                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$bloque['titulo']" :ayuda="$bloque['subtitulo']"
+                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$bloque['titulo']"
                                x-data="{ valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($evaluacion, $bloque['campos'])) }} }">
                         @foreach($bloque['campos'] as $campo)
                             <x-escala-irritacion :campo="$campo" :etiqueta="$etiquetas[$campo]" :bloqueado="$bloqueado" />

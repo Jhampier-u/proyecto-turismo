@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="frecuentacion" actual="Formulario" />
-        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario">
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario" :estado="$confirmada ? 'validada' : ($sitios->isEmpty() ? null : 'borrador')">
             @if($puedeEditar)
             <x-boton :href="route('operativo.frecuentacion.create', $zona->id)">
                 + Nuevo sitio
@@ -11,37 +11,18 @@
         <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             @if($confirmada)
-                <div class="mb-6 bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl">
-                    <strong class="font-semibold text-lg">Lista de sitios validada</strong>
-                    <p>El Jefe de Zona confirmó esta lista. El ÍETP de cada sitio y el ÍEFT del territorio ya se pueden consultar.</p>
-                    {{--
-                        Igual que Involucrados: el aviso de que tocar la lista
-                        (o la ST) la reabre tiene que estar aquí, antes de que
-                        se pulse cualquier acción, no solo en el flash que
-                        sale después de guardar.
-
-                        Y condicionado a $puedeEditar, también igual que
-                        Involucrados: con la lista validada solo el jefe puede
-                        tocarla, así que a los demás se les anunciaba la
-                        consecuencia de algo que no pueden hacer. Las acciones
-                        que este párrafo advierte ya iban condicionadas; el
-                        párrafo era lo único que no.
-                    --}}
+                {{-- La consecuencia, solo a quien puede provocarla: con la lista
+                     validada, solo el jefe la toca. --}}
+                <p class="mb-4 text-sm text-gray-700">
+                    Lista de sitios validada.
                     @if($puedeEditar)
-                    <p class="text-sm mt-1">
-                        Si la modificas —añades, editas o borras un sitio, o cambias la Superficie Territorial—, vuelve a borrador: hay que validarla de nuevo.
-                    </p>
+                        Si añades, editas o borras un sitio, o cambias la Superficie Territorial, vuelve a borrador: hay que validarla de nuevo.
                     @endif
-                </div>
-            @else
-                <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 p-4 rounded-xl">
-                    <strong>Modo Borrador</strong>
-                    <p>La lista sigue abierta: se pueden añadir, editar y borrar sitios, y actualizar la Superficie Territorial.</p>
-                </div>
+                </p>
             @endif
 
             {{--
@@ -51,14 +32,6 @@
                 puedeValidar/avisoValidacion son el mismo mensaje para roles
                 distintos (jefe / equipo), así que viajan juntos aquí y ya no
                 se repiten al final.
-
-                La ST es propia de Frecuentación y no tiene equivalente en
-                Involucrados: se pasa por la ranura del componente, como un
-                dato más de la franja, no como un prop nuevo -el componente no
-                deriva nada, solo pinta lo que le dan-. Va ENCIMA de la
-                sección de ST y no debajo: si fueran pegadas, el mismo dato
-                aparecería dos veces seguidas y la franja parecería un
-                duplicado en vez de un resumen.
             --}}
             <x-resumen-lista sustantivo="sitio" faltante="sin DET"
                              :total="$sitios->count()"
@@ -77,11 +50,9 @@
                     misma frase que usa el panel de la zona (EstadoZona) para
                     no tener dos redacciones del mismo hecho.
                 --}}
-                @if($stDefinida)
-                    <span class="text-gray-600">ST: {{ \App\Matrices\Frecuentacion::dato($config->st) }}</span>
-                @else
+                @unless($stDefinida)
                     <span class="text-amber-700">falta la Superficie Territorial</span>
-                @endif
+                @endunless
             </x-resumen-lista>
 
             {{--
@@ -93,16 +64,16 @@
                 campo editable con envío propio, y eso no encaja en un
                 resumen.
             --}}
-            <x-tarjeta class="mb-6">
-                <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-semibold text-gray-900 mb-1">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
-                <p class="text-sm text-gray-500 mb-4">
-                    Un solo valor para todo el territorio: sin él, ningún sitio tiene ÍETP, aunque todos tengan su DET respondido.
-                </p>
+            <x-tarjeta :padding="false" class="mb-6 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <div>
+                    <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-semibold text-gray-900">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
+                    <p class="mt-0.5 text-sm text-gray-600">Un solo valor para todos los sitios.</p>
+                </div>
                 <form method="POST" action="{{ route('operativo.frecuentacion.superficie', $zona->id) }}"
-                      class="flex flex-wrap items-end gap-4">
+                      class="flex flex-wrap items-center gap-3">
                     @csrf
                     <div>
-                        <label for="st" class="block text-sm text-gray-700 mb-1">Superficie Territorial</label>
+                        <label for="st" class="sr-only">Superficie Territorial</label>
                         <input type="number" step="any" min="0" name="st" id="st"
                                value="{{ old('st', $config?->st) }}"
                                placeholder="— sin responder —"

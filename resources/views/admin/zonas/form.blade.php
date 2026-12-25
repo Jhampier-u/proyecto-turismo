@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-tarjeta class="overflow-hidden">
 
                 <form method="POST"
@@ -72,11 +72,11 @@
 
                         {{-- Columna derecha: Equipo --}}
                         <div>
-                            <h3 class="text-lg font-semibold text-indigo-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
 
-                            <div class="mb-6 bg-indigo-50 p-4 rounded border border-indigo-200">
-                                <label class="block text-sm text-indigo-900 mb-2">Jefe de Zona</label>
-                                <select name="jefe_user_id" class="w-full border-indigo-300 rounded-md shadow-sm text-base" required>
+                            <div class="mb-4">
+                                <label class="block text-sm text-gray-700 mb-2">Jefe de Zona</label>
+                                <select name="jefe_user_id" class="w-full border-gray-300 rounded-md shadow-sm text-base" required>
                                     <option value="" disabled selected>Seleccione responsable...</option>
                                     @foreach($jefes as $jefe)
                                         <option value="{{ $jefe->id }}" {{ old('jefe_user_id', $zona->jefe_user_id) == $jefe->id ? 'selected' : '' }}>
@@ -88,12 +88,12 @@
 
                             <div class="mb-4">
                                 <label class="block text-sm text-gray-700 mb-2">Estudiantes Asignados</label>
-                                <div class="max-h-64 overflow-y-auto border border-gray-200 rounded p-3 bg-gray-50">
+                                <div class="max-h-64 overflow-y-auto border border-gray-300 rounded-md p-2">
                                     @if($estudiantes->isEmpty())
                                         <p class="text-sm text-red-500">No hay estudiantes registrados.</p>
                                     @endif
                                     @foreach($estudiantes as $est)
-                                        <div class="flex items-center mb-2 p-2 hover:bg-white rounded transition">
+                                        <div class="flex items-center px-2 py-1.5 hover:bg-gray-50 rounded transition">
                                             <input type="checkbox" name="equipo[]" value="{{ $est->id }}" id="user_{{ $est->id }}"
                                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
                                                    {{ (is_array(old('equipo')) && in_array($est->id, old('equipo'))) || ($zona->exists && $zona->equipo->contains($est->id)) ? 'checked' : '' }}>

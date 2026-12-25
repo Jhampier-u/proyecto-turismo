@@ -86,7 +86,6 @@ class EvaluacionFetController extends MatrizPonderadaController
             'zona'       => $zona,
             'evaluacion' => $evaluacion,
             'bloques'    => Fet::BLOQUES,
-            'niveles'    => Fet::NIVELES,
         ]);
     }
 

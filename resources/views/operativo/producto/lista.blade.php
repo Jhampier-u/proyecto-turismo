@@ -10,7 +10,7 @@
         <x-cabecera-matriz :nombre="$entrada['nombre']" :zona="$zona" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta class="mb-6">

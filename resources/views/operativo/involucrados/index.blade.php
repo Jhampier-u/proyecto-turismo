@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="involucrados" actual="Formulario" />
-        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Formulario">
+        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Formulario" :estado="$confirmada ? 'validada' : ($actores->isEmpty() ? null : 'borrador')">
             @if($puedeEditar)
             <x-boton :href="route('operativo.involucrados.create', $zona->id)">
                 + Nuevo actor
@@ -11,44 +11,18 @@
         <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             @if($confirmada)
-                <div class="mb-6 bg-green-50 border border-green-200 text-green-700 p-4 rounded-xl">
-                    <div class="flex justify-between items-center flex-wrap gap-3">
-                        <div>
-                            <strong class="font-semibold text-lg">Lista de actores validada</strong>
-                            <p>El Jefe de Zona confirmó esta lista. Los normalizados y el tipo de Mitchell ya se pueden consultar.</p>
-                            {{--
-                                El jefe no debería enterarse de la reapertura recién
-                                DESPUÉS de provocarla: "+ Nuevo actor", "Editar" y
-                                "Eliminar" siguen activos justo debajo de este banner
-                                mientras la lista sigue "validada", y el aviso de que
-                                tocarla la reabre tiene que estar aquí, antes de que
-                                pulse cualquiera de los tres, no solo en el flash que
-                                sale después de guardar.
-
-                                Y condicionado a $puedeEditar, que con la lista
-                                validada solo es cierto para el jefe: a los demás
-                                bloqueoSiCerrada() les cierra el paso, así que
-                                anunciarles la consecuencia de una acción que no
-                                pueden ejecutar solo confunde. Los tres botones que
-                                este párrafo advierte tampoco se les pintan.
-                            --}}
-                            @if($puedeEditar)
-                            <p class="text-sm mt-1">
-                                Si la modificas —añades, editas o borras un actor—, vuelve a borrador: hay que validarla de nuevo.
-                            </p>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @else
-                <div class="mb-6 bg-yellow-50 border border-yellow-200 text-yellow-700 p-4 rounded-xl">
-                    <strong>Modo Borrador</strong>
-                    <p>La lista sigue abierta: se pueden añadir, editar y borrar actores.</p>
-                </div>
+                {{-- La consecuencia, solo a quien puede provocarla: con la lista
+                     validada, solo el jefe la toca. --}}
+                <p class="mb-4 text-sm text-gray-700">
+                    Lista de actores validada.
+                    @if($puedeEditar)
+                        Si añades, editas o borras un actor, vuelve a borrador: hay que validarla de nuevo.
+                    @endif
+                </p>
             @endif
 
             {{--

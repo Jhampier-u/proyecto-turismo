@@ -27,13 +27,14 @@
     Potencialidad, "states['campo']"-; el componente no conoce esa variable,
     solo la referencia por nombre.
 
-    'descripciones' y 'fuente' en $criterio son opcionales y aditivos, igual
-    que $activoExpr: hoy solo los traen FIT y FET. Las frases van todas en el
+    'descripciones' en $criterio es opcional y aditivo, igual
+    que $activoExpr: hoy solo las traen FIT y FET. Las frases van todas en el
     HTML, apiladas en la misma celda de una rejilla y con `invisible` en vez
     de ocultas con x-show: así el hueco mide siempre lo que la más larga, y
     pasar el ratón por los botones no hace saltar los criterios de abajo.
 
-    'detalle' es una frase fija bajo el nombre, sin prefijo: qué mira el criterio.
+    'detalle' dice qué mira el criterio. Una frase corta se ve bajo el nombre; un
+    párrafo va plegado, porque para responder casi nunca hace falta releerlo.
 
     paleta="neutra" pinta todos los niveles del mismo color. Es para escalas
     que describen en vez de valorar: en Involucrados, un actor con poco poder
@@ -53,37 +54,37 @@
     // más alto es siempre el mejor -ver App\Matrices\Fit y App\Matrices\Fet-.
     $paletas = [
         3 => [
-            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300',       'numero' => 'text-red-700'],
-            1 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
-            2 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-100 border-red-700 text-red-900'],
+            1 => ['activo' => 'bg-amber-100 border-amber-700 text-amber-900'],
+            2 => ['activo' => 'bg-green-100 border-green-700 text-green-900'],
         ],
         4 => [
-            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300',             'numero' => 'text-red-700'],
-            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
-            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300',     'numero' => 'text-amber-700'],
-            3 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300',     'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-100 border-red-700 text-red-900'],
+            1 => ['activo' => 'bg-orange-100 border-orange-700 text-orange-900'],
+            2 => ['activo' => 'bg-amber-100 border-amber-700 text-amber-900'],
+            3 => ['activo' => 'bg-green-100 border-green-700 text-green-900'],
         ],
         5 => [
-            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300', 'numero' => 'text-red-700'],
-            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
-            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
-            3 => ['activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-1 ring-lime-300', 'numero' => 'text-lime-700'],
-            4 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-100 border-red-700 text-red-900'],
+            1 => ['activo' => 'bg-orange-100 border-orange-700 text-orange-900'],
+            2 => ['activo' => 'bg-amber-100 border-amber-700 text-amber-900'],
+            3 => ['activo' => 'bg-lime-100 border-lime-700 text-lime-900'],
+            4 => ['activo' => 'bg-green-100 border-green-700 text-green-900'],
         ],
         6 => [
-            0 => ['activo' => 'bg-red-50 border-red-300 text-red-900 ring-1 ring-red-300', 'numero' => 'text-red-700'],
-            1 => ['activo' => 'bg-orange-50 border-orange-300 text-orange-900 ring-1 ring-orange-300', 'numero' => 'text-orange-700'],
-            2 => ['activo' => 'bg-amber-50 border-amber-300 text-amber-900 ring-1 ring-amber-300', 'numero' => 'text-amber-700'],
-            3 => ['activo' => 'bg-yellow-50 border-yellow-300 text-yellow-900 ring-1 ring-yellow-300', 'numero' => 'text-yellow-700'],
-            4 => ['activo' => 'bg-lime-50 border-lime-300 text-lime-900 ring-1 ring-lime-300', 'numero' => 'text-lime-700'],
-            5 => ['activo' => 'bg-green-50 border-green-300 text-green-900 ring-1 ring-green-300', 'numero' => 'text-green-700'],
+            0 => ['activo' => 'bg-red-100 border-red-700 text-red-900'],
+            1 => ['activo' => 'bg-orange-100 border-orange-700 text-orange-900'],
+            2 => ['activo' => 'bg-amber-100 border-amber-700 text-amber-900'],
+            3 => ['activo' => 'bg-yellow-100 border-yellow-700 text-yellow-900'],
+            4 => ['activo' => 'bg-lime-100 border-lime-700 text-lime-900'],
+            5 => ['activo' => 'bg-green-100 border-green-700 text-green-900'],
         ],
     ];
 
     $niveles = $criterio['niveles'];
     ksort($niveles);
 
-    $neutro  = ['activo' => 'bg-indigo-50 border-indigo-300 text-indigo-900 ring-1 ring-indigo-300', 'numero' => 'text-indigo-700'];
+    $neutro  = ['activo' => 'bg-indigo-100 border-indigo-700 text-indigo-900'];
     $estilos = $paleta === 'neutra'
         ? array_fill(0, count($niveles), $neutro)
         : ($paletas[count($niveles)] ?? $paletas[3]);
@@ -104,7 +105,8 @@
     };
 
     $descripciones = $criterio['descripciones'] ?? null;
-    $fuente        = $criterio['fuente'] ?? null;
+    $detalle       = $criterio['detalle'] ?? null;
+    $plegado       = $detalle && ($criterio['plegado'] ?? mb_strlen($detalle) > 190);
 
     // Qué frase se lee: la del botón bajo el ratón, si no la del que tiene el
     // foco, y si no la del marcado. Ratón y foco van en variables distintas
@@ -118,26 +120,29 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}" @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif>
-    <div class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] xl:grid-cols-[minmax(0,1fr)_32rem] md:gap-6 md:items-center' : '' }}">
+<div class="py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}">
+    <div @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_minmax(32rem,45%)] md:gap-x-6 md:items-center' : '' }}">
         <div class="pr-9 {{ $enFila ? 'md:pr-0' : '' }} {{ $activoExpr ? 'pl-12 md:pl-0' : '' }}">
-            <p id="criterio-{{ $campo }}" class="text-base text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
-
-            @isset($criterio['detalle'])
-                <p class="mt-0.5 text-sm text-gray-600 max-w-prose">{{ $criterio['detalle'] }}</p>
-            @endisset
-
-            @if($fuente)
-                <p class="mt-0.5 text-xs text-gray-500" data-fuente="{{ $campo }}">Fuente: {{ $fuente }}</p>
+            @if($plegado)
+                <details>
+                    <summary class="flex flex-wrap items-baseline gap-x-3 list-none [&::-webkit-details-marker]:hidden cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+                        <span id="criterio-{{ $campo }}" class="text-base text-gray-900 leading-snug">{{ $criterio['nombre'] }}</span>
+                        <span class="text-sm text-indigo-700 hover:underline">{{ isset($criterio['plegado']) ? 'Más detalle' : 'Qué significa' }}</span>
+                    </summary>
+                    <p class="mt-1.5 text-sm text-gray-600 max-w-prose">{{ $detalle }}</p>
+                </details>
+            @else
+                <p id="criterio-{{ $campo }}" class="text-base text-gray-900 leading-snug">{{ $criterio['nombre'] }}</p>
+                @if($detalle)<p class="mt-0.5 text-sm text-gray-600">{{ $detalle }}</p>@endif
             @endif
         </div>
 
-        <div class="flex items-center gap-1 {{ $enFila ? 'mt-3 md:mt-0' : 'mt-3' }}">
+        <div class="flex items-center gap-1 {{ $enFila ? 'mt-3 md:mt-0' . ($descripciones ? ' md:row-span-2' : '') : 'mt-3' }}">
             <div class="grid flex-1 min-w-0 gap-1 p-1 rounded-lg bg-gray-100 {{ $rejilla }}">
                 @foreach($niveles as $valor => $etiqueta)
                     @php $e = $estilos[$loop->index]; @endphp
 
-                    <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 sm:px-1.5 py-1.5 text-center text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
+                    <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 xl:px-1.5 py-1.5 text-center text-[13px] sm:text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
                            :class="valores['{{ $campo }}'] === {{ $valor }}
                                ? 'shadow-sm {{ $e['activo'] }}'
                                : 'border-transparent text-gray-700{{ $bloqueado ? '' : ' hover:bg-white hover:border-gray-300' }}'"
@@ -177,22 +182,21 @@
                 </button>
             @endunless
         </div>
+
+        @if($descripciones)
+            {{-- Bajo la pregunta y no a todo el ancho: ocupa el hueco que ya
+                 deja al lado la fila de respuestas. --}}
+            <div class="grid mt-2 md:mt-1 text-sm leading-relaxed {{ $enFila ? 'md:self-start' : '' }}" data-descripciones="{{ $campo }}">
+                @foreach($niveles as $valor => $etiqueta)
+                    <p id="nivel-{{ $campo }}-{{ $valor }}"
+                       class="[grid-area:1/1] text-gray-700 invisible"
+                       :class="{ 'invisible': {{ $visible }} !== {{ $valor }} }">
+                        {{ $descripciones[$valor] }}
+                    </p>
+                @endforeach
+            </div>
+        @endif
     </div>
-
-    @if($descripciones)
-        <div class="grid mt-2 text-sm leading-relaxed" data-descripciones="{{ $campo }}">
-            <p class="[grid-area:1/1] text-gray-500"
-               :class="{ 'invisible': {{ $visible }} !== null }">Elige el nivel que describe el territorio</p>
-
-            @foreach($niveles as $valor => $etiqueta)
-                <p id="nivel-{{ $campo }}-{{ $valor }}"
-                   class="[grid-area:1/1] text-gray-700 invisible"
-                   :class="{ 'invisible': {{ $visible }} !== {{ $valor }} }">
-                    <span>{{ $etiqueta }}.</span> {{ $descripciones[$valor] }}
-                </p>
-            @endforeach
-        </div>
-    @endif
 
     @error($campo)
         <p class="text-sm text-red-600 mt-2">{{ $message }}</p>

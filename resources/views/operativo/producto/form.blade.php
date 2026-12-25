@@ -14,14 +14,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" :tramos="[...$tramos, [$nombre, $evaluacion->ruta('edit')]]" actual="Formulario" />
-        <x-cabecera-matriz :nombre="$nombre" :zona="$zona" apartado="Formulario" />
-        <x-franja-matriz :evaluacion="$evaluacion"
-                         :niveles="$esEscala ? $instrumento->niveles : null"
-                         :neutra="$esEscala && $instrumento->neutra" />
+        <x-cabecera-matriz :nombre="$nombre" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
         @include('operativo.producto.pestanas', ['activa' => 'formulario'])
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />

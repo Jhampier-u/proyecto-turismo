@@ -509,8 +509,8 @@ class ConcentracionTest extends TestCase
             ->assertOk()
             ->getContent();
 
-        $this->assertStringContainsString('/ 77', $html); // contador en vivo de Atractivos
-        $this->assertStringContainsString('/ 36', $html); // contador en vivo de Planta
+        $this->assertStringContainsString(' de 77 respondidos', $html); // contador en vivo de Atractivos
+        $this->assertStringContainsString(' de 36 respondidos', $html); // contador en vivo de Planta
 
         $this->assertStringContainsString('<aside', $html, 'No se encontró <aside>: la barra lateral no se está pintando.');
         $fragmento = \Illuminate\Support\Str::between($html, '<aside', '</aside>');

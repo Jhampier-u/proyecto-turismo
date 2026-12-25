@@ -96,7 +96,6 @@ class EvaluacionFitController extends MatrizPonderadaController
             'zona'       => $zona,
             'evaluacion' => $evaluacion,
             'bloques'    => Fit::BLOQUES,
-            'niveles'    => Fit::NIVELES,
         ]);
     }
 

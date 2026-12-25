@@ -429,7 +429,7 @@ class IrritacionTest extends TestCase
     {
         $this->actingAs($this->jefe)->get($this->url())
             ->assertOk()
-            ->assertSee('cuanto más alto, peor');
+            ->assertSee('0 es lo mejor y 10, lo peor');
     }
 
     /**
@@ -457,22 +457,6 @@ class IrritacionTest extends TestCase
         $this->actingAs($admin)->get($this->url('/resultados'))
             ->assertOk()
             ->assertSee(route('operativo.zona.panel', $this->zona->id), false);
-    }
-
-    /**
-     * Si el bucle que pinta la leyenda desaparece del formulario, ningún otro
-     * test lo nota: ninguno busca los tres tramos ahí. Se recorre
-     * Irritacion::TRAMOS en vez de escribir los tres textos a mano, para que
-     * un cambio de rango o de etiqueta no desincronice esta prueba con el
-     * instrumento.
-     */
-    public function test_el_formulario_muestra_los_tres_tramos_de_la_leyenda(): void
-    {
-        $pagina = $this->actingAs($this->jefe)->get($this->url())->assertOk();
-
-        foreach (Irritacion::TRAMOS as $clasificacion => $tramo) {
-            $pagina->assertSee("{$tramo['rango']}: {$clasificacion}");
-        }
     }
 
     public function test_los_resultados_muestran_los_dos_bloques_con_su_interpretacion(): void

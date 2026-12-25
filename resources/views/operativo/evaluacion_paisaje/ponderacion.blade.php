@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="paisaje" actual="Resultados" />
-        <x-cabecera-matriz clave="paisaje" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="paisaje" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="paisaje" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -33,35 +33,29 @@
             ->map(fn($clave) => round($evaluacion->{"{$clave}_promedio"}, 3))->all();
     @endphp
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
-            @if($evaluacion?->exists && $evaluacion->user)
-                <p class="text-sm text-gray-500 mb-4">
-                    Última edición: {{ $evaluacion->user->name }},
-                    {{ $evaluacion->updated_at->diffForHumans() }}
-                </p>
-            @endif
-
-            <div class="w-full p-5 sm:p-8 rounded-xl border text-center mb-8 {{ $estilos['caja'] }}">
+            <div class="w-full p-5 rounded-xl border text-center mb-6 {{ $estilos['caja'] }}">
                 <p class="text-sm text-gray-600">Escenario</p>
                 <p class="text-3xl font-semibold {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
                 <p class="text-lg font-semibold text-gray-700 mt-2">
                     {{ number_format($evaluacion->paisaje_total, 2) }} / 5.00
                     <span class="text-sm font-normal text-gray-500">({{ $escenario['rango'] }})</span>
                 </p>
-                <p class="text-gray-600 mt-4 max-w-3xl mx-auto text-sm leading-relaxed">{{ $escenario['texto'] }}</p>
+                <p class="text-gray-600 mt-3 max-w-3xl mx-auto text-sm leading-relaxed">{{ $escenario['texto'] }}</p>
             </div>
 
-            <x-tarjeta class="mb-8">
+            <div class="grid xl:grid-cols-[2fr_3fr] gap-6 mb-6">
+            <x-tarjeta class="min-w-0">
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Perfil por categoría</h3>
-                <div class="max-w-lg mx-auto">
-                    <canvas id="radarPaisaje" height="360"></canvas>
+                <div class="relative h-[340px]">
+                    <canvas id="radarPaisaje"></canvas>
                 </div>
             </x-tarjeta>
 
-            <x-tarjeta class="mb-8">
-                <h3 class="text-lg font-semibold text-gray-900 mb-4">Desglose y ponderación</h3>
+            <x-tarjeta class="min-w-0">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Desglose</h3>
                 <x-tabla-desplazable>
                     <table class="min-w-full text-sm border-collapse border border-gray-200">
                         <thead class="bg-gray-50 text-gray-600">
@@ -98,11 +92,15 @@
                 </x-tabla-desplazable>
             </x-tarjeta>
 
-            <x-tarjeta class="mb-8">
+            </div>
+
+            <x-tarjeta>
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Detalle por criterio</h3>
+                <div class="lg:columns-2 lg:gap-8">
                 @foreach($categorias as $clave => $categoria)
-                    <h4 class="text-base font-semibold text-gray-900 mt-5 mb-2">{{ $categoria['nombre'] }}</h4>
-                    <x-tabla-desplazable class="mb-3">
+                    <div class="break-inside-avoid pb-6">
+                    <h4 class="text-base font-semibold text-gray-900 mb-2">{{ $categoria['nombre'] }}</h4>
+                    <x-tabla-desplazable>
                         <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <tbody>
                                 @foreach($categoria['criterios'] as $campo => $criterio)
@@ -115,14 +113,10 @@
                             </tbody>
                         </table>
                     </x-tabla-desplazable>
+                    </div>
                 @endforeach
+                </div>
             </x-tarjeta>
-
-            <div class="flex justify-end gap-3">
-                <x-boton :href="route('operativo.evaluacion_paisaje.edit', $zona->id)">
-                    ← Volver al Formulario
-                </x-boton>
-            </div>
 
     </div>
 

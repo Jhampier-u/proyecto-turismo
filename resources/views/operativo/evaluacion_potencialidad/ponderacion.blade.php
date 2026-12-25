@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="potencialidad" actual="Resultados" />
-        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Resultados" :evaluacion="$eval" />
         <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -33,21 +33,10 @@
             ruta-formulario="operativo.evaluacion_potencialidad.edit" />
     @else
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
-
-                <h3 class="text-lg font-semibold text-gray-900 mb-8">
-                    Análisis de Potencialidad Turística del Territorio
-                </h3>
-
-                @if($eval?->exists && $eval->user)
-                    <p class="text-sm text-gray-500 mb-4 text-center">
-                        Última edición: {{ $eval->user->name }},
-                        {{ $eval->updated_at->diffForHumans() }}
-                    </p>
-                @endif
 
                 {{-- ══════════════════════════════════════════
                      RESULTADO FINAL - CUADRANTE
@@ -62,7 +51,7 @@
                     $cuadrante = \App\Matrices\Potencialidad::cuadrante($fn, $fx) ?? 'Cuadrante sin determinar';
 
                     $presentacion = [
-                        'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-400', 'bg-gray-50', 'text-gray-700', '⚪'],
+                        'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-200', 'bg-gray-50', 'text-gray-700'],
                         $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-200', 'bg-green-50', 'text-green-700'],
                         $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-200', 'bg-yellow-50', 'text-yellow-700'],
                         $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-indigo-200', 'bg-indigo-50', 'text-indigo-700'],
@@ -72,10 +61,11 @@
                     [$descripcion, $colorBorder, $colorBg, $colorText] = $presentacion[$cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10 {{ $colorBorder }} {{ $colorBg }}">
+                <div class="grid xl:grid-cols-2 gap-8 mb-8">
+                <div class="flex flex-col justify-center p-5 sm:p-8 rounded-xl border text-center {{ $colorBorder }} {{ $colorBg }}">
                     <p class="text-2xl font-semibold {{ $colorText }}">{{ $cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $descripcion }}</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 w-full max-w-lg mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
                             <p class="text-sm text-gray-600">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ $cifra($fn, 2) }}</p>
@@ -92,19 +82,23 @@
                 {{-- ══════════════════════════════════════════
                      GRÁFICO DE CUADRANTES
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el Plano de Potencialidad</h4>
-                <div class="relative mx-auto mb-10 w-full max-w-[500px]">
-                    <canvas id="cuadranteChart" width="500" height="500"></canvas>
+                <div class="min-w-0">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el plano</h4>
+                    <div class="relative mx-auto w-full max-w-[420px]">
+                        <canvas id="cuadranteChart"></canvas>
+                    </div>
+                </div>
                 </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-semibold text-gray-900 mb-4 mt-8">
+                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-semibold text-gray-900 mb-4">
                     Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
-                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                <div class="grid xl:grid-cols-2 gap-8 items-start mb-8">
+                <x-tabla-desplazable class="border border-gray-200 min-w-0">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-50 text-gray-600">
                             <tr>
@@ -201,7 +195,7 @@
                         </tbody>
                         <tfoot class="bg-indigo-600 text-white font-semibold">
                             <tr>
-                                <td colspan="4" class="border border-gray-200 p-3 text-right text-lg">
+                                <td colspan="4" class="border border-gray-200 p-3 text-right">
                                     CALIFICACIÓN TOTAL FACTORES ENDÓGENOS (FN):
                                 </td>
                                 <td class="border border-gray-200 p-3 text-2xl">
@@ -215,32 +209,22 @@
                 {{-- ══════════════════════════════════════════
                      RADAR CHARTS FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 flex justify-center">
-                        <div style="width:100%;max-width:380px;">
-                            <canvas id="radarRT"></canvas>
-                        </div>
-                    </div>
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 flex justify-center">
-                        <div style="width:100%;max-width:380px;">
-                            <canvas id="radarPT"></canvas>
-                        </div>
-                    </div>
+                <div class="min-w-0 grid sm:grid-cols-2 gap-6">
+                    <div><canvas id="radarRT"></canvas></div>
+                    <div><canvas id="radarPT"></canvas></div>
+                    <div class="sm:col-span-2 w-full max-w-[380px] mx-auto"><canvas id="radarFN"></canvas></div>
                 </div>
-                <div class="flex justify-center mb-10">
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50" style="width:100%;max-width:440px;">
-                        <canvas id="radarFN"></canvas>
-                    </div>
                 </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-semibold text-gray-900 mb-4 mt-8">
+                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-semibold text-gray-900 mb-4">
                     Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 
-                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                <div class="grid xl:grid-cols-2 gap-8 items-start mb-8">
+                <x-tabla-desplazable class="border border-gray-200 min-w-0">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-50 text-gray-600">
                             <tr>
@@ -285,7 +269,7 @@
                         </tbody>
                         <tfoot class="bg-teal-600 text-white font-semibold">
                             <tr>
-                                <td colspan="4" class="border border-gray-200 p-3 text-right text-lg">
+                                <td colspan="4" class="border border-gray-200 p-3 text-right">
                                     CALIFICACIÓN TOTAL FACTORES EXÓGENOS (FX):
                                 </td>
                                 <td class="border border-gray-200 p-3 text-2xl">
@@ -299,14 +283,13 @@
                 {{-- ══════════════════════════════════════════
                      RADAR CHART FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <div class="flex justify-center mb-10">
-                    <div style="width:420px;height:420px;">
-                        <canvas id="radarFX"></canvas>
-                    </div>
+                <div class="w-full max-w-[380px] mx-auto">
+                    <canvas id="radarFX"></canvas>
+                </div>
                 </div>
 
                 {{-- Tabla de rangos --}}
-                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                <x-tabla-desplazable class="border border-gray-200">
                     <table class="min-w-full text-sm text-center border-collapse">
                         <thead class="bg-gray-50 text-gray-600">
                             <tr>
@@ -339,13 +322,6 @@
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                {{-- Botones --}}
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_potencialidad.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
-                </div>
 
             </x-tarjeta>
     </div>
@@ -480,7 +456,7 @@
                 r: {
                     min: 0, max: 2,
                     ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                    pointLabels: { font: { size: 10, weight: '600' }, color: '#4b5563' },
+                    pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                     grid: { color: 'rgba(0,0,0,0.08)' },
                     angleLines: { color: 'rgba(0,0,0,0.08)' }
                 }
@@ -572,7 +548,7 @@
                     legend: { display: false },
                     title: {
                         display: true,
-                        text: 'Perfil de Factores Exógenos (FX)',
+                        text: 'Perfil por factor',
                         font: { size: 14, weight: 'bold' },
                         color: '#374151'
                     }
@@ -581,7 +557,7 @@
                     r: {
                         min: 0, max: 2,
                         ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                        pointLabels: { font: { size: 11, weight: '600' }, color: '#4b5563' },
+                        pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                         grid: { color: 'rgba(0,0,0,0.08)' },
                         angleLines: { color: 'rgba(0,0,0,0.08)' }
                     }

@@ -11,7 +11,7 @@
     durante meses.
 --}}
 
-<div class="py-6 sm:py-8">
+<div class="py-6">
     <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
         {{-- Aquí se llega también al guardar o validar: el aviso no se puede perder. --}}
         <x-flash-exito />

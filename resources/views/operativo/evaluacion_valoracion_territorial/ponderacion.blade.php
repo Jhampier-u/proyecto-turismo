@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="valoracion_territorial" actual="Resultados" />
-        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -19,21 +19,10 @@
             ruta-formulario="operativo.evaluacion_valoracion_territorial.edit" />
     @else
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
-
-                <h3 class="text-lg font-semibold text-gray-900 mb-8">
-                    Matriz de Valoración Territorial
-                </h3>
-
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
 
                 {{-- ══════════════════════════════════════════
                      RESULTADO FINAL - CUADRANTE
@@ -47,10 +36,11 @@
                     ][$evaluacion->cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10 {{ $estilos['caja'] }}">
+                <div class="grid xl:grid-cols-2 gap-8 mb-8">
+                <div class="flex flex-col justify-center p-5 sm:p-8 rounded-xl border text-center {{ $estilos['caja'] }}">
                     <p class="text-2xl font-semibold {{ $estilos['texto'] }}">{{ $evaluacion->cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $estilos['lectura'] }}</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 w-full max-w-lg mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
                             <p class="text-sm text-gray-600">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
@@ -67,9 +57,8 @@
                 {{-- ══════════════════════════════════════════
                      GRÁFICO DE CUADRANTES
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el Plano de Valoración Territorial</h4>
-
-                <div class="max-w-2xl mx-auto mb-10">
+                <div class="min-w-0">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el plano</h4>
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mb-2">
                         <div class="bg-yellow-50 border border-yellow-300 rounded p-2">
                             <strong>Territorio con Limitación II</strong><br>
@@ -81,7 +70,7 @@
                         </div>
                     </div>
 
-                    <canvas id="cuadranteVT" height="420"></canvas>
+                    <canvas id="cuadranteVT"></canvas>
 
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mt-2">
                         <div class="bg-red-50 border border-red-300 rounded p-2">
@@ -94,13 +83,16 @@
                         </div>
                     </div>
                 </div>
+                </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLAS DE DESGLOSE POR DIMENSIÓN
                 ══════════════════════════════════════════ --}}
+                <div class="grid xl:grid-cols-2 gap-8 items-start">
                 @foreach([['Contenido Territorial (CT)', $ct, $evaluacion->ct_total], ['Ubicación y Conectividad (UC)', $uc, $evaluacion->uc_total]] as [$titulo, $grupo, $total])
-                    <h4 class="text-base font-semibold text-gray-900 mt-6 mb-2">{{ $titulo }}</h4>
-                    <x-tabla-desplazable class="mb-4">
+                    <div class="min-w-0">
+                    <h4 class="text-base font-semibold text-gray-900 mb-2">{{ $titulo }}</h4>
+                    <x-tabla-desplazable>
                         <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <thead class="bg-gray-50 text-gray-600">
                                 <tr>
@@ -128,13 +120,8 @@
                             </tfoot>
                         </table>
                     </x-tabla-desplazable>
+                    </div>
                 @endforeach
-
-                {{-- Botones --}}
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_valoracion_territorial.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
                 </div>
 
             </x-tarjeta>
@@ -160,6 +147,7 @@
                 }],
             },
             options: {
+                aspectRatio: 1.6,
                 plugins: {
                     legend: { display: false },
                     tooltip: {

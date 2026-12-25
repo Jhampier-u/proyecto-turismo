@@ -4,11 +4,7 @@
         <x-cabecera-matriz clave="involucrados" :zona="$zona" :apartado="$actor->exists ? 'Editar actor' : 'Nuevo actor'" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
-            <x-boton :href="route('operativo.involucrados.index', $zona->id)" variante="secundario" class="mb-4">
-                ← Volver al listado
-            </x-boton>
-
+    <div class="py-6">
             <x-flash-exito />
 
             <form method="POST"
@@ -86,12 +82,7 @@
                 @endphp
                 <x-tarjeta class="mb-6">
                     <h3 class="text-lg font-semibold text-gray-900 mb-1">¿Qué atributos posee este actor?</h3>
-                    <p class="text-sm text-gray-600 mb-4 max-w-prose">
-                        Los grados de arriba puntúan los criterios, pero el instrumento no fija un umbral
-                        para decir a partir de qué grado un actor "tiene" poder, legitimidad o urgencia.
-                        Esa decisión la toma quien evalúa, marcando las casillas de abajo. De las tres
-                        marcas —no de los grados— sale el tipo de Mitchell del actor.
-                    </p>
+                    <p class="text-sm text-gray-600 mb-4 max-w-prose">Márcalos según tu criterio: de estas tres casillas, y no de los grados, sale el tipo de actor.</p>
                     <div class="flex flex-col sm:flex-row gap-6">
                         <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_poder" value="1"

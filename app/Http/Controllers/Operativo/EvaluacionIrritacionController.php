@@ -82,8 +82,7 @@ class EvaluacionIrritacionController extends MatrizPonderadaController
     /**
      * Cada vista recibe solo lo que consume, igual que EvaluacionPaisajeController
      * pasa 'categorias' o EvaluacionValoracionTerritorialController pasa 'ct' y
-     * 'uc': el formulario no necesita INTERPRETACIONES y los resultados no
-     * necesitan TRAMOS, así que ninguno de los dos se pasa donde no hace falta.
+     * 'uc': el formulario no necesita INTERPRETACIONES, así que no se le pasan.
      * Estas dos vistas no referencian App\Matrices\Irritacion por su cuenta —salvo
      * el componente <x-escala-irritacion>, que no tiene controlador detrás—.
      */
@@ -97,7 +96,6 @@ class EvaluacionIrritacionController extends MatrizPonderadaController
             'evaluacion' => $evaluacion,
             'etiquetas'  => Irritacion::ETIQUETAS,
             'bloques'    => Irritacion::BLOQUES,
-            'tramos'     => Irritacion::TRAMOS,
         ]);
     }
 

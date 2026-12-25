@@ -13,10 +13,9 @@
     estados en la interfaz y cinco en el servicio.
 
     ─────────────────────────────────────────────────────────────────────────
-    HOY NO LO USA NADIE, Y ES A PROPÓSITO. No es un olvido de la Fase 0.
-
-    Los dos candidatos que hay —«Completo» / «A medias» en
-    frecuentacion/index e involucrados/index— usan el mismo verde y el mismo
+    Lo usan <x-fila-matriz> y <x-cabecera-matriz>. Dos sitios NO lo usan, y es
+    a propósito: «Completo» / «A medias» en
+    frecuentacion/index e involucrados/index usan el mismo verde y el mismo
     ámbar que el mapa da a `validada` y `borrador`: fondo y texto idénticos,
     sin el borde. (Los literales no se copian aquí a propósito: hay un test
     que prohíbe que este fichero contenga colores del mapa, y tiene razón

@@ -34,7 +34,7 @@
          admin y el jefe recuerdan cada uno su formato preferido sin pisarse
          (el admin no ve /mis-zonas y el jefe no ve /admin/zonas, pero
          comparten localStorage si son la misma persona en dos pestañas). --}}
-    <div class="py-6 sm:py-8" x-data="{ vista: localStorage.getItem('zonas_vista') || 'lista' }"
+    <div class="py-6" x-data="{ vista: localStorage.getItem('zonas_vista') || 'lista' }"
          x-init="$watch('vista', v => localStorage.setItem('zonas_vista', v))">
 
             <x-flash-exito />

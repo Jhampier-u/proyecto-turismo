@@ -60,7 +60,7 @@ final class EstadoZona
         'bloqueada' => [
             'icono'    => 'text-gray-300',
             'detalle'  => 'text-gray-400',
-            'insignia' => 'bg-gray-100 text-gray-400 border-gray-200',
+            'insignia' => 'bg-gray-100 text-gray-600 border-gray-200',
         ],
     ];
 

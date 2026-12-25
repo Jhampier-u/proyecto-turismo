@@ -1,12 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="fet" actual="Formulario" />
-        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Formulario" />
-        <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
+        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="fet" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             @php
                 $esJefe = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -40,26 +39,18 @@
                 @foreach($bloques as $clave => $bloque)
                     <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration"
                              :titulo="$bloque['nombre'] . ' (' . strtoupper($clave) . ')'"
-                             ayuda="Pesa un {{ rtrim(rtrim(number_format($bloque['peso'] * 100, 1), '0'), '.') }}% del resultado final."
                              x-data="{
                                 // @js() no se compila dentro de un atributo de
                                 // <x-componente> -la etiqueta se procesa antes que
                                 // las @directivas, así que queda literal-; Js::from()
                                 // es lo mismo que usa @js() por debajo.
                                 valores: {{ Illuminate\Support\Js::from($inicial($bloque['criterios'])) }},
-                                get promedio() {
-                                    const v = Object.values(this.valores);
-                                    return v.some(x => x === null)
-                                        ? null
-                                        : v.reduce((t, x) => t + x, 0) / v.length;
-                                },
                                 get respondidos() {
                                     return Object.values(this.valores).filter(v => v !== null).length;
                                 },
                              }">
                         <x-slot:cifras>
                             <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($bloque['criterios']) }} respondidos</span>
-                            <span>Media <span class="text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
                         </x-slot>
 
                         @foreach($bloque['criterios'] as $campo => $criterio)

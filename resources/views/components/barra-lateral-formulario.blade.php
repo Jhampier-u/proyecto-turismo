@@ -102,8 +102,8 @@
                     $color    = $completa ? 'text-green-700' : ($empezada ? 'text-gray-900' : 'text-gray-500');
                 @endphp
                 <a href="#{{ $seccion['ancla'] }}"
-                   class="flex items-center justify-between gap-2 px-2 py-1.5 rounded text-sm hover:bg-gray-50 {{ $color }}">
-                    <span class="truncate">
+                   class="flex items-baseline justify-between gap-2 px-2 py-1.5 rounded text-sm hover:bg-gray-50 {{ $color }}">
+                    <span class="min-w-0 leading-snug">
                         @if($completa)<span class="text-green-600">✓</span>@endif
                         {{ $seccion['etiqueta'] }}
                     </span>

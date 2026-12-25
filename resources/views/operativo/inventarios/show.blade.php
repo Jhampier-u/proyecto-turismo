@@ -1,20 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="inventario" :actual="$inventario->nombre_recurso" />
-        <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="$inventario->nombre_recurso" />
+        <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="$inventario->nombre_recurso">
+            <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inventario->id])">Editar</x-boton>
+        </x-cabecera-matriz>
     </x-slot>
 
-    <div class="py-6 sm:py-8">
-            <div class="mb-6 flex justify-between">
-                <a href="{{ route('operativo.inventarios.index', $zona->id) }}" class="text-indigo-600 hover:underline">&larr; Volver al listado</a>
-                
-                <div class="flex gap-2">
-                    <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inventario->id])">
-                        Editar Información
-                    </x-boton>
-                </div>
-            </div>
-
+    <div class="py-6">
             <x-flash-exito />
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -52,7 +44,7 @@
                             </div>
                         </div>
 
-                        <div class="mt-6 space-y-4">
+                        <div class="mt-6 space-y-4 text-sm">
                             <div>
                                 <p class="text-gray-500">Descripción</p>
                                 <p class="text-gray-700 whitespace-pre-line">{{ $inventario->descripcion }}</p>

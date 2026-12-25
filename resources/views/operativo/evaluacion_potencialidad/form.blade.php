@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="potencialidad" actual="Formulario" />
-        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Formulario">
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion">
             @if($user->esJefe())
             <form method="POST"
                   action="{{ route('operativo.evaluacion_potencialidad.reconfigurar', $zona->id) }}"
@@ -18,7 +18,6 @@
             </form>
             @endif
         </x-cabecera-matriz>
-        <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
         <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="formulario" />
     </x-slot>
 
@@ -51,7 +50,7 @@
         Se borra sin sustituirlo: el layout ya envuelve todo el contenido en
         <x-contenedor>, y poner otro aquí aplicaría su padding dos veces.
     --}}
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
         {{-- Mensajes ─────────────────────────────────────────────────────── --}}
         <x-flash-exito />
 
@@ -60,17 +59,11 @@
         @enderror
 
         @if($user->esEquipo() && !$isConfirmado)
-        <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-4 text-sm">
-            Solo el Jefe de Zona puede activar o desactivar campos. Tú puedes calificar los campos activos.
-        </div>
+        <p class="mb-4 text-sm text-gray-700">Solo el jefe de zona puede activar o desactivar campos.</p>
         @endif
 
         @if($puedeConfigurar)
-        <div class="bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-xl p-4 mb-6 text-sm">
-            <strong>Modo Jefe:</strong> usa los interruptores para activar o
-            desactivar un campo según la realidad de tu zona. Solo los campos activos se incluyen
-            en el cálculo final.
-        </div>
+        <p class="mb-4 text-sm text-gray-700">Desactiva los campos que no apliquen a tu zona: no contarán en el resultado.</p>
         @endif
 
         @php
@@ -142,7 +135,7 @@
                       <span aria-hidden="true" class="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-50 text-sm font-semibold text-indigo-700">{{ $numeroArea }}</span>
                       <span class="flex-1 min-w-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
                         <span class="block text-lg font-semibold text-gray-900 leading-snug">{{ $areaName }}</span>
-                        <span class="block shrink-0 text-sm text-gray-600 tabular-nums">{{ $activosArea }} activos · {{ $totalArea }} campos</span>
+                        <span class="block shrink-0 text-sm text-gray-600 tabular-nums">{{ $activosArea }} de {{ $totalArea }} activos</span>
                       </span>
                       <svg aria-hidden="true" class="shrink-0 w-5 h-5 text-gray-500 transition-transform" :class="{ 'rotate-180': open }"
                            fill="none" stroke="currentColor" viewBox="0 0 24 24">

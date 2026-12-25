@@ -43,11 +43,11 @@ class FranjaMatrizTest extends TestCase
         ]);
     }
 
-    private function render(EvaluacionFit $evaluacion, ?array $niveles = null): string
+    private function render(EvaluacionFit $evaluacion): string
     {
         return (string) $this->blade(
-            '<x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />',
-            ['evaluacion' => $evaluacion, 'niveles' => $niveles]
+            '<x-franja-matriz :evaluacion="$evaluacion" />',
+            ['evaluacion' => $evaluacion]
         );
     }
 
@@ -119,78 +119,6 @@ class FranjaMatrizTest extends TestCase
 
         $this->assertStringContainsString('Validada · solo lectura', $html);
         $this->assertStringNotContainsString('bg-green-100', $html);
-    }
-
-    public function test_sin_niveles_no_pinta_escala_ni_la_frase_de_metodo(): void
-    {
-        $this->actingAs($this->jefe);
-
-        $html = $this->render(
-            EvaluacionFit::create(['zona_id' => $this->zona->id, 'estado' => 'borrador'])
-        );
-
-        $this->assertStringNotContainsString('Elige la descripción', $html);
-        $this->assertStringNotContainsString('Desfavorable', $html);
-    }
-
-    public function test_con_niveles_pinta_la_escala_y_la_frase_de_metodo(): void
-    {
-        $this->actingAs($this->jefe);
-
-        $html = $this->render(
-            EvaluacionFit::create(['zona_id' => $this->zona->id, 'estado' => 'borrador']),
-            [0 => 'Desfavorable', 1 => 'Parcial', 2 => 'Favorable']
-        );
-
-        $this->assertStringContainsString('Desfavorable', $html);
-        $this->assertStringContainsString('Favorable', $html);
-        $this->assertStringContainsString('Elige la descripción que coincide con el territorio, no el número.', $html);
-    }
-
-    /**
-     * FIT y FET tienen CUATRO niveles (0 Nulo · 1 Bajo · 2 Medio · 3 Alto), no
-     * tres. Con la paleta de tres, el cuarto nivel se quedaría sin color y el
-     * índice se saldría del array.
-     */
-    public function test_una_escala_de_cuatro_niveles_pinta_los_cuatro(): void
-    {
-        $this->actingAs($this->jefe);
-
-        $html = $this->render(
-            EvaluacionFit::create(['zona_id' => $this->zona->id, 'estado' => 'borrador']),
-            [0 => 'Nulo', 1 => 'Bajo', 2 => 'Medio', 3 => 'Alto']
-        );
-
-        foreach (['Nulo', 'Bajo', 'Medio', 'Alto'] as $etiqueta) {
-            $this->assertStringContainsString($etiqueta, $html);
-        }
-
-        $this->assertStringContainsString('bg-orange-500', $html);
-    }
-
-    /**
-     * Solo hay paleta para 3 y 4 niveles. Los colores se consumen por
-     * posición ($colores[$loop->index]), así que una escala de otro tamaño
-     * -aquí, dos- caería en la paleta de 3 y se saldría del array: un punto
-     * sin color y un aviso de PHP, en vez de un error claro. Mejor que
-     * reviente aquí, con un mensaje que dice qué falta, a que adivine mal en
-     * silencio.
-     */
-    public function test_una_escala_sin_paleta_definida_revienta_en_vez_de_adivinar(): void
-    {
-        $this->actingAs($this->jefe);
-
-        // Blade envuelve cualquier excepción lanzada al renderizar un
-        // componente en ViewException -no deja pasar la original tal cual-,
-        // igual que en BarraLateralFormularioTest, así que se comprueba el
-        // mensaje en vez del tipo original.
-        $this->expectException(\Illuminate\View\ViewException::class);
-        $this->expectExceptionMessage('no hay paleta para una escala de 2 niveles');
-
-        $this->render(
-            EvaluacionFit::create(['zona_id' => $this->zona->id, 'estado' => 'borrador']),
-            [0 => 'No', 1 => 'Sí']
-        );
     }
 
     /**

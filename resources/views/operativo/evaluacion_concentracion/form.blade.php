@@ -1,12 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="concentracion" actual="Formulario" />
-        <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Formulario" />
-        <x-franja-matriz :evaluacion="$evaluacion" />
+        <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             @php
                 $esJefe         = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -70,33 +69,26 @@
             <div class="lg:min-w-0">
             <x-flash-exito />
 
-            {{-- Cada frase en una sola línea a propósito: Blade respeta los
-                 saltos de línea del propio fichero, así que una frase que
-                 aquí ocupara dos líneas no la encontraría un assertSee() que
-                 buscara la frase entera. --}}
-            <div class="mb-6 bg-indigo-50 border border-indigo-200 text-indigo-800 p-4 text-sm rounded-xl">
-                <p class="mb-1">Esto no puntúa: cuenta</p>
-                <p>Cada campo es una cantidad de atractivos o de establecimientos, sin tope ni desplegable: el 0 es un dato -"no hay ninguno"-, la casilla vacía es "todavía no lo he contado".</p>
-            </div>
+            <p class="mb-4 text-sm text-gray-700">Escribe cuántos hay. Si no hay ninguno, pon 0; si aún no lo has contado, deja la casilla vacía.</p>
 
             <form method="POST" action="{{ route('operativo.evaluacion_concentracion.update', $zona->id) }}" id="form-concentracion">
                 @csrf
                 <x-aviso-cambios />
 
                 {{-- ═══════════════════ ATRACTIVOS TURÍSTICOS (77) ═══════════════════ --}}
-                <x-seccion-formulario id="atractivos" numero="1" titulo="Atractivos Turísticos" ayuda="Manifestaciones culturales y atractivos naturales, dos tablas paralelas del instrumento." relleno>
+                <x-seccion-formulario id="atractivos" numero="1" titulo="Atractivos Turísticos" relleno>
                     <x-slot:cifras>
                         {{-- "Respondido" incluye el 0 -significa "no hay
                              ninguno", es un dato-, distinto de la casilla
                              vacía: el JavaScript de más abajo cuenta así, no
                              como "valor mayor que cero". --}}
-                        <span>Respondidos: <span id="contador-atractivos" class="text-gray-900">0</span> / {{ $totalAtractivos }}</span>
+                        <span><span id="contador-atractivos" class="text-gray-900">0</span> de {{ $totalAtractivos }} respondidos</span>
                     </x-slot>
 
                     @foreach($atractivos as $categoria => $tipos)
-                        <h4 class="text-base font-semibold text-gray-900 mt-6 first:mt-0 mb-3">{{ $categoria }}</h4>
+                        <h4 class="text-base font-semibold text-gray-900 mt-2 first:mt-0 mb-5">{{ $categoria }}</h4>
 
-                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="md:columns-2 xl:columns-3 gap-x-10">
                             @foreach($tipos as $tipo => $campos)
                                 {{-- El id del grupo sale del primer campo del
                                      tipo, no de un slug del nombre: un campo
@@ -116,12 +108,12 @@
                 </x-seccion-formulario>
 
                 {{-- ═══════════════════ PLANTA TURÍSTICA (36) ═══════════════════ --}}
-                <x-seccion-formulario id="planta" numero="2" titulo="Planta Turística" ayuda="Diez sectores de establecimientos, cada uno con su propio subtotal." relleno>
+                <x-seccion-formulario id="planta" numero="2" titulo="Planta Turística" relleno>
                     <x-slot:cifras>
-                        <span>Respondidos: <span id="contador-planta" class="text-gray-900">0</span> / {{ $totalPlanta }}</span>
+                        <span><span id="contador-planta" class="text-gray-900">0</span> de {{ $totalPlanta }} respondidos</span>
                     </x-slot>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div class="md:columns-2 xl:columns-3 gap-x-10">
                         @foreach($planta as $sector => $campos)
                             <x-tarjeta-grupo-concentracion
                                 :titulo="$sector"

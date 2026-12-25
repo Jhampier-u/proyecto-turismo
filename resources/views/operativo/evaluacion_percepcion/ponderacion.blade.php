@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="percepcion" actual="Resultados" />
-        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -29,23 +29,73 @@
             ruta-formulario="operativo.evaluacion_percepcion.edit" />
     @else
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
+                {{-- Banner interpretación --}}
+                <div class="{{ $interp[1] }} text-center border rounded-xl p-5 mb-8">
+                    <p class="text-sm text-gray-600">Interpretación global</p>
+                    <p class="text-3xl font-semibold mt-1">{{ $interp[0] }}</p>
+                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: {{ number_format($totalPct, 1) }}%</p>
+                </div>
 
-                <h3 class="text-lg font-semibold text-gray-900 mb-6">
-                    Evaluación de la Percepción Local hacia el Turismo
+                <div class="grid xl:grid-cols-2 gap-x-8 items-start">
+                <div class="min-w-0 mb-8">
+                {{-- Tabla ponderación --}}
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Resultado por categoría
                 </h3>
 
+                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                    <table class="min-w-full text-sm text-center border-collapse">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
+                                <th class="border border-gray-200 p-3 font-medium">Peso</th>
+                                <th class="border border-gray-200 p-3 font-medium">Escala por Criterio (Promedio)</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor Ponderado</th>
+                                <th class="border border-gray-200 p-3 font-medium">% Cumplimiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($categorias as $codigo => $cat)
+                                @php
+                                    $mediaAttr = 'media_' . strtolower($codigo);
+                                    $pondAttr  = 'pond_'  . strtolower($codigo);
+                                    $media     = $evaluacion->$mediaAttr;
+                                    $pond      = $evaluacion->$pondAttr;
+                                    $cumpl     = ($media / 3) * 100;
+                                @endphp
+                                <tr>
+                                    <td class="border border-gray-200 p-2 text-left">{{ $cat['nombre'] }} ({{ $codigo }})</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($cat['peso'] * 100, 0) }}%</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($media, 2) }}</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($pond, 3) }}</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($cumpl, 1) }}%</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
+                            <tr>
+                                <td colspan="3" class="border border-gray-200 p-3 text-right">PERCEPCIÓN TOTAL:</td>
+                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($evaluacion->percepcion_total, 3) }}</td>
+                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($totalPct, 1) }}%</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </x-tabla-desplazable>
+
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Perfil por categoría</h3>
+                <div class="relative w-full h-[340px]">
+                    <canvas id="radarPercepcion"></canvas>
+                </div>
+                </div>
+
+                <div class="min-w-0">
                 {{-- Tabla detalle por atributo --}}
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Detalle por atributo</h3>
                 <x-tabla-desplazable class="border border-gray-200 mb-8">
                     <table class="min-w-full text-sm border-collapse">
                         <thead class="bg-gray-50 text-gray-600">
@@ -83,72 +133,12 @@
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                {{-- Tabla ponderación --}}
-                <h3 class="text-lg font-semibold text-gray-900 mt-8 mb-4">
-                    Escala Valorativa y Ponderación por Categoría
-                </h3>
-
-                <x-tabla-desplazable class="border border-gray-200 mb-8">
-                    <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-50 text-gray-600">
-                            <tr>
-                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
-                                <th class="border border-gray-200 p-3 font-medium">Peso</th>
-                                <th class="border border-gray-200 p-3 font-medium">Escala por Criterio (Promedio)</th>
-                                <th class="border border-gray-200 p-3 font-medium">Valor Ponderado</th>
-                                <th class="border border-gray-200 p-3 font-medium">% Cumplimiento</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($categorias as $codigo => $cat)
-                                @php
-                                    $mediaAttr = 'media_' . strtolower($codigo);
-                                    $pondAttr  = 'pond_'  . strtolower($codigo);
-                                    $media     = $evaluacion->$mediaAttr;
-                                    $pond      = $evaluacion->$pondAttr;
-                                    $cumpl     = ($media / 3) * 100;
-                                @endphp
-                                <tr>
-                                    <td class="border border-gray-200 p-2 text-left">{{ $cat['nombre'] }} ({{ $codigo }})</td>
-                                    <td class="border border-gray-200 p-2">{{ number_format($cat['peso'] * 100, 0) }}%</td>
-                                    <td class="border border-gray-200 p-2">{{ number_format($media, 2) }}</td>
-                                    <td class="border border-gray-200 p-2">{{ number_format($pond, 3) }}</td>
-                                    <td class="border border-gray-200 p-2">{{ number_format($cumpl, 1) }}%</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
-                            <tr>
-                                <td colspan="3" class="border border-gray-200 p-3 text-right text-lg">PERCEPCIÓN TOTAL:</td>
-                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($evaluacion->percepcion_total, 3) }}</td>
-                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($totalPct, 1) }}%</td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </x-tabla-desplazable>
-
-                {{-- Banner interpretación --}}
-                <div class="{{ $interp[1] }} text-center border rounded-xl p-5 sm:p-8 mb-10">
-                    <p class="text-sm text-gray-600">Interpretación global</p>
-                    <p class="text-3xl font-semibold mt-1">{{ $interp[0] }}</p>
-                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: {{ number_format($totalPct, 1) }}%</p>
+                </div>
                 </div>
 
-                {{-- Gráfica de Radar --}}
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-                    <div>
-                        <h4 class="text-base font-semibold text-gray-900 mb-3">Gráfica de Red (Radar)</h4>
-                        <div style="position:relative;width:100%;height:360px;">
-                            <canvas id="radarPercepcion"></canvas>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="text-base font-semibold text-gray-900 mb-3">Gráfica Lineal — Valor por Ítem</h4>
-                        <div style="position:relative;width:100%;height:360px;">
-                            <canvas id="lineaPercepcion"></canvas>
-                        </div>
-                    </div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Valor por atributo</h3>
+                <div class="relative w-full h-[280px] mb-6">
+                    <canvas id="lineaPercepcion"></canvas>
                 </div>
 
                 @if($evaluacion->acciones_mejora)
@@ -158,11 +148,6 @@
                     </div>
                 @endif
 
-                <div class="mt-8 text-center space-x-3">
-                    <x-boton :href="route('operativo.evaluacion_percepcion.edit', $zona->id)">
-                        Ver el Formulario
-                    </x-boton>
-                </div>
             </x-tarjeta>
     </div>
     @endif
@@ -192,8 +177,9 @@
             },
             options: {
                 maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
                 scales: {
-                    r: { min: 0, max: 3, ticks: { stepSize: 0.5 } }
+                    r: { min: 0, max: 3, ticks: { stepSize: 0.5 }, pointLabels: { callback: t => t.split(/ (?=\S{4,})/) } }
                 }
             }
         });

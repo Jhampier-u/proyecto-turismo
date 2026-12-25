@@ -7,7 +7,7 @@
 
     {{-- space-y-6 se queda en este div: separaba las tarjetas, no fijaba
          el ancho de página, así que no es el contenedor que se borra aquí. --}}
-    <div class="py-6 sm:py-8 space-y-6">
+    <div class="py-6 space-y-6">
             <x-tarjeta :padding="false" class="p-4 sm:p-8">
                 <div class="max-w-xl">
                     @include('profile.partials.update-profile-information-form')

@@ -145,31 +145,12 @@ class PaginaZonaTest extends TestCase
         $this->assertStringContainsString('1 validadas', $html);
     }
 
-    public function test_la_pagina_tiene_panel_lateral_y_columna_principal(): void
+    public function test_la_pagina_tiene_los_datos_de_la_zona_y_las_matrices(): void
     {
         $html = $this->actingAs($this->jefe)->get($this->url())->assertOk()->getContent();
 
-        $this->assertStringContainsString('id="zona-panel-lateral"', $html);
+        $this->assertStringContainsString('id="zona-datos"', $html);
         $this->assertStringContainsString('id="zona-panel-matrices"', $html);
-    }
-
-    /**
-     * La insignia de rol «Equipo» no puede volver a bg-green-100: en esta
-     * tarjeta convive con <x-badge estado="validada">, que usa ese mismo
-     * verde para «matriz validada». No se afirma la AUSENCIA del verde -es
-     * un color legítimo aquí, para la insignia de progreso- sino la
-     * PRESENCIA del teal nuevo, que es lo que de verdad prueba el arreglo.
-     */
-    public function test_la_insignia_de_rol_equipo_no_usa_el_verde_de_validada(): void
-    {
-        $equipo = User::factory()->create([
-            'role_id' => Role::where('nombre', 'equipo')->value('id'),
-        ]);
-        $this->zona->equipo()->attach($equipo->id);
-
-        $html = $this->actingAs($equipo)->get($this->url())->assertOk()->getContent();
-
-        $this->assertStringContainsString('bg-teal-100 text-teal-800', $html);
     }
 
     public function test_vocacion_aparece_bloqueada_y_luego_disponible(): void
@@ -338,11 +319,12 @@ class PaginaZonaTest extends TestCase
             ->assertSee('Costa rocosa con dos miradores habilitados.');
     }
 
-    public function test_sin_descripcion_el_panel_lateral_usa_el_texto_de_reserva(): void
+    public function test_sin_descripcion_no_se_escribe_un_texto_de_relleno(): void
     {
         $this->actingAs($this->jefe)->get($this->url())
             ->assertOk()
-            ->assertSee('Sin descripción disponible.');
+            ->assertSee('id="zona-datos"', false)
+            ->assertDontSee('Sin descripción');
     }
 
     /**

@@ -72,7 +72,7 @@ class ResumenListaTest extends TestCase
         // que un div intermedio las dejaría actuando sobre otra cosa.
         $this->assertContains('flex', $clases);
         $this->assertContains('justify-between', $clases);
-        $this->assertContains('p-4', $clases);
+        $this->assertContains('py-4', $clases);
     }
 
     public function test_cuenta_el_total_y_lo_que_falta(): void

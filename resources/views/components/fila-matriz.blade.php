@@ -7,6 +7,10 @@
     $estilos = \App\Servicios\EstadoZona::ESTILOS_ESTADO[$fila->estado];
 
     $bloqueada = $fila->estado === 'bloqueada';
+
+    // La Vocación se calcula sola: usa el color de «validada», pero nadie la
+    // validó y no cuenta en el avance, así que no puede decirlo.
+    $derivada = $fila->detalle === 'Disponible';
 @endphp
 
 <div class="flex flex-wrap sm:flex-nowrap items-center gap-x-4 gap-y-3 py-3 border-t border-gray-200">
@@ -22,18 +26,15 @@
             <span class="text-base font-medium {{ $bloqueada ? 'text-gray-500' : 'text-gray-900' }}">{{ $fila->nombre }}</span>
             {{-- «Sin estado» no es información: el inventario no se valida. --}}
             @if($fila->estado !== 'sin_estado')
-                <x-badge :estado="$fila->estado" />
+                <x-badge :estado="$fila->estado">{{ $derivada ? 'Disponible' : '' }}</x-badge>
             @endif
         </p>
-        @if($detalle = $fila->detalleSinEstado())
+        @if(! $derivada && $detalle = $fila->detalleSinEstado())
             <p class="mt-0.5 text-sm text-gray-600">{{ $detalle }}</p>
         @endif
 
-        {{-- Por debajo de 2xl el resultado va bajo el detalle y puede partirse
-             en líneas: a su ancho natural (hasta ~460px) aplastaba la columna
-             del nombre, y a 1280px todavía partía el detalle en dos. --}}
         @if($veredicto)
-            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1 2xl:hidden" />
+            <x-veredicto :veredicto="$veredicto" ajustable class="mt-1" />
         @endif
 
         {{-- Sin botones desactivados: donde el equipo no puede validar, va el
@@ -50,12 +51,6 @@
             <p class="mt-0.5 text-sm {{ $estilos['detalle'] }}">Lista para validar</p>
         @endif
     </div>
-
-    {{-- Desde 2xl, el resultado de la matriz validada va junto al botón, en
-         una sola línea. --}}
-    @if($veredicto)
-        <x-veredicto :veredicto="$veredicto" class="hidden 2xl:inline-flex shrink-0" />
-    @endif
 
     @if($fila->url && $fila->accion)
         <x-boton :href="$fila->url" variante="secundario" tamano="compacto" class="shrink-0 min-w-[6.5rem] ml-14 sm:ml-0" :aria-label="$fila->accion . ': ' . $fila->nombre">{{ $fila->accion }}</x-boton>

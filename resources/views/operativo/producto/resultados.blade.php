@@ -9,12 +9,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" :tramos="[...$tramos, [$nombre, $evaluacion->ruta('edit')]]" actual="Resultados" />
-        <x-cabecera-matriz :nombre="$nombre" :zona="$zona" apartado="Resultados" />
-        <x-franja-matriz :evaluacion="$evaluacion" />
+        <x-cabecera-matriz :nombre="$nombre" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
         @include('operativo.producto.pestanas', ['activa' => 'resultados'])
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             @if($resultado === null)
                 <x-matriz-sin-resultados :nombre="$nombre" :zona="$zona" :href="$evaluacion->ruta('edit')" />
             @else
@@ -23,7 +22,12 @@
                 @foreach($resultado->bloques as $bloque)
                     {{-- Con dos ejes un radar es una línea, y con doce meses no
                          se lee: ahí bastan las barras. --}}
-                    @php $conRadar = $instrumento instanceof \App\Matrices\Producto\Escala && count($bloque->barras) >= 3; @endphp
+                    @php
+                        $esEscala = $instrumento instanceof \App\Matrices\Producto\Escala;
+                        $conRadar = $esEscala && count($bloque->barras) >= 3;
+                        // Nombre y media, sin más columnas, es lo que ya dicen las barras.
+                        $filas    = $bloque->barras && $esEscala && count($bloque->columnas) <= 2 ? [] : $bloque->filas;
+                    @endphp
                     <x-tarjeta class="mb-6">
                         <h3 class="text-lg font-semibold text-gray-800">{{ $bloque->titulo }}</h3>
                         @if($bloque->veredicto)
@@ -34,16 +38,21 @@
                         @endif
                         @if($bloque->explicacion)<p class="mt-3 text-gray-700 max-w-prose">{{ $bloque->explicacion }}</p>@endif
 
+                        {{-- En las escalas la tabla cabe al lado; las demás tienen celdas de texto largo. --}}
+                        <div class="{{ $esEscala && $bloque->barras && $filas ? 'grid xl:grid-cols-2 gap-x-8 items-start' : '' }}">
                         @if($bloque->barras)
-                            <div class="mt-6 {{ $conRadar ? 'grid md:grid-cols-2 gap-8 items-center' : 'max-w-2xl' }}">
+                            <div class="mt-6 min-w-0 {{ $conRadar ? 'grid gap-x-8 gap-y-6 items-center ' . ($filas ? 'sm:grid-cols-2' : 'sm:grid-cols-[1fr_2fr]') : '' }}">
                                 @if($conRadar)<x-radar :barras="$bloque->barras" />@endif
                                 <x-barras-resultado :barras="$bloque->barras" :numeradas="$conRadar" />
                             </div>
                         @endif
 
-                        @if($bloque->filas)
-                            @include('operativo.producto.tabla', ['columnas' => $bloque->columnas, 'filas' => $bloque->filas])
+                        @if($filas)
+                            <div class="min-w-0">
+                            @include('operativo.producto.tabla', ['columnas' => $bloque->columnas, 'filas' => $filas])
+                            </div>
                         @endif
+                        </div>
 
                         @if($bloque->detalle)
                             <details class="mt-6">

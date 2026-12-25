@@ -1,12 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="percepcion" actual="Formulario" />
-        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Formulario" />
-        <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
+        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />
@@ -38,28 +37,15 @@
                     {{-- Categorías --}}
                     @foreach($categorias as $codigo => $cat)
                         <x-seccion-formulario id="{{ $codigo }}" :numero="$loop->iteration"
-                             :titulo="$codigo . ' — ' . $cat['nombre']"
-                             nota="Peso {{ number_format($cat['peso'] * 100, 0) }}%"
+                             :titulo="$cat['nombre'] . ' (' . $codigo . ')'"
                              x-data="{
                                 valores: {{ Illuminate\Support\Js::from($inicial($cat['items'])) }},
-                                // Con la categoría a medias no hay media que
-                                // enseñar: dividir entre el total daba un
-                                // número bajo que se lee como una percepción
-                                // negativa cuando lo único que dice es que
-                                // falta rellenar. Mismo criterio que FIT.
-                                get promedio() {
-                                    const v = Object.values(this.valores);
-                                    return v.some(x => x === null)
-                                        ? null
-                                        : v.reduce((t, x) => t + x, 0) / v.length;
-                                },
                                 get respondidos() {
                                     return Object.values(this.valores).filter(v => v !== null).length;
                                 },
                              }">
                             <x-slot:cifras>
                                 <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($cat['items']) }} respondidos</span>
-                                <span>Media <span class="text-gray-900" x-text="promedio === null ? '—' : promedio.toFixed(2)"></span> / 3.00</span>
                             </x-slot>
 
                             @foreach($cat['items'] as $campo => $etiqueta)

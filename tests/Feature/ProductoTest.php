@@ -485,4 +485,20 @@ class ProductoTest extends TestCase
         $this->assertSame(['parada'], $avisos($p(10, 10), $p(1, 20)));
         $this->assertSame(['parada'], $avisos($p(3, 10), $p(0, 20)));
     }
+
+    public function test_una_definicion_larga_va_plegada_y_una_corta_a_la_vista(): void
+    {
+        $abrir = fn(string $matriz) => $this->actingAs($this->jefe)
+            ->get(route('operativo.producto.matriz.edit', [$this->zona->id, $matriz]))->assertOk()->getContent();
+
+        // Las veinte de Competitividad son párrafos; las de Porter, frases.
+        $criterios = '/<span id="criterio-[^>]+>[^<]+<\/span>\s*<span[^>]*>(Qué significa|Más detalle)/u';
+        $this->assertSame(20, preg_match_all($criterios, $abrir('competitividad')));
+        $this->assertSame(0, preg_match_all($criterios, $abrir('porter')));
+
+        // Sin título el texto es la pregunta: lo que la explica se pliega, pero no se pierde.
+        $html = $abrir('economia_social');
+        $this->assertGreaterThan(0, preg_match_all($criterios, $html));
+        $this->assertStringContainsString('Esto construye confianza', $html);
+    }
 }

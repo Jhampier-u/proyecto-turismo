@@ -14,7 +14,7 @@
         $plegados = array_slice($avisos, 8);
     @endphp
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
         <p data-cifras class="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-700">
             <span>
                 <a href="{{ route('admin.users.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['usuarios'], 'usuario', 'usuarios') }}</a>

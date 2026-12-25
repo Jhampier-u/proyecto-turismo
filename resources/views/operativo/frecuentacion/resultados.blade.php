@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="frecuentacion" actual="Resultados" />
-        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Resultados" :evaluacion="$config" />
         <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -20,34 +20,18 @@
             {{ $motivoSinResultados }}
         </x-matriz-sin-resultados>
     @else
-        <div class="py-6 sm:py-8">
+        <div class="py-6">
                 <x-flash-exito />
 
                 <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                    <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario" class="mb-4">
-                        ← Volver al listado
-                    </x-boton>
-
-                    {{-- Igual que index.blade.php: quién tocó esto por última
-                         vez vive en FrecuentacionConfig -el estado del
-                         CONJUNTO-, no en cada sitio. --}}
-                    @if($config?->exists && $config->user)
-                        <p class="text-sm text-gray-500 mb-4">
-                            Última edición: {{ $config->user->name }},
-                            {{ $config->updated_at->diffForHumans() }}
-                        </p>
-                    @endif
-
-                    <h3 class="text-lg font-semibold text-gray-900 mb-2">
-                        Índice Espacial de Frecuentación Turística
-                    </h3>
-                    <p class="text-sm text-gray-500 text-center mb-8">
+                    <p class="text-sm text-gray-600 mb-4">
                         Superficie Territorial (ST): {{ \App\Matrices\Frecuentacion::dato($config->st) }}
                         <x-ayuda termino="ST" />
                     </p>
 
-                    <x-tabla-desplazable class="mb-8">
+                    <div class="grid lg:grid-cols-[2fr_1fr] gap-6 items-start">
+                    <x-tabla-desplazable class="min-w-0">
                         <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <thead class="bg-gray-50 text-gray-600">
                                 <tr>
@@ -88,12 +72,13 @@
                         arriba-: es la suma de todos los ÍETP, un número del
                         TERRITORIO, no de un sitio.
                     --}}
-                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-6 flex items-center justify-between flex-wrap gap-2">
-                        <span class="text-base text-indigo-900">
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-5">
+                        <p class="text-sm text-indigo-900">
                             ÍEFT — Índice Espacial de Frecuentación Turística del territorio
                             <x-ayuda termino="ÍEFT" />
-                        </span>
-                        <span class="text-2xl font-semibold text-indigo-900">{{ \App\Matrices\Frecuentacion::indice($ieft) }}</span>
+                        </p>
+                        <p class="mt-1 text-4xl font-semibold text-indigo-900 tabular-nums">{{ \App\Matrices\Frecuentacion::indice($ieft) }}</p>
+                    </div>
                     </div>
 
                 </x-tarjeta>

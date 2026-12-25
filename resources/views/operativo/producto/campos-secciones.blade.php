@@ -21,7 +21,7 @@
         @endisset
 
         @if($seccion['tipo'] === 'campos')
-            <div class="grid sm:grid-cols-2 gap-5">
+            <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
                 @foreach($seccion['campos'] as $nombre => $campo)
                     @include('operativo.producto.campo', [
                         'id'        => "{$clave}-{$nombre}",
@@ -48,7 +48,7 @@
                 @error($clave)<p class="text-sm text-red-600 mb-3">{{ $message }}</p>@enderror
 
                 <template x-for="(fila, i) in filas" :key="fila._id">
-                    <fieldset data-fila class="bg-white border border-gray-200 rounded-lg p-4 mb-4">
+                    <fieldset data-fila class="border-b border-gray-200 pb-5 mb-5">
                         <legend class="sr-only" x-text="'{{ $seccion['fila'] }} ' + (i + 1)"></legend>
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <p class="text-gray-900" aria-hidden="true" x-text="'{{ $seccion['fila'] }} ' + (i + 1)"></p>
@@ -57,7 +57,7 @@
                                         class="text-sm text-red-700 underline hover:text-red-900">Quitar</button>
                             @endunless
                         </div>
-                        <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
                             @foreach($seccion['campos'] as $nombre => $campo)
                                 <div class="{{ $campo['tipo'] === 'parrafo' ? 'sm:col-span-2' : '' }}">
                                     <label :for="'{{ $clave }}-' + fila._id + '-{{ $nombre }}'" class="block text-sm text-gray-700">
@@ -89,7 +89,7 @@
                 @unless($bloqueado)
                     <div class="flex flex-wrap items-center gap-3">
                         <button type="button" x-ref="anadir" @click="anadir()" x-bind:disabled="filas.length >= maximo"
-                                class="px-4 py-2 rounded-lg border border-dashed border-gray-400 text-sm text-gray-700 hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="px-4 py-2 rounded-lg border border-dashed border-gray-400 text-sm text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
                             + Añadir {{ mb_strtolower($seccion['fila']) }}
                         </button>
                         <span class="text-sm text-gray-500"><span x-text="filas.length"></span> de {{ $seccion['maximo'] }} como máximo</span>

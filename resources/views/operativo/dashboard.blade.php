@@ -8,7 +8,7 @@
     {{-- La preferencia vive en 'zonas_vista', clave propia y separada de la
          de Inventario ('inventario_vista'), para que cambiar una no afecte
          a la otra. --}}
-    <div class="py-6 sm:py-8" x-data="{ vista: localStorage.getItem('zonas_vista') || 'tarjetas' }"
+    <div class="py-6" x-data="{ vista: localStorage.getItem('zonas_vista') || 'tarjetas' }"
          x-init="$watch('vista', v => localStorage.setItem('zonas_vista', v))">
 
             <x-flash-exito />
@@ -17,7 +17,7 @@
             {{-- Y nada más: sin zonas no hay cifras que sumar, ni orden que
                  elegir, ni maquetación que conmutar. Un conmutador que no
                  conmuta nada es una pregunta sin respuesta posible. --}}
-            <div class="bg-yellow-50 border border-yellow-200 p-4">
+            <div class="bg-yellow-50 border border-yellow-200 p-4 rounded-xl">
                 <p class="text-sm text-yellow-700">No tienes zonas asignadas actualmente. Contacta al administrador.</p>
             </div>
             @else

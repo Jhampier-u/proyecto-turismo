@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="fit" actual="Resultados" />
-        <x-cabecera-matriz clave="fit" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="fit" :zona="$zona" apartado="Resultados" :evaluacion="$fit" />
         <x-pestanas-matriz clave="fit" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -17,20 +17,91 @@
             ruta-formulario="operativo.evaluacion_fit.edit" />
     @else
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                @if($fit?->exists && $fit->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $fit->user->name }},
-                        {{ $fit->updated_at->diffForHumans() }}
-                    </p>
-                @endif
+                <div class="grid xl:grid-cols-2 gap-8 items-start">
+                <div class="min-w-0">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Valoración total
+                </h3>
 
-                <h3 class="text-lg font-semibold text-gray-900 mb-6">
-                    Tabla de Valoración "Factores Intrínsecos Territoriales"
+                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                    <table class="min-w-full text-sm text-center border-collapse">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="border border-gray-200 p-3 font-medium">Variable</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor %</th>
+                                <th class="border border-gray-200 p-3 font-medium">Calificación (Media)</th>
+                                <th class="border border-gray-200 p-3 font-medium">FIT (Ponderado)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Recursos Turísticos Territoriales (RTt)</td>
+                                <td class="border border-gray-200 p-2">30%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_rtt, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_rtt, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Atractivos Turísticos (At)</td>
+                                <td class="border border-gray-200 p-2">5%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_at, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_at, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Prestadores de Servicios (PSt)</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_pst, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_pst, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Producto Turístico (PTt)</td>
+                                <td class="border border-gray-200 p-2">5%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_ptt, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ptt, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Infraestructura (I)</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_i, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_i, 2) }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Facilidades Turísticas (Ft)</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_ft, 2) }}</td>
+                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ft, 2) }}</td>
+                            </tr>
+                        </tbody>
+
+                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
+                            <tr>
+                                <td colspan="3" class="border border-gray-200 p-3 text-right">
+                                    CALIFICACIÓN TOTAL FIT:
+                                </td>
+                                <td class="border border-gray-200 p-3 text-2xl">
+                                    {{ number_format($fit->fit, 2) }}
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </x-tabla-desplazable>
+
+                {{-- Radar Chart FIT --}}
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[420px]">
+                        <canvas id="radarFIT"></canvas>
+                    </div>
+                </div>
+                </div>
+
+                <div class="min-w-0">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Detalle por componente
                 </h3>
 
                 <x-tabla-desplazable class="border border-gray-200">
@@ -148,90 +219,8 @@
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                <h3 class="text-lg font-semibold text-gray-900 mt-10 mb-4">
-                    Valoración Total "Factores Intrínsecos Territoriales"
-                </h3>
-
-                <x-tabla-desplazable class="border border-gray-200 mb-8">
-                    <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-50 text-gray-600">
-                            <tr>
-                                <th class="border border-gray-200 p-3 font-medium">Variable</th>
-                                <th class="border border-gray-200 p-3 font-medium">Valor %</th>
-                                <th class="border border-gray-200 p-3 font-medium">Calificación (Media)</th>
-                                <th class="border border-gray-200 p-3 font-medium">FIT (Ponderado)</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Recursos Turísticos Territoriales (RTt)</td>
-                                <td class="border border-gray-200 p-2">30%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_rtt, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_rtt, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Atractivos Turísticos (At)</td>
-                                <td class="border border-gray-200 p-2">5%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_at, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_at, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Prestadores de Servicios (PSt)</td>
-                                <td class="border border-gray-200 p-2">20%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_pst, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_pst, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Producto Turístico (PTt)</td>
-                                <td class="border border-gray-200 p-2">5%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_ptt, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ptt, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Infraestructura (I)</td>
-                                <td class="border border-gray-200 p-2">20%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_i, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_i, 2) }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-200 p-2 text-left">Facilidades Turísticas (Ft)</td>
-                                <td class="border border-gray-200 p-2">20%</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->media_ft, 2) }}</td>
-                                <td class="border border-gray-200 p-2">{{ number_format($fit->fit_ft, 2) }}</td>
-                            </tr>
-                        </tbody>
-
-                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
-                            <tr>
-                                <td colspan="3" class="border border-gray-200 p-3 text-right text-lg">
-                                    CALIFICACIÓN TOTAL FIT:
-                                </td>
-                                <td class="border border-gray-200 p-3 text-2xl">
-                                    {{ number_format($fit->fit, 2) }}
-                                </td>
-                            </tr>
-                        </tfoot>
-                    </table>
-                </x-tabla-desplazable>
-
-                {{-- Radar Chart FIT --}}
-                <div class="flex justify-center mb-10">
-                    <div style="width:450px;height:450px;">
-                        <canvas id="radarFIT"></canvas>
-                    </div>
                 </div>
-
-                {{-- La fila de botones que iba aquí se quitó entera:
-                     "Ver el Formulario" era exactamente lo que ya hacen las
-                     pestañas de arriba; "Volver a Vocación Turística"
-                     enlazaba a operativo.vtt.final, que da error si FIT y FET
-                     no están las dos confirmadas -un enlace que falla es peor
-                     que ninguno, el panel de la zona ya muestra Vocación con
-                     su candado y el motivo-; y "Mis Zonas" lo dicen ahora
-                     las migas de arriba, que son la única forma de subir de
-                     nivel desde la Fase 1. --}}
+                </div>
 
             </x-tarjeta>
     </div>
@@ -274,7 +263,7 @@
                     legend: { display: false },
                     title: {
                         display: true,
-                        text: 'Perfil de Factores Intrínsecos Territoriales (FIT)',
+                        text: 'Perfil por factor',
                         font: { size: 14, weight: 'bold' },
                         color: '#374151'
                     }
@@ -283,7 +272,7 @@
                     r: {
                         min: 0, max: 3,
                         ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                        pointLabels: { font: { size: 11, weight: '600' }, color: '#4b5563' },
+                        pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                         grid: { color: 'rgba(0,0,0,0.08)' },
                         angleLines: { color: 'rgba(0,0,0,0.08)' }
                     }

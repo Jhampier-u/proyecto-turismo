@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-migas :zona="$zona" clave="irritacion" actual="Resultados" />
-        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
         <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="resultados" />
     </x-slot>
 
@@ -24,24 +24,13 @@
         </x-matriz-sin-resultados>
     @else
 
-    <div class="py-6 sm:py-8">
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
-
-                <h3 class="text-lg font-semibold text-gray-900 mb-8">
-                    Índice de Irritación Turística
-                </h3>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                    <div class="bg-sky-50 border border-sky-200 rounded-lg p-6 text-center">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-sky-50 border border-sky-200 rounded-lg p-5 text-center">
                         <p class="text-sm text-sky-700">Visitantes</p>
                         <p class="text-4xl font-semibold text-sky-700 mt-1">
                             {{ number_format($evaluacion->visitantes_promedio, 2) }}
@@ -51,7 +40,7 @@
                             {{ $interpretaciones['visitantes'][$evaluacion->clasificacion_visitantes] }}
                         </p>
                     </div>
-                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-6 text-center">
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-5 text-center">
                         <p class="text-sm text-amber-700">Residentes</p>
                         <p class="text-4xl font-semibold text-amber-700 mt-1">
                             {{ number_format($evaluacion->residentes_promedio, 2) }}
@@ -70,9 +59,11 @@
                      (Irritacion::BLOQUES, que pasa el controlador) en vez de un
                      array literal de pares: el conjunto de bloques ya vive
                      declarado una sola vez en el instrumento. --}}
+                <div class="grid xl:grid-cols-2 gap-x-6 gap-y-8 items-start">
                 @foreach($bloques as $bloque)
-                    <h4 class="text-base font-semibold text-gray-900 mt-6 mb-2">{{ $bloque['titulo'] }}</h4>
-                    <x-tabla-desplazable class="mb-6">
+                    <div class="min-w-0">
+                    <h4 class="text-base font-semibold text-gray-900 mb-2">{{ $bloque['titulo'] }}</h4>
+                    <x-tabla-desplazable>
                         <table class="min-w-full text-sm border-collapse border border-gray-200">
                             <thead class="bg-gray-50 text-gray-600">
                                 <tr>
@@ -98,12 +89,8 @@
                             </tbody>
                         </table>
                     </x-tabla-desplazable>
+                    </div>
                 @endforeach
-
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_irritacion.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
                 </div>
 
             </x-tarjeta>

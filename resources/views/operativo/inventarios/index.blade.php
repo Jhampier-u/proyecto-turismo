@@ -8,7 +8,7 @@
         </x-cabecera-matriz>
     </x-slot>
 
-    <div class="py-6 sm:py-8" x-data="{ vista: localStorage.getItem('inventario_vista') || 'lista' }"
+    <div class="py-6" x-data="{ vista: localStorage.getItem('inventario_vista') || 'lista' }"
          x-init="$watch('vista', v => localStorage.setItem('inventario_vista', v))">
 
 
@@ -86,7 +86,7 @@
                             </tbody>
                         </table>
                     </x-tabla-desplazable>
-                    <div class="p-4">{{ $inventarios->links() }}</div>
+                    @if($inventarios->hasPages())<div class="p-4">{{ $inventarios->links() }}</div>@endif
                 </x-tarjeta>
             </div>
 
@@ -141,8 +141,8 @@
                             <p class="text-xs text-indigo-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
                             @endif
 
-                            <div class="mt-3 pt-3 border-t flex gap-2">
-                                <x-boton :href="route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto" class="flex-1">Ver detalle</x-boton>
+                            <div class="mt-3 pt-3 border-t flex flex-wrap gap-2">
+                                <x-boton :href="route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto" class="flex-1">Ver</x-boton>
                                 <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto" class="flex-1">Editar</x-boton>
                                 <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
                                       method="POST" data-confirmar="{{ $inv->imagenes->isEmpty() ? '' : 'Se borrarán también sus fotos. ' }}Esta acción no se puede deshacer."
