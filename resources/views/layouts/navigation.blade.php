@@ -66,7 +66,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
-                       <img src="{{ asset('images/ecuador.png') }}" alt="Mi Logo" class="h-12 w-auto">
+                       <img src="{{ asset('images/ecuador.png') }}" alt="Ir al inicio" class="h-12 w-auto">
                     </a>
                 </div>
 

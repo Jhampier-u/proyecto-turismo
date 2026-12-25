@@ -2,6 +2,8 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    <h1 class="mb-6 text-xl font-semibold text-gray-900">Iniciar sesión</h1>
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
