@@ -64,8 +64,8 @@
                 // Irritacion::BLOQUES junto al resto de app/Matrices, que ya
                 // no tiene ninguna clase de Tailwind.
                 $bordesPorBloque = [
-                    'visitantes' => 'border-sky-400',
-                    'residentes' => 'border-amber-400',
+                    'visitantes' => 'border-l-sky-400',
+                    'residentes' => 'border-l-amber-400',
                 ];
             @endphp
 
