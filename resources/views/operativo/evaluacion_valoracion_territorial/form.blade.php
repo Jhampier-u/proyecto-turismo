@@ -100,8 +100,8 @@
                             </span>
                             <span class="text-base font-bold text-indigo-700">
                                 Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(3)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.000</span>
+                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
+                                <span class="text-gray-400 font-normal">/ 2.00</span>
                             </span>
                         </div>
                     </div>
@@ -147,8 +147,8 @@
                             </span>
                             <span class="text-base font-bold text-indigo-700">
                                 Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(3)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.000</span>
+                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
+                                <span class="text-gray-400 font-normal">/ 2.00</span>
                             </span>
                         </div>
                     </div>

@@ -126,7 +126,7 @@
                             <tfoot class="bg-gray-50 font-bold">
                                 <tr>
                                     <td colspan="3" class="border border-gray-300 p-2 text-right">TOTAL</td>
-                                    <td class="border border-gray-300 p-2 text-center">{{ number_format($total, 3) }}</td>
+                                    <td class="border border-gray-300 p-2 text-center">{{ number_format($total, 2) }}</td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -167,7 +167,7 @@
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: ctx => `CT: ${ctx.parsed.x.toFixed(3)} | UC: ${ctx.parsed.y.toFixed(3)}`
+                            label: ctx => `CT: ${ctx.parsed.x.toFixed(2)} | UC: ${ctx.parsed.y.toFixed(2)}`
                         }
                     },
                 },

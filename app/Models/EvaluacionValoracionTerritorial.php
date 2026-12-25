@@ -60,11 +60,14 @@ class EvaluacionValoracionTerritorial extends Model
      * de la ficha PDF para nombrar cada esquina del plano. Nunca es null: un
      * total null compara como 0 y cae por debajo del umbral, como siempre ha
      * hecho el accesor.
+     *
+     * Se clasifican las cifras que se enseñan, con dos decimales: un 0.999 se
+     * lee «1.00» y no puede quedar por debajo del corte.
      */
     public static function cuadranteDe(?float $ct, ?float $uc): string
     {
-        $ct = $ct >= ValoracionTerritorial::UMBRAL;
-        $uc = $uc >= ValoracionTerritorial::UMBRAL;
+        $ct = round((float) $ct, 2) >= ValoracionTerritorial::UMBRAL;
+        $uc = round((float) $uc, 2) >= ValoracionTerritorial::UMBRAL;
 
         return match (true) {
             $ct && $uc   => 'Territorio a Priorizar para el Turismo IV',

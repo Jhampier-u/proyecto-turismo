@@ -60,7 +60,9 @@ class EvaluacionPaisaje extends Model
      */
     public function getEscenarioAttribute(): array
     {
-        $total = $this->paisaje_total;
+        // Se clasifica la cifra que se enseña, con dos decimales: un 2.999 se
+        // lee «3.00» y no puede quedar en el escenario de abajo.
+        $total = round((float) $this->paisaje_total, 2);
 
         // ESCENARIOS va de mayor a menor: el primero cuyo umbral se alcanza gana.
         // Los umbrales son 4, 3, 2 y 1; por debajo de 1 queda el último.
@@ -78,11 +80,12 @@ class EvaluacionPaisaje extends Model
     /**
      * Lectura cualitativa de una categoría, por tramos de porcentaje sobre el
      * máximo: 80% Alto, 60% Medianamente Alto, 40% Medio, 20% Medianamente
-     * Bajo, y por debajo Bajo.
+     * Bajo, y por debajo Bajo. Sobre el promedio con los dos decimales que se
+     * enseñan, igual que el escenario.
      */
     public function lecturaDe(string $categoria): string
     {
-        $proporcion = $this->{"{$categoria}_promedio"} / Paisaje::MAXIMO;
+        $proporcion = round((float) $this->{"{$categoria}_promedio"}, 2) / Paisaje::MAXIMO;
 
         return match (true) {
             $proporcion >= 0.80 => 'Alto',

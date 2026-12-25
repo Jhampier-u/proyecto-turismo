@@ -208,7 +208,7 @@
                                     CALIFICACIÓN TOTAL FACTORES ENDÓGENOS (FN):
                                 </td>
                                 <td class="border border-gray-300 p-3 text-2xl">
-                                    {{ $cifra($eval->fn_total, 4) }}
+                                    {{ $cifra($eval->fn_total, 2) }}
                                 </td>
                             </tr>
                         </tfoot>
@@ -292,7 +292,7 @@
                                     CALIFICACIÓN TOTAL FACTORES EXÓGENOS (FX):
                                 </td>
                                 <td class="border border-gray-300 p-3 text-2xl">
-                                    {{ $cifra($eval->fx_total, 4) }}
+                                    {{ $cifra($eval->fx_total, 2) }}
                                 </td>
                             </tr>
                         </tfoot>
@@ -398,7 +398,7 @@
                     legend: { display: false },
                     tooltip: {
                         callbacks: {
-                            label: ctx => `FN: ${ctx.parsed.x.toFixed(3)} | FX: ${ctx.parsed.y.toFixed(3)}`
+                            label: ctx => `FN: ${ctx.parsed.x.toFixed(2)} | FX: ${ctx.parsed.y.toFixed(2)}`
                         }
                     },
                     annotation: {

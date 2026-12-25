@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Matrices\Frecuentacion;
+use App\Matrices\Potencialidad;
 use App\Matrices\ValoracionTerritorial;
+use App\Models\EvaluacionPaisaje;
+use App\Models\EvaluacionValoracionTerritorial;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\VocacionTuristicaTerritorio;
@@ -50,6 +53,33 @@ class CifrasTest extends TestCase
         $this->assertSame('Mediana Vocación Turística', VocacionTuristicaTerritorio::vocacionPara(1.0951));
         $this->assertSame('Mediana Vocación Turística', VocacionTuristicaTerritorio::vocacionPara(2.0949));
         $this->assertSame('Alta Vocación Turística', VocacionTuristicaTerritorio::vocacionPara(2.0951));
+    }
+
+    /** Un 2.999 se lee «3.00»: no puede quedar en el escenario de abajo. */
+    public function test_paisaje_se_clasifica_con_los_decimales_que_se_ensenan(): void
+    {
+        $escenario = fn(float $total) => (new EvaluacionPaisaje)->forceFill(['paisaje_total' => $total])->escenario['nombre'];
+        $lectura   = fn(float $media) => (new EvaluacionPaisaje)->forceFill(['ep_promedio' => $media])->lecturaDe('ep');
+
+        $this->assertSame($escenario(3.0), $escenario(2.995));
+        $this->assertSame($escenario(2.5), $escenario(2.994));
+        $this->assertNotSame($escenario(2.994), $escenario(2.995));
+
+        $this->assertSame('Alto', $lectura(3.995));
+        $this->assertSame('Medianamente Alto', $lectura(3.994));
+    }
+
+    public function test_potencialidad_se_clasifica_con_los_decimales_que_se_ensenan(): void
+    {
+        $this->assertSame(Potencialidad::CUADRANTES['alto'], Potencialidad::cuadrante(0.9951, 0.9951));
+        $this->assertSame(Potencialidad::CUADRANTES['bajo'], Potencialidad::cuadrante(0.9949, 0.9949));
+    }
+
+    public function test_valoracion_se_clasifica_con_los_decimales_que_se_ensenan(): void
+    {
+        $this->assertSame('Territorio a Priorizar para el Turismo IV', EvaluacionValoracionTerritorial::cuadranteDe(0.9951, 0.9951));
+        $this->assertSame('Territorio No Apto para el Turismo', EvaluacionValoracionTerritorial::cuadranteDe(0.9949, 0.9949));
+        $this->assertSame('Territorio No Apto para el Turismo', EvaluacionValoracionTerritorial::cuadranteDe(null, null));
     }
 
     public function test_los_rangos_del_vtt_no_dejan_huecos(): void

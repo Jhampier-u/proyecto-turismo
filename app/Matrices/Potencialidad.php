@@ -69,6 +69,9 @@ class Potencialidad
     /**
      * El cuadrante cruza los dos ejes: sin uno de ellos no hay punto que
      * situar, y devolver «Bajo» sería un veredicto, no un hueco.
+     *
+     * Se clasifican las cifras que se enseñan, con dos decimales: un 0.999 se
+     * lee «1.00» y no puede quedar por debajo del corte.
      */
     public static function cuadrante(?float $fn, ?float $fx): ?string
     {
@@ -76,7 +79,9 @@ class Potencialidad
             return null;
         }
 
-        $u = self::UMBRAL_CUADRANTE;
+        $fn = round($fn, 2);
+        $fx = round($fx, 2);
+        $u  = self::UMBRAL_CUADRANTE;
 
         return match (true) {
             $fn >= $u && $fx >= $u => self::CUADRANTES['alto'],

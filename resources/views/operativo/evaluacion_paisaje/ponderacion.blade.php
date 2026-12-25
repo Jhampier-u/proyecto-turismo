@@ -94,7 +94,7 @@
                         <tfoot class="bg-gray-50 font-bold">
                             <tr>
                                 <td colspan="4" class="border border-gray-300 p-3 text-right">RESULTADO</td>
-                                <td class="border border-gray-300 p-3 text-center">{{ number_format($evaluacion->paisaje_total, 3) }}</td>
+                                <td class="border border-gray-300 p-3 text-center">{{ number_format($evaluacion->paisaje_total, 2) }}</td>
                             </tr>
                         </tfoot>
                     </table>
