@@ -21,6 +21,5 @@ Rama: `modulos` sobre `main`. Suite: 857 → **958 tests**
 
 ## Pendiente
 
-- Que el usuario apruebe la fusión. Después: suite sobre `main`, SHA del merge en
-  el traspaso y subir.
+- Fusionada en `05967ec`, **958 tests** sobre `main`, también en PostgreSQL.
 - Las dudas para quien hizo las matrices: punto 25 de §6 del traspaso.

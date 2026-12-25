@@ -1,16 +1,14 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `potencialidad-borrada`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `modulos`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `potencialidad-borrada` (merge
-`50817aa`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **857 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `modulos` (merge
+`05967ec`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **958 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. **Hay una rama abierta, `modulos`**
-(módulos Diagnóstico y Producto): terminada, revisada y con **958 tests** en
-verde, pendiente solo de que el usuario apruebe la fusión.
+La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -43,7 +41,7 @@ de §6 y la configuración de Render.
 > propio código — documentación que se quedó atrás sin que nada fallara —, esta
 > vez dentro del documento que existe para evitarla.
 
-El último commit que toca **código** es `d4b34a0`, dentro de ese merge. Lo que
+El último commit que toca **código** es `dc6be0e`, justo después de ese merge. Lo que
 haya encima en `main` son commits de este documento: si el árbol está limpio y
 `git log --oneline -1` enseña un `docs(traspaso)`, la cifra sigue valiendo sin
 volver a correr nada.
@@ -2060,7 +2058,7 @@ Suite **856 → 857**. Cuando la validación de Potencialidad se rechaza:
 - El jefe tampoco pierde los campos que acababa de activar o desactivar: se
   repinta la selección enviada, que sigue sin guardarse hasta que se acepte.
 
-### Rama `modulos` — módulos Diagnóstico y Producto (25 de diciembre de 2026)
+### Rama `modulos` — módulos Diagnóstico y Producto, fusionada (merge `05967ec`, 25 de diciembre de 2026)
 
 Diseño `docs/superpowers/specs/2026-12-25-modulo-producto-design.md` (§6 explica
 la arquitectura). Suite **857 → 958**.
@@ -2083,6 +2081,10 @@ la arquitectura). Suite **857 → 958**.
   daban 500 («+2» en una escala, «03» en una opción), un 500 cuando dos personas
   guardaban a la vez por primera vez, y definiciones de los Excel que faltaban.
   Está todo arreglado y con tests, salvo los textos, que se cotejaron a mano.
+- **Comprobado en PostgreSQL 16 y con la imagen de producción**, antes de subir:
+  la suite, la migración nueva sobre una base ya sembrada y el arranque con
+  `entrypoint.sh`. Salió un fallo solo de PostgreSQL —un choque de índice único
+  anula la transacción abierta—, arreglado en `dc6be0e` con `withSavepointIfNeeded`.
 
 ## 4. Lo que hay que saber para continuar
 
@@ -2691,7 +2693,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     - Un admin puede quitarse a sí mismo el rol de admin.
     - Una cuenta sin rol llega a la 403 y no tiene cómo cerrar sesión. Usuarios
       ya no crea cuentas así.
-    - `post_max_size` está en el `Dockerfile` sin construir la imagen (punto 19).
+    - ~~`post_max_size` está en el `Dockerfile` sin construir la imagen~~ — la
+      imagen se construyó y arranca (`modulos`); falta un envío real de fotos.
     - Los correos se comprobaron en un test, no enviándolos: falta el SMTP.
 
 24. ~~**Cabo de `controles-y-portada`**: en Potencialidad reaparecía una respuesta
@@ -2708,7 +2711,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
     - Indicadores, fase dos: ¿un 50 % justo aprueba? Ahora sí.
     - Si el jefe valida justo mientras alguien del equipo guarda, puede quedar en
       borrador. Diagnóstico hace lo mismo.
-    - Sin comprobar: PostgreSQL, la imagen de Docker y un móvil real.
+    - Sin comprobar: un móvil real.
 
 ### Fuera de código, en Render
 
