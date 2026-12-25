@@ -1,4 +1,4 @@
-@props(['nombre', 'zona', 'rutaFormulario'])
+@props(['nombre', 'zona', 'rutaFormulario' => null, 'href' => null])
 
 {{--
     Aviso compartido por las vistas de resultados cuando no hay nada que
@@ -44,7 +44,7 @@
              además es la única que tiene sentido ofrecer aquí -si no hay
              resultados es porque falta rellenar el formulario-. --}}
         <div class="mt-6 flex justify-center">
-            <x-boton :href="route($rutaFormulario, $zona->id)">
+            <x-boton :href="$href ?? route($rutaFormulario, $zona->id)">
                 Ir al formulario
             </x-boton>
         </div>

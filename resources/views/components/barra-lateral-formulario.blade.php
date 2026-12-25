@@ -1,4 +1,4 @@
-@props(['clave', 'zona', 'secciones', 'bloqueado', 'formulario', 'total' => null, 'respondidos' => null])
+@props(['zona', 'secciones', 'bloqueado', 'formulario', 'clave' => null, 'total' => null, 'respondidos' => null, 'validada' => null])
 
 {{--
     Barra lateral fija de un formulario de matriz: cuántos criterios lleva
@@ -30,6 +30,9 @@
     -nunca uno solo- porque un numerador calculado con un denominador
     ajeno es la manera más fácil de fabricar un «X de Y» que no significa
     nada; si alguien pasa solo uno, esto revienta en vez de adivinar.
+
+    :validada evita la consulta del estado a quien ya tiene la evaluación
+    cargada: Producto, cuyas matrices no están en el Registro.
 
     Oculto por debajo de 1024px (lg): el formulario vuelve a su única
     columna de siempre, con el botón de guardar de siempre al final. La
@@ -70,10 +73,12 @@
     // palabra "franja": esto no tiene nada que ver con <x-franja-matriz> -es
     // el aviso de reapertura del botón de la barra lateral-, y reutilizar su
     // nombre solo invitaría a confundirlo con un hermano real.
-    $entradaMatriz      = \App\Matrices\Registro::ENTRADAS[$clave];
-    $modeloMatriz       = $entradaMatriz['modelo'];
-    $filaEstado         = $modeloMatriz::where('zona_id', $zona->id)->first(['estado']);
-    $evaluacionValidada = $filaEstado?->estado === 'confirmado';
+    if ($validada === null) {
+        $entradaMatriz = \App\Matrices\Registro::ENTRADAS[$clave];
+        $modeloMatriz  = $entradaMatriz['modelo'];
+        $filaEstado    = $modeloMatriz::where('zona_id', $zona->id)->first(['estado']);
+        $validada      = $filaEstado?->estado === 'confirmado';
+    }
 @endphp
 
 <aside class="hidden lg:block lg:sticky lg:top-6 lg:self-start w-64 shrink-0">
@@ -115,7 +120,7 @@
                  4 solo estaba junto a los botones del final del formulario, y
                  este de aquí -el que está siempre a la vista- reabría una
                  matriz validada sin advertirlo. --}}
-            @if($evaluacionValidada)
+            @if($validada)
                 <x-aviso-reapertura class="mb-2" />
             @endif
 

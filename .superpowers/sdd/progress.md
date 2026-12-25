@@ -7,16 +7,20 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Potencialidad y la respuesta borrada
+# Progreso — Módulos Diagnóstico y Producto
 
-Origen: punto 24 del traspaso.
-Rama: `potencialidad-borrada` sobre `main`. Suite: 856 → **857 tests**
+Diseño: `docs/superpowers/specs/2026-12-25-modulo-producto-design.md`.
+Rama: `modulos` sobre `main`. Suite: 857 → **958 tests**
 
 ## Hecho
 
-- Repintado tras una validación rechazada: respuesta borrada, campo desactivado
-  y selección del jefe. Test que fallaba antes, y recorrido en Chrome.
+- Las veinte matrices de Producto, sus resultados y su ficha PDF.
+- Pestañas en la zona, progreso por módulo en los tableros y portada.
+- Revisión de la rama entera: diez hallazgos, los diez arreglados.
+- Chrome a 375 y 1280 px como jefe, equipo, admin y sin sesión.
 
 ## Pendiente
 
-- Nada: fusionada en `50817aa`, **857 tests** sobre `main`.
+- Que el usuario apruebe la fusión. Después: suite sobre `main`, SHA del merge en
+  el traspaso y subir.
+- Las dudas para quien hizo las matrices: punto 25 de §6 del traspaso.

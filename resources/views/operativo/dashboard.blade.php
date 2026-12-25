@@ -71,13 +71,15 @@
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['validadas'] }}</p>
                     <h3 class="text-lg font-medium text-gray-800 mt-1">Matrices validadas</h3>
-                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['matrices'] }} en total</p>
+                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['matrices'] }} de Diagnóstico</p>
+                    <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['validadas'] }} de {{ $resumen['producto']['matrices'] }}</p>
                 </x-tarjeta>
 
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['terminadas'] }}</p>
                     <h3 class="text-lg font-medium text-gray-800 mt-1">Zonas terminadas</h3>
-                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['zonas'] }} asignadas</p>
+                    <p class="text-sm text-gray-600 mt-2">de {{ $resumen['zonas'] }}, en Diagnóstico</p>
+                    <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['terminadas'] }} de {{ $resumen['zonas'] }}</p>
                 </x-tarjeta>
             </div>
             @endif
@@ -126,6 +128,7 @@
 
                                     <td class="px-6 py-4">
                                         <x-desglose-estados :progreso="$p" />
+                                        <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-2" />
                                     </td>
 
                                     <td class="px-6 py-4">
@@ -175,6 +178,7 @@
                                      style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
                             </div>
                             <x-desglose-estados :progreso="$p" class="mt-3" />
+                            <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-3" />
                         </div>
 
                         {{-- Dos botones, no siete. El resto vive dentro de la zona.

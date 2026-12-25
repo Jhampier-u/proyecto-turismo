@@ -260,7 +260,8 @@ class DashboardTest extends TestCase
         $this->assertStringContainsString('>2</p>', $franja);
         $this->assertStringContainsString('Matrices validadas', $franja);
         $this->assertStringContainsString('>3</p>', $franja);
-        $this->assertStringContainsString('de 20 en total', $franja);
+        $this->assertStringContainsString('de 20 de Diagnóstico', $franja);
+        $this->assertStringContainsString('Producto: 0 de 40', $franja);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Matrices\Producto\Catalogo;
 use App\Matrices\Registro;
 use App\Models\User;
 use Database\Seeders\SystemSeeder;
@@ -15,12 +16,12 @@ class PortadaTest extends TestCase
 
     public function test_nombra_las_mismas_matrices_que_la_aplicacion(): void
     {
-        $respuesta = $this->get('/')->assertOk()->assertSee('Diez matrices');
+        $respuesta = $this->get('/')->assertOk()->assertSee('Treinta matrices');
 
-        // «Diez» va escrito en letra: si el Registro crece, hay que cambiarlo.
-        $this->assertCount(10, Registro::matrices());
+        // «Treinta» va escrito en letra: si se añade una, hay que cambiarlo.
+        $this->assertCount(30, Registro::matrices() + Catalogo::ENTRADAS);
 
-        foreach (Registro::ENTRADAS as $entrada) {
+        foreach (Registro::ENTRADAS + Catalogo::ENTRADAS as $entrada) {
             $respuesta->assertSee($entrada['nombre']);
         }
     }

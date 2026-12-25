@@ -61,9 +61,9 @@ class ConfirmarTest extends TestCase
             $lugares += $frases;
         }
 
-        // 8 formularios de matriz, las 2 listas en su componente común,
-        // reconfigurar Potencialidad y 8 de borrar.
-        $this->assertSame(18, $lugares);
+        // 8 formularios de matriz y el de Producto, las 2 listas en su
+        // componente común, reconfigurar Potencialidad y 9 de borrar.
+        $this->assertSame(20, $lugares);
     }
 
     /**

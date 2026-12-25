@@ -17,9 +17,11 @@ final class AvisosAdmin
 
     /**
      * @param  Collection<int, Zona> $zonas con `jefe` cargado
+     * @param  array $progreso el de Diagnóstico
+     * @param  array $producto el de Producto (EstadoProducto::progresoDe)
      * @return list<array{tipo: string, zona: Zona, texto: string}>
      */
-    public static function de(Collection $zonas, array $progreso, array $ediciones): array
+    public static function de(Collection $zonas, array $progreso, array $ediciones, array $producto = []): array
     {
         $porTipo = ['sin_jefe' => [], 'por_validar' => [], 'parada' => []];
 
@@ -33,18 +35,23 @@ final class AvisosAdmin
                 continue;
             }
 
-            $p = $progreso[$zona->id];
+            $modulos    = array_filter([$progreso[$zona->id], $producto[$zona->id] ?? null]);
+            $borradores = array_sum(array_column($modulos, 'borradores'));
 
-            if ($p['borradores'] > 0) {
-                $cuantas = $p['borradores'] === 1 ? '1 matriz' : "{$p['borradores']} matrices";
+            if ($borradores > 0) {
+                $cuantas = $borradores === 1 ? '1 matriz' : "{$borradores} matrices";
                 $porTipo['por_validar'][] = self::aviso('por_validar', $zona, "{$cuantas} en borrador · jefe {$zona->jefe->name}");
             }
 
-            $empezada = $p['hechas'] + $p['borradores'] > 0;
-            $completa = $p['hechas'] >= $p['total'];
-            $edicion  = $ediciones[$zona->id];
+            // Por módulo: una zona con el Diagnóstico terminado no está parada
+            // por no haber empezado Producto.
+            $aMedias = array_filter(
+                $modulos,
+                fn(array $p) => $p['hechas'] + $p['borradores'] > 0 && $p['hechas'] < $p['total']
+            );
+            $edicion = $ediciones[$zona->id];
 
-            if ($empezada && ! $completa && $edicion !== null) {
+            if ($aMedias !== [] && $edicion !== null) {
                 $dias = (int) $edicion['fecha']->diffInDays(now());
 
                 if ($dias > self::DIAS_PARADA) {

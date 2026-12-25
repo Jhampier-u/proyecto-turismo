@@ -1,4 +1,4 @@
-@props(['zona' => null, 'clave' => null, 'actual' => null])
+@props(['zona' => null, 'clave' => null, 'actual' => null, 'tramos' => []])
 
 {{--
     Dónde estás, y cómo subir.
@@ -16,6 +16,10 @@
     aunque tengan título. Ninguno tiene ruta, así que serían un tramo intermedio
     no navegable, y una miga que no lleva a ningún sitio enseña una jerarquía
     que la aplicación no tiene.
+
+    :tramos son pasos intermedios ya resueltos ([texto, destino]), entre la zona
+    y la hoja. Los usa Producto, cuyas matrices no están en el Registro y cuya
+    página de zona es otra.
 --}}
 
 @php
@@ -33,6 +37,8 @@
     }
 
     $esAdmin = auth()->user()->esAdmin();
+
+    $intermedios = $tramos;
 
     $tramos = [[
         'texto'   => $esAdmin ? 'Zonas' : 'Mis Zonas',
@@ -61,6 +67,10 @@
             'texto'   => $entrada['nombre'],
             'destino' => $rutaEditar ? route($rutaEditar, $zona->id) : null,
         ];
+    }
+
+    foreach ($intermedios as [$texto, $destino]) {
+        $tramos[] = ['texto' => $texto, 'destino' => $destino];
     }
 
     if ($actual !== null) {
