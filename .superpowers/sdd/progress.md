@@ -7,19 +7,18 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Módulos Diagnóstico y Producto
+# Progreso — Estilo ordenado
 
-Diseño: `docs/superpowers/specs/2026-12-25-modulo-producto-design.md`.
-Rama: `modulos` sobre `main`. Suite: 857 → **958 tests**
+Diseño: `docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`.
+Rama: `estilo-ordenado` sobre `main`. Suite: 958 → **961 tests**
 
 ## Hecho
 
-- Las veinte matrices de Producto, sus resultados y su ficha PDF.
-- Pestañas en la zona, progreso por módulo en los tableros y portada.
-- Revisión de la rama entera: diez hallazgos, los diez arreglados.
-- Chrome a 375 y 1280 px como jefe, equipo, admin y sin sesión.
+- Pestañas de módulo como tarjetas, cabecera única y formularios en filas.
+- Negrita solo en títulos; fuera fuentes, pesos, siglas y avisos repetidos.
+- Definiciones largas plegadas; resultados lado a lado.
+- Chrome a 375, 1280 y 1440 px como jefe, equipo y admin.
 
 ## Pendiente
 
-- Fusionada en `05967ec`, **958 tests** sobre `main`, también en PostgreSQL.
-- Las dudas para quien hizo las matrices: punto 25 de §6 del traspaso.
+- Decidir la fusión. Después, suite sobre `main`, SHA en el traspaso y subir.
