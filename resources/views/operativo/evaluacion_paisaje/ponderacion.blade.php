@@ -21,11 +21,11 @@
 
         // Clases completas: Tailwind purga las construidas por concatenación.
         $estilos = [
-            'Eficiente'   => ['caja' => 'bg-green-50 border-green-500',   'texto' => 'text-green-700',  'emoji' => '🟢'],
-            'Proactivo'   => ['caja' => 'bg-teal-50 border-teal-500',     'texto' => 'text-teal-700',   'emoji' => '🔵'],
-            'Neutro'      => ['caja' => 'bg-yellow-50 border-yellow-500', 'texto' => 'text-yellow-700', 'emoji' => '🟡'],
-            'Reactivo'    => ['caja' => 'bg-orange-50 border-orange-500', 'texto' => 'text-orange-700', 'emoji' => '🟠'],
-            'Inexistente' => ['caja' => 'bg-red-50 border-red-500',       'texto' => 'text-red-700',    'emoji' => '🔴'],
+            'Eficiente'   => ['caja' => 'bg-green-50 border-green-200',   'texto' => 'text-green-700'],
+            'Proactivo'   => ['caja' => 'bg-teal-50 border-teal-200',     'texto' => 'text-teal-700'],
+            'Neutro'      => ['caja' => 'bg-yellow-50 border-yellow-200', 'texto' => 'text-yellow-700'],
+            'Reactivo'    => ['caja' => 'bg-orange-50 border-orange-200', 'texto' => 'text-orange-700'],
+            'Inexistente' => ['caja' => 'bg-red-50 border-red-200',       'texto' => 'text-red-700'],
         ][$escenario['nombre']];
 
         $etiquetas = collect($categorias)->map(fn($c) => $c['nombre'])->values()->all();
@@ -43,11 +43,10 @@
                 </p>
             @endif
 
-            <div class="w-full p-8 rounded-xl border-4 text-center mb-8 {{ $estilos['caja'] }}">
-                <p class="text-5xl mb-3">{{ $estilos['emoji'] }}</p>
-                <p class="text-sm uppercase tracking-wide text-gray-500 font-semibold">Escenario</p>
-                <p class="text-3xl font-semibold uppercase {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
-                <p class="text-lg font-bold text-gray-700 mt-2">
+            <div class="w-full p-5 sm:p-8 rounded-xl border text-center mb-8 {{ $estilos['caja'] }}">
+                <p class="text-sm font-medium text-gray-600">Escenario</p>
+                <p class="text-3xl font-semibold {{ $estilos['texto'] }}">{{ $escenario['nombre'] }}</p>
+                <p class="text-lg font-semibold text-gray-700 mt-2">
                     {{ number_format($evaluacion->paisaje_total, 2) }} / 5.00
                     <span class="text-sm font-normal text-gray-500">({{ $escenario['rango'] }})</span>
                 </p>
@@ -134,7 +133,7 @@
         new Chart(document.getElementById('radarPaisaje').getContext('2d'), {
             type: 'radar',
             data: {
-                labels: @json($etiquetas),
+                labels: @json($etiquetas).map(t => t.replace(' Paisaj', '|Paisaj').replace(' de Interés', '|de Interés').split('|')),
                 datasets: [{
                     label: @json($zona->nombre),
                     data: @json($valores),

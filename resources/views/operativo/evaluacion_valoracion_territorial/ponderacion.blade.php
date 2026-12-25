@@ -40,27 +40,26 @@
                 ══════════════════════════════════════════ --}}
                 @php
                     $estilos = [
-                        'Territorio a Priorizar para el Turismo IV' => ['caja' => 'bg-green-50 border-green-500',  'texto' => 'text-green-700',  'emoji' => '🟢', 'lectura' => 'Apto en ambas dimensiones: contenido territorial y conectividad.'],
-                        'Territorio con Limitación II'              => ['caja' => 'bg-yellow-50 border-yellow-500','texto' => 'text-yellow-700', 'emoji' => '🟡', 'lectura' => 'Bien conectado, pero sin base territorial suficiente.'],
-                        'Territorio con Limitación III'             => ['caja' => 'bg-indigo-50 border-indigo-500',    'texto' => 'text-indigo-700',   'emoji' => '🔵', 'lectura' => 'Con base territorial, pero aislado.'],
-                        'Territorio No Apto para el Turismo'        => ['caja' => 'bg-red-50 border-red-500',      'texto' => 'text-red-700',    'emoji' => '🔴', 'lectura' => 'Ni contenido territorial ni conectividad.'],
+                        'Territorio a Priorizar para el Turismo IV' => ['caja' => 'bg-green-50 border-green-200',  'texto' => 'text-green-700', 'lectura' => 'Apto en ambas dimensiones: contenido territorial y conectividad.'],
+                        'Territorio con Limitación II'              => ['caja' => 'bg-yellow-50 border-yellow-200','texto' => 'text-yellow-700', 'lectura' => 'Bien conectado, pero sin base territorial suficiente.'],
+                        'Territorio con Limitación III'             => ['caja' => 'bg-indigo-50 border-indigo-200',    'texto' => 'text-indigo-700', 'lectura' => 'Con base territorial, pero aislado.'],
+                        'Territorio No Apto para el Turismo'        => ['caja' => 'bg-red-50 border-red-200',      'texto' => 'text-red-700', 'lectura' => 'Ni contenido territorial ni conectividad.'],
                     ][$evaluacion->cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10 {{ $estilos['caja'] }}">
-                    <p class="text-5xl mb-3">{{ $estilos['emoji'] }}</p>
-                    <p class="text-2xl font-semibold uppercase {{ $estilos['texto'] }}">{{ $evaluacion->cuadrante }}</p>
+                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10 {{ $estilos['caja'] }}">
+                    <p class="text-2xl font-semibold {{ $estilos['texto'] }}">{{ $evaluacion->cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $estilos['lectura'] }}</p>
-                    <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
+                            <p class="text-sm font-medium text-gray-600">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
-                            <p class="text-xs text-gray-400">Escala 0 – 2</p>
+                            <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
+                            <p class="text-sm font-medium text-gray-600">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
                             <p class="text-4xl font-semibold text-teal-600">{{ number_format($evaluacion->uc_total, 2) }}</p>
-                            <p class="text-xs text-gray-400">Escala 0 – 2</p>
+                            <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
                     </div>
                 </div>

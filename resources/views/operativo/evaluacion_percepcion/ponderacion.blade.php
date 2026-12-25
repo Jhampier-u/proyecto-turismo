@@ -16,9 +16,9 @@
         $totalPct      = $sinDatos ? 0 : $evaluacion->percepcion_total * 100;
         $interpTexto   = $sinDatos ? 'Percepción Desfavorable' : \App\Matrices\Percepcion::interpretacion($evaluacion->percepcion_total);
         $interp        = [$interpTexto, [
-            'Percepción Favorable'    => 'bg-green-600',
-            'Percepción Moderada'     => 'bg-yellow-500',
-            'Percepción Desfavorable' => 'bg-red-600',
+            'Percepción Favorable'    => 'bg-green-50 border-green-200 text-green-800',
+            'Percepción Moderada'     => 'bg-yellow-50 border-yellow-200 text-yellow-800',
+            'Percepción Desfavorable' => 'bg-red-50 border-red-200 text-red-800',
         ][$interpTexto]];
     @endphp
 
@@ -129,10 +129,10 @@
                 </x-tabla-desplazable>
 
                 {{-- Banner interpretación --}}
-                <div class="{{ $interp[1] }} text-white text-center rounded-lg p-6 mb-10">
-                    <p class="uppercase text-sm font-semibold opacity-90">Interpretación Global</p>
-                    <p class="text-3xl font-bold mt-1">{{ $interp[0] }}</p>
-                    <p class="mt-1 opacity-90">Nivel de percepción de la localidad hacia el turismo: <b>{{ number_format($totalPct, 1) }}%</b></p>
+                <div class="{{ $interp[1] }} text-center border rounded-xl p-5 sm:p-8 mb-10">
+                    <p class="text-sm font-medium text-gray-600">Interpretación global</p>
+                    <p class="text-3xl font-semibold mt-1">{{ $interp[0] }}</p>
+                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: <b>{{ number_format($totalPct, 1) }}%</b></p>
                 </div>
 
                 {{-- Gráfica de Radar --}}

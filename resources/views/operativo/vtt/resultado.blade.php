@@ -11,10 +11,10 @@
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                <h3 class="text-lg font-semibold text-gray-900 mb-8">Dictamen Final</h3>
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Dictamen final</h3>
 
                 <div class="flex flex-col items-center mb-10">
-                    <p class="text-base font-bold text-gray-500 uppercase tracking-widest mb-6">
+                    <p class="text-base font-semibold text-gray-900 mb-6 text-center">
                         Gráfica de Vocación Turística del Territorio
                     </p>
 
@@ -104,7 +104,7 @@
                         <span class="flex items-center gap-2 text-sm font-semibold text-red-600">
                             <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
                         </span>
-                        <span class="flex items-center gap-2 text-sm font-semibold text-yellow-600">
+                        <span class="flex items-center gap-2 text-sm font-semibold text-yellow-700">
                             <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
                         </span>
                         <span class="flex items-center gap-2 text-sm font-semibold text-green-600">
@@ -114,23 +114,23 @@
                 </div>
 
                 {{-- RESULTADO --}}
-                <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10
-                    {{ $vtt->vocacion_texto == 'Alta Vocación Turística'  ? 'border-green-500 bg-green-50'  :
-                      ($vtt->vocacion_texto == 'Baja Vocación Turística'  ? 'border-red-500 bg-red-50'      :
-                                                                            'border-yellow-500 bg-yellow-50') }}">
-                    <p class="text-2xl text-gray-500 mb-1">Valor de Vocación Turística (VTT)</p>
-                    <p class="text-7xl font-semibold mb-3
+                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10
+                    {{ $vtt->vocacion_texto == 'Alta Vocación Turística'  ? 'border-green-200 bg-green-50'  :
+                      ($vtt->vocacion_texto == 'Baja Vocación Turística'  ? 'border-red-200 bg-red-50'      :
+                                                                            'border-yellow-200 bg-yellow-50') }}">
+                    <p class="text-base font-medium text-gray-600 mb-1">Valor de Vocación Turística (VTT)</p>
+                    <p class="text-5xl sm:text-6xl font-semibold mb-3
                         {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
-                          ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-500') }}">
+                          ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-700') }}">
                         {{ number_format($vtt->vtt, 2) }}
                     </p>
-                    <p class="text-3xl font-semibold uppercase tracking-wide
+                    <p class="text-3xl font-semibold
                         {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-700' :
                           ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-700'   : 'text-yellow-700') }}">
                         {{ $vtt->vocacion_texto }}
                     </p>
                     @if($vtt->exists)
-                    <p class="text-sm text-gray-400 mt-4">
+                    <p class="text-sm text-gray-500 mt-4">
                         Reporte finalizado por {{ $vtt->user->name ?? 'Sistema' }} el {{ $vtt->created_at->format('d/m/Y') }}
                     </p>
                     @endif
@@ -154,7 +154,7 @@
                             </tr>
                             <tr class="bg-yellow-50">
                                 <td class="border border-gray-200 p-3 font-semibold">{{ ucfirst($rangos['mediana']) }}</td>
-                                <td class="border border-gray-200 p-3 font-semibold text-yellow-600">Mediana Vocación Turística</td>
+                                <td class="border border-gray-200 p-3 font-semibold text-yellow-700">Mediana Vocación Turística</td>
                                 <td class="border border-gray-200 p-3 text-left text-gray-600">Cuenta con limitaciones para el desarrollo turístico, pero pueden trabajarse de manera conjunta.</td>
                             </tr>
                             <tr class="bg-green-50">
@@ -184,7 +184,7 @@
                                 <td class="border border-gray-200 p-3 font-semibold text-green-600">{{ number_format($vtt->fet, 2) }}</td>
                                 <td class="border border-gray-200 p-3 font-semibold text-lg
                                     {{ $vtt->vocacion_texto == 'Alta Vocación Turística' ? 'text-green-600' :
-                                      ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-500') }}">
+                                      ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-600'   : 'text-yellow-700') }}">
                                     {{ number_format($vtt->vtt, 2) }}
                                 </td>
                             </tr>

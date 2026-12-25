@@ -63,29 +63,28 @@
 
                     $presentacion = [
                         'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-400', 'bg-gray-50', 'text-gray-700', '⚪'],
-                        $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-500', 'bg-green-50', 'text-green-700', '🟢'],
-                        $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-500', 'bg-yellow-50', 'text-yellow-700', '🟡'],
-                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-indigo-500', 'bg-indigo-50', 'text-indigo-700', '🔵'],
-                        $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-500', 'bg-red-50', 'text-red-700', '🔴'],
+                        $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-200', 'bg-green-50', 'text-green-700'],
+                        $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-200', 'bg-yellow-50', 'text-yellow-700'],
+                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-indigo-200', 'bg-indigo-50', 'text-indigo-700'],
+                        $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-200', 'bg-red-50', 'text-red-700'],
                     ];
 
-                    [$descripcion, $colorBorder, $colorBg, $colorText, $emoji] = $presentacion[$cuadrante];
+                    [$descripcion, $colorBorder, $colorBg, $colorText] = $presentacion[$cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10 {{ $colorBorder }} {{ $colorBg }}">
-                    <p class="text-5xl mb-3">{{ $emoji }}</p>
-                    <p class="text-2xl font-semibold uppercase {{ $colorText }}">{{ $cuadrante }}</p>
+                <div class="w-full mx-auto p-5 sm:p-8 rounded-xl border text-center mb-10 {{ $colorBorder }} {{ $colorBg }}">
+                    <p class="text-2xl font-semibold {{ $colorText }}">{{ $cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $descripcion }}</p>
-                    <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 max-w-md mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
+                            <p class="text-sm font-medium text-gray-600">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
                             <p class="text-4xl font-semibold text-indigo-600">{{ $cifra($fn, 2) }}</p>
-                            <p class="text-xs text-gray-400">Oferta + Infraestructura</p>
+                            <p class="text-xs text-gray-500">Oferta + Infraestructura</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
+                            <p class="text-sm font-medium text-gray-600">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
                             <p class="text-4xl font-semibold text-teal-600">{{ $cifra($fx, 2) }}</p>
-                            <p class="text-xs text-gray-400">Demanda + Superestructura</p>
+                            <p class="text-xs text-gray-500">Demanda + Superestructura</p>
                         </x-tarjeta>
                     </div>
                 </div>
@@ -94,7 +93,7 @@
                      GRÁFICO DE CUADRANTES
                 ══════════════════════════════════════════ --}}
                 <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el Plano de Potencialidad</h4>
-                <div class="flex justify-center mb-10">
+                <div class="relative mx-auto mb-10 w-full max-w-[500px]">
                     <canvas id="cuadranteChart" width="500" height="500"></canvas>
                 </div>
 
@@ -102,7 +101,7 @@
                      TABLA FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
                 <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-semibold text-gray-900 mb-4 mt-8">
-                    📊 Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
+                    Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
                 <x-tabla-desplazable class="border border-gray-200 mb-8">
@@ -238,7 +237,7 @@
                      TABLA FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
                 <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-semibold text-gray-900 mb-4 mt-8">
-                    📊 Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
+                    Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 
                 <x-tabla-desplazable class="border border-gray-200 mb-8">
@@ -319,22 +318,22 @@
                         <tbody>
                             <tr class="bg-red-50">
                                 <td class="border border-gray-200 p-2 font-semibold">0.00 – 0.99</td>
-                                <td class="border border-gray-200 p-2">🔴 Bajo</td>
+                                <td class="border border-gray-200 p-2">Bajo</td>
                                 <td class="border border-gray-200 p-2 text-left">Ausencia o graves deficiencias. Requiere desarrollo desde cero.</td>
                             </tr>
                             <tr class="bg-yellow-50">
                                 <td class="border border-gray-200 p-2 font-semibold">1.00 – 1.49</td>
-                                <td class="border border-gray-200 p-2">🟡 Medio-Bajo</td>
+                                <td class="border border-gray-200 p-2">Medio-Bajo</td>
                                 <td class="border border-gray-200 p-2 text-left">Elementos frágiles. Necesita fortalecimiento y gestión.</td>
                             </tr>
                             <tr class="bg-lime-50">
                                 <td class="border border-gray-200 p-2 font-semibold">1.50 – 1.99</td>
-                                <td class="border border-gray-200 p-2">🟢 Medio-Alto</td>
+                                <td class="border border-gray-200 p-2">Medio-Alto</td>
                                 <td class="border border-gray-200 p-2 text-left">Condiciones favorables pero con brechas por cubrir.</td>
                             </tr>
                             <tr class="bg-green-50">
                                 <td class="border border-gray-200 p-2 font-semibold">2.00</td>
-                                <td class="border border-gray-200 p-2">⭐ Alto</td>
+                                <td class="border border-gray-200 p-2">Alto</td>
                                 <td class="border border-gray-200 p-2 text-left">Máximo potencial. Condiciones óptimas para el turismo.</td>
                             </tr>
                         </tbody>
@@ -393,7 +392,8 @@
                 ]
             },
             options: {
-                responsive: false,
+                responsive: true,
+                aspectRatio: 1,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -409,14 +409,14 @@
                     x: {
                         min: 0,
                         max: 2,
-                        title: { display: true, text: 'Factores Endógenos (FN) — Oferta + Infraestructura', font: { size: 13, weight: 'bold' } },
+                        title: { display: true, text: ['Factores Endógenos (FN)', 'Oferta + Infraestructura'], font: { size: 13, weight: 'bold' } },
                         ticks: { stepSize: 0.5 },
                         grid: { color: ctx => ctx.tick.value === 1 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.1)' }
                     },
                     y: {
                         min: 0,
                         max: 2,
-                        title: { display: true, text: 'Factores Exógenos (FX) — Demanda + Superestructura', font: { size: 13, weight: 'bold' } },
+                        title: { display: true, text: ['Factores Exógenos (FX)', 'Demanda + Superestructura'], font: { size: 13, weight: 'bold' } },
                         ticks: { stepSize: 0.5 },
                         grid: { color: ctx => ctx.tick.value === 1 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.1)' }
                     }
@@ -448,10 +448,10 @@
                     ctx.fillStyle = 'rgba(70,70,70,0.8)';
                     ctx.font = 'bold 11px Arial';
                     ctx.textAlign = 'center';
-                    ctx.fillText('🟢 Alto Potencial', (midX + right) / 2, top + 20);
-                    ctx.fillText('🔵 Potencial Exógeno', (left + midX) / 2, top + 20);
-                    ctx.fillText('🟡 Potencial Endógeno', (midX + right) / 2, (midY + bottom) / 2);
-                    ctx.fillText('🔴 Bajo Potencial', (left + midX) / 2, (midY + bottom) / 2);
+                    ctx.fillText('Alto Potencial', (midX + right) / 2, top + 20);
+                    ctx.fillText('Potencial Exógeno', (left + midX) / 2, top + 20);
+                    ctx.fillText('Potencial Endógeno', (midX + right) / 2, (midY + bottom) / 2);
+                    ctx.fillText('Bajo Potencial', (left + midX) / 2, (midY + bottom) / 2);
                     ctx.restore();
                 }
             }]
