@@ -1,202 +1,169 @@
-<!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@php
+    use App\Matrices\Irritacion;
+    use App\Matrices\Percepcion;
+    use App\Matrices\Potencialidad;
+    use App\Matrices\Registro;
+    use App\Models\VocacionTuristicaTerritorio;
 
+    // Las lecturas del ejemplo salen de las mismas funciones que clasifican
+    // una zona de verdad: la portada no puede prometer un veredicto que la
+    // aplicación no daría con esas cifras.
+    $ejemplo = [
+        ['Vocación del territorio', '2.24', VocacionTuristicaTerritorio::vocacionPara(2.24), 'bg-green-500'],
+        ['Potencialidad turística', 'FN 1.42 · FX 0.87', Potencialidad::cuadrante(1.42, 0.87), 'bg-amber-500'],
+        ['Percepción de la localidad', '71.5 %', Percepcion::interpretacion(0.715), 'bg-green-500'],
+        ['Irritación turística', '2.17 · 2.83', Irritacion::clasificar(2.83), 'bg-green-500'],
+    ];
+
+    $pasos = [
+        ['Se crea la zona', 'El administrador la da de alta con su jefe de zona y su equipo.'],
+        ['El equipo llena las matrices', 'Entre todos, y guardando a medias cuando haga falta: el avance se ve criterio a criterio.'],
+        ['El jefe de zona valida', 'Revisa cada matriz y la cierra. Si hay que corregir algo, puede reabrirla.'],
+        ['La zona tiene su ficha', 'Un PDF con el resultado de cada matriz validada, listo para compartir.'],
+    ];
+
+    $redes = [
+        'Facebook'  => 'https://www.facebook.com/uazuay',
+        'Instagram' => 'https://www.instagram.com/uda.oficial/',
+        'X'         => 'https://twitter.com/uazuay/',
+        'LinkedIn'  => 'https://ec.linkedin.com/school/universidad-del-azuay/',
+    ];
+@endphp
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="motion-safe:scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'UDAExplore') }} - Análisis de Potencial Turístico</title>
-    
-    <!-- Fonts -->
+    <title>UDAExplore · Evaluación del potencial turístico</title>
+    <meta name="description" content="Herramienta de la Universidad del Azuay para evaluar el potencial turístico de un territorio con diez matrices, un equipo por zona y una ficha de resultados.">
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    @vite(['resources/css/estilo.css'])
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+    @vite(['resources/css/app.css'])
 </head>
-
-<body>
-    <header>
-        <div class="container">
-            <nav class="navbar">
-                <div class="logo">
-                    <i class="fas fa-map-marked-alt"></i>
-                    <span>UDAExplore</span>
-                </div>
-                <div class="nav-links">
-                    <a href="#inicio">Inicio</a>
-                    <a href="#mision-vision">Misión & Visión</a>
-                    <a href="#proceso">Proceso</a>
-                    <a href="#contacto">Contacto</a>
-                    
-                    @if (Route::has('login'))
-                        @auth
-                            <a href="{{ url('/dashboard') }}" class="btn-login">
-                                Dashboard
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="btn-login">
-                                Iniciar Sesión
-                            </a>
-                        @endauth
-                    @endif
-                </div>
-                <div class="celu-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
+<body class="font-sans text-gray-900 antialiased bg-gray-50">
+    <header class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="{{ url('/') }}" class="flex items-center gap-2 text-lg font-bold">
+                <img src="{{ asset('images/ecuador.png') }}" alt="" class="h-9 w-auto">
+                UDAExplore
+            </a>
+            <nav class="flex items-center gap-6 text-sm font-medium text-gray-600" aria-label="Principal">
+                <a href="#matrices" class="hidden sm:inline hover:text-gray-900">Qué se evalúa</a>
+                <a href="#proceso" class="hidden sm:inline hover:text-gray-900">Cómo se trabaja</a>
+                <a href="#contacto" class="hidden sm:inline hover:text-gray-900">Contacto</a>
+                @auth
+                    <x-boton :href="route('dashboard')">Ir al panel</x-boton>
+                @else
+                    <x-boton :href="route('login')">Iniciar sesión</x-boton>
+                @endauth
             </nav>
         </div>
     </header>
 
-    <!-- Sección de imagen -->
-    <section class="start" id="inicio">
-        <div class="container">
-            <h1>Descubre el Potencial Turístico del Ecuador</h1>
-            <p>Analizamos y evaluamos lugares con potencial turístico para impulsar el desarrollo económico local y
-                promover el turismo sostenible.</p>
-            <div class="hero-actions">
-                <a href="#mision-vision" class="btn btn-primary">Conoce Más</a>
-                @if (Route::has('login'))
+    <main>
+        <section class="bg-white border-b border-gray-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight text-balance">Evalúa el potencial turístico de un territorio</h1>
+                    <p class="mt-5 text-lg text-gray-600 max-w-xl">
+                        Diez matrices, un equipo por zona y un resultado listo para compartir.
+                    </p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        @auth
+                            <x-boton :href="route('dashboard')" tamano="grande">Ir al panel</x-boton>
+                        @else
+                            <x-boton :href="route('login')" tamano="grande">Iniciar sesión</x-boton>
+                        @endauth
+                        <x-boton href="#matrices" variante="secundario" tamano="grande">Ver qué se evalúa</x-boton>
+                    </div>
                     @guest
-                        <a href="{{ route('login') }}" class="btn btn-secondary">Acceder al Sistema</a>
+                        <p class="mt-4 text-sm text-gray-500">Las cuentas las crea el administrador.</p>
                     @endguest
-                @endif
+                </div>
+
+                <x-tarjeta :padding="false" class="overflow-hidden">
+                    <div class="px-5 py-3 bg-gray-50 border-b border-gray-200 flex items-center justify-between text-sm">
+                        <span class="font-semibold">Resultados de una zona</span>
+                        <span class="text-gray-500">Ejemplo</span>
+                    </div>
+                    <dl class="divide-y divide-gray-100">
+                        @foreach($ejemplo as [$matriz, $cifra, $lectura, $punto])
+                            <div class="px-5 py-4">
+                                <dt class="flex flex-wrap justify-between gap-x-4 text-sm text-gray-500">
+                                    <span>{{ $matriz }}</span>
+                                    <span class="tabular-nums">{{ $cifra }}</span>
+                                </dt>
+                                <dd class="mt-1 flex items-center gap-2 font-semibold">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0 {{ $punto }}" aria-hidden="true"></span>
+                                    {{ $lectura }}
+                                </dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </x-tarjeta>
+            </div>
+        </section>
+
+        <section id="matrices" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 scroll-mt-4">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Qué se evalúa</h2>
+            <p class="mt-3 text-gray-600 max-w-2xl">Todo parte del inventario de recursos de la zona. Cada matriz mira el territorio desde un ángulo distinto y da su propio resultado.</p>
+
+            {{-- Del Registro y no escritas a mano: una matriz nueva aparece
+                 aquí sola, y ninguna puede llamarse distinto que dentro. --}}
+            <div class="mt-8 divide-y divide-gray-200 border-y border-gray-200">
+                @foreach(Registro::GRUPOS as $clave => $grupo)
+                    <div class="py-6 grid sm:grid-cols-3 gap-4">
+                        <h3 class="font-semibold">{{ $grupo['titulo'] }}</h3>
+                        <ul class="sm:col-span-2 grid sm:grid-cols-2 gap-3">
+                            @foreach(Registro::deGrupo($clave) as $entrada)
+                                <li class="flex items-center gap-3 text-gray-700">
+                                    <x-icono :nombre="$entrada['icono']" class="w-5 h-5 shrink-0 text-indigo-600" />
+                                    {{ $entrada['nombre'] }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
+        <section id="proceso" class="bg-white border-y border-gray-200 scroll-mt-4">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Cómo se trabaja</h2>
+                <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    @foreach($pasos as [$titulo, $texto])
+                        <li>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-600 text-white text-sm font-bold" aria-hidden="true">{{ $loop->iteration }}</span>
+                            <h3 class="mt-4 font-semibold">{{ $titulo }}</h3>
+                            <p class="mt-1 text-sm text-gray-600 leading-relaxed">{{ $texto }}</p>
+                        </li>
+                    @endforeach
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 scroll-mt-4">
+        <div class="grid sm:grid-cols-2 gap-8 text-sm text-gray-600">
+            <div>
+                <h2 class="font-semibold text-gray-900">Universidad del Azuay</h2>
+                <address class="mt-2 not-italic leading-relaxed">
+                    Av. 24 de Mayo 7-77 y Hernán Malo<br>
+                    Cuenca, Ecuador
+                </address>
+                <p class="mt-3"><a href="tel:+59374091000" class="underline hover:text-gray-900">(593) 7 409 1000</a></p>
+                <p class="mt-1"><a href="mailto:comunica@uazuay.edu.ec" class="underline hover:text-gray-900">comunica@uazuay.edu.ec</a></p>
+            </div>
+            <div class="sm:text-right">
+                <h2 class="font-semibold text-gray-900">La universidad en redes</h2>
+                <ul class="mt-2 flex flex-wrap sm:justify-end gap-x-5 gap-y-2">
+                    @foreach($redes as $red => $enlace)
+                        <li><a href="{{ $enlace }}" rel="noopener" class="underline hover:text-gray-900">{{ $red }}</a></li>
+                    @endforeach
+                </ul>
             </div>
         </div>
-    </section>
-
-    <!-- Misión/Visión -->
-    <section class="mision-vision" id="mision-vision">
-        <div class="container">
-            <div class="titulo">
-                <h2>Nuestro Propósito</h2>
-                <p id="texto_grande">Transformamos lugares con potencial en destinos turísticos sostenibles y exitosos
-                </p>
-            </div>
-            <div class="cartas">
-                <div class="carta">
-                    <div class="carta-icon">
-                        <i class="fas fa-bullseye"></i>
-                    </div>
-                    <div class="contenido-carta">
-                        <h3>Misión</h3>
-                        <p>Identificar, analizar y desarrollar el potencial turístico de lugares subestimados,
-                            implementando estrategias sostenibles que beneficien a las comunidades locales, preserven el
-                            patrimonio cultural y natural, y generen oportunidades económicas a largo plazo.</p>
-                    </div>
-                </div>
-                <div class="carta">
-                    <div class="carta-icon">
-                        <i class="fas fa-eye"></i>
-                    </div>
-                    <div class="contenido-carta">
-                        <h3>Visión</h3>
-                        <p>Ser la organización líder en la identificación y desarrollo de destinos turísticos
-                            emergentes, reconocida por nuestro enfoque innovador, sostenible y comunitario,
-                            contribuyendo a un mundo donde cada lugar con potencial turístico pueda florecer de manera
-                            responsable.</p>
-                    </div>
-                </div>
-                <div class="carta">
-                    <div class="carta-icon">
-                        <i class="fas fa-heart"></i>
-                    </div>
-                    <div class="contenido-carta">
-                        <h3>Valores</h3>
-                        <p><strong>Sostenibilidad:</strong> Desarrollo responsable con el medio ambiente.<br>
-                            <strong>Innovación:</strong> Uso de tecnología para análisis precisos.<br>
-                            <strong>Comunidad:</strong> Beneficio e inclusión de poblaciones locales.<br>
-                            <strong>Calidad:</strong> Excelencia en cada proyecto emprendido.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Proceso -->
-    <section class="process" id="proceso">
-        <div class="container">
-            <div class="titulo">
-                <h2>Nuestro Proceso de Análisis</h2>
-                <p>Metodología integral para evaluar el potencial turístico</p>
-            </div>
-            <div class="pasos-proceso">
-                <div class="pasos">
-                    <div class="pasos-numero">1</div>
-                    <h3>Evaluación Inicial</h3>
-                    <p>Análisis de ubicación, accesibilidad, recursos naturales y culturales disponibles.</p>
-                </div>
-                <div class="pasos">
-                    <div class="pasos-numero">2</div>
-                    <h3>Investigación de Mercado</h3>
-                    <p>Estudio de tendencias turísticas, competencia y perfil de visitantes potenciales.</p>
-                </div>
-                <div class="pasos">
-                    <div class="pasos-numero">3</div>
-                    <h3>Análisis de Impacto</h3>
-                    <p>Evaluación de impacto ambiental, social y económico en la comunidad local.</p>
-                </div>
-                <div class="pasos">
-                    <div class="pasos-numero">4</div>
-                    <h3>Plan de Desarrollo</h3>
-                    <p>Elaboración de estrategias personalizadas para el desarrollo turístico sostenible.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer id="contacto">
-        <div class="container">
-            <table class="footer-table">
-                <tr>
-                    <td class="footer-info">
-                        <h3>UDAExplore</h3>
-                        <p>Especialistas en análisis y desarrollo de potencial turístico sostenible.</p>
-                        <div class="social-links">
-                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </td>
-
-                    <td class="footer-contact">
-                        <h3>Contacto</h3>
-                        <p><i class="fas fa-map-marker-alt"></i> Av. 24 de Mayo, Cuenca, Ecuador</p>
-                        <p><i class="fas fa-phone"></i> +593 7 408 8000</p>
-                        <p><i class="fas fa-envelope"></i> info@uazuay.edu.ec</p>
-                    </td>
-                </tr>
-            </table>
-            <div class="copyright">
-                <p>&copy; {{ date('Y') }} Universidad del Azuay. Todos los derechos reservados.</p>
-            </div>
-        </div>
+        <p class="mt-10 text-sm text-gray-500">© {{ date('Y') }} Universidad del Azuay</p>
     </footer>
-
-    <script>
-        // Menu móvil toggle
-        document.querySelector('.celu-menu').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
-
-        // Smooth scroll para los enlaces de navegación
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    // Cerrar menú móvil si está abierto
-                    document.querySelector('.nav-links').classList.remove('active');
-                }
-            });
-        });
-    </script>
 </body>
-
 </html>
