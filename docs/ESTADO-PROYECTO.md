@@ -1,20 +1,18 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `una-sola-forma`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `controles-y-portada`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `espanol-y-usuarios` y `una-sola-forma`
-(merge `e2edac2`, las dos en uno) ya fusionadas el 25 de diciembre de 2026 y
-subidas a `origin`, árbol limpio, **847 tests verdes comprobados sobre el resultado fusionado**, no solo sobre
-las ramas.
+**Estado en una línea:** `main` con `controles-y-portada` (merge
+`a456e50`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **856 tests verdes comprobados sobre el resultado fusionado**, no solo
+sobre la rama.
 
-Los cuatro bloques de propuestas de la auditoría de diciembre están hechos y
-las incoherencias de su §2 también, salvo dos (punto 18 de §6). No queda
-ninguna rama abierta.
+La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
-(las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, puntos 18 a 23 de §6.
+(las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
+de §6 y la configuración de Render.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -2035,7 +2033,7 @@ anterior.
 - **`Dockerfile`**: `post_max_size` pasa a 36 MB. Con los 8 MB de fábrica no
   cabían las 15 fotos de 2 MB que admite el inventario.
 
-### Rama `controles-y-portada` — redondeo, botones y portada, pendiente de fusionar (25 de diciembre de 2026)
+### Rama `controles-y-portada` — redondeo, botones y portada, fusionada (merge `a456e50`, 25 de diciembre de 2026)
 
 Diseño `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md`,
 bitácora en `.superpowers/sdd/progress.md`. Suite **847 → 856**.
@@ -2256,6 +2254,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 | `docs/superpowers/plans/2026-12-24-pulido-visual.md` | Plan del bloque 4, ejecutado en la rama `pulido-visual` |
 | `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md` | Plan de las incoherencias, primera parte |
 | `docs/superpowers/plans/2026-12-25-una-sola-forma.md` | Plan de las incoherencias, segunda parte |
+| `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md` | Diseño del redondeo, los botones y la portada |
 | `entregables/feria/` | Material para la feria de proyectos (23 nov 2026): presentación `.pptx` de 13 diapositivas con notas, guion `.docx` y documento de estudio `.docx` que explica el proyecto y las diez matrices en lenguaje sencillo. Las cifras (10 matrices, 379 criterios fijos, 663 tests) son las de `main` en esa fecha |
 
 ## 6. Lo que queda, por orden
@@ -2714,7 +2713,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **847 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **856 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 

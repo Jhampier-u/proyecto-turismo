@@ -24,7 +24,7 @@ Rama: `controles-y-portada` sobre `main`. Suite: 847 → **856 tests**
 
 ## Pendiente
 
-- Fusionar, con permiso del usuario, y correr la suite sobre `main`.
+- Nada de la rama: fusionada en `a456e50`, **856 tests** sobre `main`.
 - Sin probar: Safari, Firefox, un teléfono real, un lector de pantalla,
   PostgreSQL.
 - Punto 24 del traspaso: Potencialidad y la respuesta borrada.
