@@ -50,22 +50,7 @@
                 <x-aviso-cambios />
 
                 @php
-                    // Nada preseleccionado: con todo en 0 se podía enviar el
-                    // formulario sin leer un solo criterio y quedaba como una
-                    // valoración válida de puros ceros. Un campo sin responder
-                    // llega como null y así se queda: (int) null lo volvería 0,
-                    // que aquí es una puntuación real y no un hueco.
-                    // old() manda sobre lo guardado: si validar se rechaza por
-                    // un criterio que falta, el formulario tiene que devolver
-                    // los otros veinte tal como estaban, no lo último que se
-                    // llegó a guardar.
-                    $inicial = fn($grupo) => collect($grupo)->mapWithKeys(
-                        function ($c, $campo) use ($evaluacion) {
-                            $valor = old($campo, $evaluacion->$campo);
-
-                            return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                        }
-                    );
+                    $inicial = fn($grupo) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($grupo));
                     $pesos = fn($grupo) => collect($grupo)->map(fn($c) => $c['peso']);
                 @endphp
 
@@ -100,8 +85,8 @@
                             </span>
                             <span class="text-base font-bold text-indigo-700">
                                 Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(3)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.000</span>
+                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
+                                <span class="text-gray-400 font-normal">/ 2.00</span>
                             </span>
                         </div>
                     </div>
@@ -147,8 +132,8 @@
                             </span>
                             <span class="text-base font-bold text-indigo-700">
                                 Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(3)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.000</span>
+                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
+                                <span class="text-gray-400 font-normal">/ 2.00</span>
                             </span>
                         </div>
                     </div>

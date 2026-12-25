@@ -7,23 +7,24 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Incoherencias de la auditoría (§2)
+# Progreso — Redondeo, botones y portada
 
-Origen: `docs/AUDITORIA-UX-2026-12.md`, §2.
-Planes: `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md` y
-`docs/superpowers/plans/2026-12-25-una-sola-forma.md`
-Ramas: `espanol-y-usuarios` sobre `main`, y `una-sola-forma` sobre ella
-Suite en la base: 812 tests
+Origen: `docs/AUDITORIA-UX-2026-12.md` (2.8 y 2.17) y el redondeo pendiente.
+Diseño: `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md`
+Rama: `controles-y-portada` sobre `main`. Suite: 847 → **856 tests**
 
 ## Hecho
 
-Suite en la segunda rama: **847 tests**. Detalle en `incoherencias-report.md`.
-
-- Español `f8b83f2`, errores `72e4657`, usuarios `9da023c`, remate `ed3b19e`.
-- Cifras `ed88f8c`, Validar `0f5d829`, títulos `9c777bc`.
-- Revisión de las dos `2fce927`.
+- Redondeo `54e8bae`, portada `b2ca602`, botones `678c051`, y un remate para el
+  teléfono.
+- Revisión de la rama entera: cinco hallazgos corregidos. El mayor, que los
+  botones de Involucrados no decían a un lector de pantalla de qué criterio
+  eran; el arreglo alcanza a todas las matrices con píldoras.
+- Probado en Chrome sin ventana a 375 y 1280 px (dos filas también a 360).
 
 ## Pendiente
 
-- Nada de estas ramas: fusionadas en `e2edac2`, **847 tests** sobre `main`.
-- Decidir con el usuario el redondeo de Paisaje y Potencialidad.
+- Fusionar, con permiso del usuario, y correr la suite sobre `main`.
+- Sin probar: Safari, Firefox, un teléfono real, un lector de pantalla,
+  PostgreSQL.
+- Punto 24 del traspaso: Potencialidad y la respuesta borrada.

@@ -68,23 +68,7 @@
 
                 @foreach($categorias as $clave => $categoria)
                     @php
-                        // Un campo sin responder llega como null y así tiene que
-                        // quedarse: (int) null lo convertiría en 0, que aquí es
-                        // una puntuación real —«sin gestión»— y no un hueco. Ya
-                        // no hace falta distinguir la evaluación nueva: una
-                        // recién creada tiene todos los campos en null igual.
-                        //
-                        // old() manda sobre lo guardado: si validar se rechaza
-                        // por un criterio que falta, el formulario tiene que
-                        // devolver los otros treinta y tres tal como estaban, no
-                        // lo último que se llegó a guardar.
-                        $inicial = collect($categoria['criterios'])->mapWithKeys(
-                            function ($c, $campo) use ($evaluacion) {
-                                $valor = old($campo, $evaluacion->$campo);
-
-                                return [$campo => $valor === null || $valor === '' ? null : (int) $valor];
-                            }
-                        );
+                        $inicial = \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($categoria['criterios']));
                     @endphp
 
                     <x-tarjeta id="{{ $clave }}" class="mb-6"

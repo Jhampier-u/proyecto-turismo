@@ -2035,6 +2035,22 @@ anterior.
 - **`Dockerfile`**: `post_max_size` pasa a 36 MB. Con los 8 MB de fábrica no
   cabían las 15 fotos de 2 MB que admite el inventario.
 
+### Rama `controles-y-portada` — redondeo, botones y portada, pendiente de fusionar (25 de diciembre de 2026)
+
+Diseño `docs/superpowers/specs/2026-12-25-controles-y-portada-design.md`,
+bitácora en `.superpowers/sdd/progress.md`. Suite **847 → 856**.
+
+- **Redondeo**: Paisaje, Potencialidad y Valoración Territorial clasifican con
+  los dos decimales que se enseñan, como el VTT. Una zona justo en el borde
+  puede cambiar de veredicto (decisión del usuario).
+- **Irritación**: once botones agrupados en sus tres tramos (`<x-escala-irritacion>`).
+  **Involucrados**: `<x-criterio-pildoras paleta="neutra">`, sin rojo ni verde,
+  porque sus grados describen y no valoran. Ya no quedan desplegables de escala.
+- **`RespuestasIniciales`**: una respuesta borrada ya no reaparece cuando la
+  validación se rechaza. Potencialidad no lo usa (punto 24).
+- **Portada**: cuenta lo que hace la herramienta, con el estilo de la app y el
+  contacto que publica la web de la universidad. `estilo.css` se retiró.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2589,12 +2605,8 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 18. **El resto de la auditoría de diciembre** (`docs/AUDITORIA-UX-2026-12.md`).
     Los cuatro errores de su §1 están arreglados en `fix/errores-auditoria`.
     Las propuestas de §3 están hechas en cuatro bloques y las incoherencias
-    de §2 en `espanol-y-usuarios` y `una-sola-forma`. De §2 quedan dos:
-    - **2.8**: Irritación (0–10) e Involucrados (0–3) se rellenan con
-      desplegables; el resto, con botones. Pide diseño.
-    - **2.17**: la portada pública tiene textos de plantilla, enlaces sociales
-      vacíos y un teléfono distinto del informe de pasantía. Pide los datos de
-      contacto reales al usuario.
+    de §2 en `espanol-y-usuarios` y `una-sola-forma`. Las dos que quedaban, 2.8
+    y 2.17, en `controles-y-portada`. No queda nada de la auditoría.
 
     ~~El README y los
     materiales de `entregables/feria/` decían que el admin no cambia las
@@ -2637,17 +2649,18 @@ niveles de anidamiento— y ninguno se movió con el cambio.
       dice que no se puede.
 
 23. **Cabos de `espanol-y-usuarios` y `una-sola-forma`**, ninguno bloqueante:
-    - **La cifra y la clasificación solo cuadran en el VTT.** En Paisaje un
-      2.999 se lee «3.00» y sale «Neutro»; en Potencialidad un 0.997 se lee
-      «1.00» y cae en el lado bajo; en Valoración Territorial, solo con
-      SQLite, una suma exacta de 1 puede quedar en 0.9999999999999999. Se
-      arregla con `round(…, 2)` al clasificar, pero cambia veredictos: decidirlo
-      con el usuario.
+    - ~~La cifra y la clasificación solo cuadran en el VTT~~ — hecho en
+      `controles-y-portada`.
     - Un admin puede quitarse a sí mismo el rol de admin.
     - Una cuenta sin rol llega a la 403 y no tiene cómo cerrar sesión. Usuarios
       ya no crea cuentas así.
     - `post_max_size` está en el `Dockerfile` sin construir la imagen (punto 19).
     - Los correos se comprobaron en un test, no enviándolos: falta el SMTP.
+
+24. **Cabo de `controles-y-portada`**: en Potencialidad, si se borra una
+    respuesta guardada y la validación se rechaza, la vieja reaparece. No usa
+    `RespuestasIniciales` porque un campo desactivado tampoco viaja en la
+    petición y su respuesta se conserva a propósito: hay que distinguir los dos.
 
 ### Fuera de código, en Render
 

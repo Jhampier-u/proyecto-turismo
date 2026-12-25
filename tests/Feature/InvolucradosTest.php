@@ -435,8 +435,8 @@ class InvolucradosTest extends TestCase
      * Recorrido completo por HTTP, y no vía Involucrado::create() directo
      * como los otros cuarenta usos de valores en 0 de este archivo: sin este
      * test el camino "el usuario elige 0 → llega por POST → se guarda → se
-     * repinta el desplegable con el 0 marcado" no se ejecuta nunca de punta
-     * a punta. select-involucrados es justo el desplegable donde ese 0
+     * repinta con el 0 marcado" no se ejecuta nunca de punta a punta. Esta es
+     * justo la escala donde ese 0
      * significa más —"no lo posee", una valoración explícita, no un hueco—,
      * así que perder ese 0 al repintar sería el fallo que este instrumento
      * menos se puede permitir.
@@ -463,9 +463,7 @@ class InvolucradosTest extends TestCase
             ->get("{$this->urlIndex($this->zona)}/{$actor->id}/editar")
             ->assertOk();
 
-        preg_match('/<select[^>]*name="pod_poder".*?<\/select>/s', $pagina->getContent(), $bloque);
-        $this->assertNotEmpty($bloque, 'No se encontró el desplegable pod_poder.');
-        $this->assertStringContainsString('<option value="0" selected>', $bloque[0]);
+        $this->assertStringContainsString('\u0022pod_poder\u0022:0,', $pagina->getContent());
     }
 
     /**
@@ -494,14 +492,16 @@ class InvolucradosTest extends TestCase
         $nuevo->assertOk();
         $nuevo->assertSee('Guardar');
 
-        // Los desplegables llevan la clase Tailwind "disabled:bg-gray-100" en
-        // TODOS los casos, activos o no: buscar la palabra "disabled" a
-        // secas no distingue nada. El atributo HTML real va al final de la
-        // etiqueta, así que "disabled>" solo aparecería si de verdad
-        // estuviera desactivado.
-        preg_match('/<select[^>]*name="pod_poder"[^>]*>/', $nuevo->getContent(), $select);
-        $this->assertNotEmpty($select, 'No se encontró el desplegable pod_poder.');
-        $this->assertStringNotContainsString('disabled>', $select[0]);
+        preg_match_all('/<input type="radio"[^>]*>/', $nuevo->getContent(), $radios);
+        $this->assertCount(count(Involucrados::campos()) * 4, $radios[0]);
+
+        // Sin nombre de grupo, un lector de pantalla diría «1 Poca» sin decir de qué.
+        $nuevo->assertSee('role="radiogroup" aria-labelledby="criterio-pod_poder"', false)
+            ->assertSee('id="criterio-pod_poder"', false);
+
+        foreach ($radios[0] as $radio) {
+            $this->assertStringNotContainsString('disabled', $radio);
+        }
 
         // En la casilla el atributo disabled va ANTES de class="...", así
         // que basta con mirar la parte de la etiqueta anterior a "class=".

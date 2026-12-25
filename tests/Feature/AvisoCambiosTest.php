@@ -121,8 +121,8 @@ class AvisoCambiosTest extends TestCase
             }
         }
 
-        // Dos «Borrar respuesta» más «Todos» y «Ninguno».
-        $this->assertSame(4, $clics, 'El patrón ya no encuentra los clics que tenía que vigilar.');
+        // Tres «Borrar respuesta» más «Todos» y «Ninguno».
+        $this->assertSame(5, $clics, 'El patrón ya no encuentra los clics que tenía que vigilar.');
     }
 
     public function test_el_comportamiento_esta_registrado_antes_de_arrancar_alpine(): void

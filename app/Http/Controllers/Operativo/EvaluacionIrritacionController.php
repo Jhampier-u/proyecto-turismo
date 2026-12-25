@@ -84,8 +84,8 @@ class EvaluacionIrritacionController extends MatrizPonderadaController
      * pasa 'categorias' o EvaluacionValoracionTerritorialController pasa 'ct' y
      * 'uc': el formulario no necesita INTERPRETACIONES y los resultados no
      * necesitan TRAMOS, así que ninguno de los dos se pasa donde no hace falta.
-     * Las vistas ya no referencian App\Matrices\Irritacion por su cuenta —salvo
-     * el componente <x-select-irritacion>, que no tiene controlador detrás—.
+     * Estas dos vistas no referencian App\Matrices\Irritacion por su cuenta —salvo
+     * el componente <x-escala-irritacion>, que no tiene controlador detrás—.
      */
     public function edit($zonaId)
     {

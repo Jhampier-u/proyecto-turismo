@@ -1,7 +1,7 @@
 {{--
     Un campo numérico por subtipo o subcategoría de Concentración.
 
-    Sin desplegable a propósito -a diferencia de x-select-irritacion y el
+    Sin botones a propósito -a diferencia de x-escala-irritacion y el
     resto de matrices, aquí no hay una escala acotada que ofrecer: son
     conteos de establecimientos y de atractivos, sin tope-. data-grupo y
     data-seccion son ganchos para el JavaScript de subtotales en vivo del
@@ -11,7 +11,7 @@
 @props(['label', 'name', 'val', 'disabled' => false, 'grupo', 'seccion'])
 
 @php
-    // old() gana sobre lo guardado, igual que x-select-irritacion: si la
+    // old() gana sobre lo guardado: si la
     // validación rechaza el envío, el formulario devuelve lo que el
     // evaluador acababa de teclear, no lo que ya hubiera en la base.
     $val = old($name, $val);

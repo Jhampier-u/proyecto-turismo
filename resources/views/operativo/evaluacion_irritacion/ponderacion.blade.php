@@ -87,10 +87,7 @@
                                 {{-- clasificacionDe() vive en el modelo, no aquí: es la
                                      misma razón por la que $etiquetas y $bloques llegan
                                      por el controlador y no por App\Matrices\Irritacion
-                                     directo. El único sitio que sigue llamando a
-                                     Irritacion::clasificar() por su cuenta es
-                                     select-irritacion.blade.php, que no tiene
-                                     controlador detrás. --}}
+                                     directo. --}}
                                 @foreach($bloque['campos'] as $campo)
                                     <tr>
                                         <td class="border border-gray-300 p-2">{{ $etiquetas[$campo] }}</td>
