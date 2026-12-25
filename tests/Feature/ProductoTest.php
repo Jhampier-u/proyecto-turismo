@@ -298,14 +298,14 @@ class ProductoTest extends TestCase
 
     public function test_dos_primeros_guardados_a_la_vez_no_fallan(): void
     {
-        // La fila rival aparece justo antes del insert, una sola vez.
-        $rival = function (string $estado) {
+        // La fila rival aparece justo después de mirar si ya existe, una sola vez.
+        $rival = function (string $matriz, string $estado, string $nombre = '') {
             $pendiente = true;
-            EvaluacionProducto::creating(function (EvaluacionProducto $nueva) use (&$pendiente, $estado) {
-                if ($pendiente) {
+            DB::listen(function ($consulta) use (&$pendiente, $matriz, $estado, $nombre) {
+                if ($pendiente && preg_match('/^select .*evaluaciones_producto/', $consulta->sql)) {
                     $pendiente = false;
-                    \Illuminate\Support\Facades\DB::table('evaluaciones_producto')->insert([
-                        'zona_id' => $nueva->zona_id, 'matriz' => $nueva->matriz, 'nombre' => $nueva->nombre ?? '',
+                    DB::table('evaluaciones_producto')->insert([
+                        'zona_id' => $this->zona->id, 'matriz' => $matriz, 'nombre' => $nombre,
                         'user_id' => $this->jefe->id, 'estado' => $estado, 'respuestas' => '{}',
                     ]);
                 }
@@ -314,15 +314,15 @@ class ProductoTest extends TestCase
         $this->actingAs($this->equipo);
         $datos = self::completas('experiencia');
 
-        $rival('borrador');
+        $rival('experiencia', 'borrador');
         $this->post(route('operativo.producto.matriz.update', [$this->zona, 'experiencia']), $datos)->assertSessionHas('success');
         $this->assertSame($datos, EvaluacionProducto::sole()->respuestas);
 
-        $rival('confirmado');
+        $rival('porter', 'confirmado');
         $this->post(route('operativo.producto.matriz.update', [$this->zona, 'porter']), self::completas('porter'))->assertSessionHas('error');
         $this->assertTrue(EvaluacionProducto::where('matriz', 'porter')->sole()->validada());
 
-        $rival('borrador');
+        $rival('food', 'borrador', 'Hostal');
         $this->post(route('operativo.producto.matriz.update', [$this->zona, 'food']), ['nombre' => 'Hostal'])->assertSessionHasErrors('nombre');
     }
 

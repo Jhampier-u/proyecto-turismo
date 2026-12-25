@@ -64,12 +64,12 @@ class EvaluacionProductoController extends Controller
         $datos = $request->validate(['nombre' => $this->reglasNombre($zonaId, $matriz)], [], ['nombre' => 'nombre']);
 
         try {
-            $evaluacion = EvaluacionProducto::create([
+            $evaluacion = $this->guardar(new EvaluacionProducto([
                 'zona_id' => $zonaId,
                 'matriz'  => $matriz,
                 'user_id' => Auth::id(),
                 'nombre'  => $datos['nombre'],
-            ]);
+            ]));
         } catch (UniqueConstraintViolationException) {
             // Otra petición la creó entre la validación y el insert: ahora la
             // validación ya la ve y responde lo de siempre.
@@ -124,9 +124,8 @@ class EvaluacionProductoController extends Controller
             'respuestas' => $respuestas,
         ] + $request->only(array_keys($generales)));
 
-        // Guardar sin cambios también cuenta como «última edición».
         try {
-            $evaluacion->exists && ! $evaluacion->isDirty() ? $evaluacion->touch() : $evaluacion->save();
+            $this->guardar($evaluacion);
         } catch (UniqueConstraintViolationException) {
             // Otra persona la creó mientras tanto. Se repite entero, y no solo el
             // guardado, para volver a mirar si ya está validada.
@@ -159,6 +158,17 @@ class EvaluacionProductoController extends Controller
 
         return redirect()->route('operativo.producto.matriz.edit', [$zonaId, $matriz])
             ->with('success', "«{$evaluacion->nombre}» se ha eliminado.");
+    }
+
+    /** Con punto de guardado: en PostgreSQL, un choque anula la transacción que hubiera abierta. */
+    private function guardar(EvaluacionProducto $evaluacion): EvaluacionProducto
+    {
+        // Guardar sin cambios también cuenta como «última edición».
+        EvaluacionProducto::query()->withSavepointIfNeeded(
+            fn() => $evaluacion->exists && ! $evaluacion->isDirty() ? $evaluacion->touch() : $evaluacion->save()
+        );
+
+        return $evaluacion;
     }
 
     private function varias(string $matriz): bool
