@@ -200,7 +200,9 @@
 
                             {{-- ── JEFE: toggle switch interactivo ────── --}}
                             @if($puedeConfigurar)
-                              <label class="absolute left-0 top-4 md:relative md:top-0 xl:absolute xl:top-4 shrink-0 cursor-pointer" title="Activar / desactivar campo">
+                              {{-- z-10: el criterio va después, también posicionado, y
+                                   sin esto queda encima y se lleva el clic. --}}
+                              <label data-interruptor class="z-10 absolute left-0 top-4 md:relative md:top-0 xl:absolute xl:top-4 shrink-0 cursor-pointer" title="Activar / desactivar campo">
                                 <input type="checkbox"
                                        name="campos[]"
                                        value="{{ $campo }}"

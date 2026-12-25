@@ -355,6 +355,18 @@ class PotencialidadCalculoTest extends TestCase
         );
     }
 
+    /** No hay tests de navegador: se vigila la clase que deja pulsar el interruptor. */
+    public function test_el_interruptor_de_cada_campo_queda_por_encima_del_criterio(): void
+    {
+        $html = $this->actingAs($this->jefe)
+            ->get(route('operativo.evaluacion_potencialidad.edit', $this->zona->id))->assertOk()->getContent();
+
+        $this->assertSame(
+            count($this->todosLosCampos()),
+            substr_count($html, '<label data-interruptor class="z-10 ')
+        );
+    }
+
     public function test_activar_todos_los_campos_devuelve_a_borrador_una_validada_que_queda_a_medias(): void
     {
         $activos = $this->camposDe('Afluencia Turística');

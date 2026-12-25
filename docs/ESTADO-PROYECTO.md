@@ -2126,6 +2126,14 @@ Los registros validados sin respuestas de antes de la regla **no se tocan**: la 
 tiene uno, Potencialidad de la zona 1, de agosto. Se arregla guardándolo como borrador.
 Suite: 963 → **965**.
 
+### Rama `interruptor-potencialidad` (25 de diciembre)
+
+El jefe no podía activar ni desactivar campos de Potencialidad: el recuadro del criterio
+quedaba encima del interruptor y se llevaba el clic, en el móvil y desde 1280 px. Lo
+rompió el rediseño, y se escapó porque la prueba de navegador activaba los campos por
+código. **Los controles se prueban con clics de ratón, no con `element.click()`.**
+Suite: 965 → **966**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
