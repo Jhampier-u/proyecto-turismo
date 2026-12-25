@@ -19,4 +19,4 @@ Rama: `potencialidad-borrada` sobre `main`. Suite: 856 → **857 tests**
 
 ## Pendiente
 
-- Fusionar, con permiso del usuario, y correr la suite sobre `main`.
+- Nada: fusionada en `50817aa`, **857 tests** sobre `main`.

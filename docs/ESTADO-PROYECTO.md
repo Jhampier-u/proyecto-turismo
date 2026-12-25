@@ -1,11 +1,11 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `controles-y-portada`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `potencialidad-borrada`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `controles-y-portada` (merge
-`a456e50`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **856 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `potencialidad-borrada` (merge
+`50817aa`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **857 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
@@ -2049,7 +2049,7 @@ bitácora en `.superpowers/sdd/progress.md`. Suite **847 → 856**.
 - **Portada**: cuenta lo que hace la herramienta, con el estilo de la app y el
   contacto que publica la web de la universidad. `estilo.css` se retiró.
 
-### Rama `potencialidad-borrada` — pendiente de fusionar (25 de diciembre de 2026)
+### Rama `potencialidad-borrada` — fusionada (merge `50817aa`, 25 de diciembre de 2026)
 
 Suite **856 → 857**. Cuando la validación de Potencialidad se rechaza:
 
@@ -2720,7 +2720,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **856 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **857 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 
