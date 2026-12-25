@@ -2715,8 +2715,13 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 
 ### Fuera de código, en Render
 
-Ninguna depende de programar, y las tres están vivas:
+Ninguna depende de programar, y las cuatro están vivas:
 
+- **Los despliegues fallan desde el 8 de septiembre de 2026** y la web no
+  responde. El último bueno fue `ffc2195`, del 30 de agosto; el de `modulos`
+  también falló. La misma imagen arranca bien en local contra un PostgreSQL
+  limpio, así que se sospecha de la base gratuita (caducan), **sin confirmar**:
+  falta leer el registro del despliegue en el panel de Render.
 - **Rotar la contraseña del admin.** `admin@turismo.com` / `password` sigue
   funcionando en producción.
 - **Rellenar el SMTP.** Sin él, recuperar contraseña no envía nada.
