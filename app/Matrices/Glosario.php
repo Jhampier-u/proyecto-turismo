@@ -20,10 +20,10 @@ final class Glosario
 {
     /** @var array<string, string> */
     public const TERMINOS = [
-        'DET'  => 'Densidad Espacial Turística: el dato de frecuentación que se registra para cada sitio.',
-        'ST'   => 'Superficie Territorial: un solo valor para toda la zona. Sin él no se puede calcular el índice de ningún sitio.',
+        'DET'  => 'Densidad Espacial Turística: el dato de frecuentación que se registra para cada sitio. Usa la misma unidad en todos los sitios de la zona.',
+        'ST'   => 'Superficie Territorial: un solo valor para toda la zona, sin el que no hay índices. El instrumento no fija la unidad: anota siempre la misma.',
         'ÍETP' => 'Índice de frecuentación de un sitio: su DET dividida entre la Superficie Territorial (ST).',
-        'ÍEFT' => 'Índice Espacial de Frecuentación Turística: la suma de los ÍETP de todos los sitios del territorio.',
+        'ÍEFT' => 'Índice Espacial de Frecuentación Turística: la suma de los ÍETP. No tiene escala de alto o bajo: sirve para comparar una zona en el tiempo.',
         'Sia'  => 'Cuántos establecimientos tiene el sector.',
         'Pi'   => '100 entre la raíz cuadrada de Sia. Baja cuando el sector tiene más establecimientos.',
         'ICT'  => 'Índice de Concentración Turística: qué parte del total de establecimientos tiene el sector.',

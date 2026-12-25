@@ -159,7 +159,7 @@ class FrecuentacionTest extends TestCase
         $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertSee('ST: 1200')
+            ->assertSee("ST: 1\u{00A0}200")
             ->assertDontSee('falta la Superficie Territorial');
     }
 

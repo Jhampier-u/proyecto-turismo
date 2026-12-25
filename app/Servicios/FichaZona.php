@@ -191,10 +191,10 @@ final class FichaZona
         foreach ($zona->frecuentacionSitios as $sitio) {
             $ietp    = Frecuentacion::ietp($sitio->det, $config->st);
             $ietps[] = $ietp;
-            $filas[] = [$sitio->nombre, number_format($sitio->det, 2, '.', ''), number_format($ietp, 4, '.', '')];
+            $filas[] = [$sitio->nombre, Frecuentacion::dato($sitio->det), Frecuentacion::indice($ietp)];
         }
 
-        $filas[] = ['ÍEFT del territorio (ST ' . number_format($config->st, 2, '.', '') . ')', '', number_format(Frecuentacion::ieft($ietps), 4, '.', '')];
+        $filas[] = ['ÍEFT del territorio (ST ' . Frecuentacion::dato($config->st) . ')', '', Frecuentacion::indice(Frecuentacion::ieft($ietps))];
 
         return [['Sitio', 'DET', 'ÍETP'], $filas];
     }

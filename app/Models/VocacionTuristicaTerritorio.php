@@ -64,13 +64,29 @@ class VocacionTuristicaTerritorio extends Model
         ];
     }
 
+    /**
+     * Se clasifica la cifra que se enseña, con dos decimales: sin redondear,
+     * un 1.096 se leía «1.10» y salía «Baja».
+     */
     public static function vocacionPara(float $score): string
     {
+        $score = round($score, 2);
+
         return match (true) {
             $score >= self::UMBRAL_ALTA  => 'Alta Vocación Turística',
             $score >= self::UMBRAL_MEDIA => 'Mediana Vocación Turística',
             default                      => 'Baja Vocación Turística',
         };
+    }
+
+    /** @return array{baja: string, mediana: string, alta: string} */
+    public static function rangos(): array
+    {
+        return [
+            'baja'    => 'menos de ' . self::UMBRAL_MEDIA,
+            'mediana' => 'de ' . self::UMBRAL_MEDIA . ' a menos de ' . self::UMBRAL_ALTA,
+            'alta'    => self::UMBRAL_ALTA . ' o más',
+        ];
     }
 
     /**

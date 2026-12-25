@@ -78,8 +78,8 @@ class AvisosAdminTest extends TestCase
 
     public function test_borradores_en_plural_y_en_singular(): void
     {
-        $this->assertSame('3 matrices por validar · jefe Marta', $this->avisos($this->zona('Marta'), 0, 3, 1)[0]['texto']);
-        $this->assertSame('1 matriz por validar · jefe Marta', $this->avisos($this->zona('Marta'), 0, 1, 1)[0]['texto']);
+        $this->assertSame('3 matrices en borrador · jefe Marta', $this->avisos($this->zona('Marta'), 0, 3, 1)[0]['texto']);
+        $this->assertSame('1 matriz en borrador · jefe Marta', $this->avisos($this->zona('Marta'), 0, 1, 1)[0]['texto']);
     }
 
     public function test_parada_solo_pasados_treinta_dias(): void

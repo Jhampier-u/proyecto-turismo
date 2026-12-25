@@ -99,11 +99,11 @@
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mb-2">
                         <div class="bg-yellow-50 border border-yellow-300 rounded p-2">
                             <strong>Territorio con Limitación II</strong><br>
-                            <span class="text-gray-500">UC &gt; 1 · CT &lt; 1</span>
+                            <span class="text-gray-500">UC ≥ 1 · CT &lt; 1</span>
                         </div>
                         <div class="bg-green-50 border border-green-300 rounded p-2">
                             <strong>Territorio a Priorizar para el Turismo IV</strong><br>
-                            <span class="text-gray-500">CT &gt; 1 · UC &gt; 1</span>
+                            <span class="text-gray-500">CT ≥ 1 · UC ≥ 1</span>
                         </div>
                     </div>
 
@@ -116,7 +116,7 @@
                         </div>
                         <div class="bg-blue-50 border border-blue-300 rounded p-2">
                             <strong>Territorio con Limitación III</strong><br>
-                            <span class="text-gray-500">UC &lt; 1 · CT &gt; 1</span>
+                            <span class="text-gray-500">UC &lt; 1 · CT ≥ 1</span>
                         </div>
                     </div>
                 </div>

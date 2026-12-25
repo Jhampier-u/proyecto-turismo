@@ -86,7 +86,7 @@
                     no tener dos redacciones del mismo hecho.
                 --}}
                 @if($stDefinida)
-                    <span class="text-gray-600">ST: {{ $config->st }}</span>
+                    <span class="text-gray-600">ST: {{ \App\Matrices\Frecuentacion::dato($config->st) }}</span>
                 @else
                     <span class="text-amber-700">falta la Superficie Territorial</span>
                 @endif
@@ -146,7 +146,7 @@
                                 <tr class="hover:bg-gray-50">
                                     <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
                                     <td class="px-6 py-4 text-sm text-gray-600">
-                                        {{ $sitio->det !== null ? $sitio->det : '— sin responder —' }}
+                                        {{ $sitio->det !== null ? \App\Matrices\Frecuentacion::dato($sitio->det) : '— sin responder —' }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($sitio->estaCompleto())

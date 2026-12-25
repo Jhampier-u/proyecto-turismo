@@ -321,7 +321,7 @@ final class Veredictos
         $ieft = Frecuentacion::ieft($sitios->map(fn($s) => Frecuentacion::ietp($s->det, $config->st))->all());
 
         return new Veredicto(
-            number_format($ieft, 4, '.', ''),
+            Frecuentacion::indice($ieft),
             $sitios->count() . ($sitios->count() === 1 ? ' sitio' : ' sitios'),
             'neutro'
         );
