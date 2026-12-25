@@ -25,5 +25,5 @@ Suite en la segunda rama: **847 tests**. Detalle en `incoherencias-report.md`.
 
 ## Pendiente
 
-- Fusionar en `main` (se pregunta), correr allí la suite y subir.
+- Nada de estas ramas: fusionadas en `e2edac2`, **847 tests** sobre `main`.
 - Decidir con el usuario el redondeo de Paisaje y Potencialidad.

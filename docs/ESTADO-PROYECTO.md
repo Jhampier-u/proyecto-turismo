@@ -1,21 +1,20 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al terminar `una-sola-forma`)
+**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `una-sola-forma`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `ayuda-al-llenar` (merge `850f76d`),
-`panel-admin` (merge `6eabb55`) y `pulido-visual` (merge `1cbf0b4`) ya
-fusionadas el 24 de diciembre de 2026 y subidas a `origin`, árbol limpio,
-**812 tests verdes comprobados sobre el resultado fusionado**, no solo sobre
+**Estado en una línea:** `main` con `espanol-y-usuarios` y `una-sola-forma`
+(merge `e2edac2`, las dos en uno) ya fusionadas el 25 de diciembre de 2026 y
+subidas a `origin`, árbol limpio, **847 tests verdes comprobados sobre el resultado fusionado**, no solo sobre
 las ramas.
 
 Los cuatro bloques de propuestas de la auditoría de diciembre están hechos y
-las incoherencias de su §2 también, en dos ramas apiladas **pendientes de
-fusionar**: `espanol-y-usuarios` y, encima, `una-sola-forma` (**847 tests**).
+las incoherencias de su §2 también, salvo dos (punto 18 de §6). No queda
+ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto es el resto de la auditoría de
-diciembre, puntos 18 a 22 de §6.
+diciembre, puntos 18 a 23 de §6.
 
 > ### Cómo leer este documento (leer esto primero)
 >
@@ -2007,7 +2006,7 @@ Plan `docs/superpowers/plans/2026-12-24-pulido-visual.md`, informe
   el formulario o en su botón. Un test impide `confirm()` sueltos y borrados
   sin confirmar. Si el bundle no carga, pregunta el navegador.
 
-### Rama `espanol-y-usuarios` — incoherencias de la auditoría, primera parte, terminada (25 de diciembre de 2026)
+### Rama `espanol-y-usuarios` — incoherencias de la auditoría, primera parte, fusionada (merge `e2edac2`, 25 de diciembre de 2026)
 
 Plan `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md`. Suite **812 → 825**.
 
@@ -2018,7 +2017,7 @@ Plan `docs/superpowers/plans/2026-12-25-espanol-y-usuarios.md`. Suite **812 → 
 - **Usuarios**: no se le puede quitar el rol a un jefe mientras dirige una zona;
   los roles salen de `Role::etiqueta()`; el admin no ve «Eliminar» en su fila.
 
-### Rama `una-sola-forma` — incoherencias, segunda parte, terminada (25 de diciembre de 2026)
+### Rama `una-sola-forma` — incoherencias, segunda parte, fusionada (merge `e2edac2`, 25 de diciembre de 2026)
 
 Plan `docs/superpowers/plans/2026-12-25-una-sola-forma.md`, informe de las dos
 en `.superpowers/sdd/incoherencias-report.md`. Suite **825 → 847**. Sale de la
@@ -2702,7 +2701,7 @@ tenga**. Son punteros a trabajo ya fusionado, no trabajo perdido. Si alguna vez
 hace falta el detalle de una, está en el historial de `main` y en su entrada de
 §3.
 
-En `main`, comprobar que la suite da **812 tests** antes de tocar nada. Si da
+En `main`, comprobar que la suite da **847 tests** antes de tocar nada. Si da
 menos, algo no llegó; si fallan unos 57 de golpe, faltó el `npm run build`
 (ver §2).
 
