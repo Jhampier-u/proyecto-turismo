@@ -20,4 +20,4 @@ Rama: `dos-columnas` sobre `main`. Suite: 963 → **965 tests**. Reglas 11 y 12 
 
 ## Pendiente
 
-- Fusionar.
+- Nada de esta rama: fusionada en `aa3ea0b`, **965 tests** sobre `main`.
