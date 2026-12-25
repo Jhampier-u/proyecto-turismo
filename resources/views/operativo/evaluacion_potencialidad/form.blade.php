@@ -1,6 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Formulario">
+        <x-migas :zona="$zona" clave="potencialidad" actual="Formulario" />
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion">
             @if($user->esJefe())
             <form method="POST"
                   action="{{ route('operativo.evaluacion_potencialidad.reconfigurar', $zona->id) }}"
@@ -17,6 +18,7 @@
             </form>
             @endif
         </x-cabecera-matriz>
+        <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="formulario" />
     </x-slot>
 
     @php
@@ -29,123 +31,14 @@
         $puedeCalificar  = !$soloLectura;
 
         $areaConfig = [
-            'Recursos Naturales'    => ['emoji'=>'🏔️','color'=>'green', 'secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'RN'),ARRAY_FILTER_USE_KEY)],
-            'Recursos Culturales'   => ['emoji'=>'🏛️','color'=>'amber', 'secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'RC'),ARRAY_FILTER_USE_KEY)],
-            'Planta Turística'      => ['emoji'=>'🏨','color'=>'blue',  'secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'PT'),ARRAY_FILTER_USE_KEY)],
-            'Tipologías de Turismo' => ['emoji'=>'🧭','color'=>'violet','secs'=>array_filter($secciones,fn($k)=>$k==='Tipologías de Turismo',ARRAY_FILTER_USE_KEY)],
-            'Infraestructura'       => ['emoji'=>'🔌','color'=>'slate', 'secs'=>array_filter($secciones,fn($k)=>$k==='Infraestructura',ARRAY_FILTER_USE_KEY)],
-            'Factores Exógenos'     => ['emoji'=>'📊','color'=>'indigo','secs'=>array_filter($secciones,fn($k)=>in_array($k,['Afluencia Turística','Marketing Turístico','Superestructura']),ARRAY_FILTER_USE_KEY)],
+            'Recursos Naturales'    => ['secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'RN'),ARRAY_FILTER_USE_KEY)],
+            'Recursos Culturales'   => ['secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'RC'),ARRAY_FILTER_USE_KEY)],
+            'Planta Turística'      => ['secs'=>array_filter($secciones,fn($k)=>str_starts_with($k,'PT'),ARRAY_FILTER_USE_KEY)],
+            'Tipologías de Turismo' => ['secs'=>array_filter($secciones,fn($k)=>$k==='Tipologías de Turismo',ARRAY_FILTER_USE_KEY)],
+            'Infraestructura'       => ['secs'=>array_filter($secciones,fn($k)=>$k==='Infraestructura',ARRAY_FILTER_USE_KEY)],
+            'Factores Exógenos'     => ['secs'=>array_filter($secciones,fn($k)=>in_array($k,['Afluencia Turística','Marketing Turístico','Superestructura']),ARRAY_FILTER_USE_KEY)],
         ];
     @endphp
-
-    {{--
-        Por qué esta vista conserva CSS propio, y qué se le quitó.
-
-        SE QUEDA: el acordeón de áreas, el toggle de campo activo, la rejilla
-        auto-fill y las seis cabeceras en degradado. Son maquetación de un
-        formulario de 156 criterios que no existe en ninguna otra pantalla;
-        reescribirla en clases del sistema cambiaría el aspecto y arriesgaría
-        regresiones que los tests de esta matriz —que cuentan radios y campos
-        activos, no maquetación— no verían.
-
-        SE FUE, porque no era maquetación propia sino un segundo sistema:
-
-        - Un @import a un proveedor de fuentes ajeno pidiendo DM Sans, más un
-          font-family en .pt-root. La aplicación entera va con Inter desde
-          FV4, servida además por otro proveedor (fonts.bunny.net, en
-          layouts/app). Esta era la única pantalla con otra letra, y ningún
-          test lo veía: los tests miran HTML, y el HTML de una página con otra
-          tipografía es idéntico al de una con la correcta. Es el mismo
-          hallazgo que FV4 tuvo que corregir en layouts/guest, que se había
-          quedado pidiendo Figtree. Ahora lo vigila TipografiaUnicaTest.
-        - background:#f0f4f8 y min-height:100vh. El fondo del sistema es el
-          bg-gray-50 del layout —#f8fafc con el alias de tailwind.config.js—,
-          así que esta vista pintaba el suyo encima.
-
-        LOS GRISES QUE QUEDAN son copias de la escala del sistema, y por eso
-        van anotados uno a uno: #f8fafc slate-50, #f1f5f9 slate-100, #e2e8f0
-        slate-200, #cbd5e1 slate-300, #64748b slate-500, #334155 slate-700,
-        #1e293b slate-800. Son copias de verdad, no referencias, y una copia se
-        queda atrás sola: dos de ellas ya lo habían hecho —#d1d5db y #374151
-        eran gray-300 y gray-700 de la paleta ANTERIOR a FV4, que nadie
-        actualizó cuando `gray` pasó a ser alias de `slate`—. Corregidas aquí.
-
-        Los otros ~23 hexadecimales del bloque NO están anotados, y conviene
-        saberlo antes de dar la lista de arriba por completa: son los verdes de
-        confirmado, los rojos de error, los ámbar de aviso y los seis
-        degradados de cabecera de área. Se quedan sin cotejar porque cotejarlos
-        es la migración que esta rama decidió no hacer —no un descuido—: son el
-        aspecto propio de la pantalla, no la escala de grises que el sistema
-        centraliza. El riesgo de que se queden atrás es el mismo; lo que cambia
-        es que ahí no hay un token del que sean copia evidente.
-
-        BOMBA CONOCIDA, no desactivada: `class="pt-area area-{{ $color }}"`
-        se construye por concatenación, que es justo lo que Tailwind purga.
-        Hoy no explota porque `area-*` es CSS de este bloque y no de Tailwind.
-        El día que alguien migre estas reglas a clases del sistema, los seis
-        colores de área desaparecen en silencio. Está aquí escrito para que ese
-        día no sea una sorpresa.
-    --}}
-    <style>
-        .pt-root { padding:1.5rem 0 5rem; }
-
-        /* ── Area accordion ────────────────────────────────────────────────── */
-        .pt-area { background:#fff; border-radius:14px; border:1.5px solid #e2e8f0; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-        .pt-area-header { display:flex; align-items:center; justify-content:space-between; padding:13px 18px; cursor:pointer; user-select:none; transition:opacity .15s; }
-        .pt-area-header:hover { opacity:.92; }
-        .pt-area-icon { width:32px; height:32px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; background:rgba(255,255,255,.25); }
-        .pt-area-name { font-weight:700; font-size:.88rem; }
-        .pt-area-meta { font-size:.7rem; opacity:.8; margin-top:1px; }
-        .pt-area-chevron { width:17px; height:17px; transition:transform .2s; color:rgba(255,255,255,.8); }
-        .pt-area-chevron.open { transform:rotate(180deg); }
-        .pt-area-body { border-top:1px solid #f1f5f9; padding:14px 16px; display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
-
-        /* Area colors */
-        .area-green  .pt-area-header { background:linear-gradient(135deg,#166534,#15803d); color:#fff; }
-        .area-amber  .pt-area-header { background:linear-gradient(135deg,#92400e,#b45309); color:#fff; }
-        .area-blue   .pt-area-header { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); color:#fff; }
-        .area-violet .pt-area-header { background:linear-gradient(135deg,#4c1d95,#6d28d9); color:#fff; }
-        .area-slate  .pt-area-header { background:linear-gradient(135deg,#1e293b,#334155); color:#fff; }
-        .area-indigo .pt-area-header { background:linear-gradient(135deg,#312e81,#4338ca); color:#fff; }
-
-        /* ── Section card ──────────────────────────────────────────────────── */
-        .pt-section { border:1.5px solid #e2e8f0; border-radius:11px; padding:12px; background:#fafbfc; }
-        .pt-section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid #e2e8f0; gap:8px; }
-        .pt-section-name { font-size:.72rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.05em; }
-        .pt-section-count { font-size:.68rem; font-weight:600; padding:1px 7px; border-radius:10px; }
-        .pt-section-btns { display:flex; gap:6px; flex-shrink:0; }
-        .pt-btn-all  { font-size:.65rem; font-weight:700; color:#15803d; background:#f0fdf4; border:1px solid #bbf7d0; padding:2px 8px; border-radius:6px; cursor:pointer; }
-        .pt-btn-none { font-size:.65rem; font-weight:700; color:#dc2626; background:#fef2f2; border:1px solid #fecaca; padding:2px 8px; border-radius:6px; cursor:pointer; }
-        .pt-btn-all:hover  { background:#dcfce7; }
-        .pt-btn-none:hover { background:#fee2e2; }
-
-        /* ── Field rows ────────────────────────────────────────────────────── */
-        /* align-items:flex-start, no center: el componente de criterio pinta
-           su propio nombre encima de las píldoras, así que la fila ya no es
-           una línea de ~38px sino un bloque; el toggle/punto queda arriba, a
-           la altura del nombre, en vez de centrado contra todo el bloque. */
-        .pt-field-row { display:flex; align-items:flex-start; gap:10px; padding:10px 8px; border-radius:8px; transition:background .12s; }
-        .pt-field-row:hover { background:#fff; }
-        .pt-field-row.pt-inactive { opacity:.55; }
-        .pt-field-control { flex:1; min-width:0; }
-
-        /* Toggle switch */
-        .pt-toggle { position:relative; flex-shrink:0; width:36px; height:20px; cursor:pointer; margin-top:3px; }
-        .pt-toggle input { opacity:0; width:0; height:0; position:absolute; }
-        .pt-toggle-track { display:block; width:36px; height:20px; border-radius:10px; transition:background .2s; position:relative; }
-        .pt-toggle-thumb { position:absolute; top:3px; left:3px; width:14px; height:14px; background:#fff; border-radius:50%; box-shadow:0 1px 3px rgba(0,0,0,.2); transition:transform .2s; }
-
-        /* Dot indicator (non-Jefe roles) */
-        .pt-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:6px; }
-        .pt-dot-on  { background:#22c55e; box-shadow:0 0 0 2px #dcfce7; }
-        /* slate-300. Era #d1d5db, que es gray-300 de la paleta anterior a
-           FV4: se quedó atrás cuando `gray` pasó a ser alias de `slate`. */
-        .pt-dot-off { background:#cbd5e1; }
-
-        /* Footer */
-        .pt-footer { background:#fff; border:1.5px solid #e2e8f0; border-radius:14px; padding:16px 22px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); margin-top:16px; }
-
-    </style>
 
     {{--
         Aquí había un contenedor de página escrito como estilo en línea
@@ -157,35 +50,20 @@
         Se borra sin sustituirlo: el layout ya envuelve todo el contenido en
         <x-contenedor>, y poner otro aquí aplicaría su padding dos veces.
     --}}
-    <div class="pt-root">
-
-        <x-migas :zona="$zona" clave="potencialidad" actual="Formulario" />
-        <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="formulario" />
-
-        <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
-
+    <div class="py-6">
         {{-- Mensajes ─────────────────────────────────────────────────────── --}}
         <x-flash-exito />
 
         @error('campos')
-        <div class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded shadow-sm">{{ $message }}</div>
+        <div class="mb-6 bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl">{{ $message }}</div>
         @enderror
 
         @if($user->esEquipo() && !$isConfirmado)
-        <div style="background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;padding:11px 16px;border-radius:11px;margin-bottom:14px;font-size:.82rem;display:flex;align-items:center;gap:8px;">
-            🔒 Solo el <strong>Jefe de Zona</strong> puede activar o desactivar campos. Tú puedes calificar los campos activos.
-        </div>
+        <p class="mb-4 text-sm text-gray-700">Solo el jefe de zona puede activar o desactivar campos.</p>
         @endif
 
         @if($puedeConfigurar)
-        {{-- Nota "Modo Jefe": la misma que vivía en su propia tarjeta de la
-             .pt-sidebar, reubicada aquí con las mismas utilidades Tailwind
-             que ya usa el aviso del equipo justo arriba. --}}
-        <div class="bg-blue-50 border border-blue-200 text-blue-800 rounded-lg p-4 mb-4 text-sm">
-            <strong class="font-semibold">Modo Jefe:</strong> usa los interruptores para activar o
-            desactivar un campo según la realidad de tu zona. Solo los campos activos se incluyen
-            en el cálculo final.
-        </div>
+        <p class="mb-4 text-sm text-gray-700">Desactiva los campos que no apliquen a tu zona: no contarán en el resultado.</p>
         @endif
 
         @php
@@ -233,11 +111,8 @@
               @csrf
               <x-aviso-cambios />
 
-              <div style="display:flex;flex-direction:column;gap:12px;">
-
               @foreach($areaConfig as $areaName => $areaData)
                 @php
-                    $color = $areaData['color'];
 
                     // Contar campos visibles y activos en esta área
                     $totalArea = 0; $activosArea = 0;
@@ -249,28 +124,27 @@
                         }
                     }
                     if ($totalArea === 0) continue;
+                    $numeroArea = ($numeroArea ?? 0) + 1;
                 @endphp
 
-                <div class="pt-area area-{{ $color }}" id="area-{{ Str::slug($areaName) }}" x-data="{ open: true }">
+                <section id="area-{{ Str::slug($areaName) }}" x-data="{ open: true }"
+                         class="mb-8 scroll-mt-4 bg-white border border-gray-200/80 rounded-xl shadow-sm overflow-hidden">
+                  <h3>
+                    <button type="button" @click="open = !open" :aria-expanded="open"
+                            class="w-full flex items-center gap-4 px-4 sm:px-6 py-5 sm:py-6 text-left hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-600">
+                      <span aria-hidden="true" class="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-50 text-sm font-semibold text-indigo-700">{{ $numeroArea }}</span>
+                      <span class="flex-1 min-w-0 sm:flex sm:items-baseline sm:justify-between sm:gap-4">
+                        <span class="block text-lg font-semibold text-gray-900 leading-snug">{{ $areaName }}</span>
+                        <span class="block shrink-0 text-sm text-gray-600 tabular-nums">{{ $activosArea }} de {{ $totalArea }} activos</span>
+                      </span>
+                      <svg aria-hidden="true" class="shrink-0 w-5 h-5 text-gray-500 transition-transform" :class="{ 'rotate-180': open }"
+                           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </button>
+                  </h3>
 
-                  {{-- Encabezado del área ────────────────────────────────── --}}
-                  <div class="pt-area-header" @click="open = !open">
-                    <div style="display:flex;align-items:center;gap:12px;">
-                      <div class="pt-area-icon">{{ $areaData['emoji'] }}</div>
-                      <div>
-                        <div class="pt-area-name">{{ $areaName }}</div>
-                        <div class="pt-area-meta">{{ $activosArea }} activos · {{ $totalArea }} campos</div>
-                      </div>
-                    </div>
-                    <svg :class="open?'pt-area-chevron open':'pt-area-chevron'"
-                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                    </svg>
-                  </div>
-
-                  {{-- Cuerpo del área ───────────────────────────────────── --}}
-                  <div x-show="open" x-transition class="pt-area-body">
-
+                  <div x-show="open">
                     @foreach($areaData['secs'] as $secNombre => $todosCampos)
                       @php
                           // Jefe ve todos; otros solo ven activos
@@ -302,45 +176,42 @@
                       @endphp
 
                       {{-- Sección ──────────────────────────────────────── --}}
-                      <div class="pt-section"
-                           x-data="ptSection({{ $camposJson }}, {{ $activosJson }}, @js($valoresIniciales))"
+                      <div x-data="ptSection({{ $camposJson }}, {{ $activosJson }}, @js($valoresIniciales))"
                            x-init="init()">
-
-                        {{-- Encabezado de sección ──────────────────────── --}}
-                        <div class="pt-section-head">
-                          <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;">
-                            <span class="pt-section-name">{{ $nombreCorto }}</span>
-                            <span class="pt-section-count"
-                                  style="background:#e0e7ff;color:#3730a3;"
-                                  x-text="activosCount + '/{{ $totalSec }}'"></span>
-                          </div>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 sm:px-6 py-3.5 bg-gray-50 border-y border-gray-200">
+                          <h4 class="flex-1 min-w-0 text-sm font-semibold text-gray-800">
+                            {{ $nombreCorto }}
+                            <span class="ml-1 font-normal text-gray-600 tabular-nums" x-text="activosCount + '/{{ $totalSec }}'"></span>
+                          </h4>
                           @if($puedeConfigurar)
-                          <div class="pt-section-btns">
-                            <button type="button" class="pt-btn-all"
+                          <div class="flex gap-4 text-sm text-indigo-700">
+                            <button type="button" class="hover:underline" aria-label="Activar todos los campos de {{ $nombreCorto }}"
                                     @click="selectAll(true); $dispatch('formulario-cambiado')">Todos</button>
-                            <button type="button" class="pt-btn-none"
+                            <button type="button" class="hover:underline" aria-label="Desactivar todos los campos de {{ $nombreCorto }}"
                                     @click="selectAll(false); $dispatch('formulario-cambiado')">Ninguno</button>
                           </div>
                           @endif
                         </div>
 
-                        {{-- Filas de campos ──────────────────────────── --}}
+                        <div class="px-4 sm:px-6 divide-y divide-gray-200">
                         @foreach($camposSeccion as $campo => $label)
-                          <div class="pt-field-row"
-                               :class="{ 'pt-inactive': !states['{{ $campo }}'] }">
+                          <div class="relative md:flex md:items-center md:gap-3"
+                               :class="{ 'opacity-60': !states['{{ $campo }}'] }">
 
                             {{-- ── JEFE: toggle switch interactivo ────── --}}
                             @if($puedeConfigurar)
-                              <label class="pt-toggle" title="Activar / desactivar campo">
+                              <label class="absolute left-0 top-4 md:relative md:top-0 shrink-0 cursor-pointer" title="Activar / desactivar campo">
                                 <input type="checkbox"
                                        name="campos[]"
                                        value="{{ $campo }}"
+                                       aria-label="Activar {{ $label }}"
+                                       class="peer sr-only"
                                        x-model="states['{{ $campo }}']"
                                        @change="updateCount()">
-                                <div class="pt-toggle-track"
-                                     :class="states['{{ $campo }}'] ? 'bg-indigo-500' : 'bg-gray-300'">
-                                  <div class="pt-toggle-thumb"
-                                       :style="states['{{ $campo }}'] ? 'transform:translateX(16px)' : 'transform:translateX(0)'">
+                                <div class="w-9 h-5 rounded-full p-0.5 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-indigo-600"
+                                     :class="states['{{ $campo }}'] ? 'bg-indigo-600' : 'bg-gray-300'">
+                                  <div class="w-4 h-4 rounded-full bg-white shadow transition-transform"
+                                       :class="states['{{ $campo }}'] ? 'translate-x-4' : ''">
                                   </div>
                                 </div>
                               </label>
@@ -349,14 +220,14 @@
                             @elseif(!$soloLectura)
                               @if(in_array($campo, $camposActivos))
                                 <input type="hidden" name="campos[]" value="{{ $campo }}">
-                                <span class="pt-dot pt-dot-on" title="Campo activo"></span>
+                                <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-green-500" title="Campo activo"></span>
                               @else
-                                <span class="pt-dot pt-dot-off" title="Campo inactivo"></span>
+                                <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full bg-gray-300" title="Campo inactivo"></span>
                               @endif
 
                             {{-- ── ADMIN: dot indicador ────────────────── --}}
                             @else
-                              <span class="pt-dot {{ in_array($campo, $camposActivos) ? 'pt-dot-on' : 'pt-dot-off' }}"
+                              <span class="absolute left-0 top-[1.375rem] md:static shrink-0 w-2.5 h-2.5 rounded-full {{ in_array($campo, $camposActivos) ? 'bg-green-500' : 'bg-gray-300' }}"
                                     title="{{ in_array($campo, $camposActivos) ? 'Campo activo' : 'Campo inactivo' }}">
                               </span>
                             @endif
@@ -373,13 +244,13 @@
                                  la descarta y conserva el valor guardado), así
                                  que nunca hubo un bug de datos, pero las
                                  píldoras seguían respondiendo al clic con la
-                                 fila ya fundida a opacidad 0.55 -un control
+                                 fila ya atenuada -un control
                                  que reacciona cuando no debería-. states() ya
                                  existe en este x-data para el toggle; solo
                                  hacía falta pasarle su nombre al componente
                                  para que también gobierne el disabled de cada
                                  radio, en vivo y sin recargar. --}}
-                            <div class="pt-field-control">
+                            <div class="flex-1 min-w-0">
                               <x-criterio-pildoras
                                   :campo="$campo"
                                   :criterio="['nombre' => $label, 'niveles' => $niveles]"
@@ -387,56 +258,18 @@
                                   :activo-expr="'states[\'' . $campo . '\']'" />
                             </div>
 
-                          </div>{{-- /pt-field-row --}}
+                          </div>
                         @endforeach
-
-                      </div>{{-- /pt-section --}}
+                        </div>
+                      </div>
                     @endforeach
-
-                  </div>{{-- /pt-area-body --}}
-                </div>{{-- /pt-area --}}
+                  </div>
+                </section>
               @endforeach
 
-              </div>{{-- /flex column --}}
-
-              {{-- ── Footer de acciones ──────────────────────────────── --}}
-              @if(!$soloLectura)
-              {{-- El jefe siempre pasa por aquí (nunca está $soloLectura
-                   para él), así que es el único sitio donde puede pulsar
-                   "Guardar borrador" sobre una evaluación ya validada sin
-                   saber que la reabre. --}}
-              @if($isConfirmado && $user->esJefe())
-                <x-aviso-reapertura sustantivo="evaluación" class="mb-3" />
-              @endif
               <div class="pt-footer">
-                <div>
-                  <div style="font-weight:700;font-size:.88rem;color:#1e293b;">
-                    @if($puedeConfigurar) Configurar campos y calificar @else Calificar campos activos @endif
-                  </div>
-                  <div style="font-size:.77rem;color:#64748b;margin-top:2px;">
-                    @if($puedeConfigurar)
-                      Los toggles activan o desactivan un campo del cálculo.
-                    @else
-                      Los campos activos fueron configurados por el Jefe de Zona.
-                    @endif
-                  </div>
-                </div>
-                <div style="display:flex;gap:10px;">
-                  <x-boton variante="secundario" name="accion_estado" value="borrador">
-                    Guardar borrador
-                  </x-boton>
-                  @if($user->esJefe())
-                  <x-boton name="accion_estado" value="confirmado"
-                           data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                           data-confirmar-titulo="¿Validar esta matriz?"
-                           data-confirmar-boton="Validar">
-                    Validar
-                  </x-boton>
-                  @endif
-                </div>
+                <x-acciones-formulario :bloqueado="$soloLectura" :validada="$isConfirmado" sustantivo="evaluación" />
               </div>
-              @endif
-
             </form>
         </div>{{-- /lg:min-w-0 --}}
 
@@ -450,7 +283,7 @@
             :respondidos="$respondidosActivos" />
 
         </div>{{-- /lg:grid --}}
-    </div>{{-- /pt-root --}}
+    </div>
 
     <script>
         // ── Componente Alpine por sección ─────────────────────────────────────

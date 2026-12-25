@@ -1,14 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Formulario" />
+        <x-migas :zona="$zona" clave="fet" actual="Formulario" />
+        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="fet" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="fet" actual="Formulario" />
-            <x-pestanas-matriz clave="fet" :zona="$zona" activa="formulario" />
-
-
+    <div class="py-6">
             @php
                 $esJefe = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -29,9 +26,6 @@
 
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
-
             <x-flash-exito />
 
             <form method="POST" action="{{ route('operativo.evaluacion_fet.update', $zona->id) }}" id="form-fet">
@@ -43,73 +37,29 @@
                 @endphp
 
                 @foreach($bloques as $clave => $bloque)
-                    <x-tarjeta id="{{ $clave }}" class="mb-6"
+                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration"
+                             :titulo="$bloque['nombre'] . ' (' . strtoupper($clave) . ')'"
                              x-data="{
                                 // @js() no se compila dentro de un atributo de
                                 // <x-componente> -la etiqueta se procesa antes que
                                 // las @directivas, así que queda literal-; Js::from()
                                 // es lo mismo que usa @js() por debajo.
                                 valores: {{ Illuminate\Support\Js::from($inicial($bloque['criterios'])) }},
-                                get promedio() {
-                                    const v = Object.values(this.valores);
-                                    return v.some(x => x === null)
-                                        ? null
-                                        : v.reduce((t, x) => t + x, 0) / v.length;
-                                },
                                 get respondidos() {
                                     return Object.values(this.valores).filter(v => v !== null).length;
                                 },
                              }">
-                        <div class="flex flex-wrap justify-between items-baseline gap-3 mb-2">
-                            <h3 class="text-xl font-bold text-gray-900">
-                                {{ $bloque['nombre'] }}
-                                <span class="text-base font-normal text-gray-400">({{ strtoupper($clave) }})</span>
-                            </h3>
-                            <div class="flex items-baseline gap-4">
-                                <span class="text-sm text-gray-500">
-                                    <span x-text="respondidos" class="font-semibold text-gray-700"></span>
-                                    de {{ count($bloque['criterios']) }} respondidos
-                                </span>
-                                <span class="text-base font-bold text-indigo-700">
-                                    Media
-                                    <span x-text="promedio === null ? '—' : promedio.toFixed(2)"></span>
-                                    <span class="text-gray-400 font-normal">/ 3.00</span>
-                                </span>
-                            </div>
-                        </div>
-                        <p class="text-sm text-gray-500 mb-5">
-                            Pesa un {{ rtrim(rtrim(number_format($bloque['peso'] * 100, 1), '0'), '.') }}% del resultado final.
-                        </p>
+                        <x-slot:cifras>
+                            <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($bloque['criterios']) }} respondidos</span>
+                        </x-slot>
 
                         @foreach($bloque['criterios'] as $campo => $criterio)
                             <x-criterio-pildoras :campo="$campo" :criterio="$criterio" :bloqueado="$bloqueado" />
                         @endforeach
-                    </x-tarjeta>
+                    </x-seccion-formulario>
                 @endforeach
 
-                <div class="flex justify-end mt-8 gap-4 pt-4 border-t">
-                    @if(!$bloqueado)
-                    {{-- El jefe siempre pasa por aquí (nunca está $bloqueado
-                         para él), así que es el único sitio donde puede
-                         pulsar "Guardar borrador" sobre una matriz ya
-                         validada sin saber que la reabre. --}}
-                    @if($estaConfirmado && $esJefe)
-                        <x-aviso-reapertura class="w-full mb-1" />
-                    @endif
-                    <x-boton variante="secundario" tamano="grande" name="accion_estado" value="borrador">
-                        Guardar borrador
-                    </x-boton>
-
-                    @if($esJefe)
-                    <x-boton tamano="grande" name="accion_estado" value="confirmado"
-                        data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                        data-confirmar-titulo="¿Validar esta matriz?"
-                        data-confirmar-boton="Validar">
-                        Validar
-                    </x-boton>
-                    @endif
-                    @endif
-                </div>
+                <x-acciones-formulario :bloqueado="$bloqueado" :validada="$estaConfirmado" />
             </form>
 
             </div>{{-- /lg:min-w-0 --}}

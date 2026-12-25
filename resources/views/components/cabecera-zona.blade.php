@@ -10,6 +10,6 @@
     </div>
 @else
     <div class="h-14 px-6 flex items-center bg-gradient-to-r from-blue-100 to-indigo-200 rounded-t-xl">
-        <span class="text-xl font-bold text-indigo-700 select-none" aria-hidden="true">{{ $zona->iniciales() }}</span>
+        <span class="text-xl font-semibold text-indigo-700 select-none" aria-hidden="true">{{ $zona->iniciales() }}</span>
     </div>
 @endif

@@ -155,7 +155,10 @@ class CifrasTest extends TestCase
             // Sin los campos: su value es el número crudo, para poder editarlo.
             $texto = strip_tags($this->pagina($ruta));
 
-            $this->assertStringContainsString("1\u{00A0}500", $texto, $ruta);
+            // En el formulario la ST solo está en su campo.
+            if ($ruta === 'operativo.frecuentacion.resultados') {
+                $this->assertStringContainsString("1\u{00A0}500", $texto, $ruta);
+            }
             $this->assertStringContainsString("3\u{00A0}000", $texto, $ruta);
             $this->assertDoesNotMatchRegularExpression('/1,500|3,000|\b1500\b|\b3000\b/', $texto, $ruta);
         }

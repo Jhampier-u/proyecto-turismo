@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="inventario" />
         <x-cabecera-matriz clave="inventario" :zona="$zona">
             <x-boton :href="route('operativo.inventarios.create', $zona->id)">
                 + Agregar Recurso
@@ -7,18 +8,15 @@
         </x-cabecera-matriz>
     </x-slot>
 
-    <div class="py-12" x-data="{ vista: localStorage.getItem('inventario_vista') || 'lista' }"
+    <div class="py-6" x-data="{ vista: localStorage.getItem('inventario_vista') || 'lista' }"
          x-init="$watch('vista', v => localStorage.setItem('inventario_vista', v))">
 
-            <x-migas :zona="$zona" clave="inventario" />
 
-            <div class="mb-4 flex items-center justify-between">
+            <div class="mb-4 flex justify-end">
                 <x-conmutador-vista modelo="vista" />
             </div>
 
-            @if(session('success'))
-            <div class="mb-4 bg-green-100 border-l-4 border-green-500 text-green-700 p-4">{{ session('success') }}</div>
-            @endif
+            <x-flash-exito />
 
             {{-- ═══ VISTA LISTA ══════════════════════════════════════════════════ --}}
             <div x-show="vista === 'lista'">
@@ -27,10 +25,10 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Recurso</th>
-                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Categoría</th>
-                                    <th class="px-6 py-3 text-left text-xs font-bold text-gray-500 uppercase">Estado</th>
-                                    <th class="px-6 py-3 text-right text-xs font-bold text-gray-500 uppercase">Acciones</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Recurso</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Categoría</th>
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
+                                    <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
                                 </tr>
                             </thead>
                             <tbody class="bg-white divide-y divide-gray-200">
@@ -50,7 +48,7 @@
                                                 </div>
                                             @endif
                                             <div>
-                                                <div class="font-bold text-gray-900">{{ $inv->nombre_recurso }}</div>
+                                                <div class="text-gray-900">{{ $inv->nombre_recurso }}</div>
                                                 <div class="text-xs text-gray-500">{{ Str::limit($inv->descripcion, 45) }}</div>
                                             </div>
                                         </div>
@@ -60,7 +58,7 @@
                                         <br><span class="text-xs text-gray-400">{{ $inv->categoria?->padre?->nombre ?? '' }}</span>
                                     </td>
                                     <td class="px-6 py-4">
-                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                                        <span class="px-2 inline-flex text-xs leading-5 rounded-full
                                             {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-800' : '' }}
                                             {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-800' : '' }}
                                             {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-800' : '' }}">
@@ -69,17 +67,15 @@
                                     </td>
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="{{ route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                               class="text-blue-600 hover:text-blue-900 font-bold text-sm bg-blue-50 px-2 py-1 rounded">Ver</a>
-                                            <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            <x-boton :href="route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto">Ver</x-boton>
+                                            <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto">Editar</x-boton>
                                             <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
                                                   method="POST" data-confirmar="{{ $inv->imagenes->isEmpty() ? '' : 'Se borrarán también sus fotos. ' }}Esta acción no se puede deshacer."
                                                   data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>
                                                 @csrf @method('DELETE')
-                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                                <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                             </form>
                                         </div>
                                     </td>
@@ -90,7 +86,7 @@
                             </tbody>
                         </table>
                     </x-tabla-desplazable>
-                    <div class="p-4">{{ $inventarios->links() }}</div>
+                    @if($inventarios->hasPages())<div class="p-4">{{ $inventarios->links() }}</div>@endif
                 </x-tarjeta>
             </div>
 
@@ -120,8 +116,8 @@
 
                         <div class="p-4 flex flex-col flex-1">
                             <div class="flex justify-between items-start gap-2 mb-1">
-                                <h4 class="font-bold text-gray-800 text-sm leading-tight">{{ $inv->nombre_recurso }}</h4>
-                                <span class="px-1.5 py-0.5 text-xs font-semibold rounded-full flex-shrink-0
+                                <h4 class="font-semibold text-gray-800 text-sm leading-tight">{{ $inv->nombre_recurso }}</h4>
+                                <span class="px-1.5 py-0.5 text-xs rounded-full flex-shrink-0
                                     {{ $inv->estado_conservacion == 'Bueno' ? 'bg-green-100 text-green-700' : '' }}
                                     {{ $inv->estado_conservacion == 'Regular' ? 'bg-yellow-100 text-yellow-700' : '' }}
                                     {{ $inv->estado_conservacion == 'Malo' ? 'bg-red-100 text-red-700' : '' }}">
@@ -129,7 +125,7 @@
                                 </span>
                             </div>
 
-                            <p class="text-xs text-indigo-600 font-medium mb-2">
+                            <p class="text-xs text-indigo-600 mb-2">
                                 {{ $inv->categoria?->padre?->nombre ?? '' }}
                                 @if($inv->categoria?->padre) › @endif
                                 {{ $inv->categoria?->nombre ?? 'N/A' }}
@@ -142,25 +138,19 @@
                             @endif
 
                             @if($inv->imagenes->count() > 1)
-                            <p class="text-xs text-blue-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
+                            <p class="text-xs text-indigo-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
                             @endif
 
-                            <div class="mt-3 pt-3 border-t flex gap-2">
-                                <a href="{{ route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                   class="flex-1 text-center text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 py-1.5 rounded transition">
-                                    Ver detalle
-                                </a>
-                                <a href="{{ route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
-                                   class="flex-1 text-center text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 py-1.5 rounded transition">
-                                    Editar
-                                </a>
+                            <div class="mt-3 pt-3 border-t flex flex-wrap gap-2">
+                                <x-boton :href="route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto" class="flex-1">Ver</x-boton>
+                                <x-boton :href="route('operativo.inventarios.edit', ['zona' => $zona->id, 'inventario' => $inv->id])" variante="secundario" tamano="compacto" class="flex-1">Editar</x-boton>
                                 <form action="{{ route('operativo.inventarios.destroy', ['zona' => $zona->id, 'inventario' => $inv->id]) }}"
                                       method="POST" data-confirmar="{{ $inv->imagenes->isEmpty() ? '' : 'Se borrarán también sus fotos. ' }}Esta acción no se puede deshacer."
                                       data-confirmar-titulo="¿Eliminar «{{ $inv->nombre_recurso }}»?"
                                       data-confirmar-boton="Eliminar"
                                       data-confirmar-peligro class="flex-1">
                                     @csrf @method('DELETE')
-                                    <button class="w-full text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 py-1.5 rounded transition">Eliminar</button>
+                                    <x-boton variante="secundario" tamano="compacto" class="text-red-700 w-full">Eliminar</x-boton>
                                 </form>
                             </div>
                         </div>

@@ -10,7 +10,7 @@
     <span class="mt-2 h-2 w-2 shrink-0 rounded-full {{ $punto }}" aria-hidden="true"></span>
     <p class="min-w-0 break-words text-base text-gray-700">
         <a href="{{ route('operativo.zona.panel', $aviso['zona']->id) }}"
-           class="font-semibold text-indigo-700 hover:underline">{{ $aviso['zona']->nombre }}</a>
+           class="text-indigo-700 hover:underline">{{ $aviso['zona']->nombre }}</a>
         <span class="block sm:inline sm:before:content-['—'] sm:before:mx-1">{{ $aviso['texto'] }}</span>
     </p>
 </li>

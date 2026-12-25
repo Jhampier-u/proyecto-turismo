@@ -197,15 +197,8 @@ class DescripcionesDeNivelTest extends TestCase
                 $this->assertStringContainsString('has-[:focus-visible]:outline-indigo-600', $label->getAttribute('class'));
             }
 
-            $invitacion = $xpath->query("//*[@data-descripciones='{$campo}']/p[1]")->item(0);
-            $this->assertSame("{ 'invisible': {$visible} !== null }", $invitacion?->getAttribute(':class'));
-
-            $linea = $xpath->query("//*[@data-descripciones='{$campo}']")->item(0);
-            $this->assertStringContainsString('Elige el nivel que describe el territorio', $linea->textContent);
-            $this->assertStringContainsString(
-                'Fuente: ' . $criterio['fuente'],
-                $xpath->query("//*[@data-fuente='{$campo}']")->item(0)?->textContent ?? ''
-            );
+            // Con el instrumento delante sobra decir de dónde sale el dato.
+            $this->assertStringNotContainsString($criterio['fuente'], $html);
         }
 
         return $xpath;

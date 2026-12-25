@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Gestión de Zonas Turísticas</h2>
+            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">Gestión de Zonas Turísticas</h2>
             <x-boton :href="route('admin.zonas.create')">
                 + Nueva Zona
             </x-boton>
@@ -34,19 +34,17 @@
          admin y el jefe recuerdan cada uno su formato preferido sin pisarse
          (el admin no ve /mis-zonas y el jefe no ve /admin/zonas, pero
          comparten localStorage si son la misma persona en dos pestañas). --}}
-    <div class="py-12" x-data="{ vista: localStorage.getItem('zonas_vista') || 'lista' }"
+    <div class="py-6" x-data="{ vista: localStorage.getItem('zonas_vista') || 'lista' }"
          x-init="$watch('vista', v => localStorage.setItem('zonas_vista', v))">
 
-            @if(session('success'))
-            <div class="mb-4 bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">{{ session('success') }}</div>
-            @endif
+            <x-flash-exito />
 
             <div class="flex justify-end mb-4">
                 <x-conmutador-vista modelo="vista" />
             </div>
 
             {{-- ═══ VISTA LISTA ══════════════════════════════════════════════════ --}}
-            <x-tarjeta x-show="vista === 'lista'" class="overflow-hidden">
+            <x-tarjeta :padding="false" x-show="vista === 'lista'" class="overflow-hidden">
                 <x-tabla-desplazable>
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
@@ -68,17 +66,17 @@
                                             <x-foto :ruta="$zona->imagen_path" alt=""
                                                     class="w-10 h-10 flex-shrink-0 rounded-full object-cover border shadow-sm" />
                                         @else
-                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
+                                            <div class="w-10 h-10 flex-shrink-0 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-700 text-sm">
                                                 {{ $zona->iniciales() }}
                                             </div>
                                         @endif
-                                        <div class="text-base font-bold text-gray-900">{{ $zona->nombre }}</div>
+                                        <div class="text-base text-gray-900">{{ $zona->nombre }}</div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 text-sm text-gray-600">{{ $zona->lugar->nombre ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 text-sm text-gray-900">{{ $zona->jefe->name ?? 'Sin Asignar' }}</td>
                                 <td class="px-6 py-4 text-center">
-                                    <span class="bg-purple-100 text-purple-800 text-sm font-semibold px-2.5 py-0.5 rounded">
+                                    <span class="whitespace-nowrap bg-gray-100 text-gray-700 text-sm px-2.5 py-0.5 rounded-full">
                                         {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                                     </span>
                                 </td>
@@ -88,25 +86,16 @@
                                     <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-1 whitespace-nowrap" />
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    <div class="flex justify-end gap-2">
-                                        <a href="{{ route('operativo.zona.panel', $zona->id) }}"
-                                           class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                                            Abrir zona
-                                        </a>
-                                        <a href="{{ route('admin.zonas.edit', $zona->id) }}"
-                                           class="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-sm font-medium hover:bg-gray-200">
-                                            Editar
-                                        </a>
+                                    <div class="flex justify-end items-center gap-2">
+                                        <x-boton :href="route('operativo.zona.panel', $zona->id)" variante="primario" tamano="compacto">Abrir zona</x-boton>
+                                        <x-boton :href="route('admin.zonas.edit', $zona->id)" variante="secundario" tamano="compacto">Editar</x-boton>
                                         <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
                                               data-confirmar="{{ $avisoBorrar($zona) }}"
                                               data-confirmar-titulo="¿Eliminar la zona «{{ $zona->nombre }}»?"
                                               data-confirmar-boton="Eliminar"
                                               data-confirmar-peligro>
                                             @csrf @method('DELETE')
-                                            <button type="submit"
-                                                    class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">
-                                                Eliminar
-                                            </button>
+                                            <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                         </form>
                                     </div>
                                 </td>
@@ -130,41 +119,22 @@
                         <p class="text-sm text-gray-600 mt-1">📍 {{ $zona->lugar->nombre ?? 'N/A' }}</p>
                         <p class="text-sm text-gray-900 mt-1">{{ $zona->jefe->name ?? 'Sin Asignar' }}</p>
 
-                        <span class="inline-block mt-2 bg-purple-100 text-purple-800 text-sm font-semibold px-2.5 py-0.5 rounded">
+                        <span class="inline-block mt-2 bg-gray-100 text-gray-700 text-sm px-2.5 py-0.5 rounded-full">
                             {{ $zona->equipo_count }} {{ $zona->equipo_count === 1 ? 'miembro' : 'miembros' }}
                         </span>
 
-                        @php $p = $progreso[$zona->id]; @endphp
-                        <div class="flex items-center gap-3 mt-5">
-                            <div class="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                                <div class="h-full bg-green-500 rounded-full"
-                                     style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
-                            </div>
-                            <span class="text-sm text-gray-600 whitespace-nowrap">
-                                {{ $p['hechas'] }} / {{ $p['total'] }}
-                            </span>
-                        </div>
-                        <x-avance-producto :zona="$zona" :progreso="$producto[$zona->id]" class="mt-2" />
+                        <x-avance-modulos :zona="$zona" :diagnostico="$progreso[$zona->id]" :producto="$producto[$zona->id]" class="mt-5" />
 
                         <div class="flex gap-2 mt-5">
-                            <a href="{{ route('operativo.zona.panel', $zona->id) }}"
-                               class="flex-1 text-center px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
-                                Abrir zona
-                            </a>
-                            <a href="{{ route('admin.zonas.edit', $zona->id) }}"
-                               class="px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 text-sm font-medium hover:bg-gray-200">
-                                Editar
-                            </a>
+                            <x-boton :href="route('operativo.zona.panel', $zona->id)" variante="primario" tamano="compacto" class="flex-1">Abrir zona</x-boton>
+                            <x-boton :href="route('admin.zonas.edit', $zona->id)" variante="secundario" tamano="compacto">Editar</x-boton>
                             <form action="{{ route('admin.zonas.destroy', $zona->id) }}" method="POST"
                                   data-confirmar="{{ $avisoBorrar($zona) }}"
                                   data-confirmar-titulo="¿Eliminar la zona «{{ $zona->nombre }}»?"
                                   data-confirmar-boton="Eliminar"
                                   data-confirmar-peligro>
                                 @csrf @method('DELETE')
-                                <button type="submit"
-                                        class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-sm font-medium hover:bg-red-200">
-                                    Eliminar
-                                </button>
+                                <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                             </form>
                         </div>
                     </div>

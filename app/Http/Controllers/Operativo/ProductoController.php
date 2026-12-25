@@ -21,7 +21,6 @@ class ProductoController extends Controller
 
         return view('operativo.producto.panel', [
             'zona' => $zona,
-            'papel' => EstadoZona::papelDe(Auth::user()),
             'grupos' => $producto->grupos(),
             'veredictos' => $producto->veredictos(),
             'hayValidadas' => $producto->hayValidadas(),

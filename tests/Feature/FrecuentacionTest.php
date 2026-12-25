@@ -147,7 +147,7 @@ class FrecuentacionTest extends TestCase
             ->assertSee('falta la Superficie Territorial');
     }
 
-    public function test_con_superficie_definida_la_franja_la_muestra(): void
+    public function test_con_superficie_definida_deja_de_avisar_y_el_campo_la_lleva(): void
     {
         // Fija la ST por el camino real -la ruta de superficie-, no escribiendo
         // en la base a mano: así el test también cubre que ese camino funciona.
@@ -159,7 +159,7 @@ class FrecuentacionTest extends TestCase
         $this->actingAs($this->jefe)
             ->get($this->urlIndex($this->zona))
             ->assertOk()
-            ->assertSee("ST: 1\u{00A0}200")
+            ->assertSee('value="1200"', false)
             ->assertDontSee('falta la Superficie Territorial');
     }
 

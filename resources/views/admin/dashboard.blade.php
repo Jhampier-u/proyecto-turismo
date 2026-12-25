@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             Panel de administración
         </h2>
     </x-slot>
@@ -14,18 +14,17 @@
         $plegados = array_slice($avisos, 8);
     @endphp
 
-    <div class="py-10">
-
-        <p data-cifras class="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-700">
+    <div class="py-6">
+        <p data-cifras class="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-700">
             <span>
-                <a href="{{ route('admin.users.index') }}" class="font-semibold text-indigo-700 hover:underline">{{ $n($cifras['usuarios'], 'usuario', 'usuarios') }}</a>
+                <a href="{{ route('admin.users.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['usuarios'], 'usuario', 'usuarios') }}</a>
                 ({{ $n($cifras['jefes'], 'jefe de zona', 'jefes de zona') }} · {{ $cifras['equipo'] }} en equipos)
             </span>
-            <a href="{{ route('admin.lugares.index') }}" class="font-semibold text-indigo-700 hover:underline">{{ $n($cifras['lugares'], 'lugar', 'lugares') }}</a>
-            <a href="{{ route('admin.zonas.index') }}" class="font-semibold text-indigo-700 hover:underline">{{ $n($cifras['zonas'], 'zona', 'zonas') }}</a>
+            <a href="{{ route('admin.lugares.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['lugares'], 'lugar', 'lugares') }}</a>
+            <a href="{{ route('admin.zonas.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['zonas'], 'zona', 'zonas') }}</a>
         </p>
 
-        <section class="mb-10">
+        <section class="mb-8">
             <h3 class="text-lg font-semibold text-gray-900 mb-3">Necesita atención</h3>
 
             @if($avisos === [])
@@ -42,7 +41,7 @@
 
                     @if($plegados !== [])
                         <details class="border-t border-gray-200">
-                            <summary class="cursor-pointer px-6 py-3 text-sm font-medium text-indigo-700">
+                            <summary class="cursor-pointer px-6 py-3 text-sm text-indigo-700">
                                 Ver {{ $n(count($plegados), 'aviso más', 'avisos más') }}
                             </summary>
                             <ul class="divide-y divide-gray-200 border-t border-gray-200">
@@ -79,15 +78,12 @@
                                 <tr data-zona="{{ $zona->id }}" class="hover:bg-gray-50">
                                     <td class="px-6 py-4 min-w-[12rem] [overflow-wrap:anywhere]">
                                         <a href="{{ route('operativo.zona.panel', $zona->id) }}"
-                                           class="font-semibold text-indigo-700 hover:underline">{{ $zona->nombre }}</a>
+                                           class="text-indigo-700 hover:underline">{{ $zona->nombre }}</a>
                                     </td>
                                     <td class="px-6 py-4 text-sm text-gray-900">{{ $zona->jefe?->name ?? 'Sin asignar' }}</td>
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden" aria-hidden="true">
-                                                <div class="h-full bg-green-500 rounded-full"
-                                                     style="width: {{ $p['total'] > 0 ? round($p['hechas'] / $p['total'] * 100) : 0 }}%"></div>
-                                            </div>
+                                            <x-barra-avance :progreso="$p" class="w-24" />
                                             <span class="text-sm text-gray-700 whitespace-nowrap">{{ $p['hechas'] }} / {{ $p['total'] }}</span>
                                         </div>
                                     </td>
@@ -118,10 +114,10 @@
                                     <td colspan="7" class="px-6 py-8 text-center text-gray-600">
                                         @if($cifras['zonas'] === 0)
                                             Todavía no hay zonas.
-                                            <a href="{{ route('admin.zonas.create') }}" class="font-medium text-indigo-700 hover:underline">Crear la primera</a>
+                                            <a href="{{ route('admin.zonas.create') }}" class="text-indigo-700 hover:underline">Crear la primera</a>
                                         @else
                                             Esta página no tiene zonas.
-                                            <a href="{{ route('admin.dashboard') }}" class="font-medium text-indigo-700 hover:underline">Volver a la primera</a>
+                                            <a href="{{ route('admin.dashboard') }}" class="text-indigo-700 hover:underline">Volver a la primera</a>
                                         @endif
                                     </td>
                                 </tr>

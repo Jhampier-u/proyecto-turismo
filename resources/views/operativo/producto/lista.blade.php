@@ -6,20 +6,18 @@
 
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" :tramos="[['Producto', route('operativo.producto.panel', $zona->id)]]" :actual="$entrada['nombre']" />
         <x-cabecera-matriz :nombre="$entrada['nombre']" :zona="$zona" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" :tramos="[['Producto', route('operativo.producto.panel', $zona->id)]]" :actual="$entrada['nombre']" />
-
+    <div class="py-6">
             <x-flash-exito />
 
             <x-tarjeta class="mb-6">
                 <form method="POST" action="{{ route('operativo.producto.matriz.update', [$zona->id, $matriz]) }}">
                     @csrf
                     <x-aviso-cambios />
-                    <label for="nombre" class="block text-base font-semibold text-gray-900">¿Qué {{ $uno }} vas a evaluar?</label>
+                    <label for="nombre" class="block text-base text-gray-900">¿Qué {{ $uno }} vas a evaluar?</label>
                     <p class="text-sm text-gray-600 mt-0.5">Cada {{ $uno }} lleva su propia evaluación y se valida por separado.</p>
                     <div class="mt-3 flex flex-wrap gap-3">
                         <input type="text" name="nombre" id="nombre" value="{{ old('nombre') }}" maxlength="150" required
@@ -27,7 +25,7 @@
                                class="flex-1 min-w-[12rem] border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
                         <x-boton>Añadir y evaluar</x-boton>
                     </div>
-                    @error('nombre')<p class="text-sm text-red-600 mt-2 font-medium">{{ $message }}</p>@enderror
+                    @error('nombre')<p class="text-sm text-red-600 mt-2">{{ $message }}</p>@enderror
                 </form>
             </x-tarjeta>
 

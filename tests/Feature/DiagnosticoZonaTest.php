@@ -52,7 +52,7 @@ class DiagnosticoZonaTest extends TestCase
             ->assertSee('Diagnóstico de la zona')
             ->assertSee('2.71 / 5')
             ->assertSee('Neutro')
-            ->assertSee('pendiente')
+            ->assertSeeInOrder(['Resultado pendiente:', 'Vocación, Potencialidad, Valoración, Percepción, Irritación, Involucrados, Concentración, Frecuentación.'])
             ->assertSee('Descargar ficha (PDF)')
             ->assertSee(route('operativo.zona.ficha', $this->zona->id), false);
     }

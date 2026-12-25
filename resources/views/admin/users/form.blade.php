@@ -1,11 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-800 leading-tight">
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $user->exists ? 'Editar Usuario: ' . $user->name : 'Crear Nuevo Usuario' }}
         </h2>
     </x-slot>
 
-    <div class="py-12">
+    <div class="py-6">
             <x-tarjeta class="overflow-hidden">
 
                 <form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">
@@ -15,22 +15,23 @@
                         @method('PUT')
                     @endif
 
-                    <div class="mb-4">
-                        <label for="name" class="block text-sm text-gray-700 font-bold mb-2">Nombre Completo</label>
+                    <div class="grid sm:grid-cols-2 gap-x-6 gap-y-5">
+                    <div>
+                        <label for="name" class="block text-sm text-gray-700 mb-2">Nombre Completo</label>
                         <input type="text" name="name" id="name" class="w-full border-gray-300 rounded-md shadow-sm text-base" 
                                value="{{ old('name', $user->name) }}" required>
                         <x-input-error :messages="$errors->get('name')" class="mt-2" />
                     </div>
 
-                    <div class="mb-4">
-                        <label for="email" class="block text-sm text-gray-700 font-bold mb-2">Correo Electrónico</label>
+                    <div>
+                        <label for="email" class="block text-sm text-gray-700 mb-2">Correo Electrónico</label>
                         <input type="email" name="email" id="email" class="w-full border-gray-300 rounded-md shadow-sm text-base" 
                                value="{{ old('email', $user->email) }}" required>
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
 
-                    <div class="mb-4">
-                        <label for="role_id" class="block text-sm text-gray-700 font-bold mb-2">Rol del Usuario</label>
+                    <div>
+                        <label for="role_id" class="block text-sm text-gray-700 mb-2">Rol del Usuario</label>
                         <select name="role_id" id="role_id" class="w-full border-gray-300 rounded-md shadow-sm text-base">
                             <option value="" disabled {{ old('role_id', $user->role_id) ? '' : 'selected' }}>Selecciona un rol</option>
                             @foreach($roles as $role)
@@ -42,36 +43,35 @@
                         <x-input-error :messages="$errors->get('role_id')" class="mt-2" />
                     </div>
 
-                    <div class="mb-4">
-                        <label for="telefono" class="block text-sm text-gray-700 font-bold mb-2">Teléfono</label>
+                    <div>
+                        <label for="telefono" class="block text-sm text-gray-700 mb-2">Teléfono</label>
                         <input type="text" name="telefono" id="telefono" class="w-full border-gray-300 rounded-md shadow-sm text-base" 
                                value="{{ old('telefono', $user->telefono) }}">
                     </div>
 
-                    <hr class="my-6 border-gray-200">
+                    <hr class="sm:col-span-2 border-gray-200">
 
-                    <div class="mb-4">
-                        <label for="password" class="block text-sm text-gray-700 font-bold mb-2">
+                    <div>
+                        <label for="password" class="block text-sm text-gray-700 mb-2">
                             {{ $user->exists ? 'Nueva Contraseña (Opcional)' : 'Contraseña' }}
                         </label>
                         
-                        @if($user->exists)
-                            <p class="text-sm text-gray-500 mb-2">Deja esto en blanco si no quieres cambiar la contraseña actual.</p>
-                        @endif
-
                         <input type="password" name="password" id="password" class="w-full border-gray-300 rounded-md shadow-sm text-base"
                                {{ $user->exists ? '' : 'required' }}>
                         
+                        @if($user->exists)<p class="text-sm text-gray-500 mt-1.5">En blanco, sigue la actual.</p>@endif
                         <x-input-error :messages="$errors->get('password')" class="mt-2" />
                     </div>
 
-                    <div class="mb-6">
-                        <label for="password_confirmation" class="block text-sm text-gray-700 font-bold mb-2">Confirmar Contraseña</label>
+                    <div>
+                        <label for="password_confirmation" class="block text-sm text-gray-700 mb-2">Confirmar Contraseña</label>
                         <input type="password" name="password_confirmation" id="password_confirmation" class="w-full border-gray-300 rounded-md shadow-sm text-base"
                                {{ $user->exists ? '' : 'required' }}>
                     </div>
 
-                    <div class="flex items-center justify-end">
+                    </div>
+
+                    <div class="flex items-center justify-end mt-6">
                         <a href="{{ route('admin.users.index') }}" class="text-base text-gray-600 hover:text-gray-900 mr-4">Cancelar</a>
                         <x-boton>
                             {{ $user->exists ? 'Actualizar Usuario' : 'Guardar Usuario' }}

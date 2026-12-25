@@ -11,40 +11,35 @@
     @endif
 
     @foreach($parte['categorias'] as $clave => $categoria)
-        <section id="{{ $clave }}" class="border-l-4 border-indigo-300 bg-gray-50 p-5 rounded mb-6 scroll-mt-4"
+        @php
+            $definicion = $categoria['descripcion'] ?? null;
+        @endphp
+        <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$categoria['nombre']"
+                 :definicion="$definicion && strcasecmp($definicion, $categoria['nombre']) !== 0 ? $definicion : null"
                  x-data="{
-                     valores: @js(\App\Servicios\RespuestasIniciales::de($guardadas, array_keys($categoria['items']))),
-                     get media() {
-                         const v = Object.values(this.valores);
-                         return v.some(x => x === null) ? null : v.reduce((t, x) => t + x, 0) / v.length;
-                     },
+                     valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($guardadas, array_keys($categoria['items']))) }},
                      get respondidos() {
                          return Object.values(this.valores).filter(v => v !== null).length;
                      },
                  }">
-            <div class="flex flex-wrap justify-between items-baseline gap-x-4 gap-y-1 mb-2 border-b border-gray-200 pb-2">
-                <h4 class="font-bold text-lg text-gray-900">{{ $categoria['nombre'] }}</h4>
-                <p class="flex flex-wrap items-baseline gap-x-4 text-sm text-gray-600">
-                    <span><span x-text="respondidos" class="font-semibold text-gray-700"></span> de {{ count($categoria['items']) }} respondidos</span>
-                    <span>Media <span class="font-semibold text-gray-900" x-text="media === null ? '—' : media.toFixed(2)"></span> / {{ $instrumento->maximo() }}</span>
-                    {{-- Con todas las categorías iguales, el peso no dice nada. --}}
-                    @if(count(array_unique(array_map(fn($c) => round($c['peso'], 4), $parte['categorias']))) > 1)
-                        <span>Peso {{ round($categoria['peso'] * 100, 1) }} %</span>
-                    @endif
-                </p>
-            </div>
-
-            @if(($categoria['descripcion'] ?? null) && strcasecmp($categoria['descripcion'], $categoria['nombre']) !== 0)
-                <p class="text-sm text-gray-600 max-w-prose">{{ $categoria['descripcion'] }}</p>
-            @endif
+            <x-slot:cifras>
+                <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($categoria['items']) }} respondidos</span>
+            </x-slot>
 
             @foreach($categoria['items'] as $campo => $item)
+                {{-- Sin título, el texto es la pregunta: solo se pliega lo que la explica después
+                     del primer punto. Dos preguntas seguidas («¿…? ¿…?») se ven enteras. --}}
+                @php
+                    $partido = ! isset($item['titulo']) && preg_match('/^([^.?]{40,}\.)\s+(\p{Lu}.+)$/us', $item['texto'], $frases);
+                    $nombre  = $item['titulo'] ?? ($partido ? $frases[1] : $item['texto']);
+                    $detalle = isset($item['titulo']) ? $item['texto'] : ($partido ? $frases[2] : null);
+                @endphp
                 <x-criterio-pildoras
                     :campo="$campo"
-                    :criterio="['nombre' => $item['titulo'] ?? $item['texto'], 'detalle' => isset($item['titulo']) ? $item['texto'] : null, 'niveles' => $instrumento->niveles]"
+                    :criterio="['nombre' => $nombre, 'detalle' => $detalle, 'niveles' => $instrumento->niveles] + ($partido ? ['plegado' => true] : [])"
                     :paleta="$instrumento->neutra ? 'neutra' : 'valoracion'"
                     :bloqueado="$bloqueado" />
             @endforeach
-        </section>
+        </x-seccion-formulario>
     @endforeach
 @endforeach

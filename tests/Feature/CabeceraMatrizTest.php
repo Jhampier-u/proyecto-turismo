@@ -17,7 +17,7 @@ use Illuminate\Support\Str;
 use Tests\Concerns\CreaEvaluacionesValidadas;
 use Tests\TestCase;
 
-/** Toda pantalla de una matriz se titula igual: matriz · apartado y, debajo, la zona. */
+/** Toda pantalla de una matriz se titula igual: matriz · apartado. La zona la dicen las migas, y solo ellas. */
 class CabeceraMatrizTest extends TestCase
 {
     use RefreshDatabase;
@@ -51,12 +51,8 @@ class CabeceraMatrizTest extends TestCase
             $sinEspacios(strip_tags(Str::between($cabecera, '<h2', '</h2>'))),
             $url
         );
-        // La zona va justo debajo, fuera del título.
-        $this->assertStringContainsString(
-            $sinEspacios($titulo . $this->zona->nombre),
-            $sinEspacios(strip_tags('<header' . $cabecera)),
-            $url
-        );
+        // Una vez, en las migas: repetirla bajo el título era ruido.
+        $this->assertSame(1, substr_count(strip_tags('<header' . $cabecera), $this->zona->nombre), $url);
     }
 
     public function test_el_formulario_y_los_resultados_de_cada_matriz(): void

@@ -1,56 +1,28 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Formulario">
+        <x-migas :zona="$zona" clave="involucrados" actual="Formulario" />
+        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Formulario" :estado="$confirmada ? 'validada' : ($actores->isEmpty() ? null : 'borrador')">
             @if($puedeEditar)
             <x-boton :href="route('operativo.involucrados.create', $zona->id)">
                 + Nuevo actor
             </x-boton>
             @endif
         </x-cabecera-matriz>
+        <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="involucrados" actual="Formulario" />
-            <x-pestanas-matriz clave="involucrados" :zona="$zona" activa="formulario" />
-
+    <div class="py-6">
             <x-flash-exito />
 
             @if($confirmada)
-                <div class="mb-6 bg-green-50 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                    <div class="flex justify-between items-center flex-wrap gap-3">
-                        <div>
-                            <strong class="font-bold text-lg">Lista de actores validada</strong>
-                            <p>El Jefe de Zona confirmó esta lista. Los normalizados y el tipo de Mitchell ya se pueden consultar.</p>
-                            {{--
-                                El jefe no debería enterarse de la reapertura recién
-                                DESPUÉS de provocarla: "+ Nuevo actor", "Editar" y
-                                "Eliminar" siguen activos justo debajo de este banner
-                                mientras la lista sigue "validada", y el aviso de que
-                                tocarla la reabre tiene que estar aquí, antes de que
-                                pulse cualquiera de los tres, no solo en el flash que
-                                sale después de guardar.
-
-                                Y condicionado a $puedeEditar, que con la lista
-                                validada solo es cierto para el jefe: a los demás
-                                bloqueoSiCerrada() les cierra el paso, así que
-                                anunciarles la consecuencia de una acción que no
-                                pueden ejecutar solo confunde. Los tres botones que
-                                este párrafo advierte tampoco se les pintan.
-                            --}}
-                            @if($puedeEditar)
-                            <p class="text-sm mt-1">
-                                Si la modificas —añades, editas o borras un actor—, vuelve a borrador: hay que validarla de nuevo.
-                            </p>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            @else
-                <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded">
-                    <strong class="font-bold">Modo Borrador</strong>
-                    <p>La lista sigue abierta: se pueden añadir, editar y borrar actores.</p>
-                </div>
+                {{-- La consecuencia, solo a quien puede provocarla: con la lista
+                     validada, solo el jefe la toca. --}}
+                <p class="mb-4 text-sm text-gray-700">
+                    Lista de actores validada.
+                    @if($puedeEditar)
+                        Si añades, editas o borras un actor, vuelve a borrador: hay que validarla de nuevo.
+                    @endif
+                </p>
             @endif
 
             {{--
@@ -75,23 +47,23 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Actor</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Actor</th>
                                 @foreach($atributos as $atributo)
-                                    <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">
+                                    <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">
                                         {{ $atributo['titulo'] }}
                                         <span class="font-normal text-gray-400">(0-{{ count($atributo['campos']) * $escalaMax }})</span>
                                     </th>
                                 @endforeach
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
                                 @if($puedeEditar)
-                                    <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
+                                    <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($actores as $actor)
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $actor->nombre }}</td>
+                                    <td class="px-6 py-4 text-gray-900">{{ $actor->nombre }}</td>
                                     @foreach($atributos as $clave => $atributo)
                                         <td class="px-6 py-4 text-sm text-gray-600">
                                             {{ $actor->grado($clave) ?? '—' }}
@@ -99,16 +71,15 @@
                                     @endforeach
                                     <td class="px-6 py-4">
                                         @if($actor->estaCompleto())
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-green-100 text-green-800">Completo</span>
                                         @else
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-amber-100 text-amber-800">A medias</span>
                                         @endif
                                     </td>
                                     @if($puedeEditar)
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="{{ route('operativo.involucrados.edit', ['zona' => $zona->id, 'actor' => $actor->id]) }}"
-                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            <x-boton :href="route('operativo.involucrados.edit', ['zona' => $zona->id, 'actor' => $actor->id])" variante="secundario" tamano="compacto">Editar</x-boton>
                                             {{--
                                                 El mismo aviso que el banner verde, y por la
                                                 misma razón: el diálogo es lo último que
@@ -124,7 +95,7 @@
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>
                                                 @csrf @method('DELETE')
-                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                                <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                             </form>
                                         </div>
                                     </td>

@@ -84,7 +84,7 @@
 <aside class="hidden lg:block lg:sticky lg:top-6 lg:self-start w-64 shrink-0">
     <x-tarjeta :padding="false" class="p-4">
 
-        <p class="text-sm font-medium text-gray-900">
+        <p class="text-sm text-gray-900">
             {{ $respondidos }} de {{ $total }} respondidos
         </p>
         <div class="h-2 bg-gray-200 rounded-full overflow-hidden mt-2 mb-4">
@@ -102,12 +102,12 @@
                     $color    = $completa ? 'text-green-700' : ($empezada ? 'text-gray-900' : 'text-gray-500');
                 @endphp
                 <a href="#{{ $seccion['ancla'] }}"
-                   class="flex items-center justify-between gap-2 px-2 py-1.5 rounded text-sm hover:bg-gray-50 {{ $color }}">
-                    <span class="truncate">
+                   class="flex items-baseline justify-between gap-2 px-2 py-1.5 rounded text-sm hover:bg-gray-50 {{ $color }}">
+                    <span class="min-w-0 leading-snug">
                         @if($completa)<span class="text-green-600">✓</span>@endif
                         {{ $seccion['etiqueta'] }}
                     </span>
-                    <span class="text-sm text-gray-400 shrink-0">
+                    <span class="text-sm text-gray-500 tabular-nums shrink-0">
                         {{ $seccion['respondidos'] }}/{{ $seccion['total'] }}
                     </span>
                 </a>
@@ -124,10 +124,7 @@
                 <x-aviso-reapertura class="mb-2" />
             @endif
 
-            <button type="submit" form="{{ $formulario }}" name="accion_estado" value="borrador"
-                    class="w-full bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded shadow-sm text-sm">
-                Guardar borrador
-            </button>
+            <x-boton form="{{ $formulario }}" name="accion_estado" value="borrador" class="w-full">Guardar borrador</x-boton>
         @endunless
     </x-tarjeta>
 </aside>

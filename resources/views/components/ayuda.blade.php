@@ -19,7 +19,7 @@
     <button type="button" x-ref="boton"
             aria-label="Qué es {{ $termino }}" aria-describedby="{{ $id }}"
             x-on:click="abrir()" x-on:focus="abrir()" x-on:blur="cerrar()"
-            class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-gray-400 bg-white text-xs font-bold normal-case text-gray-600 hover:border-indigo-500 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">?</button>
+            class="inline-flex items-center justify-center w-5 h-5 rounded-full border border-gray-400 bg-white text-xs font-semibold normal-case text-gray-600 hover:border-indigo-500 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">?</button>
     {{-- x-show y x-bind:style en elementos distintos: Alpine reemplaza el
          atributo style entero al enlazarlo y se llevaría el display:none. --}}
     <span x-show="abierta" style="display:none">

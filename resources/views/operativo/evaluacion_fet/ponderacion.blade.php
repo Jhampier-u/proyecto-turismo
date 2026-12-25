@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Resultados" />
+        <x-migas :zona="$zona" clave="fet" actual="Resultados" />
+        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Resultados" :evaluacion="$fet" />
+        <x-pestanas-matriz clave="fet" :zona="$zona" activa="resultados" />
     </x-slot>
 
     {{-- Desde el guardado parcial, una FET puede existir con criterios sin
@@ -15,138 +17,59 @@
             ruta-formulario="operativo.evaluacion_fet.edit" />
     @else
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="fet" actual="Resultados" />
-            <x-pestanas-matriz clave="fet" :zona="$zona" activa="resultados" />
-
+    <div class="py-6">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                @if($fet?->exists && $fet->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $fet->user->name }},
-                        {{ $fet->updated_at->diffForHumans() }}
-                    </p>
-                @endif
-
-                <h3 class="text-center font-bold text-lg text-gray-700 mb-6 uppercase">
-                    Tabla de Valoración "Factores Extrínsecos Territoriales"
+                <div class="grid xl:grid-cols-2 gap-8 items-start">
+                <div class="min-w-0">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Valoración total
                 </h3>
 
-                <x-tabla-desplazable class="border border-gray-400">
+                <x-tabla-desplazable class="border border-gray-200 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-400 p-3">Variable</th>
-                                <th class="border border-gray-400 p-3">Componente</th>
-                                <th class="border border-gray-400 p-3 bg-yellow-100">Valoración</th>
-                            </tr>
-                        </thead>
-
-                        <tbody class="text-gray-800">
-
-                            <tr>
-                                <td rowspan="2" class="border border-gray-400 p-2 font-bold bg-gray-50 align-middle">
-                                    Demanda Turística
-                                </td>
-                                <td class="border border-gray-400 p-2 text-left">Flujos Turísticos</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->demanda_flujos }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Estadía Promedio</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->demanda_estadia }}</td>
-                            </tr>
-
-
-                            <tr>
-                                <td rowspan="3" class="border border-gray-400 p-2 font-bold bg-gray-50 align-middle">
-                                    Superestructura
-                                </td>
-                                <td class="border border-gray-400 p-2 text-left">Institucionalidad Turística</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->super_institucionalidad }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Organización Comunitaria en Turismo</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->super_organizacion }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Planificación Turística</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->super_planificacion }}</td>
-                            </tr>
-
-
-                            <tr>
-                                <td rowspan="4" class="border border-gray-400 p-2 font-bold bg-gray-50 align-middle">
-                                    Imagen del Sitio
-                                </td>
-                                <td class="border border-gray-400 p-2 text-left">Grado de Apertura de la Comunidad Local</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->imagen_apertura }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Seguridad del Destino o Sitio de Visita</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->imagen_seguridad }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Imagen Percibida del Visitante</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->imagen_percibida }}</td>
-                            </tr>
-                            <tr>
-                                <td class="border border-gray-400 p-2 text-left">Marketing Turístico</td>
-                                <td class="border border-gray-400 p-2 bg-yellow-50 font-bold">{{ $fet->imagen_marketing }}</td>
-                            </tr>
-
-                        </tbody>
-                    </table>
-                </x-tabla-desplazable>
-
-                <h3 class="text-center font-bold text-lg text-gray-700 mt-10 mb-4 uppercase">
-                    Valoración Total "Factores Extrínsecos Territoriales"
-                </h3>
-
-                <x-tabla-desplazable class="border border-gray-400 mb-8">
-                    <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
-                            <tr>
-                                <th class="border border-gray-400 p-3">Variable</th>
-                                <th class="border border-gray-400 p-3">Valor %</th>
-                                <th class="border border-gray-400 p-3">Calificación (Media)</th>
-                                <th class="border border-gray-400 p-3">FET (Ponderado)</th>
+                                <th class="border border-gray-200 p-3 font-medium">Variable</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor %</th>
+                                <th class="border border-gray-200 p-3 font-medium">Calificación (Media)</th>
+                                <th class="border border-gray-200 p-3 font-medium">FET (Ponderado)</th>
                             </tr>
                         </thead>
 
                         <tbody>
 
                             <tr>
-                                <td class="border border-gray-400 p-2 text-left">Demanda Turística</td>
-                                <td class="border border-gray-400 p-2">20%</td>
-                                <td class="border border-gray-400 p-2">{{ $fet->media_demanda }}</td>
-                                <td class="border border-gray-400 p-2 font-bold">{{ $fet->fet_demanda }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Demanda Turística</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->media_demanda }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_demanda }}</td>
                             </tr>
 
                             <tr>
-                                <td class="border border-gray-400 p-2 text-left">Superestructura</td>
-                                <td class="border border-gray-400 p-2">40%</td>
-                                <td class="border border-gray-400 p-2">{{ $fet->media_super }}</td>
-                                <td class="border border-gray-400 p-2 font-bold">{{ $fet->fet_super }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Superestructura</td>
+                                <td class="border border-gray-200 p-2">40%</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->media_super }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_super }}</td>
                             </tr>
 
                             <tr>
-                                <td class="border border-gray-400 p-2 text-left">Imagen del Sitio</td>
-                                <td class="border border-gray-400 p-2">40%</td>
-                                <td class="border border-gray-400 p-2">{{ $fet->media_imagen }}</td>
-                                <td class="border border-gray-400 p-2 font-bold">{{ $fet->fet_imagen }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Imagen del Sitio</td>
+                                <td class="border border-gray-200 p-2">40%</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->media_imagen }}</td>
+                                <td class="border border-gray-200 p-2">{{ $fet->fet_imagen }}</td>
                             </tr>
 
                         </tbody>
 
-                        <tfoot class="bg-blue-600 text-white font-bold">
+                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
                             <tr>
-                                <td colspan="3" class="border border-gray-400 p-3 text-right text-lg">
+                                <td colspan="3" class="border border-gray-200 p-3 text-right">
                                     CALIFICACIÓN TOTAL FET:
                                 </td>
-                                <td class="border border-gray-400 p-3 text-2xl">
+                                <td class="border border-gray-200 p-3 text-2xl">
                                     {{ number_format($fet->fet, 2) }}
                                 </td>
                             </tr>
@@ -155,21 +78,83 @@
                 </x-tabla-desplazable>
 
                 {{-- Radar Chart FET --}}
-                <div class="flex justify-center mb-10">
-                    <div style="width:450px;height:450px;">
+                <div class="flex justify-center">
+                    <div class="w-full max-w-[420px]">
                         <canvas id="radarFET"></canvas>
                     </div>
                 </div>
+                </div>
 
-                {{-- La fila de botones que iba aquí se quitó entera:
-                     "Ver el Formulario" era exactamente lo que ya hacen las
-                     pestañas de arriba; "Volver a Vocación Turística"
-                     enlazaba a operativo.vtt.final, que da error si FIT y FET
-                     no están las dos confirmadas -un enlace que falla es peor
-                     que ninguno, el panel de la zona ya muestra Vocación con
-                     su candado y el motivo-; y "Mis Zonas" lo dicen ahora
-                     las migas de arriba, que son la única forma de subir de
-                     nivel desde la Fase 1. --}}
+                <div class="min-w-0">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Detalle por componente
+                </h3>
+
+                <x-tabla-desplazable class="border border-gray-200">
+                    <table class="min-w-full text-sm text-center border-collapse">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="border border-gray-200 p-3 font-medium">Variable</th>
+                                <th class="border border-gray-200 p-3 font-medium">Componente</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valoración</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="text-gray-800">
+
+                            <tr>
+                                <td rowspan="2" class="border border-gray-200 p-2 bg-gray-50 align-middle">
+                                    Demanda Turística
+                                </td>
+                                <td class="border border-gray-200 p-2 text-left">Flujos Turísticos</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->demanda_flujos }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Estadía Promedio</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->demanda_estadia }}</td>
+                            </tr>
+
+                            <tr>
+                                <td rowspan="3" class="border border-gray-200 p-2 bg-gray-50 align-middle">
+                                    Superestructura
+                                </td>
+                                <td class="border border-gray-200 p-2 text-left">Institucionalidad Turística</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_institucionalidad }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Organización Comunitaria en Turismo</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_organizacion }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Planificación Turística</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->super_planificacion }}</td>
+                            </tr>
+
+                            <tr>
+                                <td rowspan="4" class="border border-gray-200 p-2 bg-gray-50 align-middle">
+                                    Imagen del Sitio
+                                </td>
+                                <td class="border border-gray-200 p-2 text-left">Grado de Apertura de la Comunidad Local</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_apertura }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Seguridad del Destino o Sitio de Visita</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_seguridad }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Imagen Percibida del Visitante</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_percibida }}</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 p-2 text-left">Marketing Turístico</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $fet->imagen_marketing }}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
+                </div>
+                </div>
             </x-tarjeta>
     </div>
 
@@ -202,7 +187,7 @@
                     legend: { display: false },
                     title: {
                         display: true,
-                        text: 'Perfil de Factores Extrínsecos Territoriales (FET)',
+                        text: 'Perfil por factor',
                         font: { size: 14, weight: 'bold' },
                         color: '#374151'
                     }
@@ -211,7 +196,7 @@
                     r: {
                         min: 0, max: 3,
                         ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                        pointLabels: { font: { size: 12, weight: '600' }, color: '#4b5563' },
+                        pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                         grid: { color: 'rgba(0,0,0,0.08)' },
                         angleLines: { color: 'rgba(0,0,0,0.08)' }
                     }

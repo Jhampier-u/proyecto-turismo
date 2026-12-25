@@ -1,17 +1,22 @@
-@props(['zona', 'clave' => null, 'nombre' => null, 'apartado' => null])
+@props(['zona', 'clave' => null, 'nombre' => null, 'apartado' => null, 'evaluacion' => null, 'estado' => null])
 
-{{-- El título de toda pantalla de una matriz: qué matriz, qué parte de ella y,
-     debajo, de qué zona. El nombre sale de Registro, como en el panel, las
-     migas y la ficha; una matriz de Producto pasa :nombre. El slot son las acciones de la derecha. --}}
-<div class="flex justify-between items-center flex-wrap gap-3">
-    <div>
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $nombre ?? \App\Matrices\Registro::ENTRADAS[$clave]['nombre'] }}{{ $apartado ? " · {$apartado}" : '' }}
-        </h2>
-        <p class="mt-0.5 text-sm text-gray-500">{{ $zona->nombre }}</p>
-    </div>
+{{-- El título de toda pantalla de una matriz: qué matriz y qué parte de ella. La
+     zona la dicen las migas, justo encima. El nombre sale de Registro, como en
+     el panel, las migas y la ficha; una matriz de Producto pasa :nombre.
+     Al lado va el estado: de :evaluacion, o de :estado en las listas (actores,
+     sitios), que no tienen evaluación. El slot son las acciones de la derecha. --}}
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
+        {{ $nombre ?? \App\Matrices\Registro::ENTRADAS[$clave]['nombre'] }}{{ $apartado ? " · {$apartado}" : '' }}
+    </h2>
+
+    @if($evaluacion)
+        <x-franja-matriz :evaluacion="$evaluacion" class="flex-1 basis-56" />
+    @elseif($estado)
+        <x-badge :estado="$estado" />
+    @endif
 
     @if($slot->isNotEmpty())
-        <div class="flex gap-2 items-center flex-wrap">{{ $slot }}</div>
+        <div class="sm:ml-auto flex gap-2 items-center flex-wrap">{{ $slot }}</div>
     @endif
 </div>

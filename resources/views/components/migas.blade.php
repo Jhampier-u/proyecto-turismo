@@ -101,7 +101,7 @@
     }
 @endphp
 
-<nav aria-label="Migas de pan" {{ $attributes->merge(['class' => 'mb-4']) }}>
+<nav aria-label="Migas de pan" {{ $attributes->merge(['class' => 'mb-3']) }}>
     <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
         @foreach($tramos as $i => $tramo)
             @if($i > 0)
@@ -114,7 +114,7 @@
                         {{ $tramo['texto'] }}
                     </a>
                 @elseif($i === $ultimo)
-                    <span class="font-medium text-gray-900" aria-current="page">{{ $tramo['texto'] }}</span>
+                    <span class="text-gray-900" aria-current="page">{{ $tramo['texto'] }}</span>
                 @else
                     {{-- Tramo intermedio sin destino: una matriz derivada, que
                          no tiene formulario al que llevar. Ni enlace ni

@@ -8,7 +8,8 @@
 limpio, **958 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
+La auditoría de diciembre está hecha entera. Hay una rama abierta, `estilo-ordenado`
+(961 tests), terminada y a falta de decidir su fusión.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2085,6 +2086,24 @@ la arquitectura). Suite **857 → 958**.
   la suite, la migración nueva sobre una base ya sembrada y el arranque con
   `entrypoint.sh`. Salió un fallo solo de PostgreSQL —un choque de índice único
   anula la transacción abierta—, arreglado en `dc6be0e` con `withSavepointIfNeeded`.
+
+### Rama `estilo-ordenado` — pestañas y estilo de toda la aplicación (sin fusionar, 25 de diciembre de 2026)
+
+Diseño: `docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`. Suite: 958 → **961**.
+Incluye las pestañas de módulo como tarjetas (`8cb7c59`). Sin migraciones; no cambia
+preguntas, cálculos, permisos ni rutas.
+
+- Una cabecera única (`<x-cabecera-matriz>`) con título, estado, autoría y acciones.
+- Formularios en filas (`<x-seccion-formulario>`, `<x-criterio-pildoras>`): el color solo
+  marca la respuesta elegida, y las definiciones largas van plegadas.
+- `panel-lateral-zona` pasó a llamarse `datos-zona`: una franja arriba, no una columna.
+- Resultados con tablas y gráficas lado a lado. Se retiró de Vocación una tabla que
+  repetía las cifras de FIT, FET y VTT que ya están en las tarjetas.
+- Revisada la rama por otro agente antes de la última tanda (1 fallo importante y 9
+  menores, corregidos). La última tanda, resultados y textos plegados, la revisó solo
+  quien la escribió.
+- Visto en Chrome a 375, 1280 y 1440 px como jefe, equipo y admin. Sin probar en
+  Safari, Firefox, un teléfono real ni con lector de pantalla.
 
 ## 4. Lo que hay que saber para continuar
 

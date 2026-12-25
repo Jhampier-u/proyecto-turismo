@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Resultados" />
+        <x-migas :zona="$zona" clave="concentracion" actual="Resultados" />
+        <x-cabecera-matriz clave="concentracion" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @php
@@ -57,85 +59,67 @@
         $resultadosPlanta = \App\Matrices\ConcentracionCalculo::planta($conteosPorSector);
     @endphp
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="concentracion" actual="Resultados" />
-            <x-pestanas-matriz clave="concentracion" :zona="$zona" activa="resultados" />
-
+    <div class="py-6">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
-
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
-
-                <h3 class="text-center font-bold text-xl text-gray-700 mb-8">
-                    Índice de Concentración Turística
-                </h3>
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                 {{-- ═══════════════════ ATRACTIVOS TURÍSTICOS ═══════════════════ --}}
-                <h4 class="font-bold text-lg text-gray-800 mb-1">Atractivos turísticos</h4>
-                <p class="text-sm text-gray-500 mb-5">Cantidad y porcentaje de cada subtipo sobre el total de su propia tabla: manifestaciones culturales y atractivos naturales no se mezclan.</p>
+                <h4 class="text-lg font-semibold text-gray-900 mb-1">Atractivos turísticos</h4>
+                <p class="text-sm text-gray-500 mb-5">El porcentaje es sobre el total de su grupo: culturales y naturales van por separado.</p>
 
                 @foreach($atractivos as $categoria => $tipos)
-                    <h5 class="font-bold text-gray-700 mt-6 mb-2 border-b border-gray-200 pb-1">{{ $categoria }}</h5>
-                    <x-tabla-desplazable class="mb-6">
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
-                            <thead class="bg-gray-100">
-                                <tr>
-                                    <th class="border border-gray-300 p-2 text-left">Subtipo</th>
-                                    <th class="border border-gray-300 p-2">Cantidad</th>
-                                    <th class="border border-gray-300 p-2">% sobre la tabla</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($tipos as $tipo => $camposDelTipo)
-                                    <tr class="bg-gray-50">
-                                        <td colspan="3" class="border border-gray-300 p-2 font-semibold text-gray-600">{{ $tipo }}</td>
+                    <h5 class="font-semibold text-gray-900 mb-3">{{ $categoria }}</h5>
+                    <div class="md:columns-2 md:gap-6 mb-4">
+                    @foreach($tipos as $tipo => $camposDelTipo)
+                        <x-tabla-desplazable class="break-inside-avoid pb-4">
+                            <table class="w-full text-sm border-collapse border border-gray-200">
+                                <thead class="bg-gray-50 text-gray-600">
+                                    <tr>
+                                        <th scope="col" class="border border-gray-200 px-3 py-1.5 font-medium text-left">{{ $tipo }}</th>
+                                        <th scope="col" class="border border-gray-200 px-2 py-1.5 font-medium w-20">Cantidad</th>
+                                        <th scope="col" class="border border-gray-200 px-2 py-1.5 font-medium w-20">%</th>
                                     </tr>
+                                </thead>
+                                <tbody>
                                     @foreach($camposDelTipo as $campo => $etiqueta)
                                         <tr>
-                                            <td class="border border-gray-300 p-2 pl-6">{{ $etiqueta }}</td>
-                                            <td class="border border-gray-300 p-2 text-center font-bold">{{ $evaluacion->$campo }}</td>
-                                            <td class="border border-gray-300 p-2 text-center">{{ number_format($porcentajesAtractivos[$categoria][$campo], 2) }}%</td>
+                                            <td class="border border-gray-200 px-3 py-1.5">{{ $etiqueta }}</td>
+                                            <td class="border border-gray-200 px-2 py-1.5 text-center">{{ $evaluacion->$campo }}</td>
+                                            <td class="border border-gray-200 px-2 py-1.5 text-center">{{ number_format($porcentajesAtractivos[$categoria][$campo], 2) }}%</td>
                                         </tr>
                                     @endforeach
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </x-tabla-desplazable>
+                                </tbody>
+                            </table>
+                        </x-tabla-desplazable>
+                    @endforeach
+                    </div>
                 @endforeach
 
                 {{-- ═══════════════════ PLANTA TURÍSTICA ═══════════════════ --}}
-                <h4 class="font-bold text-lg text-gray-800 mt-10 mb-1">Planta turística</h4>
-                <p class="text-sm text-gray-500 mb-2">Sia, Pi e ICT de cada uno de los diez sectores.</p>
-
+                <h4 class="text-lg font-semibold text-gray-900 mt-6 mb-1">Planta turística</h4>
                 {{-- Frase completa en una sola línea a propósito: Pi es la parte
                      contraintuitiva de este instrumento y hay un test que busca
                      esta nota; un salto de línea la partiría en el HTML y el
                      assertSee() ya no la encontraría entera. --}}
                 <p class="text-sm text-gray-600 mb-5">Pi baja cuando el sector tiene más establecimientos: no es un error de esta pantalla, es la fórmula del instrumento, 100 entre la raíz cuadrada de Sia.</p>
 
-                <x-tabla-desplazable class="mb-6">
-                    <table class="min-w-full text-sm border-collapse border border-gray-300">
-                        <thead class="bg-gray-100">
+                <x-tabla-desplazable>
+                    <table class="min-w-full text-sm border-collapse border border-gray-200">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-300 p-2 text-left">Sector</th>
-                                <th aria-label="Sia" class="whitespace-nowrap border border-gray-300 p-2">Sia <x-ayuda termino="Sia" /></th>
-                                <th aria-label="Pi" class="whitespace-nowrap border border-gray-300 p-2">Pi <x-ayuda termino="Pi" /></th>
-                                <th aria-label="ICT" class="whitespace-nowrap border border-gray-300 p-2">ICT <x-ayuda termino="ICT" /></th>
+                                <th class="border border-gray-200 p-2 font-medium text-left">Sector</th>
+                                <th aria-label="Sia" class="whitespace-nowrap border border-gray-200 p-2 font-medium">Sia <x-ayuda termino="Sia" /></th>
+                                <th aria-label="Pi" class="whitespace-nowrap border border-gray-200 p-2 font-medium">Pi <x-ayuda termino="Pi" /></th>
+                                <th aria-label="ICT" class="whitespace-nowrap border border-gray-200 p-2 font-medium">ICT <x-ayuda termino="ICT" /></th>
                             </tr>
                         </thead>
                         <tbody>
                             @foreach($resultadosPlanta as $sector => $resultado)
                                 <tr>
-                                    <td class="border border-gray-300 p-2">{{ $sector }}</td>
-                                    <td class="border border-gray-300 p-2 text-center font-bold">{{ $resultado['sia'] }}</td>
-                                    <td class="border border-gray-300 p-2 text-center">
+                                    <td class="border border-gray-200 p-2">{{ $sector }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ $resultado['sia'] }}</td>
+                                    <td class="border border-gray-200 p-2 text-center">
                                         @if($resultado['pi'] === null)
                                             {{-- Ni un cero ni un guion suelto: un sector sin
                                                  establecimientos no tiene "un Pi bajo", tiene un Pi
@@ -147,7 +131,7 @@
                                             {{ number_format($resultado['pi'], 2) }}
                                         @endif
                                     </td>
-                                    <td class="border border-gray-300 p-2 text-center">
+                                    <td class="border border-gray-200 p-2 text-center">
                                         {{-- ICT es Sia sobre el total general (una fracción de
                                              0 a 1): se muestra como porcentaje solo para que se
                                              lea de un vistazo, sin cambiar el cálculo. Un sector
@@ -160,12 +144,6 @@
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_concentracion.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
-                </div>
 
             </x-tarjeta>
     </div>

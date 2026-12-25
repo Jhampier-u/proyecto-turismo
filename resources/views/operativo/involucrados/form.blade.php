@@ -1,16 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="involucrados" :actual="$actor->exists ? 'Editar actor' : 'Nuevo actor'" />
         <x-cabecera-matriz clave="involucrados" :zona="$zona" :apartado="$actor->exists ? 'Editar actor' : 'Nuevo actor'" />
     </x-slot>
 
-    <div class="py-12">
-        <x-migas :zona="$zona" clave="involucrados" :actual="$actor->exists ? 'Editar actor' : 'Nuevo actor'" />
-
-
-            <x-boton :href="route('operativo.involucrados.index', $zona->id)" variante="secundario" class="mb-4">
-                ← Volver al listado
-            </x-boton>
-
+    <div class="py-6">
             <x-flash-exito />
 
             <form method="POST"
@@ -36,7 +30,7 @@
                 --}}
 
                 <x-tarjeta class="mb-6">
-                    <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">
+                    <label for="nombre" class="block text-sm text-gray-700 mb-1">
                         Nombre del actor
                     </label>
                     <input type="text" name="nombre" id="nombre" maxlength="200" required
@@ -54,16 +48,15 @@
                      sección nueva no se olvida de pintarse porque no hay que
                      copiar nada a mano. --}}
                 @foreach($atributos as $atributo)
-                    <x-tarjeta class="mb-6"
+                    <x-seccion-formulario :numero="$loop->iteration" :titulo="$atributo['titulo']"
                                x-data="{ valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($actor, array_keys($atributo['campos']))) }} }">
-                        <h3 class="text-lg font-bold text-gray-900 mb-1">{{ $atributo['titulo'] }}</h3>
                         {{-- Paleta neutra: poseer poco poder no es una mala
                              nota, solo describe al actor. --}}
                         @foreach($atributo['campos'] as $campo => $etiqueta)
                             <x-criterio-pildoras :campo="$campo" paleta="neutra"
                                                  :criterio="['nombre' => $etiqueta, 'niveles' => $etiquetasEscala[$campo]]" />
                         @endforeach
-                    </x-tarjeta>
+                    </x-seccion-formulario>
                 @endforeach
 
                 {{-- Las tres casillas van juntas y con la explicación de qué
@@ -87,35 +80,30 @@
                         ? old($campo, false)
                         : $actor->$campo;
                 @endphp
-                <section class="bg-indigo-50 border-l-4 border-indigo-500 shadow-sm sm:rounded-lg p-6 mb-6">
-                    <h3 class="text-lg font-bold text-gray-900 mb-1">¿Qué atributos posee este actor?</h3>
-                    <p class="text-sm text-indigo-800 mb-4">
-                        Los grados de arriba puntúan los criterios, pero el instrumento no fija un umbral
-                        para decir a partir de qué grado un actor "tiene" poder, legitimidad o urgencia.
-                        Esa decisión la toma quien evalúa, marcando las casillas de abajo. De las tres
-                        marcas —no de los grados— sale el tipo de Mitchell del actor.
-                    </p>
+                <x-tarjeta class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-1">¿Qué atributos posee este actor?</h3>
+                    <p class="text-sm text-gray-600 mb-4 max-w-prose">Márcalos según tu criterio: de estas tres casillas, y no de los grados, sale el tipo de actor.</p>
                     <div class="flex flex-col sm:flex-row gap-6">
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_poder" value="1"
                                    @checked($marcado('tiene_poder'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">
                             Tiene poder
                         </label>
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_legitimidad" value="1"
                                    @checked($marcado('tiene_legitimidad'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">
                             Tiene legitimidad
                         </label>
-                        <label class="flex items-center gap-2 text-sm font-medium text-gray-700">
+                        <label class="flex items-center gap-2 text-sm text-gray-700">
                             <input type="checkbox" name="tiene_urgencia" value="1"
                                    @checked($marcado('tiene_urgencia'))
                                    class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 disabled:bg-gray-100">
                             Tiene urgencia
                         </label>
                     </div>
-                </section>
+                </x-tarjeta>
 
                 <div class="flex justify-end">
                     <x-boton>

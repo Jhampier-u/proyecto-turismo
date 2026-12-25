@@ -1,14 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Formulario" />
+        <x-migas :zona="$zona" clave="valoracion_territorial" actual="Formulario" />
+        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="valoracion_territorial" actual="Formulario" />
-            <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="formulario" />
-
-
+    <div class="py-6">
             @php
                 $esJefe         = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -38,12 +35,7 @@
 
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            <x-franja-matriz :evaluacion="$evaluacion"
-                             :niveles="[0 => 'Desfavorable', 1 => 'Parcial', 2 => 'Favorable']" />
-
             <x-flash-exito />
-
 
             <form method="POST" action="{{ route('operativo.evaluacion_valoracion_territorial.update', $zona->id) }}" id="form-valoracion-territorial">
                 @csrf
@@ -51,125 +43,51 @@
 
                 @php
                     $inicial = fn($grupo) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($grupo));
-                    $pesos = fn($grupo) => collect($grupo)->map(fn($c) => $c['peso']);
                 @endphp
 
-                <x-tarjeta id="rtt" class="mb-6"
+                <x-seccion-formulario id="rtt" numero="1"
                          x-data="{
                             // @js() no se compila dentro de un atributo de
                             // <x-componente> -la etiqueta se procesa antes que
                             // las @directivas, así que queda literal-; Js::from()
                             // es lo mismo que usa @js() por debajo.
                             valores: {{ Illuminate\Support\Js::from($inicial($ct)) }},
-                            pesos: {{ Illuminate\Support\Js::from($pesos($ct)) }},
-                            // Con la dimensión a medias no hay subtotal que
-                            // enseñar: contar los huecos como 0 daba una cifra
-                            // baja que se lee como el resultado y solo dice que
-                            // falta rellenar. Mismo criterio que en resultados.
-                            get subtotal() {
-                                const entradas = Object.entries(this.valores);
-                                return entradas.some(([, v]) => v === null)
-                                    ? null
-                                    : entradas.reduce((t, [k, v]) => t + v * this.pesos[k], 0);
-                            },
                             get respondidos() {
                                 return Object.values(this.valores).filter(v => v !== null).length;
                             },
                          }">
-                    <div class="flex flex-wrap justify-between items-baseline gap-3 mb-2">
-                        <h3 aria-label="Contenido Territorial (CT)" class="text-xl font-bold text-gray-900">Contenido Territorial (CT) <x-ayuda termino="CT" /></h3>
-                        <div class="flex items-baseline gap-4">
-                            <span class="text-sm text-gray-500">
-                                <span x-text="respondidos" class="font-semibold text-gray-700"></span>
-                                de {{ count($ct) }} respondidos
-                            </span>
-                            <span class="text-base font-bold text-indigo-700">
-                                Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.00</span>
-                            </span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-500 mb-5 leading-relaxed">
-                        Fuente sugerida: PDOT, PDT, fuentes secundarias y fuentes oficiales
-                        públicas. Para elementos culturales y espacios naturales, visitas in
-                        situ y documentos públicos.
-                    </p>
+                    <x-slot:titulo><h3 aria-label="Contenido Territorial (CT)" class="text-lg font-semibold text-gray-900">Contenido Territorial (CT) <x-ayuda termino="CT" /></h3></x-slot>
+                    <x-slot:cifras>
+                        <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($ct) }} respondidos</span>
+                    </x-slot>
 
                     @foreach($ct as $campo => $criterio)
                         <x-criterio-escala :campo="$campo" :criterio="$criterio" :bloqueado="$bloqueado" />
                     @endforeach
-                </x-tarjeta>
+                </x-seccion-formulario>
 
-                <x-tarjeta id="uc" class="mb-6"
+                <x-seccion-formulario id="uc" numero="2"
                          x-data="{
                             // @js() no se compila dentro de un atributo de
                             // <x-componente> -la etiqueta se procesa antes que
                             // las @directivas, así que queda literal-; Js::from()
                             // es lo mismo que usa @js() por debajo.
                             valores: {{ Illuminate\Support\Js::from($inicial($uc)) }},
-                            pesos: {{ Illuminate\Support\Js::from($pesos($uc)) }},
-                            // Con la dimensión a medias no hay subtotal que
-                            // enseñar: contar los huecos como 0 daba una cifra
-                            // baja que se lee como el resultado y solo dice que
-                            // falta rellenar. Mismo criterio que en resultados.
-                            get subtotal() {
-                                const entradas = Object.entries(this.valores);
-                                return entradas.some(([, v]) => v === null)
-                                    ? null
-                                    : entradas.reduce((t, [k, v]) => t + v * this.pesos[k], 0);
-                            },
                             get respondidos() {
                                 return Object.values(this.valores).filter(v => v !== null).length;
                             },
                          }">
-                    <div class="flex flex-wrap justify-between items-baseline gap-3 mb-2">
-                        <h3 aria-label="Ubicación y Conectividad (UC)" class="text-xl font-bold text-gray-900">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></h3>
-                        <div class="flex items-baseline gap-4">
-                            <span class="text-sm text-gray-500">
-                                <span x-text="respondidos" class="font-semibold text-gray-700"></span>
-                                de {{ count($uc) }} respondidos
-                            </span>
-                            <span class="text-base font-bold text-indigo-700">
-                                Subtotal
-                                <span x-text="subtotal === null ? '—' : subtotal.toFixed(2)"></span>
-                                <span class="text-gray-400 font-normal">/ 2.00</span>
-                            </span>
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-500 mb-5 leading-relaxed">
-                        Fuente sugerida: PDOT, fuentes de información primaria y secundaria,
-                        visitas in situ y documentos oficiales.
-                    </p>
+                    <x-slot:titulo><h3 aria-label="Ubicación y Conectividad (UC)" class="text-lg font-semibold text-gray-900">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></h3></x-slot>
+                    <x-slot:cifras>
+                        <span><span x-text="respondidos" class="text-gray-900"></span> de {{ count($uc) }} respondidos</span>
+                    </x-slot>
 
                     @foreach($uc as $campo => $criterio)
                         <x-criterio-escala :campo="$campo" :criterio="$criterio" :bloqueado="$bloqueado" />
                     @endforeach
-                </x-tarjeta>
+                </x-seccion-formulario>
 
-                @unless($bloqueado)
-                    {{-- El jefe siempre pasa por aquí (nunca está $bloqueado
-                         para él), así que es el único sitio donde puede
-                         pulsar "Guardar borrador" sobre una matriz ya
-                         validada sin saber que la reabre. --}}
-                    @if($estaConfirmado && $esJefe)
-                        <x-aviso-reapertura class="mb-3" />
-                    @endif
-                    <div class="flex justify-end gap-3">
-                        <x-boton variante="secundario">
-                            Guardar borrador
-                        </x-boton>
-
-                        @if($esJefe)
-                            <x-boton name="accion_estado" value="confirmado"
-                                     data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                                     data-confirmar-titulo="¿Validar esta matriz?"
-                                     data-confirmar-boton="Validar">
-                                Validar
-                            </x-boton>
-                        @endif
-                    </div>
-                @endunless
+                <x-acciones-formulario :bloqueado="$bloqueado" :validada="$estaConfirmado" />
             </form>
 
             </div>{{-- /lg:min-w-0 --}}

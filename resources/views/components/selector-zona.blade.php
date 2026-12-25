@@ -31,7 +31,7 @@
     <div id="selector-zona" class="ms-6">
         <x-dropdown align="left" width="48">
             <x-slot name="trigger">
-                <button class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+                <button class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 bg-white hover:bg-gray-50 transition">
                     <x-icono nombre="lista" class="w-4 h-4" />
                     Cambiar de zona
                 </button>

@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Resultados" />
+        <x-migas :zona="$zona" clave="potencialidad" actual="Resultados" />
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Resultados" :evaluacion="$eval" />
+        <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @php
@@ -31,25 +33,10 @@
             ruta-formulario="operativo.evaluacion_potencialidad.edit" />
     @else
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="potencialidad" actual="Resultados" />
-            <x-pestanas-matriz clave="potencialidad" :zona="$zona" activa="resultados" />
-
+    <div class="py-6">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
-
-                <h3 class="text-center font-bold text-xl text-gray-700 mb-8 uppercase tracking-wide">
-                    Análisis de Potencialidad Turística del Territorio
-                </h3>
-
-                @if($eval?->exists && $eval->user)
-                    <p class="text-sm text-gray-500 mb-4 text-center">
-                        Última edición: {{ $eval->user->name }},
-                        {{ $eval->updated_at->diffForHumans() }}
-                    </p>
-                @endif
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                 {{-- ══════════════════════════════════════════
                      RESULTADO FINAL - CUADRANTE
@@ -64,30 +51,30 @@
                     $cuadrante = \App\Matrices\Potencialidad::cuadrante($fn, $fx) ?? 'Cuadrante sin determinar';
 
                     $presentacion = [
-                        'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-400', 'bg-gray-50', 'text-gray-700', '⚪'],
-                        $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-500', 'bg-green-50', 'text-green-700', '🟢'],
-                        $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-500', 'bg-yellow-50', 'text-yellow-700', '🟡'],
-                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-blue-500', 'bg-blue-50', 'text-blue-700', '🔵'],
-                        $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-500', 'bg-red-50', 'text-red-700', '🔴'],
+                        'Cuadrante sin determinar' => ['Falta uno de los dos ejes: el cuadrante necesita los factores endógenos y los exógenos para situar al territorio.', 'border-gray-200', 'bg-gray-50', 'text-gray-700'],
+                        $C['alto']     => ['El territorio presenta condiciones endógenas y exógenas favorables para el desarrollo turístico competitivo.', 'border-green-200', 'bg-green-50', 'text-green-700'],
+                        $C['endogeno'] => ['El territorio tiene buena oferta pero necesita desarrollar su demanda, marketing y superestructura.', 'border-yellow-200', 'bg-yellow-50', 'text-yellow-700'],
+                        $C['exogeno']  => ['Existe interés y demanda, pero la oferta turística del territorio necesita ser desarrollada y fortalecida.', 'border-indigo-200', 'bg-indigo-50', 'text-indigo-700'],
+                        $C['bajo']     => ['El territorio requiere inversión y desarrollo tanto en su oferta como en su demanda turística.', 'border-red-200', 'bg-red-50', 'text-red-700'],
                     ];
 
-                    [$descripcion, $colorBorder, $colorBg, $colorText, $emoji] = $presentacion[$cuadrante];
+                    [$descripcion, $colorBorder, $colorBg, $colorText] = $presentacion[$cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10 {{ $colorBorder }} {{ $colorBg }}">
-                    <p class="text-5xl mb-3">{{ $emoji }}</p>
-                    <p class="text-2xl font-extrabold uppercase {{ $colorText }}">{{ $cuadrante }}</p>
+                <div class="grid xl:grid-cols-2 gap-8 mb-8">
+                <div class="flex flex-col justify-center p-5 sm:p-8 rounded-xl border text-center {{ $colorBorder }} {{ $colorBg }}">
+                    <p class="text-2xl font-semibold {{ $colorText }}">{{ $cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $descripcion }}</p>
-                    <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 w-full max-w-lg mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
-                            <p class="text-4xl font-black text-indigo-600">{{ $cifra($fn, 2) }}</p>
-                            <p class="text-xs text-gray-400">Oferta + Infraestructura</p>
+                            <p class="text-sm text-gray-600">Factores Endógenos (FN) <x-ayuda termino="FN" /></p>
+                            <p class="text-4xl font-semibold text-indigo-600">{{ $cifra($fn, 2) }}</p>
+                            <p class="text-xs text-gray-500">Oferta + Infraestructura</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
-                            <p class="text-4xl font-black text-teal-600">{{ $cifra($fx, 2) }}</p>
-                            <p class="text-xs text-gray-400">Demanda + Superestructura</p>
+                            <p class="text-sm text-gray-600">Factores Exógenos (FX) <x-ayuda termino="FX" /></p>
+                            <p class="text-4xl font-semibold text-teal-600">{{ $cifra($fx, 2) }}</p>
+                            <p class="text-xs text-gray-500">Demanda + Superestructura</p>
                         </x-tarjeta>
                     </div>
                 </div>
@@ -95,119 +82,123 @@
                 {{-- ══════════════════════════════════════════
                      GRÁFICO DE CUADRANTES
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 text-center">Posición en el Plano de Potencialidad</h4>
-                <div class="flex justify-center mb-10">
-                    <canvas id="cuadranteChart" width="500" height="500"></canvas>
+                <div class="min-w-0">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el plano</h4>
+                    <div class="relative mx-auto w-full max-w-[420px]">
+                        <canvas id="cuadranteChart"></canvas>
+                    </div>
+                </div>
                 </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
-                    📊 Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
+                <h4 aria-label="Análisis de Factores Endógenos (FN)" class="text-lg font-semibold text-gray-900 mb-4">
+                    Análisis de Factores Endógenos (FN) <x-ayuda termino="FN" />
                 </h4>
 
-                <x-tabla-desplazable class="border border-gray-300 mb-8">
+                <div class="grid xl:grid-cols-2 gap-8 items-start mb-8">
+                <x-tabla-desplazable class="border border-gray-200 min-w-0">
                     <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-indigo-100 text-indigo-900 font-bold uppercase">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-300 p-3 text-left">Factor</th>
-                                <th class="border border-gray-300 p-3">Subfactor</th>
-                                <th class="border border-gray-300 p-3 bg-yellow-100">Valor</th>
-                                <th class="border border-gray-300 p-3">Pond. %</th>
-                                <th class="border border-gray-300 p-3 bg-indigo-50">Calificación</th>
+                                <th class="border border-gray-200 p-3 font-medium text-left">Factor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Subfactor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Pond. %</th>
+                                <th class="border border-gray-200 p-3 font-medium">Calificación</th>
                             </tr>
                         </thead>
                         <tbody class="text-gray-800">
                             {{-- Recursos Turísticos --}}
                             <tr class="bg-gray-50">
-                                <td rowspan="7" class="border border-gray-300 p-2 font-bold align-middle text-left">
+                                <td rowspan="7" class="border border-gray-200 p-2 align-middle text-left">
                                     Recursos Turísticos (RT) — 40%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">RN — Zonas de Litoral</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rn_litoral, 3) }}</td>
-                                <td rowspan="4" class="border border-gray-300 p-2">RN 50%</td>
-                                <td rowspan="4" class="border border-gray-300 p-2 font-bold bg-indigo-50">{{ $cifra($eval->val_recursos_naturales, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RN — Zonas de Litoral</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_litoral, 3) }}</td>
+                                <td rowspan="4" class="border border-gray-200 p-2">RN 50%</td>
+                                <td rowspan="4" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_recursos_naturales, 3) }}</td>
                             </tr>
                             <tr>
-                                <td class="border border-gray-300 p-2 text-left">RN — Zonas de Montaña</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rn_montana, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RN — Zonas de Montaña</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_montana, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 text-left">RN — Áreas Naturales Protegidas</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rn_anp, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RN — Áreas Naturales Protegidas</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_anp, 3) }}</td>
                             </tr>
                             <tr>
-                                <td class="border border-gray-300 p-2 text-left">RN — Cuerpos de Agua</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rn_agua, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RN — Cuerpos de Agua</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rn_agua, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 text-left">RC — Artístico-Monumental</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rc_am, 3) }}</td>
-                                <td rowspan="3" class="border border-gray-300 p-2">RC 50%</td>
-                                <td rowspan="3" class="border border-gray-300 p-2 font-bold bg-indigo-50">{{ $cifra($eval->val_recursos_culturales, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RC — Artístico-Monumental</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_am, 3) }}</td>
+                                <td rowspan="3" class="border border-gray-200 p-2">RC 50%</td>
+                                <td rowspan="3" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_recursos_culturales, 3) }}</td>
                             </tr>
                             <tr>
-                                <td class="border border-gray-300 p-2 text-left">RC — Nacionalidades y Pueblos</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rc_np, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RC — Nacionalidades y Pueblos</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_np, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 text-left">RC — Expresiones Contemporáneas</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_rc_ec, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">RC — Expresiones Contemporáneas</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_rc_ec, 3) }}</td>
                             </tr>
                             {{-- Planta Turística --}}
                             <tr>
-                                <td rowspan="5" class="border border-gray-300 p-2 font-bold align-middle text-left bg-gray-50">
+                                <td rowspan="5" class="border border-gray-200 p-2 align-middle text-left bg-gray-50">
                                     Planta Turística (PT) — 20%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">Alojamiento</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_pt_alojamiento, 3) }}</td>
-                                <td rowspan="5" class="border border-gray-300 p-2">20%</td>
-                                <td rowspan="5" class="border border-gray-300 p-2 font-bold bg-indigo-50">{{ $cifra($eval->val_planta_turistica, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Alojamiento</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_alojamiento, 3) }}</td>
+                                <td rowspan="5" class="border border-gray-200 p-2">20%</td>
+                                <td rowspan="5" class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_planta_turistica, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 text-left">Restauración</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_pt_restauracion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Restauración</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_restauracion, 3) }}</td>
                             </tr>
                             <tr>
-                                <td class="border border-gray-300 p-2 text-left">Intermediación</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_pt_intermediacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Intermediación</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_intermediacion, 3) }}</td>
                             </tr>
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 text-left">Transportación</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_pt_transportacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Transportación</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_transportacion, 3) }}</td>
                             </tr>
                             <tr>
-                                <td class="border border-gray-300 p-2 text-left">Interpretación / Guianza</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_pt_interpretacion, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Interpretación / Guianza</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_pt_interpretacion, 3) }}</td>
                             </tr>
                             {{-- Tipologías --}}
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 font-bold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Tipologías de Turismo (TT) — 20%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">10 tipologías turísticas</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_tipologias, 3) }}</td>
-                                <td class="border border-gray-300 p-2">20%</td>
-                                <td class="border border-gray-300 p-2 font-bold bg-indigo-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">10 tipologías turísticas</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_tipologias, 3) }}</td>
                             </tr>
                             {{-- Infraestructura --}}
                             <tr>
-                                <td class="border border-gray-300 p-2 font-bold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Infraestructura (I) — 20%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">6 elementos de infraestructura</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_infraestructura, 3) }}</td>
-                                <td class="border border-gray-300 p-2">20%</td>
-                                <td class="border border-gray-300 p-2 font-bold bg-indigo-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">6 elementos de infraestructura</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2">20%</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_infraestructura, 3) }}</td>
                             </tr>
                         </tbody>
-                        <tfoot class="bg-indigo-600 text-white font-bold">
+                        <tfoot class="bg-indigo-600 text-white font-semibold">
                             <tr>
-                                <td colspan="4" class="border border-gray-300 p-3 text-right text-lg">
+                                <td colspan="4" class="border border-gray-200 p-3 text-right">
                                     CALIFICACIÓN TOTAL FACTORES ENDÓGENOS (FN):
                                 </td>
-                                <td class="border border-gray-300 p-3 text-2xl">
+                                <td class="border border-gray-200 p-3 text-2xl">
                                     {{ $cifra($eval->fn_total, 2) }}
                                 </td>
                             </tr>
@@ -218,80 +209,70 @@
                 {{-- ══════════════════════════════════════════
                      RADAR CHARTS FACTORES ENDÓGENOS
                 ══════════════════════════════════════════ --}}
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 flex justify-center">
-                        <div style="width:100%;max-width:380px;">
-                            <canvas id="radarRT"></canvas>
-                        </div>
-                    </div>
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50 flex justify-center">
-                        <div style="width:100%;max-width:380px;">
-                            <canvas id="radarPT"></canvas>
-                        </div>
-                    </div>
+                <div class="min-w-0 grid sm:grid-cols-2 gap-6">
+                    <div><canvas id="radarRT"></canvas></div>
+                    <div><canvas id="radarPT"></canvas></div>
+                    <div class="sm:col-span-2 w-full max-w-[380px] mx-auto"><canvas id="radarFN"></canvas></div>
                 </div>
-                <div class="flex justify-center mb-10">
-                    <div class="border border-gray-200 rounded-lg p-4 bg-gray-50" style="width:100%;max-width:440px;">
-                        <canvas id="radarFN"></canvas>
-                    </div>
                 </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLA FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-bold text-gray-700 mb-4 mt-8 uppercase tracking-wide border-b pb-2">
-                    📊 Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
+                <h4 aria-label="Análisis de Factores Exógenos (FX)" class="text-lg font-semibold text-gray-900 mb-4">
+                    Análisis de Factores Exógenos (FX) <x-ayuda termino="FX" />
                 </h4>
 
-                <x-tabla-desplazable class="border border-gray-300 mb-8">
+                <div class="grid xl:grid-cols-2 gap-8 items-start mb-8">
+                <x-tabla-desplazable class="border border-gray-200 min-w-0">
                     <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-teal-100 text-teal-900 font-bold uppercase">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-300 p-3 text-left">Factor</th>
-                                <th class="border border-gray-300 p-3">Subfactor</th>
-                                <th class="border border-gray-300 p-3 bg-yellow-100">Valor</th>
-                                <th class="border border-gray-300 p-3">Pond. %</th>
-                                <th class="border border-gray-300 p-3 bg-teal-50">Calificación</th>
+                                <th class="border border-gray-200 p-3 font-medium text-left">Factor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Subfactor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Pond. %</th>
+                                <th class="border border-gray-200 p-3 font-medium">Calificación</th>
                             </tr>
                         </thead>
                         <tbody class="text-gray-800">
                             {{-- Afluencia --}}
                             <tr>
-                                <td class="border border-gray-300 p-2 font-bold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Afluencia Turística (AT) — 40%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">Flujos Local, Regional, Nacional, Internacional</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_afluencia, 3) }}</td>
-                                <td class="border border-gray-300 p-2">40%</td>
-                                <td class="border border-gray-300 p-2 font-bold bg-teal-50">{{ $ponderado($eval->val_afluencia, 0.40) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Flujos Local, Regional, Nacional, Internacional</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_afluencia, 3) }}</td>
+                                <td class="border border-gray-200 p-2">40%</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_afluencia, 0.40) }}</td>
                             </tr>
                             {{-- Marketing --}}
                             <tr class="bg-gray-50">
-                                <td class="border border-gray-300 p-2 font-bold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Marketing Turístico (MK) — 30%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">Promotor, Plan, Tendencias, Investigación, Digital</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_marketing, 3) }}</td>
-                                <td class="border border-gray-300 p-2">30%</td>
-                                <td class="border border-gray-300 p-2 font-bold bg-teal-50">{{ $ponderado($eval->val_marketing, 0.30) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Promotor, Plan, Tendencias, Investigación, Digital</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_marketing, 3) }}</td>
+                                <td class="border border-gray-200 p-2">30%</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_marketing, 0.30) }}</td>
                             </tr>
                             {{-- Superestructura --}}
                             <tr>
-                                <td class="border border-gray-300 p-2 font-bold text-left align-middle">
+                                <td class="border border-gray-200 p-2 text-left align-middle">
                                     Superestructura del Turismo (ST) — 30%
                                 </td>
-                                <td class="border border-gray-300 p-2 text-left">Política, Gestión, Actores, Normativa, Planificación</td>
-                                <td class="border border-gray-300 p-2 bg-yellow-50 font-bold">{{ $cifra($eval->val_superestructura, 3) }}</td>
-                                <td class="border border-gray-300 p-2">30%</td>
-                                <td class="border border-gray-300 p-2 font-bold bg-teal-50">{{ $ponderado($eval->val_superestructura, 0.30) }}</td>
+                                <td class="border border-gray-200 p-2 text-left">Política, Gestión, Actores, Normativa, Planificación</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $cifra($eval->val_superestructura, 3) }}</td>
+                                <td class="border border-gray-200 p-2">30%</td>
+                                <td class="border border-gray-200 p-2 bg-gray-50">{{ $ponderado($eval->val_superestructura, 0.30) }}</td>
                             </tr>
                         </tbody>
-                        <tfoot class="bg-teal-600 text-white font-bold">
+                        <tfoot class="bg-teal-600 text-white font-semibold">
                             <tr>
-                                <td colspan="4" class="border border-gray-300 p-3 text-right text-lg">
+                                <td colspan="4" class="border border-gray-200 p-3 text-right">
                                     CALIFICACIÓN TOTAL FACTORES EXÓGENOS (FX):
                                 </td>
-                                <td class="border border-gray-300 p-3 text-2xl">
+                                <td class="border border-gray-200 p-3 text-2xl">
                                     {{ $cifra($eval->fx_total, 2) }}
                                 </td>
                             </tr>
@@ -302,53 +283,45 @@
                 {{-- ══════════════════════════════════════════
                      RADAR CHART FACTORES EXÓGENOS
                 ══════════════════════════════════════════ --}}
-                <div class="flex justify-center mb-10">
-                    <div style="width:420px;height:420px;">
-                        <canvas id="radarFX"></canvas>
-                    </div>
+                <div class="w-full max-w-[380px] mx-auto">
+                    <canvas id="radarFX"></canvas>
+                </div>
                 </div>
 
                 {{-- Tabla de rangos --}}
-                <x-tabla-desplazable class="border border-gray-300 mb-8">
+                <x-tabla-desplazable class="border border-gray-200">
                     <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-200 font-bold uppercase">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-300 p-3">Rango FN / FX</th>
-                                <th class="border border-gray-300 p-3">Categoría</th>
-                                <th class="border border-gray-300 p-3">Descripción</th>
+                                <th class="border border-gray-200 p-3 font-medium">Rango FN / FX</th>
+                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
+                                <th class="border border-gray-200 p-3 font-medium">Descripción</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr class="bg-red-50">
-                                <td class="border border-gray-300 p-2 font-bold">0.00 – 0.99</td>
-                                <td class="border border-gray-300 p-2">🔴 Bajo</td>
-                                <td class="border border-gray-300 p-2 text-left">Ausencia o graves deficiencias. Requiere desarrollo desde cero.</td>
+                                <td class="border border-gray-200 p-2">0.00 – 0.99</td>
+                                <td class="border border-gray-200 p-2">Bajo</td>
+                                <td class="border border-gray-200 p-2 text-left">Ausencia o graves deficiencias. Requiere desarrollo desde cero.</td>
                             </tr>
                             <tr class="bg-yellow-50">
-                                <td class="border border-gray-300 p-2 font-bold">1.00 – 1.49</td>
-                                <td class="border border-gray-300 p-2">🟡 Medio-Bajo</td>
-                                <td class="border border-gray-300 p-2 text-left">Elementos frágiles. Necesita fortalecimiento y gestión.</td>
+                                <td class="border border-gray-200 p-2">1.00 – 1.49</td>
+                                <td class="border border-gray-200 p-2">Medio-Bajo</td>
+                                <td class="border border-gray-200 p-2 text-left">Elementos frágiles. Necesita fortalecimiento y gestión.</td>
                             </tr>
                             <tr class="bg-lime-50">
-                                <td class="border border-gray-300 p-2 font-bold">1.50 – 1.99</td>
-                                <td class="border border-gray-300 p-2">🟢 Medio-Alto</td>
-                                <td class="border border-gray-300 p-2 text-left">Condiciones favorables pero con brechas por cubrir.</td>
+                                <td class="border border-gray-200 p-2">1.50 – 1.99</td>
+                                <td class="border border-gray-200 p-2">Medio-Alto</td>
+                                <td class="border border-gray-200 p-2 text-left">Condiciones favorables pero con brechas por cubrir.</td>
                             </tr>
                             <tr class="bg-green-50">
-                                <td class="border border-gray-300 p-2 font-bold">2.00</td>
-                                <td class="border border-gray-300 p-2">⭐ Alto</td>
-                                <td class="border border-gray-300 p-2 text-left">Máximo potencial. Condiciones óptimas para el turismo.</td>
+                                <td class="border border-gray-200 p-2">2.00</td>
+                                <td class="border border-gray-200 p-2">Alto</td>
+                                <td class="border border-gray-200 p-2 text-left">Máximo potencial. Condiciones óptimas para el turismo.</td>
                             </tr>
                         </tbody>
                     </table>
                 </x-tabla-desplazable>
-
-                {{-- Botones --}}
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_potencialidad.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
-                </div>
 
             </x-tarjeta>
     </div>
@@ -395,7 +368,8 @@
                 ]
             },
             options: {
-                responsive: false,
+                responsive: true,
+                aspectRatio: 1,
                 plugins: {
                     legend: { display: false },
                     tooltip: {
@@ -411,14 +385,14 @@
                     x: {
                         min: 0,
                         max: 2,
-                        title: { display: true, text: 'Factores Endógenos (FN) — Oferta + Infraestructura', font: { size: 13, weight: 'bold' } },
+                        title: { display: true, text: ['Factores Endógenos (FN)', 'Oferta + Infraestructura'], font: { size: 13, weight: 'bold' } },
                         ticks: { stepSize: 0.5 },
                         grid: { color: ctx => ctx.tick.value === 1 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.1)' }
                     },
                     y: {
                         min: 0,
                         max: 2,
-                        title: { display: true, text: 'Factores Exógenos (FX) — Demanda + Superestructura', font: { size: 13, weight: 'bold' } },
+                        title: { display: true, text: ['Factores Exógenos (FX)', 'Demanda + Superestructura'], font: { size: 13, weight: 'bold' } },
                         ticks: { stepSize: 0.5 },
                         grid: { color: ctx => ctx.tick.value === 1 ? 'rgba(0,0,0,0.4)' : 'rgba(0,0,0,0.1)' }
                     }
@@ -450,10 +424,10 @@
                     ctx.fillStyle = 'rgba(70,70,70,0.8)';
                     ctx.font = 'bold 11px Arial';
                     ctx.textAlign = 'center';
-                    ctx.fillText('🟢 Alto Potencial', (midX + right) / 2, top + 20);
-                    ctx.fillText('🔵 Potencial Exógeno', (left + midX) / 2, top + 20);
-                    ctx.fillText('🟡 Potencial Endógeno', (midX + right) / 2, (midY + bottom) / 2);
-                    ctx.fillText('🔴 Bajo Potencial', (left + midX) / 2, (midY + bottom) / 2);
+                    ctx.fillText('Alto Potencial', (midX + right) / 2, top + 20);
+                    ctx.fillText('Potencial Exógeno', (left + midX) / 2, top + 20);
+                    ctx.fillText('Potencial Endógeno', (midX + right) / 2, (midY + bottom) / 2);
+                    ctx.fillText('Bajo Potencial', (left + midX) / 2, (midY + bottom) / 2);
                     ctx.restore();
                 }
             }]
@@ -482,7 +456,7 @@
                 r: {
                     min: 0, max: 2,
                     ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                    pointLabels: { font: { size: 10, weight: '600' }, color: '#4b5563' },
+                    pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                     grid: { color: 'rgba(0,0,0,0.08)' },
                     angleLines: { color: 'rgba(0,0,0,0.08)' }
                 }
@@ -574,7 +548,7 @@
                     legend: { display: false },
                     title: {
                         display: true,
-                        text: 'Perfil de Factores Exógenos (FX)',
+                        text: 'Perfil por factor',
                         font: { size: 14, weight: 'bold' },
                         color: '#374151'
                     }
@@ -583,7 +557,7 @@
                     r: {
                         min: 0, max: 2,
                         ticks: { stepSize: 0.5, font: { size: 10 }, backdropColor: 'transparent' },
-                        pointLabels: { font: { size: 11, weight: '600' }, color: '#4b5563' },
+                        pointLabels: { callback: t => t.split(/ (?=\S{4,})/), font: { size: 11 }, color: '#4b5563' },
                         grid: { color: 'rgba(0,0,0,0.08)' },
                         angleLines: { color: 'rgba(0,0,0,0.08)' }
                     }

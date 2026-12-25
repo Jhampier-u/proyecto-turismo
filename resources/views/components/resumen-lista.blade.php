@@ -56,13 +56,13 @@
     propósito —va pegada sobre una tabla— y el p-6 del componente la
     engordaría. Es la misma regla que siguió profile/edit con su p-4 sm:p-8.
 --}}
-<x-tarjeta :padding="false" class="p-4 mb-6 flex flex-wrap items-center justify-between gap-4">
+<x-tarjeta :padding="false" class="px-4 sm:px-6 py-4 mb-6 flex flex-wrap items-center justify-between gap-4">
 
     <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-base text-gray-700">
         {{-- (int) porque un total="1" en cadena -viajando por un atributo
              Blade sin ":"- no es === 1, y el singular se perdería en «1
              actores». --}}
-        <span class="font-medium">{{ $total }} {{ (int) $total === 1 ? $sustantivo : $plural }}</span>
+        <span>{{ $total }} {{ (int) $total === 1 ? $sustantivo : $plural }}</span>
 
         @if($incompletos > 0)
             <span class="text-amber-700">{{ $incompletos }} {{ $faltante }}</span>

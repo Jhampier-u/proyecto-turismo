@@ -1,49 +1,28 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario">
+        <x-migas :zona="$zona" clave="frecuentacion" actual="Formulario" />
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario" :estado="$confirmada ? 'validada' : ($sitios->isEmpty() ? null : 'borrador')">
             @if($puedeEditar)
             <x-boton :href="route('operativo.frecuentacion.create', $zona->id)">
                 + Nuevo sitio
             </x-boton>
             @endif
         </x-cabecera-matriz>
+        <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="frecuentacion" actual="Formulario" />
-            <x-pestanas-matriz clave="frecuentacion" :zona="$zona" activa="formulario" />
-
+    <div class="py-6">
             <x-flash-exito />
 
             @if($confirmada)
-                <div class="mb-6 bg-green-50 border-l-4 border-green-500 text-green-700 p-4 rounded">
-                    <strong class="font-bold text-lg">Lista de sitios validada</strong>
-                    <p>El Jefe de Zona confirmó esta lista. El ÍETP de cada sitio y el ÍEFT del territorio ya se pueden consultar.</p>
-                    {{--
-                        Igual que Involucrados: el aviso de que tocar la lista
-                        (o la ST) la reabre tiene que estar aquí, antes de que
-                        se pulse cualquier acción, no solo en el flash que
-                        sale después de guardar.
-
-                        Y condicionado a $puedeEditar, también igual que
-                        Involucrados: con la lista validada solo el jefe puede
-                        tocarla, así que a los demás se les anunciaba la
-                        consecuencia de algo que no pueden hacer. Las acciones
-                        que este párrafo advierte ya iban condicionadas; el
-                        párrafo era lo único que no.
-                    --}}
+                {{-- La consecuencia, solo a quien puede provocarla: con la lista
+                     validada, solo el jefe la toca. --}}
+                <p class="mb-4 text-sm text-gray-700">
+                    Lista de sitios validada.
                     @if($puedeEditar)
-                    <p class="text-sm mt-1">
-                        Si la modificas —añades, editas o borras un sitio, o cambias la Superficie Territorial—, vuelve a borrador: hay que validarla de nuevo.
-                    </p>
+                        Si añades, editas o borras un sitio, o cambias la Superficie Territorial, vuelve a borrador: hay que validarla de nuevo.
                     @endif
-                </div>
-            @else
-                <div class="mb-6 bg-yellow-50 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded">
-                    <strong class="font-bold">Modo Borrador</strong>
-                    <p>La lista sigue abierta: se pueden añadir, editar y borrar sitios, y actualizar la Superficie Territorial.</p>
-                </div>
+                </p>
             @endif
 
             {{--
@@ -53,14 +32,6 @@
                 puedeValidar/avisoValidacion son el mismo mensaje para roles
                 distintos (jefe / equipo), así que viajan juntos aquí y ya no
                 se repiten al final.
-
-                La ST es propia de Frecuentación y no tiene equivalente en
-                Involucrados: se pasa por la ranura del componente, como un
-                dato más de la franja, no como un prop nuevo -el componente no
-                deriva nada, solo pinta lo que le dan-. Va ENCIMA de la
-                sección de ST y no debajo: si fueran pegadas, el mismo dato
-                aparecería dos veces seguidas y la franja parecería un
-                duplicado en vez de un resumen.
             --}}
             <x-resumen-lista sustantivo="sitio" faltante="sin DET"
                              :total="$sitios->count()"
@@ -79,11 +50,9 @@
                     misma frase que usa el panel de la zona (EstadoZona) para
                     no tener dos redacciones del mismo hecho.
                 --}}
-                @if($stDefinida)
-                    <span class="text-gray-600">ST: {{ \App\Matrices\Frecuentacion::dato($config->st) }}</span>
-                @else
+                @unless($stDefinida)
                     <span class="text-amber-700">falta la Superficie Territorial</span>
-                @endif
+                @endunless
             </x-resumen-lista>
 
             {{--
@@ -95,16 +64,16 @@
                 campo editable con envío propio, y eso no encaja en un
                 resumen.
             --}}
-            <x-tarjeta class="mb-6">
-                <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-bold text-gray-900 mb-1">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
-                <p class="text-sm text-gray-500 mb-4">
-                    Un solo valor para todo el territorio: sin él, ningún sitio tiene ÍETP, aunque todos tengan su DET respondido.
-                </p>
+            <x-tarjeta :padding="false" class="mb-6 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <div>
+                    <h3 aria-label="Superficie Territorial (ST)" class="text-lg font-semibold text-gray-900">Superficie Territorial (ST) <x-ayuda termino="ST" /></h3>
+                    <p class="mt-0.5 text-sm text-gray-600">Un solo valor para todos los sitios.</p>
+                </div>
                 <form method="POST" action="{{ route('operativo.frecuentacion.superficie', $zona->id) }}"
-                      class="flex flex-wrap items-end gap-4">
+                      class="flex flex-wrap items-center gap-3">
                     @csrf
                     <div>
-                        <label for="st" class="block text-sm font-medium text-gray-700 mb-1">Superficie Territorial</label>
+                        <label for="st" class="sr-only">Superficie Territorial</label>
                         <input type="number" step="any" min="0" name="st" id="st"
                                value="{{ old('st', $config?->st) }}"
                                placeholder="— sin responder —"
@@ -127,33 +96,32 @@
                     <table class="min-w-full divide-y divide-gray-200">
                         <thead class="bg-gray-50">
                             <tr>
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Sitio</th>
-                                <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-bold text-gray-500">DET <x-ayuda termino="DET" /></th>
-                                <th class="px-6 py-3 text-left text-sm font-bold text-gray-500">Estado</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Sitio</th>
+                                <th aria-label="DET" class="whitespace-nowrap px-6 py-3 text-left text-sm font-medium text-gray-600">DET <x-ayuda termino="DET" /></th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-600">Estado</th>
                                 @if($puedeEditar)
-                                    <th class="px-6 py-3 text-right text-sm font-bold text-gray-500">Acciones</th>
+                                    <th class="px-6 py-3 text-right text-sm font-medium text-gray-600">Acciones</th>
                                 @endif
                             </tr>
                         </thead>
                         <tbody class="bg-white divide-y divide-gray-200">
                             @forelse($sitios as $sitio)
                                 <tr class="hover:bg-gray-50">
-                                    <td class="px-6 py-4 font-bold text-gray-900">{{ $sitio->nombre }}</td>
+                                    <td class="px-6 py-4 text-gray-900">{{ $sitio->nombre }}</td>
                                     <td class="px-6 py-4 text-sm text-gray-600">
                                         {{ $sitio->det !== null ? \App\Matrices\Frecuentacion::dato($sitio->det) : '— sin responder —' }}
                                     </td>
                                     <td class="px-6 py-4">
                                         @if($sitio->estaCompleto())
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Completo</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-green-100 text-green-800">Completo</span>
                                         @else
-                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800">A medias</span>
+                                            <span class="whitespace-nowrap px-2.5 py-0.5 text-sm rounded-full bg-amber-100 text-amber-800">A medias</span>
                                         @endif
                                     </td>
                                     @if($puedeEditar)
                                     <td class="px-6 py-4 text-right">
                                         <div class="flex justify-end gap-2">
-                                            <a href="{{ route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id]) }}"
-                                               class="text-indigo-600 font-bold text-sm bg-indigo-50 px-2 py-1 rounded">Editar</a>
+                                            <x-boton :href="route('operativo.frecuentacion.edit', ['zona' => $zona->id, 'sitio' => $sitio->id])" variante="secundario" tamano="compacto">Editar</x-boton>
                                             {{--
                                                 Mismo aviso que el banner verde, y
                                                 por la misma razón: condicionado a
@@ -169,7 +137,7 @@
                                                   data-confirmar-boton="Eliminar"
                                                   data-confirmar-peligro>
                                                 @csrf @method('DELETE')
-                                                <button class="text-red-600 font-bold text-sm bg-red-50 px-2 py-1 rounded">Eliminar</button>
+                                                <x-boton variante="secundario" tamano="compacto" class="text-red-700">Eliminar</x-boton>
                                             </form>
                                         </div>
                                     </td>

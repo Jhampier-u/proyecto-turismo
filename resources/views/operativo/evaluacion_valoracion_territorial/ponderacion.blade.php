@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Resultados" />
+        <x-migas :zona="$zona" clave="valoracion_territorial" actual="Resultados" />
+        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @php
@@ -17,52 +19,37 @@
             ruta-formulario="operativo.evaluacion_valoracion_territorial.edit" />
     @else
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="valoracion_territorial" actual="Resultados" />
-            <x-pestanas-matriz clave="valoracion_territorial" :zona="$zona" activa="resultados" />
-
+    <div class="py-6">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
-
-                <h3 class="text-center font-bold text-xl text-gray-700 mb-8 uppercase tracking-wide">
-                    Matriz de Valoración Territorial
-                </h3>
-
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
                 {{-- ══════════════════════════════════════════
                      RESULTADO FINAL - CUADRANTE
                 ══════════════════════════════════════════ --}}
                 @php
                     $estilos = [
-                        'Territorio a Priorizar para el Turismo IV' => ['caja' => 'bg-green-50 border-green-500',  'texto' => 'text-green-700',  'emoji' => '🟢', 'lectura' => 'Apto en ambas dimensiones: contenido territorial y conectividad.'],
-                        'Territorio con Limitación II'              => ['caja' => 'bg-yellow-50 border-yellow-500','texto' => 'text-yellow-700', 'emoji' => '🟡', 'lectura' => 'Bien conectado, pero sin base territorial suficiente.'],
-                        'Territorio con Limitación III'             => ['caja' => 'bg-blue-50 border-blue-500',    'texto' => 'text-blue-700',   'emoji' => '🔵', 'lectura' => 'Con base territorial, pero aislado.'],
-                        'Territorio No Apto para el Turismo'        => ['caja' => 'bg-red-50 border-red-500',      'texto' => 'text-red-700',    'emoji' => '🔴', 'lectura' => 'Ni contenido territorial ni conectividad.'],
+                        'Territorio a Priorizar para el Turismo IV' => ['caja' => 'bg-green-50 border-green-200',  'texto' => 'text-green-700', 'lectura' => 'Apto en ambas dimensiones: contenido territorial y conectividad.'],
+                        'Territorio con Limitación II'              => ['caja' => 'bg-yellow-50 border-yellow-200','texto' => 'text-yellow-700', 'lectura' => 'Bien conectado, pero sin base territorial suficiente.'],
+                        'Territorio con Limitación III'             => ['caja' => 'bg-indigo-50 border-indigo-200',    'texto' => 'text-indigo-700', 'lectura' => 'Con base territorial, pero aislado.'],
+                        'Territorio No Apto para el Turismo'        => ['caja' => 'bg-red-50 border-red-200',      'texto' => 'text-red-700', 'lectura' => 'Ni contenido territorial ni conectividad.'],
                     ][$evaluacion->cuadrante];
                 @endphp
 
-                <div class="w-full mx-auto p-8 rounded-xl border-4 text-center mb-10 {{ $estilos['caja'] }}">
-                    <p class="text-5xl mb-3">{{ $estilos['emoji'] }}</p>
-                    <p class="text-2xl font-extrabold uppercase {{ $estilos['texto'] }}">{{ $evaluacion->cuadrante }}</p>
+                <div class="grid xl:grid-cols-2 gap-8 mb-8">
+                <div class="flex flex-col justify-center p-5 sm:p-8 rounded-xl border text-center {{ $estilos['caja'] }}">
+                    <p class="text-2xl font-semibold {{ $estilos['texto'] }}">{{ $evaluacion->cuadrante }}</p>
                     <p class="text-gray-600 mt-2 text-sm max-w-xl mx-auto">{{ $estilos['lectura'] }}</p>
-                    <div class="grid grid-cols-2 gap-6 mt-6 max-w-sm mx-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mt-6 w-full max-w-lg mx-auto">
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
-                            <p class="text-4xl font-black text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
-                            <p class="text-xs text-gray-400">Escala 0 – 2</p>
+                            <p class="text-sm text-gray-600">Contenido Territorial (CT) <x-ayuda termino="CT" /></p>
+                            <p class="text-4xl font-semibold text-indigo-600">{{ number_format($evaluacion->ct_total, 2) }}</p>
+                            <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
                         <x-tarjeta :padding="false" class="p-4">
-                            <p class="text-xs text-gray-500 uppercase font-bold">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
-                            <p class="text-4xl font-black text-teal-600">{{ number_format($evaluacion->uc_total, 2) }}</p>
-                            <p class="text-xs text-gray-400">Escala 0 – 2</p>
+                            <p class="text-sm text-gray-600">Ubicación y Conectividad (UC) <x-ayuda termino="UC" /></p>
+                            <p class="text-4xl font-semibold text-teal-600">{{ number_format($evaluacion->uc_total, 2) }}</p>
+                            <p class="text-xs text-gray-500">Escala 0 – 2</p>
                         </x-tarjeta>
                     </div>
                 </div>
@@ -70,9 +57,8 @@
                 {{-- ══════════════════════════════════════════
                      GRÁFICO DE CUADRANTES
                 ══════════════════════════════════════════ --}}
-                <h4 class="text-lg font-bold text-gray-700 mb-4 text-center">Posición en el Plano de Valoración Territorial</h4>
-
-                <div class="max-w-2xl mx-auto mb-10">
+                <div class="min-w-0">
+                    <h4 class="text-lg font-semibold text-gray-900 mb-4">Posición en el plano</h4>
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mb-2">
                         <div class="bg-yellow-50 border border-yellow-300 rounded p-2">
                             <strong>Territorio con Limitación II</strong><br>
@@ -84,60 +70,58 @@
                         </div>
                     </div>
 
-                    <canvas id="cuadranteVT" height="420"></canvas>
+                    <canvas id="cuadranteVT"></canvas>
 
                     <div class="grid grid-cols-2 gap-2 text-xs text-center mt-2">
                         <div class="bg-red-50 border border-red-300 rounded p-2">
                             <strong>Territorio No Apto para el Turismo</strong><br>
                             <span class="text-gray-500">UC &lt; 1 · CT &lt; 1</span>
                         </div>
-                        <div class="bg-blue-50 border border-blue-300 rounded p-2">
+                        <div class="bg-indigo-50 border border-indigo-300 rounded p-2">
                             <strong>Territorio con Limitación III</strong><br>
                             <span class="text-gray-500">UC &lt; 1 · CT ≥ 1</span>
                         </div>
                     </div>
                 </div>
+                </div>
 
                 {{-- ══════════════════════════════════════════
                      TABLAS DE DESGLOSE POR DIMENSIÓN
                 ══════════════════════════════════════════ --}}
+                <div class="grid xl:grid-cols-2 gap-8 items-start">
                 @foreach([['Contenido Territorial (CT)', $ct, $evaluacion->ct_total], ['Ubicación y Conectividad (UC)', $uc, $evaluacion->uc_total]] as [$titulo, $grupo, $total])
-                    <h4 class="font-bold text-gray-700 mt-6 mb-2">{{ $titulo }}</h4>
-                    <x-tabla-desplazable class="mb-4">
-                        <table class="min-w-full text-sm border-collapse border border-gray-300">
-                            <thead class="bg-gray-100 text-xs uppercase">
+                    <div class="min-w-0">
+                    <h4 class="text-base font-semibold text-gray-900 mb-2">{{ $titulo }}</h4>
+                    <x-tabla-desplazable>
+                        <table class="min-w-full text-sm border-collapse border border-gray-200">
+                            <thead class="bg-gray-50 text-gray-600">
                                 <tr>
-                                    <th class="border border-gray-300 p-2 text-left">Criterio</th>
-                                    <th class="border border-gray-300 p-2">Calificación</th>
-                                    <th class="border border-gray-300 p-2">Peso</th>
-                                    <th class="border border-gray-300 p-2">Aporte</th>
+                                    <th class="border border-gray-200 p-2 font-medium text-left">Criterio</th>
+                                    <th class="border border-gray-200 p-2 font-medium">Calificación</th>
+                                    <th class="border border-gray-200 p-2 font-medium">Peso</th>
+                                    <th class="border border-gray-200 p-2 font-medium">Aporte</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($grupo as $campo => $criterio)
                                     <tr>
-                                        <td class="border border-gray-300 p-2">{{ $criterio['nombre'] }}</td>
-                                        <td class="border border-gray-300 p-2 text-center font-bold">{{ $evaluacion->$campo }}</td>
-                                        <td class="border border-gray-300 p-2 text-center">{{ $criterio['peso'] * 100 }}%</td>
-                                        <td class="border border-gray-300 p-2 text-center">{{ number_format($evaluacion->$campo * $criterio['peso'], 3) }}</td>
+                                        <td class="border border-gray-200 p-2">{{ $criterio['nombre'] }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $criterio['peso'] * 100 }}%</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ number_format($evaluacion->$campo * $criterio['peso'], 3) }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
-                            <tfoot class="bg-gray-50 font-bold">
+                            <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
                                 <tr>
-                                    <td colspan="3" class="border border-gray-300 p-2 text-right">TOTAL</td>
-                                    <td class="border border-gray-300 p-2 text-center">{{ number_format($total, 2) }}</td>
+                                    <td colspan="3" class="border border-gray-200 p-2 text-right">TOTAL</td>
+                                    <td class="border border-gray-200 p-2 text-center">{{ number_format($total, 2) }}</td>
                                 </tr>
                             </tfoot>
                         </table>
                     </x-tabla-desplazable>
+                    </div>
                 @endforeach
-
-                {{-- Botones --}}
-                <div class="mt-8 flex gap-4 justify-center flex-wrap">
-                    <x-boton :href="route('operativo.evaluacion_valoracion_territorial.edit', $zona->id)">
-                        ← Volver al Formulario
-                    </x-boton>
                 </div>
 
             </x-tarjeta>
@@ -163,6 +147,7 @@
                 }],
             },
             options: {
+                aspectRatio: 1.6,
                 plugins: {
                     legend: { display: false },
                     tooltip: {

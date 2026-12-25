@@ -1,14 +1,11 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Formulario" />
+        <x-migas :zona="$zona" clave="irritacion" actual="Formulario" />
+        <x-cabecera-matriz clave="irritacion" :zona="$zona" apartado="Formulario" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="formulario" />
     </x-slot>
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="irritacion" actual="Formulario" />
-            <x-pestanas-matriz clave="irritacion" :zona="$zona" activa="formulario" />
-
-
+    <div class="py-6">
             @php
                 $esJefe         = auth()->user()->esJefe();
                 $estaConfirmado = $evaluacion->estado === 'confirmado';
@@ -29,45 +26,13 @@
 
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
-
-            <x-franja-matriz :evaluacion="$evaluacion" />
-
             <x-flash-exito />
 
             {{-- La escala es inversa: hay que decirlo aquí y no solo en los
                  botones, porque quien viene de rellenar Paisaje trae la
                  escala al revés en la cabeza y puntuaría los doce atributos
                  invertidos si solo se fiara de la memoria. --}}
-            <div class="mb-6 bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 text-sm rounded">
-                <p class="font-bold mb-1">Escala inversa: cuanto más alto, peor</p>
-                <p class="mb-3">
-                    0 es el mejor resultado posible y 10 la irritación crítica. Sin pesos: cada
-                    bloque promedia por igual sus seis atributos.
-                </p>
-                {{-- Los tres tramos y su rango viven en el instrumento
-                     (Irritacion::TRAMOS) y llegan aquí como $tramos, ya
-                     resueltos por el controlador: son los mismos que
-                     clasifican la tabla de resultados, y duplicarlos dejaría
-                     dos sitios que corregir el día que el instrumento cambie
-                     uno. El color es aparte, en
-                     <x-insignia-clasificacion-irritacion>. --}}
-                <div class="flex flex-wrap gap-2">
-                    @foreach($tramos as $clasificacion => $tramo)
-                        <x-insignia-clasificacion-irritacion :valor="$clasificacion">{{ $tramo['rango'] }}: {{ $clasificacion }}</x-insignia-clasificacion-irritacion>
-                    @endforeach
-                </div>
-            </div>
-
-            @php
-                // El color de borde identifica el bloque, no una clasificación:
-                // es una decisión de esta vista, así que vive aquí y no en
-                // Irritacion::BLOQUES junto al resto de app/Matrices, que ya
-                // no tiene ninguna clase de Tailwind.
-                $bordesPorBloque = [
-                    'visitantes' => 'border-l-sky-400',
-                    'residentes' => 'border-l-amber-400',
-                ];
-            @endphp
+            <p class="mb-4 text-sm text-gray-700">Escala inversa: 0 es lo mejor y 10, lo peor.</p>
 
             <form method="POST" action="{{ route('operativo.evaluacion_irritacion.update', $zona->id) }}" id="form-irritacion">
                 @csrf
@@ -79,40 +44,15 @@
                      corregido— había que tocarlo dos veces sin que nada
                      avisara si se olvidaba una. --}}
                 @foreach($bloques as $clave => $bloque)
-                    <x-tarjeta id="{{ $clave }}" class="mb-6 border-l-4 {{ $bordesPorBloque[$clave] }}"
+                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$bloque['titulo']"
                                x-data="{ valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($evaluacion, $bloque['campos'])) }} }">
-                        <h3 class="text-xl font-bold text-gray-900 mb-1">{{ $bloque['titulo'] }}</h3>
-                        <p class="text-sm text-gray-500 mb-2">{{ $bloque['subtitulo'] }}</p>
-
                         @foreach($bloque['campos'] as $campo)
                             <x-escala-irritacion :campo="$campo" :etiqueta="$etiquetas[$campo]" :bloqueado="$bloqueado" />
                         @endforeach
-                    </x-tarjeta>
+                    </x-seccion-formulario>
                 @endforeach
 
-                @unless($bloqueado)
-                    {{-- El jefe siempre pasa por aquí (nunca está $bloqueado
-                         para él), así que es el único sitio donde puede
-                         pulsar "Guardar borrador" sobre una matriz ya
-                         validada sin saber que la reabre. --}}
-                    @if($estaConfirmado && $esJefe)
-                        <x-aviso-reapertura class="mb-3" />
-                    @endif
-                    <div class="flex justify-end gap-3">
-                        <x-boton variante="secundario">
-                            Guardar borrador
-                        </x-boton>
-
-                        @if($esJefe)
-                            <x-boton name="accion_estado" value="confirmado"
-                                    data-confirmar="El equipo ya no podrá editarla. Tú podrás reabrirla guardando un borrador."
-                                    data-confirmar-titulo="¿Validar esta matriz?"
-                                    data-confirmar-boton="Validar">
-                                Validar
-                            </x-boton>
-                        @endif
-                    </div>
-                @endunless
+                <x-acciones-formulario :bloqueado="$bloqueado" :validada="$estaConfirmado" />
             </form>
 
             </div>{{-- /lg:min-w-0 --}}

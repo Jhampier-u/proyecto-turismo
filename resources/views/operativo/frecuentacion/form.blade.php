@@ -1,20 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-migas :zona="$zona" clave="frecuentacion" :actual="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
         <x-cabecera-matriz clave="frecuentacion" :zona="$zona" :apartado="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
     </x-slot>
 
-    <div class="py-12">
-        <x-migas :zona="$zona" clave="frecuentacion" :actual="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
-
-        {{-- :padding="false" porque este contenedor va dentro del que el
-             layout ya pone: el ancho estrecho sí se quiere, el padding
-             repetido no. --}}
-        <x-contenedor ancho="estrecho" :padding="false">
-
-            <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario" class="mb-4">
-                ← Volver al listado
-            </x-boton>
-
+    <div class="py-6">
             <x-flash-exito />
 
             <form method="POST"
@@ -36,9 +26,9 @@
                     falta una segunda comprobación en la vista.
                 --}}
 
-                <x-tarjeta class="mb-6">
-                    <div class="mb-4">
-                        <label for="nombre" class="block text-sm font-medium text-gray-700 mb-1">
+                <x-tarjeta class="mb-6 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_20rem] gap-6">
+                    <div>
+                        <label for="nombre" class="block text-sm text-gray-700 mb-1">
                             Nombre del sitio
                         </label>
                         <input type="text" name="nombre" id="nombre" maxlength="200" required
@@ -63,7 +53,7 @@
                         {{-- El «?» va fuera del <label>: dentro, pulsarlo
                              enfocaría el campo. --}}
                         <div class="flex items-center gap-2 mb-1">
-                            <label for="det" class="block text-sm font-medium text-gray-700">
+                            <label for="det" class="block text-sm text-gray-700">
                                 DET (Densidad Espacial Turística)
                             </label>
                             <x-ayuda termino="DET" />
@@ -71,20 +61,20 @@
                         <input type="number" step="any" min="0" name="det" id="det"
                                value="{{ old('det', $sitio->det) }}"
                                placeholder="— sin responder —"
-                               class="w-48 border-gray-300 rounded shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                               class="w-full border-gray-300 rounded shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
                         @error('det')
                             <span class="text-sm text-red-500 block mt-1">{{ $message }}</span>
                         @enderror
                     </div>
                 </x-tarjeta>
 
-                <div class="flex justify-end">
+                <div class="flex justify-end gap-3">
+                    <x-boton :href="route('operativo.frecuentacion.index', $zona->id)" variante="secundario">Cancelar</x-boton>
                     <x-boton>
                         Guardar
                     </x-boton>
                 </div>
             </form>
 
-        </x-contenedor>
     </div>
 </x-app-layout>

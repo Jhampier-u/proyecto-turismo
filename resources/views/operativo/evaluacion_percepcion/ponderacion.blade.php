@@ -1,6 +1,8 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Resultados" />
+        <x-migas :zona="$zona" clave="percepcion" actual="Resultados" />
+        <x-cabecera-matriz clave="percepcion" :zona="$zona" apartado="Resultados" :evaluacion="$evaluacion" />
+        <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="resultados" />
     </x-slot>
 
     @php
@@ -14,9 +16,9 @@
         $totalPct      = $sinDatos ? 0 : $evaluacion->percepcion_total * 100;
         $interpTexto   = $sinDatos ? 'Percepción Desfavorable' : \App\Matrices\Percepcion::interpretacion($evaluacion->percepcion_total);
         $interp        = [$interpTexto, [
-            'Percepción Favorable'    => 'bg-green-600',
-            'Percepción Moderada'     => 'bg-yellow-500',
-            'Percepción Desfavorable' => 'bg-red-600',
+            'Percepción Favorable'    => 'bg-green-50 border-green-200 text-green-800',
+            'Percepción Moderada'     => 'bg-yellow-50 border-yellow-200 text-yellow-800',
+            'Percepción Desfavorable' => 'bg-red-50 border-red-200 text-red-800',
         ][$interpTexto]];
     @endphp
 
@@ -27,79 +29,34 @@
             ruta-formulario="operativo.evaluacion_percepcion.edit" />
     @else
 
-    <div class="py-12">
-
-            <x-migas :zona="$zona" clave="percepcion" actual="Resultados" />
-            <x-pestanas-matriz clave="percepcion" :zona="$zona" activa="resultados" />
-
+    <div class="py-6">
             <x-flash-exito />
 
-            <x-tarjeta :padding="false" class="overflow-hidden p-8">
+            <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 
-                @if($evaluacion?->exists && $evaluacion->user)
-                    <p class="text-sm text-gray-500 mb-4">
-                        Última edición: {{ $evaluacion->user->name }},
-                        {{ $evaluacion->updated_at->diffForHumans() }}
-                    </p>
-                @endif
+                {{-- Banner interpretación --}}
+                <div class="{{ $interp[1] }} text-center border rounded-xl p-5 mb-8">
+                    <p class="text-sm text-gray-600">Interpretación global</p>
+                    <p class="text-3xl font-semibold mt-1">{{ $interp[0] }}</p>
+                    <p class="mt-2 text-sm text-gray-600">Nivel de percepción de la localidad hacia el turismo: {{ number_format($totalPct, 1) }}%</p>
+                </div>
 
-                <h3 class="text-center font-bold text-lg text-gray-700 mb-6 uppercase">
-                    Evaluación de la Percepción Local hacia el Turismo
-                </h3>
-
-                {{-- Tabla detalle por atributo --}}
-                <x-tabla-desplazable class="border border-gray-400 mb-8">
-                    <table class="min-w-full text-sm border-collapse">
-                        <thead class="bg-gray-200 text-gray-900 font-bold uppercase text-center">
-                            <tr>
-                                <th class="border border-gray-400 p-3">Categoría</th>
-                                <th class="border border-gray-400 p-3">Código</th>
-                                <th class="border border-gray-400 p-3 text-left">Atributo</th>
-                                <th class="border border-gray-400 p-3">Valor</th>
-                                <th class="border border-gray-400 p-3">Categoría</th>
-                            </tr>
-                        </thead>
-                        <tbody class="text-gray-800">
-                            @foreach($categorias as $codigo => $cat)
-                                @php $items = $cat['items']; $count = count($items); $i = 0; @endphp
-                                @foreach($items as $campo => $etiqueta)
-                                    <tr>
-                                        @if($i === 0)
-                                            <td rowspan="{{ $count }}" class="border border-gray-400 p-2 font-bold bg-gray-50 align-middle text-center">
-                                                {{ $cat['nombre'] }}<br>
-                                                <span class="text-xs text-gray-500">({{ $codigo }})</span>
-                                            </td>
-                                        @endif
-                                        <td class="border border-gray-400 p-2 text-center font-mono">{{ $codigo }}{{ $i + 1 }}</td>
-                                        <td class="border border-gray-400 p-2">{{ $etiqueta }}</td>
-                                        <td class="border border-gray-400 p-2 text-center font-bold">{{ $evaluacion->$campo }}</td>
-                                        <td class="border border-gray-400 p-2 text-center">
-                                            <span class="inline-block px-2 py-1 rounded text-xs font-semibold {{ $colorValor($evaluacion->$campo) }}">
-                                                {{ $etiquetaValor($evaluacion->$campo) }}
-                                            </span>
-                                        </td>
-                                    </tr>
-                                    @php $i++; @endphp
-                                @endforeach
-                            @endforeach
-                        </tbody>
-                    </table>
-                </x-tabla-desplazable>
-
+                <div class="grid xl:grid-cols-2 gap-x-8 items-start">
+                <div class="min-w-0 mb-8">
                 {{-- Tabla ponderación --}}
-                <h3 class="text-center font-bold text-lg text-gray-700 mt-8 mb-4 uppercase">
-                    Escala Valorativa y Ponderación por Categoría
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">
+                    Resultado por categoría
                 </h3>
 
-                <x-tabla-desplazable class="border border-gray-400 mb-8">
+                <x-tabla-desplazable class="border border-gray-200 mb-8">
                     <table class="min-w-full text-sm text-center border-collapse">
-                        <thead class="bg-gray-200 text-gray-900 font-bold uppercase">
+                        <thead class="bg-gray-50 text-gray-600">
                             <tr>
-                                <th class="border border-gray-400 p-3">Categoría</th>
-                                <th class="border border-gray-400 p-3">Peso</th>
-                                <th class="border border-gray-400 p-3">Escala por Criterio (Promedio)</th>
-                                <th class="border border-gray-400 p-3">Valor Ponderado</th>
-                                <th class="border border-gray-400 p-3">% Cumplimiento</th>
+                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
+                                <th class="border border-gray-200 p-3 font-medium">Peso</th>
+                                <th class="border border-gray-200 p-3 font-medium">Escala por Criterio (Promedio)</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor Ponderado</th>
+                                <th class="border border-gray-200 p-3 font-medium">% Cumplimiento</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -112,59 +69,85 @@
                                     $cumpl     = ($media / 3) * 100;
                                 @endphp
                                 <tr>
-                                    <td class="border border-gray-400 p-2 text-left font-semibold">{{ $cat['nombre'] }} ({{ $codigo }})</td>
-                                    <td class="border border-gray-400 p-2">{{ number_format($cat['peso'] * 100, 0) }}%</td>
-                                    <td class="border border-gray-400 p-2">{{ number_format($media, 2) }}</td>
-                                    <td class="border border-gray-400 p-2 font-bold">{{ number_format($pond, 3) }}</td>
-                                    <td class="border border-gray-400 p-2">{{ number_format($cumpl, 1) }}%</td>
+                                    <td class="border border-gray-200 p-2 text-left">{{ $cat['nombre'] }} ({{ $codigo }})</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($cat['peso'] * 100, 0) }}%</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($media, 2) }}</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($pond, 3) }}</td>
+                                    <td class="border border-gray-200 p-2">{{ number_format($cumpl, 1) }}%</td>
                                 </tr>
                             @endforeach
                         </tbody>
-                        <tfoot class="bg-blue-600 text-white font-bold">
+                        <tfoot class="bg-indigo-50 text-indigo-900 font-semibold">
                             <tr>
-                                <td colspan="3" class="border border-gray-400 p-3 text-right text-lg">PERCEPCIÓN TOTAL:</td>
-                                <td class="border border-gray-400 p-3 text-xl">{{ number_format($evaluacion->percepcion_total, 3) }}</td>
-                                <td class="border border-gray-400 p-3 text-xl">{{ number_format($totalPct, 1) }}%</td>
+                                <td colspan="3" class="border border-gray-200 p-3 text-right">PERCEPCIÓN TOTAL:</td>
+                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($evaluacion->percepcion_total, 3) }}</td>
+                                <td class="border border-gray-200 p-3 text-xl">{{ number_format($totalPct, 1) }}%</td>
                             </tr>
                         </tfoot>
                     </table>
                 </x-tabla-desplazable>
 
-                {{-- Banner interpretación --}}
-                <div class="{{ $interp[1] }} text-white text-center rounded-lg p-6 mb-10">
-                    <p class="uppercase text-sm font-semibold opacity-90">Interpretación Global</p>
-                    <p class="text-3xl font-bold mt-1">{{ $interp[0] }}</p>
-                    <p class="mt-1 opacity-90">Nivel de percepción de la localidad hacia el turismo: <b>{{ number_format($totalPct, 1) }}%</b></p>
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Perfil por categoría</h3>
+                <div class="relative w-full h-[340px]">
+                    <canvas id="radarPercepcion"></canvas>
+                </div>
                 </div>
 
-                {{-- Gráfica de Radar --}}
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
-                    <div>
-                        <h4 class="text-center font-bold text-gray-700 mb-3">Gráfica de Red (Radar)</h4>
-                        <div style="position:relative;width:100%;height:360px;">
-                            <canvas id="radarPercepcion"></canvas>
-                        </div>
-                    </div>
-                    <div>
-                        <h4 class="text-center font-bold text-gray-700 mb-3">Gráfica Lineal — Valor por Ítem</h4>
-                        <div style="position:relative;width:100%;height:360px;">
-                            <canvas id="lineaPercepcion"></canvas>
-                        </div>
-                    </div>
+                <div class="min-w-0">
+                {{-- Tabla detalle por atributo --}}
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">Detalle por atributo</h3>
+                <x-tabla-desplazable class="border border-gray-200 mb-8">
+                    <table class="min-w-full text-sm border-collapse">
+                        <thead class="bg-gray-50 text-gray-600">
+                            <tr>
+                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
+                                <th class="border border-gray-200 p-3 font-medium">Código</th>
+                                <th class="border border-gray-200 p-3 font-medium text-left">Atributo</th>
+                                <th class="border border-gray-200 p-3 font-medium">Valor</th>
+                                <th class="border border-gray-200 p-3 font-medium">Categoría</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-800">
+                            @foreach($categorias as $codigo => $cat)
+                                @php $items = $cat['items']; $count = count($items); $i = 0; @endphp
+                                @foreach($items as $campo => $etiqueta)
+                                    <tr>
+                                        @if($i === 0)
+                                            <td rowspan="{{ $count }}" class="border border-gray-200 p-2 bg-gray-50 align-middle text-center">
+                                                {{ $cat['nombre'] }}<br>
+                                                <span class="text-xs text-gray-500">({{ $codigo }})</span>
+                                            </td>
+                                        @endif
+                                        <td class="border border-gray-200 p-2 text-center font-mono">{{ $codigo }}{{ $i + 1 }}</td>
+                                        <td class="border border-gray-200 p-2">{{ $etiqueta }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">{{ $evaluacion->$campo }}</td>
+                                        <td class="border border-gray-200 p-2 text-center">
+                                            <span class="inline-block px-2 py-1 rounded text-xs {{ $colorValor($evaluacion->$campo) }}">
+                                                {{ $etiquetaValor($evaluacion->$campo) }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    @php $i++; @endphp
+                                @endforeach
+                            @endforeach
+                        </tbody>
+                    </table>
+                </x-tabla-desplazable>
+                </div>
+                </div>
+
+                <h3 class="text-lg font-semibold text-gray-900 mb-3">Valor por atributo</h3>
+                <div class="relative w-full h-[280px] mb-6">
+                    <canvas id="lineaPercepcion"></canvas>
                 </div>
 
                 @if($evaluacion->acciones_mejora)
                     <div class="border-t pt-6 mb-6">
-                        <h4 class="font-bold text-gray-800 mb-2">Acciones de Mejora Propuestas</h4>
+                        <h4 class="text-base font-semibold text-gray-900 mb-2">Acciones de Mejora Propuestas</h4>
                         <p class="bg-gray-50 p-4 rounded border text-gray-700 whitespace-pre-line">{{ $evaluacion->acciones_mejora }}</p>
                     </div>
                 @endif
 
-                <div class="mt-8 text-center space-x-3">
-                    <x-boton :href="route('operativo.evaluacion_percepcion.edit', $zona->id)">
-                        Ver el Formulario
-                    </x-boton>
-                </div>
             </x-tarjeta>
     </div>
     @endif
@@ -194,8 +177,9 @@
             },
             options: {
                 maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
                 scales: {
-                    r: { min: 0, max: 3, ticks: { stepSize: 0.5 } }
+                    r: { min: 0, max: 3, ticks: { stepSize: 0.5 }, pointLabels: { callback: t => t.split(/ (?=\S{4,})/) } }
                 }
             }
         });
