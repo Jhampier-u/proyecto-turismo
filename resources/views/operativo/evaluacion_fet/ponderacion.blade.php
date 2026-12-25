@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Ponderación Variable (FET) - {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="fet" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     {{-- Desde el guardado parcial, una FET puede existir con criterios sin

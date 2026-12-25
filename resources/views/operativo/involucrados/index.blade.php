@@ -1,18 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Involucrados Turísticos: {{ $zona->nombre }}
-                </h2>
-                <p class="text-sm text-gray-500">Actores con algo que decir sobre el turismo en el territorio</p>
-            </div>
+        <x-cabecera-matriz clave="involucrados" :zona="$zona" apartado="Formulario">
             @if($puedeEditar)
             <x-boton :href="route('operativo.involucrados.create', $zona->id)">
                 + Nuevo actor
             </x-boton>
             @endif
-        </div>
+        </x-cabecera-matriz>
     </x-slot>
 
     <div class="py-12">

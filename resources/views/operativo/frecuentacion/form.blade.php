@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $sitio->exists ? 'Editar sitio' : 'Nuevo sitio' }}: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" :apartado="$sitio->exists ? 'Editar sitio' : 'Nuevo sitio'" />
     </x-slot>
 
     <div class="py-12">

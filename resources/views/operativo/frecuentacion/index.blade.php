@@ -1,18 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                    Frecuentación Turística: {{ $zona->nombre }}
-                </h2>
-                <p class="text-sm text-gray-500">Cuánto concentra cada sitio la frecuentación del territorio</p>
-            </div>
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Formulario">
             @if($puedeEditar)
             <x-boton :href="route('operativo.frecuentacion.create', $zona->id)">
                 + Nuevo sitio
             </x-boton>
             @endif
-        </div>
+        </x-cabecera-matriz>
     </x-slot>
 
     <div class="py-12">

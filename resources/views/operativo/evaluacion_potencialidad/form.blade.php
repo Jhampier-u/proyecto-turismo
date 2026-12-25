@@ -1,28 +1,22 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center flex-wrap gap-2">
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800">Evaluación de Potencialidad Turística</h2>
-                <p class="text-sm text-gray-500 mt-0.5">{{ $zona->nombre }}</p>
-            </div>
-            <div class="flex gap-2 items-center flex-wrap">
-                @if($user->esJefe())
-                <form method="POST"
-                      action="{{ route('operativo.evaluacion_potencialidad.reconfigurar', $zona->id) }}"
-                      data-confirmar="Se restaurará la selección completa."
-                      data-confirmar-titulo="¿Activar todos los campos?"
-                      data-confirmar-boton="Activar todos">
-                    @csrf
-                    {{-- Iba con `style=` en línea, que es por lo que ningún
-                         barrido de botones escritos a mano lo encontraba: los
-                         buscaban por `class`. --}}
-                    <x-boton variante="secundario">
-                        ↺ Activar todos los campos
-                    </x-boton>
-                </form>
-                @endif
-            </div>
-        </div>
+        <x-cabecera-matriz clave="potencialidad" :zona="$zona" apartado="Formulario">
+            @if($user->esJefe())
+            <form method="POST"
+                  action="{{ route('operativo.evaluacion_potencialidad.reconfigurar', $zona->id) }}"
+                  data-confirmar="Se restaurará la selección completa."
+                  data-confirmar-titulo="¿Activar todos los campos?"
+                  data-confirmar-boton="Activar todos">
+                @csrf
+                {{-- Iba con `style=` en línea, que es por lo que ningún
+                     barrido de botones escritos a mano lo encontraba: los
+                     buscaban por `class`. --}}
+                <x-boton variante="secundario">
+                    ↺ Activar todos los campos
+                </x-boton>
+            </form>
+            @endif
+        </x-cabecera-matriz>
     </x-slot>
 
     @php

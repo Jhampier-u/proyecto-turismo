@@ -1,14 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <div>
-                <h2 class="font-semibold text-xl text-gray-800 leading-tight">Inventario: {{ $zona->nombre }}</h2>
-                <p class="text-sm text-gray-500">Recursos turísticos registrados</p>
-            </div>
+        <x-cabecera-matriz clave="inventario" :zona="$zona">
             <x-boton :href="route('operativo.inventarios.create', $zona->id)">
                 + Agregar Recurso
             </x-boton>
-        </div>
+        </x-cabecera-matriz>
     </x-slot>
 
     <div class="py-12" x-data="{ vista: localStorage.getItem('inventario_vista') || 'lista' }"

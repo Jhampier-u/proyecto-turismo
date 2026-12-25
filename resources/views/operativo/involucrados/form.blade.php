@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $actor->exists ? 'Editar actor' : 'Nuevo actor' }}: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="involucrados" :zona="$zona" :apartado="$actor->exists ? 'Editar actor' : 'Nuevo actor'" />
     </x-slot>
 
     <div class="py-12">

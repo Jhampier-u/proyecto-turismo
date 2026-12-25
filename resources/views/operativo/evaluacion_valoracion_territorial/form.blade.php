@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Valoración Territorial: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="valoracion_territorial" :zona="$zona" apartado="Formulario" />
     </x-slot>
 
     <div class="py-12">

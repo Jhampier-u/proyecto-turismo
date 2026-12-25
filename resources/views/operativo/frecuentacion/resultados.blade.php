@@ -1,8 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Frecuentación Turística — Resultados: {{ $zona->nombre }}
-        </h2>
+        <x-cabecera-matriz clave="frecuentacion" :zona="$zona" apartado="Resultados" />
     </x-slot>
 
     {{--
