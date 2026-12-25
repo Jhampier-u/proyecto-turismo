@@ -36,7 +36,7 @@
 
                     {{-- Categorías --}}
                     @foreach($categorias as $codigo => $cat)
-                        <x-seccion-formulario id="{{ $codigo }}" :numero="$loop->iteration"
+                        <x-seccion-formulario columnas id="{{ $codigo }}" :numero="$loop->iteration"
                              :titulo="$cat['nombre'] . ' (' . $codigo . ')'"
                              x-data="{
                                 valores: {{ Illuminate\Support\Js::from($inicial($cat['items'])) }},

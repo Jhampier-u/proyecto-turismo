@@ -34,3 +34,8 @@ No cambian preguntas, cálculos, permisos, rutas, color principal ni tipografía
     «← Volver» (`<x-volver>`; en las de zona lo ponen las migas). Sube a la pantalla de
     la que cuelga, no a la última visitada: tras guardar, el historial llevaría al mismo
     formulario.
+11. **Criterios de dos en dos.** Desde 1280 px, la pregunta arriba y las respuestas debajo,
+    dos por fila (`<x-seccion-formulario columnas>`). Si las etiquetas no caben en media
+    página (Competitividad, Recorrido del cliente), el criterio ocupa todo el ancho.
+12. **Validar, solo completa.** «Validar» con huecos no pregunta: dice cuántas respuestas
+    faltan y lleva a la primera (`resources/js/faltantes.js`). El servidor lo comprueba igual.

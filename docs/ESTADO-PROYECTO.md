@@ -2110,6 +2110,22 @@ preguntas, cálculos, permisos ni rutas.
 perfil y recuperar contraseña. `NavegacionCompletaTest` falla si una página nueva no lo
 lleva. Suite: 961 → **963**.
 
+### Rama `dos-columnas` (25 de diciembre)
+
+Criterios de dos en dos desde 1280 px en Potencialidad, FIT, FET, Paisaje, Percepción,
+Involucrados y las matrices de escala de Producto (regla 11 del diseño de
+`estilo-ordenado`). Competitividad y Recorrido del cliente siguen a todo el ancho porque
+sus etiquetas no caben en media página.
+
+Validar una matriz a medias ya lo rechazaba el servidor, pero el botón preguntaba
+«¿Validar?» antes. Ahora dice cuántas respuestas faltan y lleva a la primera (regla 12).
+Se cerró además un hueco: «Activar todos los campos» de Potencialidad dejaba validada una
+matriz a la que le faltaban respuestas; ahora vuelve a borrador.
+
+Los registros validados sin respuestas de antes de la regla **no se tocan**: la base local
+tiene uno, Potencialidad de la zona 1, de agosto. Se arregla guardándolo como borrador.
+Suite: 963 → **965**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
