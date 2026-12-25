@@ -48,7 +48,7 @@
                      sección nueva no se olvida de pintarse porque no hay que
                      copiar nada a mano. --}}
                 @foreach($atributos as $atributo)
-                    <x-seccion-formulario :numero="$loop->iteration" :titulo="$atributo['titulo']"
+                    <x-seccion-formulario columnas :numero="$loop->iteration" :titulo="$atributo['titulo']"
                                x-data="{ valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($actor, array_keys($atributo['campos']))) }} }">
                         {{-- Paleta neutra: poseer poco poder no es una mala
                              nota, solo describe al actor. --}}

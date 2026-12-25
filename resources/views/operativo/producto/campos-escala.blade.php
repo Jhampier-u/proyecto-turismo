@@ -14,7 +14,7 @@
         @php
             $definicion = $categoria['descripcion'] ?? null;
         @endphp
-        <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration" :titulo="$categoria['nombre']"
+        <x-seccion-formulario columnas id="{{ $clave }}" :numero="$loop->iteration" :titulo="$categoria['nombre']"
                  :definicion="$definicion && strcasecmp($definicion, $categoria['nombre']) !== 0 ? $definicion : null"
                  x-data="{
                      valores: {{ Illuminate\Support\Js::from(\App\Servicios\RespuestasIniciales::de($guardadas, array_keys($categoria['items']))) }},

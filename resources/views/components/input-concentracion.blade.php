@@ -24,7 +24,7 @@
          hay ninguno"-. Por eso tampoco hay un valor por defecto aquí. --}}
     <input type="number" min="0" step="1" inputmode="numeric"
            name="{{ $name }}" id="{{ $name }}" value="{{ $val }}"
-           data-grupo="{{ $grupo }}" data-seccion="{{ $seccion }}"
+           data-exigido data-grupo="{{ $grupo }}" data-seccion="{{ $seccion }}"
            class="w-20 py-1.5 text-base text-right tabular-nums border-gray-300 rounded shadow-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100 disabled:text-gray-500"
            {{ $disabled ? 'disabled' : '' }}>
     @error($name)

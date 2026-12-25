@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Matrices\Potencialidad;
 use App\Models\Zona;
+use App\Servicios\EstadoZona;
 use App\Models\EvaluacionPotencialidad;
 use App\Models\PotencialidadCamposActivos;
 use Illuminate\Database\Eloquent\Model;
@@ -229,6 +230,18 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
             ['zona_id' => $zonaId],
             ['campos_activos' => $this->getAllCampos()]
         );
+
+        // Los campos recién activados pueden no tener respuesta, y una matriz
+        // validada no puede quedar a medias: vuelve a borrador.
+        $evaluacion = EvaluacionPotencialidad::where('zona_id', $zonaId)->first();
+        if ($evaluacion?->estado === 'confirmado'
+            && EstadoZona::criteriosRespondidosDe($evaluacion, $this->getAllCampos()) < count($this->getAllCampos())) {
+            $evaluacion->update(['estado' => 'borrador']);
+
+            return redirect()
+                ->route('operativo.evaluacion_potencialidad.edit', $zonaId)
+                ->with('success', 'Todos los campos han sido activados. Como quedan respuestas pendientes, la matriz vuelve a borrador.');
+        }
 
         return redirect()
             ->route('operativo.evaluacion_potencialidad.edit', $zonaId)

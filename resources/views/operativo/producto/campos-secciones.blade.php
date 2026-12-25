@@ -44,7 +44,7 @@
                     }
                 }
             @endphp
-            <div x-data="filasRepetibles(@js($filas), @js($vacia), {{ $seccion['maximo'] }})">
+            <div data-exigido data-filas x-data="filasRepetibles(@js($filas), @js($vacia), {{ $seccion['maximo'] }})">
                 @error($clave)<p class="text-sm text-red-600 mb-3">{{ $message }}</p>@enderror
 
                 <template x-for="(fila, i) in filas" :key="fila._id">
@@ -65,7 +65,7 @@
                                     </label>
                                     @if($campo['ayuda'] ?? null)<p class="text-sm text-gray-500">{{ $campo['ayuda'] }}</p>@endif
                                     @php
-                                        $ligado = ':id="\'' . $clave . '-\' + fila._id + \'-' . $nombre . '\'" :name="`' . $clave . '[${i}][' . $nombre . ']`" x-model="fila.' . $nombre . '"';
+                                        $ligado = ':id="\'' . $clave . '-\' + fila._id + \'-' . $nombre . '\'" :name="`' . $clave . '[${i}][' . $nombre . ']`" x-model="fila.' . $nombre . '"' . (($campo['opcional'] ?? false) ? '' : ' data-exigido');
                                     @endphp
                                     @if($campo['tipo'] === 'opcion')
                                         <select {!! $ligado !!} @disabled($bloqueado) class="mt-1 {{ $claseCampo }}">
@@ -123,7 +123,7 @@
                                 @foreach($seccion['columnas'] as $c => $columna)
                                     @php $falla = $errors->has("{$clave}.{$f}.{$c}"); @endphp
                                     <td class="px-2 py-1">
-                                        <input type="number" step="any" min="0" name="{{ $clave }}[{{ $f }}][{{ $c }}]" value="{{ $datos[$f][$c] ?? '' }}"
+                                        <input data-exigido type="number" step="any" min="0" name="{{ $clave }}[{{ $f }}][{{ $c }}]" value="{{ $datos[$f][$c] ?? '' }}"
                                                aria-label="{{ $fila }}, {{ $columna }}" @if($falla) aria-invalid="true" @endif @disabled($bloqueado)
                                                class="w-28 rounded-lg shadow-sm text-sm focus:ring-indigo-500 focus:border-indigo-500 disabled:bg-gray-100 {{ $falla ? 'border-red-500 bg-red-50' : 'border-gray-300' }}">
                                     </td>

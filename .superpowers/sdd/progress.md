@@ -7,15 +7,17 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Botón «Volver»
+# Progreso — Dos columnas y validar solo completa
 
-Rama: `boton-volver` sobre `main`. Suite: 961 → **963 tests**. Regla 10 del diseño
+Rama: `dos-columnas` sobre `main`. Suite: 963 → **965 tests**. Reglas 11 y 12 del diseño
 `docs/superpowers/specs/2026-12-25-estilo-ordenado-design.md`.
 
 ## Hecho
 
-- `<x-volver>` en todas las pantallas menos las dos de inicio; visto a 375 y 1280 px.
+- Criterios de dos en dos desde 1280 px; vistos a 375, 1100, 1280 y 1440 px.
+- «Validar» con huecos dice cuántos faltan y lleva al primero.
+- «Activar todos los campos» devuelve a borrador una validada que queda a medias.
 
 ## Pendiente
 
-- Nada de esta rama: fusionada en `8036301`, **963 tests** sobre `main`.
+- Fusionar.

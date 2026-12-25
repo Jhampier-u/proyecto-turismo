@@ -2,9 +2,10 @@
 
 {{--
     Variante compacta de <x-criterio-escala> para criterios cuyas opciones son
-    etiquetas de una o dos palabras: una fila por criterio, con las respuestas
-    en columnas alineadas. Se separan entre sí con el `divide-y` de quien los
-    contiene, no con un borde propio.
+    etiquetas de una o dos palabras. En pantallas anchas van dos por fila, con
+    las respuestas bajo la pregunta; en las medianas, uno por fila con las
+    respuestas al lado. La rejilla y las líneas que los separan son de quien los
+    contiene: <x-seccion-formulario columnas>.
 
     El color solo aparece en la respuesta elegida: con todas pintadas, una
     página de 34 criterios era un arcoíris donde no se veía qué estaba marcado.
@@ -94,6 +95,12 @@
     $largas = collect($niveles)->contains(fn($etiqueta) => mb_strlen($etiqueta) > 20);
     $enFila = count($niveles) <= 4 && ! $largas;
 
+    // Con cinco o seis niveles, media página solo da para palabras cortas. Si no
+    // caben, el criterio ocupa las dos columnas.
+    $palabra  = collect($niveles)->flatMap(fn($etiqueta) => explode(' ', $etiqueta))->max(fn($p) => mb_strlen($p));
+    $enPareja = ! $largas && (count($niveles) <= 4 || $palabra <= (count($niveles) === 5 ? 10 : 9));
+    $apilado  = $enPareja && count($niveles) > 4;
+
     // El ancho es fijo por número de niveles para que las columnas coincidan
     // de un criterio a otro.
     $rejilla = match (true) {
@@ -120,9 +127,9 @@
     $bindDisabled = ($activoExpr && ! $bloqueado) ? "!({$activoExpr})" : null;
 @endphp
 
-<div class="py-4" role="radiogroup" aria-labelledby="criterio-{{ $campo }}">
-    <div @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] lg:grid-cols-[minmax(0,1fr)_21rem] xl:grid-cols-[minmax(0,1fr)_minmax(32rem,45%)] md:gap-x-6 md:items-center' : '' }}">
-        <div class="pr-9 {{ $enFila ? 'md:pr-0' : '' }} {{ $activoExpr ? 'pl-12 md:pl-0' : '' }}">
+<div class="py-4 {{ $enPareja ? '' : 'xl:col-span-2' }}" role="radiogroup" aria-labelledby="criterio-{{ $campo }}">
+    <div @if($descripciones) x-data="{ mirado: null, enfocado: null }" @endif class="relative {{ $enFila ? 'md:grid md:grid-cols-[minmax(0,1fr)_26rem] lg:grid-cols-[minmax(0,1fr)_21rem] md:gap-x-6 md:items-center xl:items-stretch' : '' }} {{ $enPareja ? 'xl:flex xl:flex-col xl:h-full' : '' }}">
+        <div class="pr-9 {{ $enFila ? 'md:pr-0 xl:pr-9' : '' }} {{ $activoExpr ? 'pl-12 md:pl-0 xl:pl-12' : '' }}">
             @if($plegado)
                 <details>
                     <summary class="flex flex-wrap items-baseline gap-x-3 list-none [&::-webkit-details-marker]:hidden cursor-pointer rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
@@ -137,12 +144,12 @@
             @endif
         </div>
 
-        <div class="flex items-center gap-1 {{ $enFila ? 'mt-3 md:mt-0' . ($descripciones ? ' md:row-span-2' : '') : 'mt-3' }}">
+        <div class="flex items-center gap-1 {{ $enFila ? 'mt-3 md:mt-0' . ($descripciones ? ' md:row-span-2' : '') : 'mt-3' }} {{ $enPareja ? 'xl:mt-auto xl:pt-3' : '' }}">
             <div class="grid flex-1 min-w-0 gap-1 p-1 rounded-lg bg-gray-100 {{ $rejilla }}">
                 @foreach($niveles as $valor => $etiqueta)
                     @php $e = $estilos[$loop->index]; @endphp
 
-                    <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 xl:px-1.5 py-1.5 text-center text-[13px] sm:text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
+                    <label class="flex items-center justify-center min-h-10 rounded-md border px-0.5 {{ $apilado ? 'xl:px-0' : 'xl:px-1.5' }} py-1.5 text-center text-[13px] sm:text-sm leading-tight transition-colors {{ $bloqueado ? 'cursor-not-allowed' : 'cursor-pointer' }} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-1 has-[:focus-visible]:outline-indigo-600"
                            :class="valores['{{ $campo }}'] === {{ $valor }}
                                ? 'shadow-sm {{ $e['activo'] }}'
                                : 'border-transparent text-gray-700{{ $bloqueado ? '' : ' hover:bg-white hover:border-gray-300' }}'"
@@ -161,7 +168,7 @@
                                @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                                class="sr-only">
 
-                        <span class="min-w-0"><span class="mr-1 tabular-nums">{{ $valor }}</span> {{ $etiqueta }}</span>
+                        <span class="min-w-0"><span class="mr-1 tabular-nums {{ $apilado ? 'xl:block xl:mr-0' : '' }}">{{ $valor }}</span> {{ $etiqueta }}</span>
                     </label>
                 @endforeach
             </div>
@@ -176,7 +183,7 @@
                         @click="valores['{{ $campo }}'] = null; $dispatch('formulario-cambiado')"
                         @if($bindDisabled) x-bind:disabled="{{ $bindDisabled }}" @endif
                         title="Borrar respuesta"
-                        class="absolute -top-1 right-0 {{ $enFila ? 'md:static' : '' }} shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
+                        class="absolute -top-1 right-0 {{ $enFila ? 'md:static xl:absolute' : '' }} shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600">
                     <x-icono nombre="cerrar" class="w-4 h-4" />
                     <span class="sr-only">Borrar respuesta</span>
                 </button>

@@ -37,7 +37,7 @@
                 @endphp
 
                 @foreach($bloques as $clave => $bloque)
-                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration"
+                    <x-seccion-formulario columnas id="{{ $clave }}" :numero="$loop->iteration"
                              :titulo="$bloque['nombre'] . ' (' . strtoupper($clave) . ')'"
                              x-data="{
                                 // @js() no se compila dentro de un atributo de

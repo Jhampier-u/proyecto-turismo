@@ -355,6 +355,33 @@ class PotencialidadCalculoTest extends TestCase
         );
     }
 
+    public function test_activar_todos_los_campos_devuelve_a_borrador_una_validada_que_queda_a_medias(): void
+    {
+        $activos = $this->camposDe('Afluencia Turística');
+        $this->actingAs($this->jefe)->post($this->url(), [
+            'campos' => $activos, 'accion_estado' => 'confirmado',
+        ] + array_fill_keys($activos, 2))->assertSessionHasNoErrors();
+
+        $evaluacion = EvaluacionPotencialidad::where('zona_id', $this->zona->id)->firstOrFail();
+        $this->assertSame('confirmado', $evaluacion->estado);
+
+        $this->post(route('operativo.evaluacion_potencialidad.reconfigurar', $this->zona->id));
+
+        $this->assertSame('borrador', $evaluacion->fresh()->estado);
+    }
+
+    public function test_activar_todos_los_campos_no_reabre_una_validada_completa(): void
+    {
+        $todos = $this->todosLosCampos();
+        $this->actingAs($this->jefe)->post($this->url(), [
+            'campos' => $todos, 'accion_estado' => 'confirmado',
+        ] + array_fill_keys($todos, 2))->assertSessionHasNoErrors();
+
+        $this->post(route('operativo.evaluacion_potencialidad.reconfigurar', $this->zona->id));
+
+        $this->assertSame('confirmado', EvaluacionPotencialidad::where('zona_id', $this->zona->id)->value('estado'));
+    }
+
     public function test_confirmar_completa_calcula_los_totales(): void
     {
         $activos = $this->camposDe('Afluencia Turística');

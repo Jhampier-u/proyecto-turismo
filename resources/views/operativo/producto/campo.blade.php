@@ -1,7 +1,8 @@
+@php $exigido = ($campo['opcional'] ?? false) ? '' : 'data-exigido'; @endphp
 {{-- Un campo suelto de un formulario por secciones: $id, $enviado, $campo, $valor, $error. --}}
 <div class="{{ in_array($campo['tipo'], ['parrafo', 'casillas'], true) ? 'sm:col-span-2' : '' }}">
     @if($campo['tipo'] === 'casillas')
-        <fieldset>
+        <fieldset {{ $exigido }}>
             <legend class="text-sm font-medium text-gray-700">{{ $campo['etiqueta'] }}</legend>
             <p class="text-sm text-gray-500">Marca todas las que correspondan.</p>
             <div class="mt-2 space-y-2">
@@ -21,9 +22,9 @@
         @if($campo['ayuda'] ?? null)<p class="text-sm text-gray-500">{{ $campo['ayuda'] }}</p>@endif
 
         @if($campo['tipo'] === 'parrafo')
-            <textarea id="{{ $id }}" name="{{ $enviado }}" rows="3" maxlength="5000" @disabled($bloqueado) class="mt-1 {{ $claseCampo }}">{{ $valor }}</textarea>
+            <textarea {{ $exigido }} id="{{ $id }}" name="{{ $enviado }}" rows="3" maxlength="5000" @disabled($bloqueado) class="mt-1 {{ $claseCampo }}">{{ $valor }}</textarea>
         @else
-            <input id="{{ $id }}" name="{{ $enviado }}" value="{{ $valor }}" @disabled($bloqueado) class="mt-1 {{ $claseCampo }}"
+            <input {{ $exigido }} id="{{ $id }}" name="{{ $enviado }}" value="{{ $valor }}" @disabled($bloqueado) class="mt-1 {{ $claseCampo }}"
                    @if($campo['tipo'] === 'numero') type="number" step="{{ ($campo['entero'] ?? false) ? 1 : 'any' }}" min="{{ $campo['min'] ?? 0 }}" @isset($campo['max']) max="{{ $campo['max'] }}" @endisset
                    @elseif($campo['tipo'] === 'fecha') type="date"
                    @else type="text" maxlength="255" @endif>

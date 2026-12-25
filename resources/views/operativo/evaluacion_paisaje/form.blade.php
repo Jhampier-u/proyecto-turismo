@@ -42,7 +42,7 @@
                         $inicial = \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($categoria['criterios']));
                     @endphp
 
-                    <x-seccion-formulario id="{{ $clave }}" :numero="$loop->iteration"
+                    <x-seccion-formulario columnas id="{{ $clave }}" :numero="$loop->iteration"
                              :titulo="$categoria['nombre'] . ' (' . strtoupper($clave) . ')'"
                              x-data="{
                                 // @js() no se compila dentro de un atributo de
