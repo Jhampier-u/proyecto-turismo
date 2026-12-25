@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-volver :href="route('admin.lugares.index')" a="Lugares" class="mb-3" />
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ $lugar->exists ? 'Editar Lugar: ' . $lugar->nombre : 'Registrar Nuevo Lugar' }}
         </h2>

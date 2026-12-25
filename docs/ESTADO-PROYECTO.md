@@ -8,7 +8,8 @@
 limpio, **961 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
+La auditoría de diciembre está hecha entera. Hay una rama abierta, `boton-volver`
+(963 tests), terminada y a falta de decidir su fusión.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2103,6 +2104,12 @@ preguntas, cálculos, permisos ni rutas.
   quien la escribió.
 - Visto en Chrome a 375, 1280 y 1440 px como jefe, equipo y admin. Sin probar en
   Safari, Firefox, un teléfono real ni con lector de pantalla.
+
+### Rama `boton-volver` — botón «Volver» en todas las pantallas (sin fusionar, 25 de diciembre de 2026)
+
+`<x-volver>`, que ponen las migas en las pantallas de zona y va a mano en administración,
+perfil y recuperar contraseña. `NavegacionCompletaTest` falla si una página nueva no lo
+lleva. Suite: 961 → **963**.
 
 ## 4. Lo que hay que saber para continuar
 

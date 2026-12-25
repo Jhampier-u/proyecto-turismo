@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-volver :href="route('dashboard')" a="Inicio" class="mb-3" />
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
             {{ __('Profile') }}
         </h2>

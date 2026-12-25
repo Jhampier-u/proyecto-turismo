@@ -99,9 +99,14 @@
             $tramos[$i]['destino'] = null;
         }
     }
+
+    // «Volver» sube al tramo enlazado más cercano.
+    $anterior = collect($tramos)->last(fn($tramo) => $tramo['destino'] !== null);
 @endphp
 
-<nav aria-label="Migas de pan" {{ $attributes->merge(['class' => 'mb-3']) }}>
+<div {{ $attributes->merge(['class' => 'mb-3 flex flex-col sm:flex-row items-start gap-x-4 gap-y-2']) }}>
+@if($anterior)<x-volver :href="$anterior['destino']" :a="$anterior['texto']" />@endif
+<nav aria-label="Migas de pan" class="min-w-0 sm:pt-1.5">
     <ol class="flex flex-wrap items-center gap-2 text-sm text-gray-500">
         @foreach($tramos as $i => $tramo)
             @if($i > 0)
@@ -125,3 +130,4 @@
         @endforeach
     </ol>
 </nav>
+</div>

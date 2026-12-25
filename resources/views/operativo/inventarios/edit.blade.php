@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-migas :zona="$zona" clave="inventario" :actual="'Editar ' . $inventario->nombre_recurso" />
+        <x-migas :zona="$zona" clave="inventario" :tramos="[[$inventario->nombre_recurso, route('operativo.inventarios.show', ['zona' => $zona->id, 'inventario' => $inventario->id])]]" actual="Editar" />
         <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="'Editar ' . $inventario->nombre_recurso" />
     </x-slot>
 
