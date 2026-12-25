@@ -18,4 +18,4 @@ Rama: `boton-volver` sobre `main`. Suite: 961 → **963 tests**. Regla 10 del di
 
 ## Pendiente
 
-- Decidir la fusión.
+- Nada de esta rama: fusionada en `8036301`, **963 tests** sobre `main`.
