@@ -167,6 +167,10 @@
         {{-- Mensajes ─────────────────────────────────────────────────────── --}}
         <x-flash-exito />
 
+        @error('campos')
+        <div class="mb-6 bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded shadow-sm">{{ $message }}</div>
+        @enderror
+
         @if($user->esEquipo() && !$isConfirmado)
         <div style="background:#eff6ff;border:1.5px solid #bfdbfe;color:#1e40af;padding:11px 16px;border-radius:11px;margin-bottom:14px;font-size:.82rem;display:flex;align-items:center;gap:8px;">
             🔒 Solo el <strong>Jefe de Zona</strong> puede activar o desactivar campos. Tú puedes calificar los campos activos.

@@ -89,7 +89,7 @@ class EvaluacionPercepcionController extends MatrizPonderadaController
 
     protected function mensajeBorrador(array $datos): string
     {
-        $pct = number_format($datos['percepcion_total'] * 100, 2);
+        $pct = number_format($datos['percepcion_total'] * 100, 1);
 
         return "Borrador guardado. Percepción total: {$pct}%";
     }

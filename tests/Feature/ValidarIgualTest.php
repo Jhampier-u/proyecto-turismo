@@ -112,7 +112,7 @@ class ValidarIgualTest extends TestCase
 
     public function test_el_aviso_se_ve_aunque_no_haya_resultados(): void
     {
-        foreach (['fit', 'fet', 'potencialidad', 'paisaje', 'irritacion', 'concentracion', 'involucrados', 'frecuentacion'] as $clave) {
+        foreach (['fit', 'fet', 'potencialidad', 'paisaje', 'valoracion_territorial', 'percepcion', 'irritacion', 'concentracion', 'involucrados', 'frecuentacion'] as $clave) {
             // Las matrices dan 404 sin fila: una vacía es «a medias».
             if (Registro::ENTRADAS[$clave]['tipo'] === 'matriz') {
                 Registro::ENTRADAS[$clave]['modelo']::create(['zona_id' => $this->zona->id, 'user_id' => $this->jefe->id]);
@@ -155,10 +155,32 @@ class ValidarIgualTest extends TestCase
         );
 
         foreach ($vistas as $vista) {
-            foreach (['Validar y Finalizar', 'Validar y Cerrar', 'Confirmar evaluación', 'Guardar Borrador'] as $viejo) {
-                $this->assertStringNotContainsString($viejo, file_get_contents($vista->getPathname()), $vista->getPathname());
+            foreach (['Validar y Finalizar', 'Validar y Cerrar', 'Confirmar evaluación'] as $viejo) {
+                $this->assertStringNotContainsStringIgnoringCase($viejo, file_get_contents($vista->getPathname()), $vista->getPathname());
             }
+
+            $this->assertStringNotContainsString('Guardar Borrador', file_get_contents($vista->getPathname()), $vista->getPathname());
         }
+    }
+
+    public function test_el_error_de_matriz_cerrada_se_pinta_una_vez(): void
+    {
+        foreach (array_keys($this->completas()) as $clave) {
+            $html = $this->actingAs($this->jefe)->withSession(['error' => 'Está cerrada.'])
+                ->get($this->ruta($clave, 'editar'))->assertOk()->getContent();
+
+            $this->assertSame(1, substr_count($html, 'Está cerrada.'), $clave);
+        }
+    }
+
+    public function test_potencialidad_sin_campos_activos_no_se_valida(): void
+    {
+        $url = $this->ruta('potencialidad', 'editar');
+
+        $this->actingAs($this->jefe)->post($url, ['accion_estado' => 'confirmado'])
+            ->assertSessionHasErrors(['campos' => 'Activa al menos un campo antes de validar.']);
+        $this->assertDatabaseCount('evaluaciones_potencialidad', 0);
+        $this->get($url)->assertSee('Activa al menos un campo antes de validar.');
     }
 
     public function test_potencialidad_en_borrador_se_queda_y_al_validar_va_a_resultados(): void

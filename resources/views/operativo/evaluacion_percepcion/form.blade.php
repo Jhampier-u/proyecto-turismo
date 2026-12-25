@@ -12,12 +12,6 @@
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
 
-            @if(session('error'))
-                <div class="mb-4 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded">
-                    {{ session('error') }}
-                </div>
-            @endif
-
             <x-franja-matriz :evaluacion="$evaluacion" :niveles="$niveles" />
 
             <x-flash-exito />

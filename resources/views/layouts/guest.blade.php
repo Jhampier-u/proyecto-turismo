@@ -11,7 +11,7 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         {{--
             La misma fuente que layouts/app: `fontFamily.sans` es global, así
-            que estas cinco páginas de autenticación ya pedían Inter por CSS
+            que las páginas de autenticación ya pedían Inter por CSS
             mientras descargaban Figtree, que ya no referencia ninguna regla.
             El resultado no era Figtree ni Inter, sino la fuente del sistema.
         --}}

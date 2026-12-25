@@ -25,7 +25,7 @@ class ValoracionTerritorial
         'ct_energia_electrica' => [
             'sigla'  => 'EE',
             'peso'   => 0.1,
-            'nombre' => 'Disponibilidad de Servicios de Energía Eléctica y Alumbrado Público',
+            'nombre' => 'Disponibilidad de Servicios de Energía Eléctrica y Alumbrado Público',
             'niveles' => [
                 0 => 'Ausencia de servicios de energía electríca y alumbrado público en el lugar',
                 1 => 'El 50% o menos del territorio cuenta con el servicio de energía eléctrica y alumbrado público',

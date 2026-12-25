@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="vtt" :zona="$zona" apartado="Resultados" />
+        <x-cabecera-matriz clave="vtt" :zona="$zona" />
     </x-slot>
 
     <div class="py-12">
@@ -61,7 +61,7 @@
                     @endphp
 
                     {{-- Sin ancho fijo: en un teléfono la tarjeta lo recortaba. --}}
-                    <svg class="w-full max-w-[560px] h-auto" viewBox="0 0 560 310" xmlns="http://www.w3.org/2000/svg">
+                    <svg class="w-full max-w-[560px] h-auto" viewBox="0 0 560 325" xmlns="http://www.w3.org/2000/svg">
 
                         @foreach($sectores as $s)
                             <path d="M {{ $punto($s['de'], $Ro) }} A {{ $Ro }},{{ $Ro }} 0 0,1 {{ $punto($s['a'], $Ro) }} L {{ $punto($s['a'], $Ri) }} A {{ $Ri }},{{ $Ri }} 0 0,0 {{ $punto($s['de'], $Ri) }} Z"
@@ -92,7 +92,7 @@
                         <circle cx="{{ $cx }}" cy="{{ $cy }}" r="11" fill="white"/>
 
                         {{-- Valor --}}
-                        <text x="{{ $cx }}" y="{{ $cy + 28 }}" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
+                        <text x="{{ $cx }}" y="{{ $cy + 46 }}" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">
                             {{ number_format($vtt->vtt, 2) }}
                         </text>
 
@@ -102,13 +102,13 @@
 
                     <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 mt-2">
                         <span class="flex items-center gap-2 text-sm font-semibold text-red-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-red-500"></span> Baja Vocación ({{ $rangos['baja'] }})
                         </span>
                         <span class="flex items-center gap-2 text-sm font-semibold text-yellow-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-yellow-400"></span> Mediana Vocación ({{ $rangos['mediana'] }})
                         </span>
                         <span class="flex items-center gap-2 text-sm font-semibold text-green-600">
-                            <span class="inline-block w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación ({{ $rangos['alta'] }})
+                            <span class="inline-block shrink-0 w-4 h-4 rounded-full bg-green-500"></span> Alta Vocación ({{ $rangos['alta'] }})
                         </span>
                     </div>
                 </div>
@@ -129,9 +129,11 @@
                           ($vtt->vocacion_texto == 'Baja Vocación Turística' ? 'text-red-700'   : 'text-yellow-700') }}">
                         {{ $vtt->vocacion_texto }}
                     </p>
+                    @if($vtt->exists)
                     <p class="text-sm text-gray-400 mt-4">
                         Reporte finalizado por {{ $vtt->user->name ?? 'Sistema' }} el {{ $vtt->created_at->format('d/m/Y') }}
                     </p>
+                    @endif
                 </div>
 
                 {{-- TABLA RANGOS --}}

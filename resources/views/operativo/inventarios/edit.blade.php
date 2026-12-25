@@ -1,10 +1,10 @@
 <x-app-layout>
     <x-slot name="header">
-        <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="$inventario->nombre_recurso" />
+        <x-cabecera-matriz clave="inventario" :zona="$zona" :apartado="'Editar ' . $inventario->nombre_recurso" />
     </x-slot>
 
     <div class="py-12">
-        <x-migas :zona="$zona" clave="inventario" :actual="$inventario->nombre_recurso" />
+        <x-migas :zona="$zona" clave="inventario" :actual="'Editar ' . $inventario->nombre_recurso" />
 
             <x-tarjeta class="overflow-hidden">
 
@@ -119,7 +119,7 @@
                         <h3 class="text-lg font-bold text-gray-700 mb-4">4. Evidencia Fotográfica</h3>
                         
                         <div class="mb-4 p-3 bg-blue-50 text-blue-800 rounded text-sm">
-                            Actualmente hay <strong>{{ $inventario->imagenes->count() }}</strong> fotos guardadas. 
+                            Fotos guardadas: <strong>{{ $inventario->imagenes->count() }}</strong>. 
                             Las fotos que subas aquí se <strong>agregarán</strong> a las existentes.
                         </div>
 

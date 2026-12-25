@@ -142,7 +142,7 @@
                             @endif
 
                             @if($inv->imagenes->count() > 1)
-                            <p class="text-xs text-blue-400 mt-1">🖼 {{ $inv->imagenes->count() }} fotos</p>
+                            <p class="text-xs text-blue-400 mt-1">🖼 {{ $inv->imagenes->count() }} {{ $inv->imagenes->count() === 1 ? 'foto' : 'fotos' }}</p>
                             @endif
 
                             <div class="mt-3 pt-3 border-t flex gap-2">

@@ -43,6 +43,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # ---- Composer --------------------------------------------
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# ---- Subida de fotos --------------------------------------
+# El inventario admite 15 fotos de 2 MB por envío; con los 8 MB que trae PHP,
+# un envío válido se rechazaba entero antes de llegar a la aplicación.
+RUN printf 'upload_max_filesize=4M\npost_max_size=36M\n' > "$PHP_INI_DIR/conf.d/subidas.ini"
+
 # ---- Configuración Apache --------------------------------
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \

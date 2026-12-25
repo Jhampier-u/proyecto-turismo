@@ -35,7 +35,7 @@ final class Concentracion
     public const ATRACTIVOS = [
         'Manifestaciones Culturales' => [
             'Arquitectura' => [
-                'at_mc_arquitectura_historia_civil_religiosa_militar_vernacula' => 'Historia (civíl, religiosa, militar, vernácula)',
+                'at_mc_arquitectura_historia_civil_religiosa_militar_vernacula' => 'Historia (civil, religiosa, militar, vernácula)',
                 'at_mc_arquitectura_museos' => 'Museos',
                 'at_mc_arquitectura_ciudad_historica_y_o_patrimonial' => 'Ciudad Histórica y/o Patrimonial',
                 'at_mc_arquitectura_area_historica' => 'Área Histórica',
@@ -81,7 +81,7 @@ final class Concentracion
                 'at_nat_desiertos_costero' => 'Costero',
                 'at_nat_desiertos_del_interior' => 'Del Interior',
             ],
-            'Ambientes Lacústres' => [
+            'Ambientes Lacustres' => [
                 'at_nat_ambientes_lacustres_lago' => 'Lago',
                 'at_nat_ambientes_lacustres_laguna' => 'Laguna',
                 'at_nat_ambientes_lacustres_pantano' => 'Pantano',
@@ -99,7 +99,7 @@ final class Concentracion
                 'at_nat_rios_playa_de_rio' => 'Playa de Río',
                 'at_nat_rios_delta' => 'Delta',
             ],
-            'Bósques' => [
+            'Bosques' => [
                 'at_nat_bosques_paramo' => 'Páramo',
                 'at_nat_bosques_ceja_de_selva' => 'Ceja de Selva',
                 'at_nat_bosques_nublado' => 'Nublado',

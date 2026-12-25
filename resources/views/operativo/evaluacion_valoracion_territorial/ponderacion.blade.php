@@ -11,33 +11,10 @@
     @endphp
 
     @if($sinDatos)
-        <div class="py-12">
-            <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-lg shadow">
-                    <div class="flex items-center gap-4">
-                        <span class="text-4xl">🗺️</span>
-                        <div>
-                            <h3 class="font-bold text-yellow-800 text-lg">Evaluación aún no realizada</h3>
-                            <p class="text-yellow-700 mt-1">
-                                El equipo de la zona <strong>{{ $zona->nombre }}</strong> todavía no ha completado la
-                                Matriz de Valoración Territorial.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="mt-4 flex gap-3">
-                        {{-- Ahora todos pueden ir al formulario, admin
-                             incluido: el enlace ya no depende del rol. --}}
-                        {{-- Era el único botón amarillo del sistema. El amarillo
-                             era del panel de aviso que lo rodea, no del botón:
-                             ir al formulario es la misma acción aquí que en las
-                             otras nueve matrices, y ahora se pinta igual. --}}
-                        <x-boton :href="route('operativo.evaluacion_valoracion_territorial.edit', $zona->id)">
-                            Ver Formulario de Evaluación
-                        </x-boton>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <x-matriz-sin-resultados
+            nombre="Valoración territorial"
+            :zona="$zona"
+            ruta-formulario="operativo.evaluacion_valoracion_territorial.edit" />
     @else
 
     <div class="py-12">

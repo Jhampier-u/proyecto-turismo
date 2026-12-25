@@ -82,7 +82,7 @@ class CabeceraMatrizTest extends TestCase
         $this->fetCon($this->zona, 2.0);
         VocacionTuristicaTerritorio::registrar($this->zona->id, $this->jefe->id);
 
-        $this->assertCabecera('Vocación del territorio · Resultados', route('operativo.vtt.final', $this->zona->id));
+        $this->assertCabecera('Vocación del territorio', route('operativo.vtt.final', $this->zona->id));
     }
 
     public function test_el_alta_y_la_edicion_de_actores_y_sitios(): void
@@ -114,8 +114,8 @@ class CabeceraMatrizTest extends TestCase
         $this->assertCabecera($nombre, route('operativo.inventarios.index', $this->zona->id));
         $this->assertCabecera("{$nombre} · Nuevo recurso", route('operativo.inventarios.create', $this->zona->id));
 
-        foreach (['edit', 'show'] as $accion) {
-            $this->assertCabecera("{$nombre} · Laguna Toreadora", route("operativo.inventarios.{$accion}", [$this->zona->id, $recurso->id]));
+        foreach (['edit' => 'Editar Laguna Toreadora', 'show' => 'Laguna Toreadora'] as $accion => $apartado) {
+            $this->assertCabecera("{$nombre} · {$apartado}", route("operativo.inventarios.{$accion}", [$this->zona->id, $recurso->id]));
         }
     }
 

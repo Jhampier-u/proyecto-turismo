@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class EvaluacionPotencialidadController extends EvaluacionZonaController
 {
@@ -114,6 +115,12 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         // Validar solo los campos activos. Solo se exige responderlos todos al
         // confirmar: con 156 criterios, perder el avance por no tenerlos todos
         // era lo que más dolía al usar esto de verdad.
+        // Sin ningún campo activo no falta ninguna respuesta, así que pasaría
+        // por completa y quedaría validada una matriz sin resultado.
+        if ($estado === 'confirmado' && $camposActivos === []) {
+            throw ValidationException::withMessages(['campos' => 'Activa al menos un campo antes de validar.']);
+        }
+
         $obligatoriedad = $estado === 'confirmado' ? 'required' : 'nullable';
 
         $reglas = [];
