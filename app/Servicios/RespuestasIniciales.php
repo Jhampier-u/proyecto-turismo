@@ -20,15 +20,20 @@ class RespuestasIniciales
 {
     /**
      * @param  iterable<string>  $campos
+     * @param  array<string>  $desactivados  Campos que tampoco viajan en la petición,
+     *                                        pero por tener el control apagado y no
+     *                                        por estar borrados: conservan lo guardado.
      * @return array<string, int|null>
      */
-    public static function de(Model $modelo, iterable $campos): array
+    public static function de(Model $modelo, iterable $campos, array $desactivados = []): array
     {
         $repintado = session()->hasOldInput();
         $valores   = [];
 
         foreach ($campos as $campo) {
-            $valor = $repintado ? old($campo) : $modelo->$campo;
+            $valor = $repintado && ! in_array($campo, $desactivados, true)
+                ? old($campo)
+                : $modelo->$campo;
 
             $valores[$campo] = $valor === null || $valor === '' ? null : (int) $valor;
         }

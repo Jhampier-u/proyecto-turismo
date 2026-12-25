@@ -59,6 +59,13 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
             ? $config->campos_activos
             : $this->getAllCampos();
 
+        // Tras una validación rechazada, la selección que el Jefe acababa de
+        // hacer aún no está guardada: se repinta la enviada. Se cruza con la
+        // lista blanca porque puede ser justo lo que la validación rechazó.
+        if ($user->esJefe() && session()->hasOldInput()) {
+            $camposActivos = array_values(array_intersect($this->getAllCampos(), (array) old('campos', [])));
+        }
+
         $secciones = self::$secciones;
         $niveles   = Potencialidad::NIVELES;
 
