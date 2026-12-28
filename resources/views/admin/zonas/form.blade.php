@@ -71,9 +71,9 @@
                             </div>
                         </div>
 
-                        {{-- Columna derecha: Equipo --}}
+                        {{-- Columna derecha: responsable --}}
                         <div>
-                            <h3 class="text-lg font-semibold text-gray-800 mb-4 border-b pb-2">Equipo de Trabajo</h3>
+                            <h3 class="text-lg font-semibold text-gray-800 mb-4 border-b pb-2">Responsable</h3>
 
                             <div class="mb-4">
                                 <label class="block text-sm text-gray-700 mb-2">Jefe de Zona</label>
@@ -85,26 +85,10 @@
                                         </option>
                                     @endforeach
                                 </select>
+                                <x-input-error :messages="$errors->get('jefe_user_id')" class="mt-2" />
                             </div>
 
-                            <div class="mb-4">
-                                <label class="block text-sm text-gray-700 mb-2">Estudiantes Asignados</label>
-                                <div class="max-h-64 overflow-y-auto border border-gray-300 rounded-md p-2">
-                                    @if($estudiantes->isEmpty())
-                                        <p class="text-sm text-red-500">No hay estudiantes registrados.</p>
-                                    @endif
-                                    @foreach($estudiantes as $est)
-                                        <div class="flex items-center px-2 py-1.5 hover:bg-gray-50 rounded transition">
-                                            <input type="checkbox" name="equipo[]" value="{{ $est->id }}" id="user_{{ $est->id }}"
-                                                   class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
-                                                   {{ (is_array(old('equipo')) && in_array($est->id, old('equipo'))) || ($zona->exists && $zona->equipo->contains($est->id)) ? 'checked' : '' }}>
-                                            <label for="user_{{ $est->id }}" class="ms-2 text-sm text-gray-700 cursor-pointer w-full">
-                                                {{ $est->name }}
-                                            </label>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
+                            <p class="text-sm text-gray-500">El equipo lo elige el jefe desde «Mi equipo».</p>
                         </div>
                     </div>
 

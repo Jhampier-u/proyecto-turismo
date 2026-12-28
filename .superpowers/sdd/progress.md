@@ -7,14 +7,19 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Interruptor de Potencialidad
+# Progreso — Clientes y permisos (bloque 1)
 
-Rama: `interruptor-potencialidad` sobre `main`. Suite: 965 → **966 tests**.
+Rama: `clientes-y-permisos` sobre `main`. Suite: 966 → **983 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-clientes-y-permisos.md`.
 
 ## Hecho
 
-- El interruptor de cada campo vuelve a responder al clic; probado a 375, 800, 1100, 1280 y 1440 px.
+- Las cinco tareas del plan. Cuatro sabotajes del filtro y de los permisos hacen fallar los tests.
+- Recorrido en navegador con clics de ratón: crear cliente, añadir admin, soporte, equipo,
+  suspender y reactivar. Sin desbordes a 375, 768 y 1280 px.
 
 ## Pendiente
 
-- Nada de esta rama: fusionada en `263da96`, **966 tests** sobre `main`.
+- Fusionar (se pregunta).
+- Probar la migración en PostgreSQL antes de desplegar.
+- Siguiente: bloque 2, cuentas e invitaciones.

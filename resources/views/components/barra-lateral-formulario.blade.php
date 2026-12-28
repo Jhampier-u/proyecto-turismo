@@ -114,7 +114,7 @@
             @endforeach
         </nav>
 
-        @unless($bloqueado)
+        @unless($bloqueado || auth()->user()?->esSuperadmin())
             {{-- El aviso acompaña al botón, no a la franja de arriba: no dice
                  QUÉ ES la matriz sino QUÉ VA A HACER este clic. Hasta la Fase
                  4 solo estaba junto a los botones del final del formulario, y

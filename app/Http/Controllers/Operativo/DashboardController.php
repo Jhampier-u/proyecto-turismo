@@ -33,6 +33,10 @@ class DashboardController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        if ($user->esSuperadmin()) {
+            return redirect()->route('plataforma.clientes.index');
+        }
+
         $zonas = match (true) {
             $user->esJefe()   => $user->zonasComoJefe()->with('lugar')->get(),
             $user->esEquipo() => $user->zonasComoEquipo()->with('lugar')->get(),

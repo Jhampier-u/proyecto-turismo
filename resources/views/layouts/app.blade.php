@@ -38,6 +38,12 @@
             --}}
             <main>
                 <x-contenedor>
+                    @if(auth()->user()?->esSuperadmin() && request()->routeIs('operativo.*'))
+                        <p role="status" class="mt-6 bg-amber-50 border border-amber-200 text-amber-800 p-4 rounded-xl">
+                            Acceso de soporte: puedes mirar, pero no guardar cambios.
+                        </p>
+                    @endif
+
                     {{ $slot }}
                 </x-contenedor>
             </main>

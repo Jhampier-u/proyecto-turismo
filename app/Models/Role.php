@@ -17,6 +17,7 @@ class Role extends Model
     public function etiqueta(): string
     {
         return match ($this->nombre) {
+            'superadmin' => 'Superadministrador',
             'admin'     => 'Administrador',
             'jefe_zona' => 'Jefe de zona',
             'equipo'    => 'Equipo de campo',

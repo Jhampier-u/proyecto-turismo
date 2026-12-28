@@ -36,14 +36,15 @@
         );
     }
 
-    $esAdmin = auth()->user()->esAdmin();
-
     $intermedios = $tramos;
 
-    $tramos = [[
-        'texto'   => $esAdmin ? 'Zonas' : 'Mis Zonas',
-        'destino' => $esAdmin ? route('admin.zonas.index') : route('operativo.dashboard'),
-    ]];
+    [$lista, $destino] = match (true) {
+        auth()->user()->esAdmin()      => ['Zonas', route('admin.zonas.index')],
+        auth()->user()->esSuperadmin() => [$zona->organizacion->nombre, route('plataforma.clientes.show', $zona->organizacion_id)],
+        default                        => ['Mis Zonas', route('operativo.dashboard')],
+    };
+
+    $tramos = [['texto' => $lista, 'destino' => $destino]];
 
     if ($zona) {
         $tramos[] = [

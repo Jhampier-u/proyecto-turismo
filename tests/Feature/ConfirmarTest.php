@@ -62,8 +62,9 @@ class ConfirmarTest extends TestCase
         }
 
         // El pie común de los formularios, las 2 listas en su componente
-        // común, reconfigurar Potencialidad y 9 de borrar.
-        $this->assertSame(12, $lugares);
+        // común, reconfigurar Potencialidad, 9 de borrar, retirar a alguien
+        // del equipo y suspender a un cliente.
+        $this->assertSame(14, $lugares);
     }
 
     /**

@@ -8,7 +8,7 @@
 <body>
 
 <h1>{{ $zona->nombre }}</h1>
-<p class="sub">Ficha generada el {{ $generada->format('d/m/Y H:i') }}</p>
+<p class="sub">Ficha generada el {{ $generada->timezone(config('turismo.zona_horaria'))->format('d/m/Y H:i') }}</p>
 
 <table>
     <tr><th style="width: 28%">Lugar</th><td>{{ $zona->lugar->nombre }}@if($zona->lugar->provincia), {{ $zona->lugar->provincia->nombre }}@endif</td></tr>

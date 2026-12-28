@@ -6,17 +6,25 @@
     // bloque móvil llegó a tener solo 'dashboard', y con él la aplicación era
     // inservible en el teléfono. Un array que los dos recorren hace que
     // añadir una sección no pueda olvidarse en una de las dos.
-    $secciones = auth()->user()->esAdmin()
-        ? [
+    $secciones = match (true) {
+        auth()->user()->esSuperadmin() => [
+            ['texto' => 'Clientes', 'destino' => route('plataforma.clientes.index'), 'activa' => request()->routeIs('plataforma.*', 'operativo.*')],
+        ],
+        auth()->user()->esAdmin() => [
             ['texto' => 'Panel Admin', 'destino' => route('admin.dashboard'),     'activa' => request()->routeIs('admin.dashboard')],
             ['texto' => 'Usuarios',    'destino' => route('admin.users.index'),   'activa' => request()->routeIs('admin.users.*')],
             ['texto' => 'Lugares',     'destino' => route('admin.lugares.index'), 'activa' => request()->routeIs('admin.lugares.*')],
             // Un admin entra a las pantallas de una zona desde aquí.
             ['texto' => 'Zonas',       'destino' => route('admin.zonas.index'),   'activa' => request()->routeIs('admin.zonas.*', 'operativo.*')],
-        ]
-        : [
+            ['texto' => 'Organización', 'destino' => route('admin.organizacion'),  'activa' => request()->routeIs('admin.organizacion')],
+        ],
+        default => array_values(array_filter([
             ['texto' => 'Mis Zonas',   'destino' => route('operativo.dashboard'), 'activa' => request()->routeIs('operativo.dashboard')],
-        ];
+            auth()->user()->esJefe()
+                ? ['texto' => 'Mi equipo', 'destino' => route('mi-equipo.index'), 'activa' => request()->routeIs('mi-equipo.*')]
+                : null,
+        ])),
+    };
 
     // Las zonas del selector, también en UN sitio y por el mismo motivo: desde
     // que el menú móvil ofrece el salto de zona, hay dos bloques que recorren

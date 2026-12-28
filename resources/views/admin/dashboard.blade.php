@@ -92,7 +92,7 @@
                                         @if($edicion === null)
                                             Sin empezar
                                         @else
-                                            <span class="whitespace-nowrap" title="{{ $edicion['fecha']->format('d/m/Y H:i') }}">{{ $edicion['fecha']->diffForHumans() }}</span>
+                                            <span class="whitespace-nowrap" title="{{ $edicion['fecha']->timezone(config('turismo.zona_horaria'))->format('d/m/Y H:i') }}">{{ $edicion['fecha']->diffForHumans() }}</span>
                                             @if($edicion['quien'] !== null)
                                                 <span class="block text-gray-500">{{ $edicion['quien'] }}</span>
                                             @endif

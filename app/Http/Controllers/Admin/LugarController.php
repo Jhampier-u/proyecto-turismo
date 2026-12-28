@@ -6,9 +6,25 @@ use App\Http\Controllers\Controller;
 use App\Models\Lugar;
 use App\Models\Provincia;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class LugarController extends Controller
 {
+    private function reglas(Request $request, ?Lugar $lugar = null): array
+    {
+        return [
+            'nombre' => ['required', 'string', 'max:150', Rule::unique('lugares')
+                ->where('organizacion_id', Auth::user()->organizacion_id)
+                ->where('provincia_id', $request->input('provincia_id'))
+                ->ignore($lugar)],
+            'provincia_id' => 'required|exists:provincias,id',
+            'descripcion' => 'nullable|string',
+        ];
+    }
+
+    private const MENSAJES = ['nombre.unique' => 'Ya tienes un lugar con ese nombre en esa provincia.'];
+
     public function index(Request $request)
     {
         $buscar = trim((string) $request->query('buscar', ''));
@@ -36,11 +52,7 @@ class LugarController extends Controller
 
     public function store(Request $request)
     {
-        $validado = $request->validate([
-            'nombre' => 'required|string|max:150',
-            'provincia_id' => 'required|exists:provincias,id',
-            'descripcion' => 'nullable|string'
-        ]);
+        $validado = $request->validate($this->reglas($request), self::MENSAJES);
 
         Lugar::create($validado);
         
@@ -59,11 +71,7 @@ class LugarController extends Controller
     {
         $lugar = Lugar::findOrFail($id);
         
-        $validado = $request->validate([
-            'nombre' => 'required|string|max:150',
-            'provincia_id' => 'required|exists:provincias,id',
-            'descripcion' => 'nullable|string'
-        ]);
+        $validado = $request->validate($this->reglas($request, $lugar), self::MENSAJES);
 
         $lugar->update($validado);
         

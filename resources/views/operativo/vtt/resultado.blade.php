@@ -113,7 +113,7 @@
                     </p>
                     @if($vtt->exists)
                     <p class="text-sm text-gray-500 mt-4">
-                        Reporte finalizado por {{ $vtt->user->name ?? 'Sistema' }} el {{ $vtt->created_at->format('d/m/Y') }}
+                        Reporte finalizado por {{ $vtt->user->name ?? 'Sistema' }} el {{ $vtt->created_at->timezone(config('turismo.zona_horaria'))->format('d/m/Y') }}
                     </p>
                     @endif
                 </div>

@@ -14,6 +14,19 @@ use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
+    /**
+     * Los roles que un admin puede dar. Los admins los pone nuestro equipo, así
+     * que el suyo solo se conserva en quien ya lo tiene.
+     */
+    private function rolesAsignables(User $user)
+    {
+        return Role::whereIn('id', match (true) {
+            $user->is(Auth::user()) => [User::ROL_ADMIN],
+            $user->esAdmin()        => [User::ROL_ADMIN, User::ROL_JEFE, User::ROL_EQUIPO],
+            default                 => [User::ROL_JEFE, User::ROL_EQUIPO],
+        })->orderBy('id')->get();
+    }
+
     public function index(Request $request)
     {
         $buscar = trim((string) $request->query('buscar', ''));
@@ -43,15 +56,15 @@ class UserController extends Controller
             // la búsqueda no funciona.
             ->withQueryString();
 
-        $roles = Role::orderBy('id')->get();
+        $roles = Role::where('id', '!=', User::ROL_SUPERADMIN)->orderBy('id')->get();
 
         return view('admin.users.index', compact('users', 'roles', 'buscar', 'rol'));
     }
 
     public function create()
     {
-        $roles = Role::all();
         $user = new User();
+        $roles = $this->rolesAsignables($user);
         return view('admin.users.form', compact('roles', 'user'));
     }
 
@@ -61,7 +74,7 @@ class UserController extends Controller
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'confirmed', 'min:8'],
-            'role_id'  => ['required', 'exists:roles,id'],
+            'role_id'  => ['required', Rule::in($this->rolesAsignables(new User())->modelKeys())],
             'telefono' => ['nullable', 'string', 'max:20'],
         ]);
 
@@ -75,7 +88,7 @@ class UserController extends Controller
 
     public function edit(User $user)
     {
-        $roles = Role::all();
+        $roles = $this->rolesAsignables($user);
         return view('admin.users.form', compact('roles', 'user'));
     }
 
@@ -86,7 +99,7 @@ class UserController extends Controller
             'email'    => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             // ✅ FIX: nullable + sometimes para que no falle si viene vacío
             'password' => ['nullable', 'sometimes', 'confirmed', 'min:8'],
-            'role_id'  => ['required', 'exists:roles,id'],
+            'role_id'  => ['required', Rule::in($this->rolesAsignables($user)->modelKeys())],
             'telefono' => ['nullable', 'string', 'max:20'],
         ]);
 

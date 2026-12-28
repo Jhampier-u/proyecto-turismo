@@ -2,17 +2,17 @@
 
 namespace App\Models;
 
-use App\Models\Role;
+use App\Models\Concerns\DeOrganizacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    use HasFactory, Notifiable;
+    use DeOrganizacion, HasFactory, Notifiable;
 
-    // role_id queda deliberadamente fuera: es un campo de privilegio y no debe
-    // poder asignarse en masa. Lo establece UserController de forma explícita.
+    // role_id y organizacion_id quedan deliberadamente fuera: son campos de privilegio y no
+    // deben poder asignarse en masa. Los establece el controlador.
     protected $fillable = [
         'name', 'email', 'password', 'telefono'
     ];
@@ -27,12 +27,20 @@ class User extends Authenticatable
             // Sin este cast, un driver que devuelva la columna como string
             // haría fallar las comparaciones estrictas.
             'role_id' => 'integer',
+            'organizacion_id' => 'integer',
         ];
     }
 
     public const ROL_ADMIN  = 1;
     public const ROL_JEFE   = 2;
     public const ROL_EQUIPO = 3;
+    /** Nuestro equipo: lleva los clientes, no pertenece a ninguno. */
+    public const ROL_SUPERADMIN = 4;
+
+    public function esSuperadmin(): bool
+    {
+        return $this->role_id === self::ROL_SUPERADMIN;
+    }
 
     public function esAdmin(): bool
     {
