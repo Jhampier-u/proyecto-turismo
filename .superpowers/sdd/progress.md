@@ -22,6 +22,6 @@ Plan: `docs/superpowers/plans/2026-12-28-avisos-y-validaciones.md`.
 
 ## Pendiente
 
-- Fusionar (se pregunta).
+- Fusionada en `a77ad2a`, **1059 tests** sobre `main`.
 - PostgreSQL y correo real antes de desplegar.
 - Siguiente: bloque 4, inicios por rol y foto de perfil.

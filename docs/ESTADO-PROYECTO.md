@@ -1,16 +1,16 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `cuentas-e-invitaciones`)
+**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `avisos-y-validaciones`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `cuentas-e-invitaciones` (merge
-`2f029d8`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **1010 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `avisos-y-validaciones` (merge
+`a77ad2a`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1059 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
-(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 y 2; sigue el 3,
-avisos y validaciones. No queda ninguna rama abierta.
+(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 3; sigue el 4,
+inicios por rol y foto de perfil. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2187,7 +2187,7 @@ que tiene que revisar una persona con formación jurídica.
 
 Suite: 983 → **1010**.
 
-### Rama `avisos-y-validaciones` (28 de diciembre)
+### Rama `avisos-y-validaciones` — fusionada (merge `a77ad2a`, 28 de diciembre de 2026)
 
 Bloque 3 del plan de clientes y cuentas. Plan: `plans/2026-12-28-avisos-y-validaciones.md`.
 
