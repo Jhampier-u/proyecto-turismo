@@ -39,6 +39,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('validacion', fn (Request $r) => Limit::perMinute(20)->by('validacion|' . $r->user()?->id));
         RateLimiter::for('cuenta', fn (Request $r) => Limit::perMinute(10)->by('cuenta|' . $r->user()?->id));
 
+        RateLimiter::for('tutoria', fn (Request $r) => Limit::perMinute(5)->by('tutoria|' . $r->user()?->id));
+        RateLimiter::for('certificado', fn (Request $r) => Limit::perMinute(30)->by('certificado|' . $r->ip()));
+
         // «Ahora mismo» y no «hace 0 segundos».
         Carbon::setHumanDiffOptions(CarbonInterface::JUST_NOW);
 

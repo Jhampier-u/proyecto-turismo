@@ -53,6 +53,12 @@ class AislamientoClientesTest extends TestCase
 
         $this->ids = [
             'zona' => $this->zonaAjena->id, 'user' => $this->jefeAjeno->id, 'lugare' => $this->zonaAjena->lugar_id,
+            'curso' => ($curso = \App\Models\Curso::forceCreate(['organizacion_id' => $this->ajeno->id, 'titulo' => 'Curso', 'horas' => 1]))->id,
+            'certificado' => \App\Models\Certificado::create([
+                'curso_id' => $curso->id, 'user_id' => $this->jefeAjeno->id, 'organizacion_id' => $this->ajeno->id, 'nombre' => 'X', 'organizacion' => 'X',
+                'curso' => 'Curso', 'modalidad' => 'linea', 'horas' => 1, 'desde' => '2027-01-01', 'hasta' => '2027-01-01',
+            ])->id,
+            'tutoria' => \App\Models\Tutoria::forceCreate(['organizacion_id' => $this->ajeno->id, 'user_id' => $this->jefeAjeno->id, 'tema' => 'X'])->id,
             'cliente' => $this->ajeno->id, 'invitacion' => $invitacion->id, 'inventario' => $inventario->id, 'actor' => $actor->id, 'sitio' => $sitio->id,
             'solicitud' => SolicitudValidacion::create(['zona_id' => $this->zonaAjena->id, 'matriz' => 'fit', 'clave_abierta' => 'x'])->id,
             'matriz' => array_key_first(\App\Matrices\Producto\Catalogo::ENTRADAS), 'evaluacion' => 1,
@@ -62,7 +68,7 @@ class AislamientoClientesTest extends TestCase
     /** Recorre las rutas reales: una nueva entra sola en la comprobación. */
     public function test_ninguna_ruta_con_un_id_de_otro_cliente_se_abre(): void
     {
-        $ajenas = ['zona', 'user', 'lugare', 'cliente', 'invitacion'];
+        $ajenas = ['zona', 'user', 'lugare', 'cliente', 'invitacion', 'curso', 'certificado', 'tutoria'];
         $rutas  = collect(Route::getRoutes())->filter(fn ($r) =>
             in_array('auth', $r->gatherMiddleware(), true) && array_intersect($r->parameterNames(), $ajenas) !== []
         );

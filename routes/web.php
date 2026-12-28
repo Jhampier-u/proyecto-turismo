@@ -8,6 +8,8 @@ use App\Http\Controllers\Cuenta\AvisoController;
 use App\Http\Controllers\Cuenta\CuentaController;
 use App\Http\Controllers\Cuenta\FotoController;
 use App\Http\Controllers\Cuenta\InvitacionController;
+use App\Http\Controllers\Formacion\CertificadoController;
+use App\Http\Controllers\Formacion\FormacionController;
 use App\Http\Controllers\Operativo\ActividadController;
 use App\Http\Controllers\Operativo\ComparacionController;
 use App\Http\Controllers\Operativo\DashboardController;
@@ -31,6 +33,9 @@ use App\Http\Controllers\Operativo\ValidacionController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\Plataforma\ClienteController;
+use App\Http\Controllers\Plataforma\CursoController;
+use App\Http\Controllers\Plataforma\DocumentoController;
+use App\Http\Controllers\Plataforma\FormacionController as PlataformaFormacionController;
 use App\Http\Controllers\Plataforma\InicioController;
 use App\Http\Controllers\Plataforma\LicenciaController;
 use App\Matrices\Producto\Catalogo;
@@ -57,6 +62,9 @@ Route::get('/dashboard', function () {
 
 Route::view('/terminos', 'legal.terminos')->name('terminos');
 Route::view('/privacidad', 'legal.privacidad')->name('privacidad');
+
+// Pública: quien recibe un certificado en papel no tiene cuenta.
+Route::get('/certificado', [CertificadoController::class, 'ver'])->middleware('throttle:certificado')->name('certificado.ver');
 
 // ── INVITACIONES Y CUENTA ────────────────────────────────────────────────────
 Route::get('/invitacion/{token}',  [InvitacionController::class, 'ver'])->middleware('throttle:invitacion')->name('invitacion.ver');
@@ -85,6 +93,19 @@ Route::middleware('auth')->group(function () {
     Route::post('/profile/respaldo',  [CuentaController::class, 'respaldo'])->middleware('throttle:cuenta')->name('cuenta.respaldo');
 });
 
+// ── FORMACIÓN ────────────────────────────────────────────────────────────────
+Route::middleware('auth')->prefix('formacion')->name('formacion.')->group(function () {
+    Route::get('/',                        [FormacionController::class, 'index'])->name('index');
+    Route::get('/guia/{rol}',              [FormacionController::class, 'guia'])->name('guia');
+    Route::get('/manual/{matriz}.pdf',     [FormacionController::class, 'manual'])->name('manual');
+    Route::get('/ficha/{matriz}.pdf',      [FormacionController::class, 'ficha'])->name('ficha');
+    Route::get('/documentos/{documento}',  [FormacionController::class, 'documento'])->name('documento');
+    Route::get('/cursos/{curso}',          [FormacionController::class, 'curso'])->name('curso');
+    Route::put('/cursos/{curso}/personas', [FormacionController::class, 'inscribir'])->name('inscribir');
+    Route::get('/certificados/{certificado}.pdf', [CertificadoController::class, 'descargar'])->name('certificado');
+    Route::post('/tutorias',               [FormacionController::class, 'tutoria'])->middleware('throttle:tutoria')->name('tutoria');
+});
+
 // ── PLATAFORMA (nuestro equipo) ──────────────────────────────────────────────
 Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataforma.')->group(function () {
     Route::get('/', [InicioController::class, 'index'])->name('inicio');
@@ -95,6 +116,15 @@ Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataform
     Route::get('clientes/{cliente}/licencia', [LicenciaController::class, 'edit'])->name('clientes.licencia');
     Route::put('clientes/{cliente}/licencia', [LicenciaController::class, 'update'])->name('clientes.licencia.guardar');
     Route::post('clientes/{cliente}/invitaciones', [InvitacionController::class, 'administrador'])->middleware('throttle:invitar')->name('clientes.invitar');
+
+    Route::get('formacion',                        [PlataformaFormacionController::class, 'index'])->name('formacion');
+    Route::patch('tutorias/{tutoria}',             [PlataformaFormacionController::class, 'atender'])->name('tutorias.atender');
+    Route::post('documentos',                      [DocumentoController::class, 'store'])->name('documentos.store');
+    Route::delete('documentos/{documento}',        [DocumentoController::class, 'destroy'])->name('documentos.destroy');
+    Route::resource('cursos', CursoController::class)->except('index')->parameters(['cursos' => 'curso']);
+    Route::put('cursos/{curso}/asistencia',        [CursoController::class, 'asistencia'])->name('cursos.asistencia');
+    Route::post('cursos/{curso}/certificados',     [CursoController::class, 'certificar'])->name('cursos.certificar');
+    Route::patch('certificados/{certificado}/anular', [CertificadoController::class, 'anular'])->name('certificados.anular');
 });
 
 // ── ADMIN ────────────────────────────────────────────────────────────────────

@@ -10,8 +10,8 @@ sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 5, salvo el
-mapa; sigue el 6, manuales y cursos. Antes de desplegar, actualizar `vlucas/phpdotenv`
-(aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). No queda ninguna rama abierta.
+mapa; el 6, manuales y cursos, está en la rama `formacion`. Antes de desplegar, actualizar `vlucas/phpdotenv`
+(aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Sin fusionar: `formacion`.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2278,6 +2278,29 @@ en otra máquina, `php artisan migrate` y `npm run build`.
   un día no entra nadie, salen al siguiente que entre alguien.
 
 Suite: 1103 → **1123**.
+
+### Rama `formacion` — sin fusionar
+
+Bloque 6. Plan: `plans/2026-12-28-formacion.md`. **Lleva migración** (`2026_12_28_000006`, siete tablas
+nuevas) y sube el límite de archivos del `Dockerfile` a 20 MB: hay que reconstruir la imagen.
+
+- «Formación» en el menú de todos los roles: guía rápida, manuales, cursos, documentos y tutorías.
+- `App\Servicios\Manual` escribe el manual y la ficha de campo de las once matrices de Diagnóstico a
+  partir de `App\Matrices`. Un criterio nuevo sale solo, y un test compara los recuentos. Citan a
+  quienes firman cada instrumento en su Excel.
+- La licencia tiene una casilla nueva, «Manual y fichas de campo» (`documentacion`), sin marcar por
+  defecto. **Las licencias puestas antes de esta rama no la llevan:** hay que marcarla en quien la
+  tenga contratada.
+- Los certificados guardan copia de sus datos y se comprueban sin cuenta en `/certificado`.
+- Los documentos se guardan como privados y se descargan pasando por la aplicación.
+- **No usar `Number::fileSize`** ni nada de `Number` que pida la extensión `intl`: no está en las
+  máquinas de trabajo y la pantalla cae.
+- Al lanzar la suite en varios procesos a mano, cada uno necesita su `TEST_TOKEN`: si no, comparten
+  la carpeta de `Storage::fake` y se borran los archivos entre sí.
+- Fuera: modelo de informe y ejemplo resuelto (se suben como documentos), horas de tutoría
+  contratadas, recordatorios de cursos (no hay tareas programadas) y manual de Producto.
+
+Suite: 1123 → **1147**.
 
 ## 4. Lo que hay que saber para continuar
 
