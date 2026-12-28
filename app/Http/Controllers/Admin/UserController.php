@@ -14,6 +14,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -117,6 +118,8 @@ class UserController extends Controller
         $user->save();
 
         if ($cambiaRol) {
+            // Las tareas son del equipo: con otro rol ya no las vería.
+            $user->tareas()->delete();
             Bitacora::anotar($user->organizacion_id, Auth::user(), "Cambió el rol de {$user->name} a " . mb_strtolower($user->role()->first()->etiqueta()));
         }
 
@@ -135,6 +138,9 @@ class UserController extends Controller
             return back()->with('error', 'No se pudo eliminar el usuario porque tiene registros asociados.');
         }
 
+        if ($user->foto_path !== null) {
+            Storage::delete($user->foto_path);
+        }
         Bitacora::anotar($user->organizacion_id, Auth::user(), "Eliminó la cuenta de {$user->name}");
 
         return redirect()->route('admin.users.index')

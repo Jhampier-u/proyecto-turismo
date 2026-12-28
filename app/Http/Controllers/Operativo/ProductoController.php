@@ -16,11 +16,12 @@ class ProductoController extends Controller
 {
     public function show($zonaId)
     {
-        $zona     = Zona::with('lugar', 'jefe', 'equipo')->findOrFail($zonaId);
+        $zona     = Zona::with('lugar', 'jefe', 'equipo', 'tareas.user')->findOrFail($zonaId);
         $producto = new EstadoProducto($zona, Auth::user());
 
         return view('operativo.producto.panel', [
             'zona' => $zona,
+            'tareas' => $zona->tareas->keyBy('matriz'),
             'grupos' => $producto->grupos(),
             'veredictos' => $producto->veredictos(),
             'hayValidadas' => $producto->hayValidadas(),

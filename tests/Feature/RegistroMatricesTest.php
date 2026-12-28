@@ -76,6 +76,9 @@ class RegistroMatricesTest extends TestCase
             'operativo.validacion.retirar',
             'operativo.validacion.validar',
             'operativo.validacion.devolver',
+            // Repartir las matrices de la zona entre el equipo.
+            'operativo.tareas.index',
+            'operativo.tareas.store',
         ];
 
         // Las de Producto no están en este Registro sino en su Catalogo, y

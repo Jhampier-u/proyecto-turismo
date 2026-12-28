@@ -41,7 +41,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            // Sin dominio: con APP_URL, abrirla en otro puerto dejaba sin fotos.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

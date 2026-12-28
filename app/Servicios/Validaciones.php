@@ -35,6 +35,7 @@ final class Validaciones
             return 'La validación ya estaba pedida.';
         }
 
+        Actividades::deMatriz($matriz, 'pedida');
         Avisos::dar([$matriz->zona->jefe], 'validacion',
             "{$quien->name} pide que valides {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false), $mensaje);
 
@@ -73,6 +74,7 @@ final class Validaciones
         }
 
         $matriz = $solicitud->deLaMatriz();
+        Actividades::deMatriz($matriz, 'devuelta');
         Avisos::dar([$solicitud->user], 'respuesta',
             "{$jefe->name} devolvió {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false), $comentario);
 

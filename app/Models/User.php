@@ -69,6 +69,14 @@ class User extends Authenticatable
         return $this->usuario !== null && $this->terminos_at !== null;
     }
 
+    /** Las de su nombre, para cuando no hay foto. */
+    public function iniciales(): string
+    {
+        $palabras = preg_split('/\s+/u', trim((string) $this->name), -1, PREG_SPLIT_NO_EMPTY);
+
+        return mb_strtoupper(implode('', array_map(fn (string $p) => mb_substr($p, 0, 1), array_slice($palabras, 0, 2))));
+    }
+
     public function esSuperadmin(): bool
     {
         return $this->role_id === self::ROL_SUPERADMIN;
@@ -101,6 +109,10 @@ class User extends Authenticatable
 
     public function avisos() {
         return $this->hasMany(Aviso::class);
+    }
+
+    public function tareas() {
+        return $this->hasMany(Tarea::class);
     }
 
     public function zonasComoJefe() {

@@ -2212,6 +2212,33 @@ Bloque 3 del plan de clientes y cuentas. Plan: `plans/2026-12-28-avisos-y-valida
 
 Suite: 1010 → **1059**.
 
+### Rama `inicios-por-rol` (28 de diciembre)
+
+Bloque 4 del plan de clientes y cuentas, primera parte. Plan: `plans/2026-12-28-inicios-por-rol.md`.
+
+- **Tareas:** el jefe reparte las matrices de una zona en «Repartir tareas», varias a la vez, con
+  fecha y nota opcionales. Una matriz tiene una sola persona a cargo. La tarea no guarda si está
+  hecha: lo dice la matriz (`Tareas::conEstado`). Quien sale del equipo o cambia de rol las pierde.
+- **Los plazos usan el día de Ecuador** (`Tarea::hoy()`), no el del servidor.
+- **Actividad** (tabla `actividad`, `App\Servicios\Actividades`): se anota al guardar cada modelo.
+  Las ediciones seguidas de una persona son una línea. Un `update()` por consulta no se anota.
+  Empieza a contar desde esta versión.
+- **Foto de perfil:** se recorta a 320 px en el navegador (`resources/js/foto.js`), porque PHP local
+  no tiene GD. `<x-avatar>` enseña las iniciales si no hay foto o si falta el archivo.
+- **Inicios:** equipo, sus tareas y lo devuelto; jefe, solicitudes, plazos a 7 días y actividad;
+  admin, actividad e invitaciones; superadmin, `/plataforma`, con el uso de cada cliente y sin
+  decir quién hizo qué.
+- **Las fotos locales no se veían:** faltaba `php artisan storage:link` y la dirección del disco
+  local salía de `APP_URL`, sin el puerto. Ahora es relativa. En S3 no cambia nada.
+
+**Al actualizar otra máquina:** `php artisan migrate`, `php artisan storage:link` y `npm run build`.
+
+**Falta del bloque 4:** comparar zonas, exportar a Excel, resumen y filtros de Lugares, Usuarios y
+Zonas, y el mapa. Recordar por correo un plazo que vence necesita un programador de tareas en el
+servidor. **Sin comprobar:** PostgreSQL y un correo real.
+
+Suite: 1059 → **1081**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado

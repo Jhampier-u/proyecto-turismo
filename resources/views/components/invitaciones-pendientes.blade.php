@@ -1,4 +1,4 @@
-@props(['invitaciones', 'conRol' => false])
+@props(['invitaciones', 'conRol' => false, 'conCliente' => false])
 
 @if($invitaciones->isNotEmpty())
     <div {{ $attributes }}>
@@ -10,6 +10,7 @@
                         <p class="text-base text-gray-900 [overflow-wrap:anywhere]">{{ $invitacion->email }}</p>
                         <p class="text-sm {{ $invitacion->caducada() ? 'text-red-700' : 'text-gray-600' }}">
                             {{ collect([
+                                $conCliente ? $invitacion->organizacion->nombre : null,
                                 $conRol ? $invitacion->role->etiqueta() : null,
                                 $conRol ? $invitacion->zona?->nombre : null,
                                 $invitacion->caducada() ? 'Caducada' : 'Vale hasta el ' . $invitacion->expira_at->timezone(config('turismo.zona_horaria'))->format('d/m/Y H:i'),

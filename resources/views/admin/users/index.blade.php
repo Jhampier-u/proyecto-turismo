@@ -77,7 +77,7 @@
                                 @foreach ($users as $user)
                                 <tr class="hover:bg-gray-50 transition">
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-base text-gray-900">{{ $user->name }}</div>
+                                        <div class="flex items-center gap-3 text-base text-gray-900"><x-avatar :user="$user" /> {{ $user->name }}</div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap">
                                         <div class="text-base text-gray-600">{{ $user->email }}</div>

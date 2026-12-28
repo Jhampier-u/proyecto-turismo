@@ -10,6 +10,22 @@
         <div class="grid gap-6 xl:grid-cols-2 items-start">
             <x-tarjeta>
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Mis datos</h3>
+                <div class="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <x-avatar :user="$user" tamano="grande" />
+                    <form method="POST" action="{{ route('cuenta.foto') }}" enctype="multipart/form-data" x-data="foto">
+                        @csrf
+                        <input type="file" name="foto" x-ref="foto" accept="image/jpeg,image/png,image/webp" aria-label="Foto de perfil" class="sr-only" tabindex="-1" x-on:change="elegir">
+                        <x-boton type="button" variante="secundario" x-on:click="$refs.foto.click()">{{ $user->foto_path ? 'Cambiar foto' : 'Subir foto' }}</x-boton>
+                    </form>
+                    @if($user->foto_path)
+                        <form method="POST" action="{{ route('cuenta.foto.quitar') }}" data-confirmar="Se verán tus iniciales en su lugar."
+                              data-confirmar-titulo="¿Quitar tu foto?" data-confirmar-boton="Quitar" data-confirmar-peligro>
+                            @csrf @method('DELETE')
+                            <x-boton variante="secundario">Quitar</x-boton>
+                        </form>
+                    @endif
+                    <x-input-error :messages="$errors->foto->get('foto')" class="w-full" />
+                </div>
                 <form method="POST" action="{{ route('profile.update') }}" class="grid sm:grid-cols-2 gap-x-6 gap-y-5">
                     @csrf @method('PATCH')
                     <x-campos-persona :user="$user" />

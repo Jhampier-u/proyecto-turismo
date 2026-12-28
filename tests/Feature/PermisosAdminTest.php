@@ -199,6 +199,8 @@ class PermisosAdminTest extends TestCase
                 'operativo.validacion.retirar',
                 'operativo.validacion.validar',
                 'operativo.validacion.devolver',
+                // Las tareas las reparte el jefe.
+                'operativo.tareas.store',
             ],
         ];
     }

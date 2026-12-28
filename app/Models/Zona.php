@@ -15,6 +15,7 @@ class Zona extends Model {
     public function equipo() {
         return $this->belongsToMany(User::class, 'zona_equipo', 'zona_id', 'user_id')->withPivot('asignado_at');
     }
+    public function tareas() { return $this->hasMany(Tarea::class); }
     public function inventarios() { return $this->hasMany(Inventario::class); }
     public function camposActivos() { return $this->hasOne(PotencialidadCamposActivos::class); }
 

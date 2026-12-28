@@ -128,7 +128,7 @@ class AvisosTest extends TestCase
         $this->actingAs($this->luis)->get('/profile')
             ->assertSee('Validan o devuelven una matriz que pedí')->assertDontSee('Me piden validar una matriz');
         $this->patch('/profile/avisos', ['correo' => ['respuesta', 'inventado']])->assertSessionHas('success');
-        $this->assertSame(['zona'], $this->luis->refresh()->sin_correo);
+        $this->assertSame(['zona', 'tarea'], $this->luis->refresh()->sin_correo);
 
         Auth::forgetGuards();
         Avisos::zona($this->luis, $this->zonaDe($this->cliente), true);
@@ -137,7 +137,7 @@ class AvisosTest extends TestCase
         Mail::assertNothingSent();
 
         $this->actingAs($this->luis)->patch('/profile/avisos', ['correo' => 'zona'])->assertSessionHas('success');
-        $this->assertSame(['respuesta'], $this->luis->refresh()->sin_correo);
+        $this->assertSame(['tarea', 'respuesta'], $this->luis->refresh()->sin_correo);
         $this->actingAs($this->admin)->get('/profile')->assertDontSee('Avisos por correo');
     }
 

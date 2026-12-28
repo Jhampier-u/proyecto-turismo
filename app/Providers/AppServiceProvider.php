@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\EvaluacionProducto;
+use App\Servicios\Actividades;
 use App\Servicios\Matriz;
 use App\Servicios\Validaciones;
 use Carbon\Carbon;
@@ -42,6 +44,13 @@ class AppServiceProvider extends ServiceProvider
 
         foreach (Matriz::modelos() as $modelo) {
             Event::listen("eloquent.saved: {$modelo}", Validaciones::alGuardar(...));
+            Event::listen("eloquent.saved: {$modelo}", Actividades::alGuardar(...));
         }
+
+        foreach (array_keys(Actividades::FILAS) as $modelo) {
+            Event::listen("eloquent.saved: {$modelo}", Actividades::alGuardar(...));
+            Event::listen("eloquent.deleted: {$modelo}", Actividades::alBorrar(...));
+        }
+        Event::listen('eloquent.deleted: ' . EvaluacionProducto::class, Actividades::alBorrar(...));
     }
 }
