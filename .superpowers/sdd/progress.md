@@ -20,6 +20,6 @@ Plan: `docs/superpowers/plans/2026-12-28-clientes-y-permisos.md`.
 
 ## Pendiente
 
-- Fusionar (se pregunta).
+- Fusionada en `6b5ddd9`, **983 tests** sobre `main`.
 - Probar la migración en PostgreSQL antes de desplegar.
 - Siguiente: bloque 2, cuentas e invitaciones.

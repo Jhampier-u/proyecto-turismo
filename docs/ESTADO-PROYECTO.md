@@ -1,14 +1,16 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 25 de diciembre de 2026 (actualizado al fusionar `interruptor-potencialidad`)
+**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `clientes-y-permisos`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `interruptor-potencialidad` (merge
-`263da96`) ya fusionada el 25 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **966 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `clientes-y-permisos` (merge
+`6b5ddd9`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **983 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
-La auditoría de diciembre está hecha entera. No queda ninguna rama abierta.
+La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
+(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hecho el bloque 1; sigue el 2,
+invitaciones y registro. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2134,7 +2136,7 @@ rompió el rediseño, y se escapó porque la prueba de navegador activaba los ca
 código. **Los controles se prueban con clics de ratón, no con `element.click()`.**
 Suite: 965 → **966**.
 
-### Rama `clientes-y-permisos` (28 de diciembre)
+### Rama `clientes-y-permisos` — fusionada (merge `6b5ddd9`, 28 de diciembre de 2026)
 
 Bloque 1 del plan de clientes y cuentas (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`).
 
