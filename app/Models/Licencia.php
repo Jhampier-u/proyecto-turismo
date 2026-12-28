@@ -15,6 +15,9 @@ class Licencia extends Model
 
     public const PRODUCTO = 'producto';
 
+    /** El manual y las fichas de campo de lo contratado. No es una matriz. */
+    public const DOCUMENTACION = 'documentacion';
+
     /** Con cuántos días de antelación se avisa. */
     private const AVISOS = [7, 30, 60];
 
@@ -28,7 +31,10 @@ class Licencia extends Model
     /** @return array<string, string> lo que se contrata: clave => nombre */
     public static function herramientasDisponibles(): array
     {
-        return array_map(fn (array $e) => $e['nombre'], Registro::matrices()) + [self::PRODUCTO => 'Producto (en desarrollo, solo pilotos)'];
+        return array_map(fn (array $e) => $e['nombre'], Registro::matrices()) + [
+            self::DOCUMENTACION => 'Manual y fichas de campo',
+            self::PRODUCTO      => 'Producto (en desarrollo, solo pilotos)',
+        ];
     }
 
     public function organizacion()

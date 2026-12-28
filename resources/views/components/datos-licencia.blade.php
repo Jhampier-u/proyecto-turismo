@@ -3,7 +3,7 @@
 {{-- Lo contratado y lo usado. La ven el cliente y nuestro equipo. --}}
 @php
     $licencia = $organizacion->licencia;
-    $fuera    = collect(\App\Models\Licencia::herramientasDisponibles())->except(\App\Models\Licencia::PRODUCTO)->reject(fn ($nombre, $clave) => $licencia->incluye($clave));
+    $fuera    = collect(\App\Models\Licencia::herramientasDisponibles())->except([\App\Models\Licencia::PRODUCTO, \App\Models\Licencia::DOCUMENTACION])->reject(fn ($nombre, $clave) => $licencia->incluye($clave));
     $de       = fn (int $usadas, ?int $max) => $max === null ? "{$usadas}, sin límite" : "{$usadas} de {$max}";
 @endphp
 
@@ -15,6 +15,7 @@
             'Desde'        => $licencia->inicio->format('d/m/Y'),
             'Zonas'        => $de($organizacion->zonas()->count(), $licencia->max_zonas),
             'Personas'     => $de($organizacion->plazasOcupadas(), $licencia->max_personas),
+            'Manual y fichas' => $licencia->incluye(\App\Models\Licencia::DOCUMENTACION) ? 'Incluidos' : 'No incluidos',
             'Producto'     => $licencia->incluye(\App\Models\Licencia::PRODUCTO) ? 'Incluido como piloto' : null,
         ] as $dato => $valor)
             @if(filled($valor))

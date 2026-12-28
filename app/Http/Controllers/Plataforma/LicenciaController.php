@@ -18,7 +18,7 @@ class LicenciaController extends Controller
             'cliente'      => $cliente,
             // Lo habitual es un año con el Diagnóstico entero.
             'licencia'     => $cliente->licencia ?? new Licencia([
-                'herramientas' => array_values(array_diff(array_keys(Licencia::herramientasDisponibles()), [Licencia::PRODUCTO])),
+                'herramientas' => array_values(array_diff(array_keys(Licencia::herramientasDisponibles()), [Licencia::PRODUCTO, Licencia::DOCUMENTACION])),
                 'inicio'       => Tarea::hoy(),
                 'fin'          => Tarea::hoy()->addYear()->subDay(),
             ]),
@@ -32,7 +32,11 @@ class LicenciaController extends Controller
     {
         $datos = $request->validate([
             'plan'           => ['nullable', 'string', 'max:60'],
-            'herramientas'   => ['required', 'array'],
+            'herramientas'   => ['required', 'array', function (string $campo, mixed $valor, \Closure $falla) {
+                if (is_array($valor) && in_array($valor, [[Licencia::DOCUMENTACION]], true)) {
+                    $falla('El manual acompaña a una herramienta: marca al menos una.');
+                }
+            }],
             'herramientas.*' => ['string', 'distinct', Rule::in(array_keys(Licencia::herramientasDisponibles()))],
             'max_zonas'      => ['nullable', 'integer', 'min:1', 'max:9999'],
             'max_personas'   => ['nullable', 'integer', 'min:1', 'max:9999'],

@@ -365,11 +365,11 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         // FN: redistribuir pesos entre factores que sí tengan campos activos
         $fn_pesos = [];
         $allRT = array_merge($allRN, $allRC);
-        if ($hasCampos($allRT))    $fn_pesos['rt'] = 0.40;
+        if ($hasCampos($allRT))    $fn_pesos['rt'] = Potencialidad::PESOS_FN['rt'];
         if ($hasCampos($aloj) || $hasCampos($rest) || $hasCampos($inter) || $hasCampos($trans) || $hasCampos($guia))
-                                   $fn_pesos['pt'] = 0.20;
-        if ($hasCampos($tt_campos)) $fn_pesos['tt'] = 0.20;
-        if ($hasCampos($i_campos))  $fn_pesos['i']  = 0.20;
+                                   $fn_pesos['pt'] = Potencialidad::PESOS_FN['pt'];
+        if ($hasCampos($tt_campos)) $fn_pesos['tt'] = Potencialidad::PESOS_FN['tt'];
+        if ($hasCampos($i_campos))  $fn_pesos['i']  = Potencialidad::PESOS_FN['i'];
 
         $fn_total = $this->totalPonderado($fn_pesos, [
             'rt' => $val_rt, 'pt' => $val_pt, 'tt' => $val_tt, 'i' => $val_i,
@@ -386,9 +386,9 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
 
         // FX: redistribuir pesos entre factores que sí tengan campos activos
         $fx_pesos = [];
-        if ($hasCampos($at_campos)) $fx_pesos['at'] = 0.40;
-        if ($hasCampos($mk_campos)) $fx_pesos['mk'] = 0.30;
-        if ($hasCampos($st_campos)) $fx_pesos['st'] = 0.30;
+        if ($hasCampos($at_campos)) $fx_pesos['at'] = Potencialidad::PESOS_FX['at'];
+        if ($hasCampos($mk_campos)) $fx_pesos['mk'] = Potencialidad::PESOS_FX['mk'];
+        if ($hasCampos($st_campos)) $fx_pesos['st'] = Potencialidad::PESOS_FX['st'];
 
         $fx_total = $this->totalPonderado($fx_pesos, [
             'at' => $val_afluencia, 'mk' => $val_marketing, 'st' => $val_superestructura,

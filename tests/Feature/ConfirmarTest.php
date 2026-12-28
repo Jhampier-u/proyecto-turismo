@@ -63,8 +63,9 @@ class ConfirmarTest extends TestCase
 
         // El pie común de los formularios, las 2 listas en su componente
         // común, la solicitud de validación, reconfigurar Potencialidad, 9 de borrar, retirar a alguien
-        // del equipo, suspender a un cliente, anular una invitación y quitar la foto.
-        $this->assertSame(17, $lugares);
+        // del equipo, suspender a un cliente, anular una invitación, quitar la foto, y borrar un
+        // documento, borrar un curso, emitir certificados y anular uno.
+        $this->assertSame(21, $lugares);
     }
 
     /**
@@ -85,7 +86,8 @@ class ConfirmarTest extends TestCase
     {
         foreach (File::allFiles(resource_path('views')) as $vista) {
             $fuente = $vista->getContents();
-            $borra  = substr_count($fuente, "@method('DELETE')");
+            // Anular un certificado tampoco tiene vuelta atrás, aunque no borre.
+            $borra  = substr_count($fuente, "@method('DELETE')") + substr_count($fuente, "'plataforma.certificados.anular'");
 
             if ($vista->getFilename() !== 'confirmar.blade.php') {
                 $this->assertSame($borra, substr_count($fuente, 'data-confirmar-peligro'), $vista->getRelativePathname());

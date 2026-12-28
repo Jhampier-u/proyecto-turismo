@@ -59,6 +59,10 @@ class Potencialidad
     /** FN y FX se cortan en 1 (escala 0–2) para situar el cuadrante. */
     public const UMBRAL_CUADRANTE = 1.0;
 
+    /** Pesos de cada factor. Los de los factores sin campos activos se reparten entre los demás. */
+    public const PESOS_FN = ['rt' => 0.40, 'pt' => 0.20, 'tt' => 0.20, 'i' => 0.20];
+    public const PESOS_FX = ['at' => 0.40, 'mk' => 0.30, 'st' => 0.30];
+
     public const CUADRANTES = [
         'alto'     => 'Alto Potencial Turístico',
         'endogeno' => 'Potencial Endógeno — Demanda Limitada',

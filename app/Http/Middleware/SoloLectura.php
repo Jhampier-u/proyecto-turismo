@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SoloLectura
 {
     /** Lo de cada persona con su cuenta no depende de la licencia. */
-    private const SIEMPRE = ['logout', 'profile.*', 'cuenta.*', 'avisos.*', 'password.*', 'codigo*', 'admin.soporte.*'];
+    private const SIEMPRE = ['logout', 'profile.*', 'cuenta.*', 'avisos.*', 'password.*', 'codigo*', 'admin.soporte.*', 'formacion.tutoria'];
 
     private const INICIOS = ['plataforma.inicio', 'admin.dashboard', 'operativo.dashboard'];
 

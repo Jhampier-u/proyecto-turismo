@@ -9,10 +9,13 @@
     $porValidar = auth()->user()->esJefe() ? \App\Models\SolicitudValidacion::porResolver(auth()->user())->count() : 0;
     $sinLeer    = auth()->user()->avisos()->whereNull('leido_at')->count();
 
+    $formacion  = ['texto' => 'Formación', 'destino' => route('formacion.index'), 'activa' => request()->routeIs('formacion.*')];
+
     $secciones = match (true) {
         auth()->user()->esSuperadmin() => [
             ['texto' => 'Inicio',   'destino' => route('plataforma.inicio'),         'activa' => request()->routeIs('plataforma.inicio')],
             ['texto' => 'Clientes', 'destino' => route('plataforma.clientes.index'), 'activa' => request()->routeIs('plataforma.clientes.*', 'operativo.*')],
+            ['texto' => 'Formación', 'destino' => route('plataforma.formacion'), 'activa' => request()->routeIs('plataforma.formacion', 'plataforma.cursos.*')],
         ],
         auth()->user()->esAdmin() => [
             ['texto' => 'Panel Admin', 'destino' => route('admin.dashboard'),     'activa' => request()->routeIs('admin.dashboard')],
@@ -21,6 +24,7 @@
             // Un admin entra a las pantallas de una zona desde aquí.
             ['texto' => 'Zonas',       'destino' => route('admin.zonas.index'),   'activa' => request()->routeIs('admin.zonas.*', 'operativo.*')],
             ['texto' => 'Organización', 'destino' => route('admin.organizacion'),  'activa' => request()->routeIs('admin.organizacion')],
+            $formacion,
         ],
         default => array_values(array_filter([
             ['texto' => 'Mis Zonas',   'destino' => route('operativo.dashboard'), 'activa' => request()->routeIs('operativo.dashboard')],
@@ -30,6 +34,7 @@
             auth()->user()->esJefe()
                 ? ['texto' => 'Mi equipo', 'destino' => route('mi-equipo.index'), 'activa' => request()->routeIs('mi-equipo.*')]
                 : null,
+            $formacion,
         ])),
     };
 
