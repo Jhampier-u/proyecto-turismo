@@ -1,16 +1,16 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `clientes-y-permisos`)
+**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `cuentas-e-invitaciones`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `clientes-y-permisos` (merge
-`6b5ddd9`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **983 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `cuentas-e-invitaciones` (merge
+`2f029d8`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1010 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
-(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hecho el bloque 1; sigue el 2,
-invitaciones y registro. No queda ninguna rama abierta.
+(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 y 2; sigue el 3,
+avisos y validaciones. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2161,7 +2161,7 @@ copia de datos reales; en esta máquina Docker estaba apagado.
 
 Suite: 966 → **983**.
 
-### Rama `cuentas-e-invitaciones` (28 de diciembre)
+### Rama `cuentas-e-invitaciones` — fusionada (merge `2f029d8`, 28 de diciembre de 2026)
 
 Bloque 2 del plan de clientes y cuentas. Plan: `plans/2026-12-28-cuentas-e-invitaciones.md`.
 

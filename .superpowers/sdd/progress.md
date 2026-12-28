@@ -21,6 +21,6 @@ Plan: `docs/superpowers/plans/2026-12-28-cuentas-e-invitaciones.md`.
 
 ## Pendiente
 
-- Fusionar (se pregunta).
+- Fusionada en `2f029d8`, **1010 tests** sobre `main`.
 - PostgreSQL y correo real antes de desplegar. Revisión jurídica de los textos legales.
 - Siguiente: bloque 3, avisos y validaciones.
