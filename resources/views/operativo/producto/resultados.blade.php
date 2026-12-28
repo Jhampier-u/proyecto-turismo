@@ -18,6 +18,7 @@
                 <x-matriz-sin-resultados :nombre="$nombre" :zona="$zona" :href="$evaluacion->ruta('edit')" />
             @else
                 <x-flash-exito />
+                <x-validacion :zona="$zona" :evaluacion="$evaluacion" />
 
                 @foreach($resultado->bloques as $bloque)
                     {{-- Con dos ejes un radar es una línea, y con doce meses no

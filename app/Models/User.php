@@ -27,6 +27,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'telefono' => 'encrypted',
             'terminos_at' => 'datetime',
+            'sin_correo' => 'array',
             // Sin este cast, un driver que devuelva la columna como string
             // haría fallar las comparaciones estrictas.
             'role_id' => 'integer',
@@ -96,6 +97,10 @@ class User extends Authenticatable
     // Relaciones
     public function role() {
         return $this->belongsTo(Role::class);
+    }
+
+    public function avisos() {
+        return $this->hasMany(Aviso::class);
     }
 
     public function zonasComoJefe() {

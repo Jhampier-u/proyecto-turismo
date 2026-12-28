@@ -194,6 +194,11 @@ class PermisosAdminTest extends TestCase
                 'operativo.involucrados.validar',
                 'operativo.evaluacion_potencialidad.reconfigurar',
                 'operativo.frecuentacion.validar',
+                // La validación la pide el equipo y la resuelve el jefe.
+                'operativo.validacion.pedir',
+                'operativo.validacion.retirar',
+                'operativo.validacion.validar',
+                'operativo.validacion.devolver',
             ],
         ];
     }

@@ -22,6 +22,7 @@
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />
+            <x-validacion :zona="$zona" :evaluacion="$evaluacion" />
 
             {{-- El error de cada campo está junto al campo, que puede quedar
                  miles de píxeles más abajo. --}}

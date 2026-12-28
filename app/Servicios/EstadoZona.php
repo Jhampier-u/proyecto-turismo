@@ -4,7 +4,9 @@ namespace App\Servicios;
 
 use App\Matrices\Registro;
 use App\Models\Involucrado;
+use App\Models\PotencialidadCamposActivos;
 use App\Models\SitioFrecuentacion;
+use App\Models\SolicitudValidacion;
 use App\Models\User;
 use App\Models\Zona;
 use Illuminate\Database\Eloquent\Model;
@@ -99,6 +101,11 @@ final class EstadoZona
     /** @var array<string, ?Model> evaluación cargada por clave de matriz */
     private array $evaluaciones = [];
 
+    private const PIDE_VALIDAR = 'Completa: ya puedes pedir la validación';
+
+    /** @var Collection<string, SolicitudValidacion> las abiertas, por matriz */
+    private readonly Collection $solicitudes;
+
     public function __construct(
         private readonly Zona $zona,
         private readonly User $usuario,
@@ -108,6 +115,8 @@ final class EstadoZona
 
             $this->evaluaciones[$clave] = $modelo::where('zona_id', $this->zona->id)->first();
         }
+
+        $this->solicitudes = SolicitudValidacion::abiertas()->with('user')->where('zona_id', $this->zona->id)->get()->keyBy('matriz');
     }
 
     public function papel(): string
@@ -552,21 +561,21 @@ final class EstadoZona
             );
         }
 
-        $respondidos = self::criteriosRespondidos($evaluacion);
+        $avance      = self::avanceDe($clave, $evaluacion);
 
         // Validar exige la matriz entera: confirmarla a medias la rechaza la
         // validación del controlador. Antes del guardado parcial un borrador
         // siempre estaba completo y no había diferencia; ahora ofrecer «lista
         // para validar» sobre 3 de 34 manda al jefe a un formulario que le
         // devolverá errores.
-        $completa = $respondidos === $entrada['criterios'];
+        $completa = self::completa($avance);
 
         return new FilaMatriz(
             clave:   $clave,
             nombre:  $entrada['nombre'],
             icono:   $entrada['icono'],
             estado:  'borrador',
-            detalle: "Borrador · {$respondidos} de {$entrada['criterios']} respondidos" . $firma,
+            detalle: "Borrador · {$avance['respondidos']} de {$avance['total']} respondidos" . $firma,
             // El admin sigue editando un borrador aunque esté completo -antes
             // se le mandaba a 'ver' como si ya no pudiera tocarlo, que era
             // falso: solo una matriz VALIDADA le queda cerrada, y esa rama
@@ -574,10 +583,26 @@ final class EstadoZona
             url:     route($entrada['rutas']['editar'], $this->zona->id),
             accion:  'Continuar',
             puedeValidar:    $completa && $this->usuario->esJefe(),
-            avisoValidacion: $completa && $this->usuario->esEquipo()
-                ? 'Lista para validar — avísale a ' . ($this->zona->jefe?->name ?? 'tu Jefe de Zona')
-                : null,
+            avisoValidacion: $this->avisoValidacion($clave, $completa),
         );
+    }
+
+    private function avisoValidacion(string $clave, bool $completa): ?string
+    {
+        $solicitud = $this->solicitudes->get($clave);
+
+        return self::textoDeSolicitud($this->usuario, $solicitud !== null, $solicitud?->user?->name)
+            ?? ($completa && $this->usuario->esEquipo() ? self::PIDE_VALIDAR : null);
+    }
+
+    /** Lo que dice una fila cuando ya hay una solicitud abierta. */
+    public static function textoDeSolicitud(User $usuario, bool $abierta, ?string $quien): ?string
+    {
+        return match (true) {
+            ! $abierta          => null,
+            $usuario->esJefe()  => ($quien ?? 'El equipo') . ' pide que la valides',
+            default             => 'Validación pedida',
+        };
     }
 
     /**
@@ -663,9 +688,7 @@ final class EstadoZona
             url:     route($entrada['rutas']['editar'], $this->zona->id),
             accion:  'Continuar',
             puedeValidar:    $lista && $this->usuario->esJefe(),
-            avisoValidacion: $lista && $this->usuario->esEquipo()
-                ? 'Lista para validar — avísale a ' . ($this->zona->jefe?->name ?? 'tu Jefe de Zona')
-                : null,
+            avisoValidacion: $this->avisoValidacion($clave, $lista),
         );
     }
 
@@ -757,9 +780,7 @@ final class EstadoZona
             url:     route($entrada['rutas']['editar'], $this->zona->id),
             accion:  'Continuar',
             puedeValidar:    $listaCompleta && $this->usuario->esJefe(),
-            avisoValidacion: $listaCompleta && $this->usuario->esEquipo()
-                ? 'Lista para validar — avísale a ' . ($this->zona->jefe?->name ?? 'tu Jefe de Zona')
-                : null,
+            avisoValidacion: $this->avisoValidacion($clave, $listaCompleta),
         );
     }
 
@@ -784,6 +805,29 @@ final class EstadoZona
             fn($valor, string $columna) => $valor !== null && self::esColumnaDeCriterio($columna),
             ARRAY_FILTER_USE_BOTH
         ));
+    }
+
+    /**
+     * Potencialidad solo cuenta los campos que el jefe dejó activos; las demás,
+     * todos sus criterios.
+     *
+     * @return array{respondidos: int, total: int}
+     */
+    public static function avanceDe(string $clave, Model $evaluacion): array
+    {
+        $activos = $clave === 'potencialidad'
+            ? PotencialidadCamposActivos::where('zona_id', $evaluacion->zona_id)->first()?->campos_activos
+            : null;
+
+        return $activos === null
+            ? ['respondidos' => self::criteriosRespondidos($evaluacion), 'total' => Registro::ENTRADAS[$clave]['criterios']]
+            : ['respondidos' => self::criteriosRespondidosDe($evaluacion, $activos), 'total' => count($activos)];
+    }
+
+    /** @param array{respondidos: int, total: int} $avance */
+    public static function completa(array $avance): bool
+    {
+        return $avance['total'] > 0 && $avance['respondidos'] === $avance['total'];
     }
 
     /**

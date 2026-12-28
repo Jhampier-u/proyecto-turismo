@@ -338,7 +338,7 @@ class InvolucradosTest extends TestCase
 
     /**
      * El admin escribe listas pero no las valida, y tampoco es el equipo: no
-     * recibe ni el botón ni el aviso de «avísale a tu jefe».
+     * recibe ni el botón ni «Pedir validación».
      */
     public function test_el_admin_ve_el_recuento_y_ninguna_accion_de_validar(): void
     {
@@ -356,11 +356,11 @@ class InvolucradosTest extends TestCase
             ->assertOk()
             ->assertSee('1 actor')
             ->assertDontSee('action="' . $this->urlValidar(), false)
-            ->assertDontSee('avísale a');
+            ->assertDontSee('Pedir validación');
     }
 
     /**
-     * El equipo ve el aviso de «avísale a tu jefe» cuando la lista está
+     * El equipo ve «Pedir validación» cuando la lista está
      * completa, pero no recibe el botón de validar que solo tiene el jefe.
      * Cubre el caso de uso del componente resumen-lista cuando la vista de
      * la lista cambió: el aviso no debe desaparecer al mover el botón.
@@ -384,7 +384,7 @@ class InvolucradosTest extends TestCase
             ->get($this->urlIndex($this->zona))
             ->assertOk()
             ->assertSee('1 actor')
-            ->assertSee('avísale a')
+            ->assertSee('Pedir validación')
             ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 

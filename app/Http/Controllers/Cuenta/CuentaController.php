@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Cuenta;
 
 use App\Http\Controllers\Controller;
 use App\Mail\Mensaje;
+use App\Models\Aviso;
 use App\Models\Bitacora;
 use App\Models\Navegador;
 use App\Models\User;
@@ -28,6 +29,7 @@ class CuentaController extends Controller
             'navegadores' => Navegador::where('user_id', $user->id)->where('expira_at', '>', now())->latest('updated_at')->get(),
             'respaldo'    => DB::table('codigos_respaldo')->where('user_id', $user->id)->count(),
             'conCodigo'   => (bool) config('turismo.codigo_acceso'),
+            'avisosPorCorreo' => Aviso::preferenciasDe($user),
         ]);
     }
 

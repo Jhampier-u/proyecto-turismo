@@ -32,6 +32,7 @@
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="paisaje" />
 
             <form method="POST" action="{{ route('operativo.evaluacion_paisaje.update', $zona->id) }}" id="form-paisaje">
                 @csrf

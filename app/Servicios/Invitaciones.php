@@ -65,6 +65,7 @@ final class Invitaciones
         }
 
         self::darZona($cuenta, $zona);
+        Avisos::zona($cuenta, $zona, true);
         Bitacora::anotar($organizacion->id, $quien, "Asignó a {$cuenta->name} a la zona {$zona->nombre}");
 
         return ['success' => "{$cuenta->name} ya tenía cuenta y ahora está en {$zona->nombre}."];
@@ -103,6 +104,13 @@ final class Invitaciones
             }
 
             Bitacora::anotar($user->organizacion_id, $user, 'Creó su cuenta desde una invitación');
+
+            $quienInvito = User::withoutGlobalScopes()->find($invitacion->invitada_por_user_id);
+            Avisos::dar([$quienInvito], 'invitacion', "{$user->name} aceptó tu invitación.", match (true) {
+                $quienInvito?->esJefe()  => route('mi-equipo.index', absolute: false),
+                $quienInvito?->esAdmin() => route('admin.users.index', absolute: false),
+                default                  => route('plataforma.clientes.show', $user->organizacion_id, false),
+            });
 
             return $user;
         });

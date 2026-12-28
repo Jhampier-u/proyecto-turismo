@@ -13,6 +13,7 @@
 
     <div class="py-6">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="frecuentacion" />
 
             @if($confirmada)
                 {{-- La consecuencia, solo a quien puede provocarla: con la lista
@@ -29,17 +30,13 @@
                 La franja de resumen sube el recuento de a medias y la acción
                 de validar arriba del todo, junto a la tabla: antes vivían
                 separados -el botón/aviso solo al final de la página-.
-                puedeValidar/avisoValidacion son el mismo mensaje para roles
-                distintos (jefe / equipo), así que viajan juntos aquí y ya no
-                se repiten al final.
+                Pedir la validación va arriba, en <x-validacion>.
             --}}
             <x-resumen-lista sustantivo="sitio" faltante="sin DET"
                              :total="$sitios->count()"
                              :incompletos="$incompletos"
                              :puede-validar="$puedeValidar"
-                             :ruta-validar="route('operativo.frecuentacion.validar', $zona->id)"
-                             :aviso-validacion="$avisoValidacion"
-                             :jefe="$zona->jefe?->name">
+                             :ruta-validar="route('operativo.frecuentacion.validar', $zona->id)">
                 {{--
                     Sin ST ningún sitio tiene ÍETP y la lista no se puede
                     validar aunque todos los sitios tengan su DET: es la

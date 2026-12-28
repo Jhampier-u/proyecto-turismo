@@ -4,6 +4,7 @@ namespace App\Servicios;
 
 use App\Matrices\Producto\Catalogo;
 use App\Models\EvaluacionProducto;
+use App\Models\SolicitudValidacion;
 use App\Models\User;
 use App\Models\Zona;
 use Illuminate\Support\Collection;
@@ -20,6 +21,9 @@ final class EstadoProducto
     /** @var array<string, Collection<int, EvaluacionProducto>> */
     private readonly array $evaluaciones;
 
+    /** @var Collection<int, SolicitudValidacion> las abiertas, por evaluación */
+    private readonly Collection $pedidas;
+
     public function __construct(private readonly Zona $zona, private readonly User $usuario)
     {
         $porMatriz = EvaluacionProducto::with('user')
@@ -29,6 +33,9 @@ final class EstadoProducto
             fn(string $clave) => $porMatriz->get($clave, collect()),
             array_combine(array_keys(Catalogo::ENTRADAS), array_keys(Catalogo::ENTRADAS))
         );
+
+        $this->pedidas = SolicitudValidacion::abiertas()->with('user')
+            ->where('zona_id', $zona->id)->whereNotNull('evaluacion_producto_id')->get()->keyBy('evaluacion_producto_id');
     }
 
     /** @param iterable<string> $estados los de todas las evaluaciones de una matriz */
@@ -152,7 +159,8 @@ final class EstadoProducto
             url:     $evaluacion->ruta('edit'),
             accion:  'Continuar',
             puedeValidar:    $completa && $this->usuario->esJefe(),
-            avisoValidacion: $completa ? $this->avisoAlEquipo('Lista para validar') : null,
+            avisoValidacion: EstadoZona::textoDeSolicitud($this->usuario, $this->pedidas->has($evaluacion->id), $this->pedidas->get($evaluacion->id)?->user?->name)
+                ?? ($completa && $this->usuario->esEquipo() ? 'Completa: ya puedes pedir la validación' : null),
         );
     }
 
@@ -165,7 +173,7 @@ final class EstadoProducto
         $listas       = $evaluaciones->reject->validada()
             ->filter(fn(EvaluacionProducto $e) => $e->instrumento()->completa($e->respuestas))->count();
 
-        $frase = $listas === 1 ? '1 lista para validar' : "{$listas} listas para validar";
+        $pedidas = $evaluaciones->filter(fn(EvaluacionProducto $e) => $this->pedidas->has($e->id))->count();
 
         return new FilaMatriz(
             clave:   $clave,
@@ -178,18 +186,12 @@ final class EstadoProducto
             url:     route('operativo.producto.matriz.edit', [$this->zona->id, $clave]),
             accion:  $n === 0 ? 'Empezar' : 'Abrir',
             avisoValidacion: match (true) {
-                $listas === 0            => null,
-                $this->usuario->esJefe() => $frase,
-                default                  => $this->avisoAlEquipo($frase),
+                $pedidas > 0 && $this->usuario->esJefe() => $pedidas === 1 ? 'Te piden validar 1' : "Te piden validar {$pedidas}",
+                $listas === 0 || $this->usuario->esAdmin() || $this->usuario->esSuperadmin() => null,
+                $this->usuario->esJefe() => $listas === 1 ? '1 lista para validar' : "{$listas} listas para validar",
+                default                  => ($listas === 1 ? '1 completa' : "{$listas} completas") . ($pedidas > 0 ? ", {$pedidas} con la validación pedida" : ': ya puedes pedir la validación'),
             },
         );
-    }
-
-    private function avisoAlEquipo(string $frase): ?string
-    {
-        return $this->usuario->esEquipo()
-            ? "{$frase} — avísale a " . ($this->zona->jefe?->name ?? 'tu Jefe de Zona')
-            : null;
     }
 
     /** La evaluación que el usuario tocó más recientemente en estas zonas. */

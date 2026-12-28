@@ -13,6 +13,7 @@
 
     <div class="py-6">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="involucrados" />
 
             @if($confirmada)
                 {{-- La consecuencia, solo a quien puede provocarla: con la lista
@@ -30,17 +31,13 @@
                 de validar arriba del todo, junto a la tabla: antes vivían
                 separados -"— sin responder —" fila por fila sin sumar en
                 ningún sitio, y el botón/aviso solo al final de la página-.
-                puedeValidar/avisoValidacion son el mismo mensaje para roles
-                distintos (jefe / equipo), así que viajan juntos aquí y ya no
-                se repiten al final.
+                Pedir la validación va arriba, en <x-validacion>.
             --}}
             <x-resumen-lista sustantivo="actor" plural="actores"
                              :total="$actores->count()"
                              :incompletos="$incompletos"
                              :puede-validar="$puedeValidar"
-                             :ruta-validar="route('operativo.involucrados.validar', $zona->id)"
-                             :aviso-validacion="$avisoValidacion"
-                             :jefe="$zona->jefe?->name" />
+                             :ruta-validar="route('operativo.involucrados.validar', $zona->id)" />
 
             <x-tarjeta :padding="false" class="overflow-hidden">
                 <x-tabla-desplazable>

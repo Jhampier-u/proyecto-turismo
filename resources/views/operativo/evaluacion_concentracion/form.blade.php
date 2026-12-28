@@ -68,6 +68,7 @@
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="concentracion" />
 
             <p class="mb-4 text-sm text-gray-700">Escribe cuántos hay. Si no hay ninguno, pon 0; si aún no lo has contado, deja la casilla vacía.</p>
 

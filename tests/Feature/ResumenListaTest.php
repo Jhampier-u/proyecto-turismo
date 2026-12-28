@@ -24,15 +24,12 @@ class ResumenListaTest extends TestCase
             'incompletos'     => 2,
             'puedeValidar'    => false,
             'rutaValidar'     => '/validar',
-            'avisoValidacion' => false,
-            'jefe'            => 'Ana Pérez',
         ], $props);
 
         return (string) $this->blade(
             '<x-resumen-lista :sustantivo="$sustantivo" :plural="$plural" :faltante="$faltante"
                               :total="$total" :incompletos="$incompletos"
-                              :puede-validar="$puedeValidar" :ruta-validar="$rutaValidar"
-                              :aviso-validacion="$avisoValidacion" :jefe="$jefe">'
+                              :puede-validar="$puedeValidar" :ruta-validar="$rutaValidar">'
             . $ranura .
             '</x-resumen-lista>',
             $props
@@ -180,22 +177,6 @@ class ResumenListaTest extends TestCase
         $html = $this->renderizar(['puedeValidar' => false]);
 
         $this->assertStringNotContainsString('action="/validar"', $html);
-    }
-
-    /**
-     * El equipo no recibe un botón gris: recibe el texto que dice quién valida.
-     * Es la regla global de «sin botones desactivados».
-     */
-    public function test_el_equipo_ve_a_quien_avisar_en_vez_de_un_boton(): void
-    {
-        $html = $this->renderizar([
-            'puedeValidar'    => false,
-            'avisoValidacion' => true,
-            'incompletos'     => 0,
-        ]);
-
-        $this->assertStringNotContainsString('action="/validar"', $html);
-        $this->assertStringContainsString('avísale a Ana Pérez', $html);
     }
 
     public function test_la_ranura_se_pinta_cuando_se_le_da_algo(): void

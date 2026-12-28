@@ -7,6 +7,7 @@ use App\Models\Zona;
 use App\Models\Lugar;
 use App\Models\User;
 use App\Models\InventarioImagen;
+use App\Servicios\Avisos;
 use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
 use Illuminate\Http\Request;
@@ -78,7 +79,10 @@ class ZonaController extends Controller
             $data['imagen_path'] = $request->file('imagen')->store('zonas');
         }
 
-        Zona::create($data);
+        $zona = Zona::create($data);
+        if ($zona->jefe !== null) {
+            Avisos::zona($zona->jefe, $zona, true);
+        }
 
         return redirect()->route('admin.zonas.index')->with('success', 'Zona creada correctamente.');
     }
@@ -115,10 +119,13 @@ class ZonaController extends Controller
             $data['imagen_path'] = null;
         }
 
+        $anterior = $zona->jefe;
         $zona->update($data);
 
         if ($zona->wasChanged('jefe_user_id')) {
-            Bitacora::anotar($zona->organizacion_id, Auth::user(), "Cambió el jefe de la zona {$zona->nombre} a " . ($zona->jefe()->first()?->name ?? 'nadie'));
+            $anterior && Avisos::zona($anterior, $zona, false);
+            $zona->unsetRelation('jefe')->jefe && Avisos::zona($zona->jefe, $zona, true);
+            Bitacora::anotar($zona->organizacion_id, Auth::user(), "Cambió el jefe de la zona {$zona->nombre} a " . ($zona->jefe?->name ?? 'nadie'));
         }
 
         return redirect()->route('admin.zonas.index')->with('success', 'Zona actualizada correctamente.');

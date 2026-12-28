@@ -78,7 +78,7 @@ class FrecuentacionTest extends TestCase
 
     /**
      * El admin escribe listas pero no las valida, y tampoco es el equipo: no
-     * recibe ni el botón ni el aviso de «avísale a tu jefe».
+     * recibe ni el botón ni «Pedir validación».
      */
     public function test_el_admin_ve_el_recuento_y_ninguna_accion_de_validar(): void
     {
@@ -99,11 +99,11 @@ class FrecuentacionTest extends TestCase
             ->assertOk()
             ->assertSee('1 sitio')
             ->assertDontSee('action="' . $this->urlValidar(), false)
-            ->assertDontSee('avísale a');
+            ->assertDontSee('Pedir validación');
     }
 
     /**
-     * El equipo ve el aviso de «avísale a tu jefe» cuando la lista está
+     * El equipo ve «Pedir validación» cuando la lista está
      * completa -sitios con DET y ST definida-, pero no recibe el botón de
      * validar, que solo tiene el Jefe de Zona. Mismo hueco que quedó sin
      * cubrir en la tarea de Involucrados: el brief de esta tarea trae tests
@@ -131,7 +131,7 @@ class FrecuentacionTest extends TestCase
             ->get($this->urlIndex($this->zona))
             ->assertOk()
             ->assertSee('1 sitio')
-            ->assertSee('avísale a')
+            ->assertSee('Pedir validación')
             ->assertDontSee('action="' . $this->urlValidar(), false);
     }
 

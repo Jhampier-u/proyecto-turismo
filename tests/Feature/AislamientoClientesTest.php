@@ -8,6 +8,7 @@ use App\Models\Invitacion;
 use App\Models\Lugar;
 use App\Models\Organizacion;
 use App\Models\SitioFrecuentacion;
+use App\Models\SolicitudValidacion;
 use App\Models\User;
 use App\Models\Zona;
 use Database\Seeders\SystemSeeder;
@@ -53,6 +54,7 @@ class AislamientoClientesTest extends TestCase
         $this->ids = [
             'zona' => $this->zonaAjena->id, 'user' => $this->jefeAjeno->id, 'lugare' => $this->zonaAjena->lugar_id,
             'cliente' => $this->ajeno->id, 'invitacion' => $invitacion->id, 'inventario' => $inventario->id, 'actor' => $actor->id, 'sitio' => $sitio->id,
+            'solicitud' => SolicitudValidacion::create(['zona_id' => $this->zonaAjena->id, 'matriz' => 'fit', 'clave_abierta' => 'x'])->id,
             'matriz' => array_key_first(\App\Matrices\Producto\Catalogo::ENTRADAS), 'evaluacion' => 1,
         ];
     }

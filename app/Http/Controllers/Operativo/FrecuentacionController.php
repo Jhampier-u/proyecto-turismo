@@ -54,7 +54,6 @@ class FrecuentacionController extends Controller
             // capacidad de seguir tocándola siempre.
             'puedeEditar'     => $user->esJefe() || ! $confirmada,
             'puedeValidar'    => ! $confirmada && $user->esJefe() && $listaCompleta,
-            'avisoValidacion' => ! $confirmada && $user->esEquipo() && $listaCompleta,
             // Para la franja de resumen (<x-resumen-lista>): ya estaban
             // calculados arriba para $listaCompleta, solo faltaba pasarlos.
             'incompletos' => $incompletos,
