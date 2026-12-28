@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
 use App\Models\Zona;
+use App\Servicios\ExcelZona;
 use App\Servicios\FichaZona;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 /**
- * La ficha de la zona en PDF. Está dentro del grupo con PerteneceAZona:
+ * La ficha de la zona en PDF, y sus resultados en Excel. Está dentro del grupo con PerteneceAZona:
  * la descargan los tres roles, cada uno en sus zonas.
  */
 class FichaZonaController extends Controller
@@ -27,5 +29,12 @@ class FichaZonaController extends Controller
             ->loadView('operativo.zona.ficha-pdf', FichaZona::datos($zona))
             ->setPaper('a4')
             ->download('ficha-' . Str::slug($zona->nombre) . '.pdf');
+    }
+
+    public function excel($zonaId)
+    {
+        $zona = Zona::findOrFail($zonaId);
+
+        return ExcelZona::libro($zona, Auth::user())->descargar('resultados-' . Str::slug($zona->nombre) . '.xlsx');
     }
 }

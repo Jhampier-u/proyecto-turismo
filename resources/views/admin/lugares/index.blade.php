@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <x-volver :href="route('admin.dashboard')" a="Panel de administración" class="mb-3" />
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-3">
             <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
                 Catálogo de Lugares Geográficos
             </h2>
@@ -14,23 +14,24 @@
     <div class="py-6">
             <x-flash-exito />
 
+            @if($cifras['total'] === 0)
+                <x-tarjeta>
+                    <p class="text-base text-gray-700">Todavía no hay lugares. Un lugar es el cantón, la parroquia o el sector donde están tus zonas.</p>
+                    <x-boton :href="route('admin.lugares.create')" class="mt-4">Crear el primero</x-boton>
+                </x-tarjeta>
+            @else
+            <x-cifras :cifras="[
+                [$cifras['total'], 'lugar', 'lugares', route('admin.lugares.index')],
+                [$cifras['sin_uso'], 'sin zonas', 'sin zonas', route('admin.lugares.index', ['uso' => 'sin'])],
+            ]" />
+
             <x-tarjeta class="overflow-hidden">
 
-                <form method="GET" action="{{ route('admin.lugares.index') }}"
-                      class="flex flex-wrap gap-3 mb-6">
-                    <input type="search" name="buscar" value="{{ $buscar }}"
-                           placeholder="Buscar por nombre"
-                           class="flex-1 min-w-64 text-base border-gray-300 rounded-lg shadow-sm
-                                  focus:ring-indigo-500 focus:border-indigo-500">
-                    <x-boton>
-                        Buscar
-                    </x-boton>
-                    @if($buscar !== '')
-                        <x-boton :href="route('admin.lugares.index')" variante="secundario">
-                            Limpiar
-                        </x-boton>
-                    @endif
-                </form>
+                <x-filtros :accion="route('admin.lugares.index')" :buscar="$buscar" ejemplo="Buscar por nombre"
+                           :activo="$buscar !== '' || $provincia !== '' || $sinUso" class="mb-6">
+                    <x-filtro-lista nombre="provincia" etiqueta="Provincia" todos="Provincia: todas" :opciones="$provincias" :valor="$provincia" />
+                    <x-filtro-lista nombre="uso" etiqueta="Uso" todos="Zonas: con y sin" :opciones="['sin' => 'Sin zonas']" :valor="$sinUso ? 'sin' : ''" />
+                </x-filtros>
 
                 @if($lugares->isEmpty())
                     <p class="text-base text-gray-600 py-8 text-center">
@@ -89,5 +90,6 @@
 
                 <div class="mt-4">{{ $lugares->links() }}</div>
             </x-tarjeta>
+            @endif
     </div>
 </x-app-layout>

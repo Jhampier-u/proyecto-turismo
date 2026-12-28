@@ -43,17 +43,51 @@ class ZonaController extends Controller
             'imagen'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
         ];
     }
-    public function index() {
-        $zonas = Zona::with(['lugar', 'jefe'])->withCount(['equipo', 'inventarios'])->paginate(10);
 
-        // progresoDe() resuelve el progreso de todas las zonas de la página con
-        // seis consultas fijas (una por matriz). Instanciar un EstadoZona por
-        // zona dentro de un map costaría 6 consultas por fila: un N+1 con las
-        // 10 zonas de cada página.
-        $progreso = EstadoZona::progresoDe($zonas->getCollection());
-        $producto = EstadoProducto::progresoDe($zonas->getCollection());
+    /** Cómo va una zona contando los dos módulos. */
+    private const AVANCES = ['sin_empezar' => 'Sin empezar', 'en_curso' => 'En curso', 'terminada' => 'Terminadas'];
 
-        return view('admin.zonas.index', compact('zonas', 'progreso', 'producto'));
+    private static function avanceDe(array ...$modulos): string
+    {
+        return match (0) {
+            array_sum(array_column($modulos, 'hechas')) + array_sum(array_column($modulos, 'borradores'))      => 'sin_empezar',
+            array_sum(array_column($modulos, 'sin_empezar')) + array_sum(array_column($modulos, 'borradores')) => 'terminada',
+            default => 'en_curso',
+        };
+    }
+
+    public function index(Request $request) {
+        $buscar = $this->filtro($request, 'buscar');
+        $lugar  = $this->filtroId($request, 'lugar');
+        $jefe   = $this->filtroId($request, 'jefe', 'sin');
+        $avance = $this->filtro($request, 'avance');
+        $avance = isset(self::AVANCES[$avance]) ? $avance : '';
+
+        // El avance no está en ninguna columna: se calcula para todas las zonas,
+        // con un número fijo de consultas, y luego se filtra y se pagina.
+        $todas    = Zona::orderBy('nombre')->orderBy('id')->get();
+        $progreso = EstadoZona::progresoDe($todas);
+        $producto = EstadoProducto::progresoDe($todas);
+        $avances  = $todas->mapWithKeys(fn(Zona $z) => [$z->id => self::avanceDe($progreso[$z->id], $producto[$z->id])]);
+
+        $zonas = Zona::with(['lugar', 'jefe'])->withCount(['equipo', 'inventarios'])
+            ->when($buscar !== '', fn($q) => $q->whereLike('nombre', "%{$buscar}%"))
+            ->when($lugar !== '', fn($q) => $q->where('lugar_id', $lugar))
+            ->when($jefe === 'sin', fn($q) => $q->whereNull('jefe_user_id'))
+            ->when($jefe !== '' && $jefe !== 'sin', fn($q) => $q->where('jefe_user_id', $jefe))
+            ->when($avance !== '', fn($q) => $q->whereKey($avances->filter(fn(string $a) => $a === $avance)->keys()))
+            ->orderBy('nombre')->orderBy('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.zonas.index', compact('zonas', 'progreso', 'producto', 'buscar', 'lugar', 'jefe', 'avance') + [
+            'avances' => self::AVANCES,
+            'lugares' => Lugar::whereIn('id', $todas->pluck('lugar_id'))->orderBy('nombre')->pluck('nombre', 'id'),
+            'jefes'   => User::whereIn('id', $todas->pluck('jefe_user_id')->filter())->orderBy('name')->pluck('name', 'id'),
+            'cifras'  => ['total' => $todas->count(), 'sin_jefe' => $todas->whereNull('jefe_user_id')->count()]
+                + array_replace(array_fill_keys(array_keys(self::AVANCES), 0), $avances->countBy()->all()),
+            'hayLugares' => $todas->isNotEmpty() || Lugar::exists(),
+        ]);
     }
 
     public function create() {

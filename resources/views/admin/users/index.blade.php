@@ -29,38 +29,27 @@
                 <x-invitaciones-pendientes :invitaciones="$invitaciones" con-rol class="mt-5 border-t border-gray-200 pt-4" />
             </x-tarjeta>
 
+            <x-cifras :cifras="[
+                [$cifras['total'], 'usuario', 'usuarios', route('admin.users.index')],
+                [$cifras['jefes'], 'jefe de zona', 'jefes de zona', route('admin.users.index', ['rol' => \App\Models\User::ROL_JEFE])],
+                [$cifras['equipo'], 'en equipo de campo', 'en equipos de campo', route('admin.users.index', ['rol' => \App\Models\User::ROL_EQUIPO])],
+                [$cifras['sin_zona'], 'sin zona', 'sin zona', route('admin.users.index', ['zona' => 'sin'])],
+            ]" />
+
             <x-tarjeta :padding="false" class="overflow-hidden">
                 <div class="p-6 text-gray-900">
 
-                    <form method="GET" action="{{ route('admin.users.index') }}"
-                          class="flex flex-wrap gap-3 mb-6">
-                        <input type="search" name="buscar" value="{{ $buscar }}"
-                               placeholder="Buscar por nombre o correo"
-                               class="flex-1 min-w-64 text-base border-gray-300 rounded-lg shadow-sm
-                                      focus:ring-indigo-500 focus:border-indigo-500">
+                    <x-filtros :accion="route('admin.users.index')" :buscar="$buscar" ejemplo="Buscar por nombre o correo"
+                               :activo="$buscar !== '' || $rol !== '' || $deZona !== ''" class="mb-6">
+                        <x-filtro-lista nombre="rol" etiqueta="Rol" todos="Rol: todos"
+                                        :opciones="$roles->mapWithKeys(fn($r) => [$r->id => $r->etiqueta()])" :valor="$rol" />
+                        <x-filtro-lista nombre="zona" etiqueta="Zona" todos="Zona: todas"
+                                        :opciones="collect(['sin' => 'Sin zona'])->union($zonas)" :valor="$deZona" />
+                    </x-filtros>
 
-                        <select name="rol"
-                                class="text-base border-gray-300 rounded-lg shadow-sm
-                                       focus:ring-indigo-500 focus:border-indigo-500">
-                            <option value="">Todos los roles</option>
-                            @foreach($roles as $unRol)
-                                <option value="{{ $unRol->id }}" @selected((string) $rol === (string) $unRol->id)>
-                                    {{ $unRol->etiqueta() }}
-                                </option>
-                            @endforeach
-                        </select>
-
-                        <x-boton>
-                            Buscar
-                        </x-boton>
-
-                        @if($buscar !== '' || $rol)
-                            <x-boton :href="route('admin.users.index')" variante="secundario">
-                                Limpiar
-                            </x-boton>
-                        @endif
-                    </form>
-
+                    @if($users->isEmpty())
+                        <p class="text-base text-gray-600 py-8 text-center">No hay usuarios que coincidan con la búsqueda.</p>
+                    @else
                     <x-tabla-desplazable>
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
@@ -148,6 +137,7 @@
                             </tbody>
                         </table>
                     </x-tabla-desplazable>
+                    @endif
 
                     <div class="mt-4">
                         {{ $users->links() }}

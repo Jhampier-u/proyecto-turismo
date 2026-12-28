@@ -71,6 +71,10 @@ class RegistroMatricesTest extends TestCase
             'operativo.zona.panel',
             // La ficha PDF de la zona: resume sus matrices, no es una.
             'operativo.zona.ficha',
+            // Lo mismo en Excel, y los resultados de varias zonas juntos.
+            'operativo.zona.excel',
+            'operativo.comparar',
+            'operativo.comparar.excel',
             // Pedir, retirar, validar y devolver: valen para cualquier matriz.
             'operativo.validacion.pedir',
             'operativo.validacion.retirar',

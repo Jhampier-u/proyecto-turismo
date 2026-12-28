@@ -2233,11 +2233,31 @@ Bloque 4 del plan de clientes y cuentas, primera parte. Plan: `plans/2026-12-28-
 
 **Al actualizar otra máquina:** `php artisan migrate`, `php artisan storage:link` y `npm run build`.
 
-**Falta del bloque 4:** comparar zonas, exportar a Excel, resumen y filtros de Lugares, Usuarios y
-Zonas, y el mapa. Recordar por correo un plazo que vence necesita un programador de tareas en el
+Recordar por correo un plazo que vence necesita un programador de tareas en el
 servidor. **Sin comprobar:** PostgreSQL y un correo real.
 
 Suite: 1059 → **1081**.
+
+### Rama `comparar-y-excel` (28 de diciembre)
+
+Bloque 4, segunda parte. Plan: `plans/2026-12-28-comparar-y-excel.md`. **Sin migraciones ni librerías nuevas.**
+
+- **Comparar zonas** (`/comparar`, `App\Servicios\Comparacion`): de 2 a 6 zonas, elegidas en la
+  dirección. Solo lo validado y sin calcular nada nuevo: las barras salen de la misma cifra que
+  enseña la tabla. Cada persona compara las suyas; el superadmin no entra.
+- **Excel** (`App\Servicios\Excel` y `ExcelZona`): resumen, una hoja por matriz validada e
+  inventario; la comparación también se descarga. El generador es propio: OpenSpout pide PHP 8.3 y
+  PhpSpreadsheet pide GD. Comprobado con Microsoft Excel. Las cifras van como números, con los
+  decimales que se ven en pantalla.
+- **Lugares, Usuarios y Zonas:** cifras arriba que llevan a la lista filtrada (`<x-cifras>`),
+  filtros comunes (`<x-filtros>`, `<x-filtro-lista>`) y el siguiente paso si no hay nada. Una zona
+  está «terminada» cuando lo están Diagnóstico y Producto.
+- **Corregido:** en PostgreSQL la búsqueda distinguía mayúsculas (`whereLike`), un filtro con letras
+  donde va un número habría dado error, y la lista de zonas se paginaba sin orden.
+
+**Falta del bloque 4:** el mapa; antes hay que guardar coordenadas de zonas y recursos.
+
+Suite: 1081 → **1103**.
 
 ## 4. Lo que hay que saber para continuar
 

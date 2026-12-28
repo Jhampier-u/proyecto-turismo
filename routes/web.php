@@ -9,6 +9,7 @@ use App\Http\Controllers\Cuenta\CuentaController;
 use App\Http\Controllers\Cuenta\FotoController;
 use App\Http\Controllers\Cuenta\InvitacionController;
 use App\Http\Controllers\Operativo\ActividadController;
+use App\Http\Controllers\Operativo\ComparacionController;
 use App\Http\Controllers\Operativo\DashboardController;
 use App\Http\Controllers\Operativo\EvaluacionConcentracionController;
 use App\Http\Controllers\Operativo\EvaluacionFetController;
@@ -115,6 +116,9 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/mis-zonas', [DashboardController::class, 'index'])->name('operativo.dashboard');
 
+    Route::get('/comparar',      [ComparacionController::class, 'index'])->name('operativo.comparar');
+    Route::get('/comparar.xlsx', [ComparacionController::class, 'excel'])->name('operativo.comparar.excel');
+
     Route::get('/actividad',   [ActividadController::class, 'index'])->name('actividad.index');
     Route::get('/por-validar', [ValidacionController::class, 'index'])->name('validaciones.index');
 
@@ -128,7 +132,8 @@ Route::middleware(['auth', 'personal'])->group(function () {
     Route::prefix('operativo/zona/{zona}')->middleware('zona')->name('operativo.')->group(function () {
 
         Route::get('/', [ZonaPanelController::class, 'show'])->name('zona.panel');
-        Route::get('/ficha.pdf', [FichaZonaController::class, 'descargar'])->name('zona.ficha');
+        Route::get('/ficha.pdf',       [FichaZonaController::class, 'descargar'])->name('zona.ficha');
+        Route::get('/resultados.xlsx', [FichaZonaController::class, 'excel'])->name('zona.excel');
 
         Route::post('/validacion/{matriz}/{evaluacion?}', [ValidacionController::class, 'pedir'])
             ->whereIn('matriz', [...array_keys(Registro::matrices()), ...array_keys(Catalogo::ENTRADAS)])->where('evaluacion', '[0-9]{1,18}')
