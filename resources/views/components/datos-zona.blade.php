@@ -25,5 +25,10 @@
         @endif
     </dl>
 
-    <x-desglose-estados :progreso="$progreso" />
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <x-desglose-estados :progreso="$progreso" />
+        @if(auth()->user()->esJefe())
+            <x-boton :href="route('operativo.tareas.index', $zona->id)" variante="secundario" tamano="compacto">Repartir tareas</x-boton>
+        @endif
+    </div>
 </x-tarjeta>

@@ -7,21 +7,20 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Avisos y validaciones (bloque 3)
+# Progreso — Inicios por rol (bloque 4, primera parte)
 
-Rama: `avisos-y-validaciones` sobre `main`. Suite: 1010 → **1059 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-avisos-y-validaciones.md`.
+Rama: `inicios-por-rol` sobre `main`. Suite: 1059 → **1081 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-inicios-por-rol.md`.
 
 ## Hecho
 
-- Las tres tareas del plan. Doce sabotajes: diez cazados; de los otros dos, uno era una condición
-  que sobraba (quitada) y el otro ya tiene su test.
+- Las cuatro tareas del plan. Quince sabotajes, todos cazados.
 - Migración de ida y vuelta sobre una copia de datos reales.
-- Recorrido en navegador con correo local: pedir, retirar, devolver, validar, reabrir, avisos y
-  preferencias. Sin desbordes a 375, 768 y 1280 px.
+- Recorrido en navegador: repartir, reasignar, quitar, foto y los cuatro inicios. Sin desbordes a
+  375, 768 y 1280 px.
 
 ## Pendiente
 
-- Fusionada en `a77ad2a`, **1059 tests** sobre `main`.
+- Fusionar (se pregunta).
 - PostgreSQL y correo real antes de desplegar.
-- Siguiente: bloque 4, inicios por rol y foto de perfil.
+- Siguiente: segunda parte del bloque 4: comparar zonas, Excel y las listas de gestión.

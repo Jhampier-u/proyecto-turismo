@@ -1,4 +1,4 @@
-@props(['fila', 'zona' => null, 'veredicto' => null])
+@props(['fila', 'zona' => null, 'veredicto' => null, 'tarea' => null])
 
 @php
     // El color codifica SOLO el estado. La identidad la dan icono y nombre.
@@ -35,6 +35,10 @@
 
         @if($veredicto)
             <x-veredicto :veredicto="$veredicto" ajustable class="mt-1" />
+        @endif
+
+        @if($tarea && $fila->estado !== 'validada')
+            <p class="mt-0.5 text-sm {{ $tarea->atrasada() ? 'text-red-700' : 'text-gray-600' }}">{{ $tarea->user_id === auth()->id() ? 'A tu cargo' : "A cargo de {$tarea->user->name}" }}{{ $tarea->vence_el ? ', ' . mb_strtolower($tarea->plazo()) : '' }}</p>
         @endif
 
         {{-- Sin botones desactivados: va el texto que dice en qué punto está. --}}

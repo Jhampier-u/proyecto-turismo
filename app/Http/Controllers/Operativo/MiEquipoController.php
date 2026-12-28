@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Operativo;
 use App\Http\Controllers\Controller;
 use App\Models\Bitacora;
 use App\Models\Invitacion;
+use App\Models\Tarea;
 use App\Models\User;
 use App\Models\Zona;
 use App\Servicios\Avisos;
@@ -57,6 +58,7 @@ class MiEquipoController extends Controller
     public function destroy(Zona $zona, User $user)
     {
         if ($this->zonaPropia($zona)->equipo()->detach($user->id)) {
+            Tarea::where('zona_id', $zona->id)->where('user_id', $user->id)->delete();
             Avisos::zona($user, $zona, false);
         }
         Bitacora::anotar($zona->organizacion_id, Auth::user(), "Retiró a {$user->name} de la zona {$zona->nombre}");

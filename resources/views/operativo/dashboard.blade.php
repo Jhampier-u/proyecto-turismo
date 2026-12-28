@@ -22,6 +22,59 @@
             </div>
             @else
 
+            @if(auth()->user()->esJefe())
+                @if($solicitudes->isNotEmpty() || $plazos->isNotEmpty())
+                    <div class="grid grid-cols-1 {{ $solicitudes->isNotEmpty() && $plazos->isNotEmpty() ? 'lg:grid-cols-2' : '' }} gap-6 mb-6 items-start">
+                        @if($solicitudes->isNotEmpty())
+                            <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">Por validar</h3>
+                                <x-lista-solicitudes :solicitudes="$solicitudes->take(4)" />
+                                @if($solicitudes->count() > 4)
+                                    <a href="{{ route('validaciones.index') }}" class="block border-t border-gray-200 py-3 text-sm text-indigo-700 hover:underline">Ver las {{ $solicitudes->count() }}</a>
+                                @endif
+                            </x-tarjeta>
+                        @endif
+                        @if($plazos->isNotEmpty())
+                            <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                                <h3 class="text-lg font-semibold text-gray-900">Plazos próximos</h3>
+                                <x-lista-tareas :tareas="$plazos->take(4)" con-persona />
+                                @if($plazos->count() > 4)
+                                    <details class="border-t border-gray-200">
+                                        <summary class="cursor-pointer py-3 text-sm text-indigo-700">Ver {{ $plazos->count() - 4 }} más</summary>
+                                        <x-lista-tareas :tareas="$plazos->slice(4)" con-persona />
+                                    </details>
+                                @endif
+                            </x-tarjeta>
+                        @endif
+                    </div>
+                @endif
+            @elseif($tareas->isNotEmpty() || $devueltas->isNotEmpty() || $completadas->isNotEmpty())
+                <div class="grid grid-cols-1 {{ $devueltas->isNotEmpty() ? 'lg:grid-cols-2' : '' }} gap-6 mb-6 items-start">
+                    @if($devueltas->isNotEmpty())
+                        <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Para corregir</h3>
+                            <x-lista-solicitudes :solicitudes="$devueltas" />
+                        </x-tarjeta>
+                    @endif
+                    @if($tareas->isNotEmpty() || $completadas->isNotEmpty())
+                        <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Mis tareas</h3>
+                            @if($tareas->isEmpty())
+                                <p class="py-4 text-base text-gray-700">Terminaste todas tus tareas.</p>
+                            @else
+                                <x-lista-tareas :tareas="$tareas" />
+                            @endif
+                            @if($completadas->isNotEmpty())
+                                <details class="border-t border-gray-200">
+                                    <summary class="cursor-pointer py-3 text-sm text-indigo-700">Completadas ({{ $completadas->count() }})</summary>
+                                    <x-lista-tareas :tareas="$completadas" />
+                                </details>
+                            @endif
+                        </x-tarjeta>
+                    @endif
+                </div>
+            @endif
+
             {{-- ═══ SIGUIENTE PASO ═══════════════════════════════════════════════
                  El dashboard como punto de partida, no como índice: arriba, lo
                  siguiente que toca hacer. Con cero actividad todavía, solo se
@@ -187,6 +240,16 @@
                 </x-tarjeta>
                 @endforeach
             </div>
+
+            @if(($actividad ?? collect())->isNotEmpty())
+                <x-tarjeta :padding="false" class="mt-6 px-4 sm:px-6 pt-5 pb-2">
+                    <div class="flex items-baseline justify-between gap-4">
+                        <h3 class="text-lg font-semibold text-gray-900">Actividad del equipo</h3>
+                        <a href="{{ route('actividad.index') }}" class="text-sm text-indigo-700 hover:underline">Ver toda</a>
+                    </div>
+                    <x-lista-actividad :actividad="$actividad" />
+                </x-tarjeta>
+            @endif
             @endif
 
     </div>

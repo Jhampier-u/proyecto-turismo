@@ -1,8 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
-            Panel de administración
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">Panel de administración</h2>
+            <div class="flex flex-wrap gap-3">
+                <x-boton :href="route('admin.users.index')" variante="secundario">Invitar</x-boton>
+                <x-boton :href="route('admin.zonas.create')">+ Nueva zona</x-boton>
+            </div>
+        </div>
     </x-slot>
 
     @php
@@ -16,6 +20,7 @@
 
     <div class="py-6">
         <x-flash-exito />
+        <x-enlace-invitacion />
         <p data-cifras class="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-700">
             <span>
                 <a href="{{ route('admin.users.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['usuarios'], 'usuario', 'usuarios') }}</a>
@@ -55,6 +60,23 @@
                 </x-tarjeta>
             @endif
         </section>
+
+        @if($actividad->isNotEmpty() || $invitaciones->isNotEmpty())
+            <div class="mb-8 grid gap-6 items-start {{ $actividad->isNotEmpty() && $invitaciones->isNotEmpty() ? 'xl:grid-cols-2' : '' }}">
+                @if($actividad->isNotEmpty())
+                    <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Actividad reciente</h3>
+                            <a href="{{ route('actividad.index') }}" class="text-sm text-indigo-700 hover:underline">Ver toda</a>
+                        </div>
+                        <x-lista-actividad :actividad="$actividad" />
+                    </x-tarjeta>
+                @endif
+                @if($invitaciones->isNotEmpty())
+                    <x-tarjeta><x-invitaciones-pendientes :invitaciones="$invitaciones" con-rol /></x-tarjeta>
+                @endif
+            </div>
+        @endif
 
         <section>
             <h3 class="text-lg font-semibold text-gray-900 mb-3">Avance de las zonas</h3>

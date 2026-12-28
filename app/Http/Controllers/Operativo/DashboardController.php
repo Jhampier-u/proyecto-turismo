@@ -3,9 +3,14 @@
 namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
+use App\Models\SolicitudValidacion;
+use App\Models\Tarea;
+use App\Models\User;
 use App\Models\Zona;
+use App\Servicios\Actividades;
 use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
+use App\Servicios\Tareas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -17,6 +22,9 @@ class DashboardController extends Controller
      * aquí cae al de por defecto.
      */
     private const ORDENES = ['nombre', 'lugar', 'progreso'];
+
+    /** Con cuántos días de margen un plazo sale en el inicio del jefe. */
+    private const DIAS_PROXIMOS = 7;
 
     private const DIRECCIONES = ['asc', 'desc'];
 
@@ -34,7 +42,7 @@ class DashboardController extends Controller
         }
 
         if ($user->esSuperadmin()) {
-            return redirect()->route('plataforma.clientes.index');
+            return redirect()->route('plataforma.inicio');
         }
 
         $zonas = match (true) {
@@ -84,7 +92,51 @@ class DashboardController extends Controller
 
         $zonas = $this->ordenar($zonas, $progreso, $orden, $dir);
 
-        return view('operativo.dashboard', compact('zonas', 'progreso', 'producto', 'proximoPaso', 'resumen', 'orden', 'dir'));
+        $inicio = $user->esJefe() ? $this->paraJefe($user, $zonas) : $this->paraEquipo($user, $zonas);
+
+        // Con tareas propias ya sabe por dónde empezar: el consejo sobra.
+        if (($inicio['tareas'] ?? collect())->isNotEmpty()) {
+            $proximoPaso['siguiente'] = null;
+
+            // Y la que dejó a medias, si es una tarea, ya está en esa lista.
+            $ultima = $proximoPaso['ultima'];
+            if ($ultima && $inicio['tareas']->contains(fn (array $t) => $t['tarea']->zona_id === $ultima['zona']->id && $t['tarea']->matriz === $ultima['fila']->clave)) {
+                $proximoPaso['ultima'] = null;
+            }
+        }
+
+        return view('operativo.dashboard', compact('zonas', 'progreso', 'producto', 'proximoPaso', 'resumen', 'orden', 'dir') + $inicio);
+    }
+
+    /** Lo que espera su respuesta, los plazos que se acercan y qué ha hecho su equipo. */
+    private function paraJefe(User $jefe, Collection $zonas): array
+    {
+        $tareas = Tarea::whereIn('zona_id', $zonas->modelKeys())->whereNotNull('vence_el')->with(['zona', 'user'])->get()
+            ->filter(fn (Tarea $t) => $t->diasQueQuedan() <= self::DIAS_PROXIMOS);
+
+        return [
+            'solicitudes' => SolicitudValidacion::porResolver($jefe)->with(['zona', 'evaluacionProducto', 'user'])->oldest('id')->get(),
+            'plazos'      => Tareas::conEstado($tareas)->where('estado', '!=', 'hecha')->values(),
+            'actividad'   => Actividades::recientes($zonas->modelKeys()),
+        ];
+    }
+
+    /** Sus tareas, lo que le devolvieron y lo que ya le validaron. */
+    private function paraEquipo(User $user, Collection $zonas): array
+    {
+        $tareas = Tareas::conEstado($user->tareas()->whereIn('zona_id', $zonas->modelKeys())->with('zona')->get());
+
+        // La última de cada matriz: si ya la volvió a pedir, no está devuelta.
+        $devueltas = SolicitudValidacion::whereIn('zona_id', $zonas->modelKeys())->where('estado', '!=', 'retirada')
+            ->with(['zona', 'evaluacionProducto', 'resueltaPor'])->latest('id')->get()
+            ->unique(fn (SolicitudValidacion $s) => $s->deLaMatriz()->claveAbierta())
+            ->filter(fn (SolicitudValidacion $s) => $s->estado === 'devuelta' && $s->user_id === $user->id && ! $s->deLaMatriz()->validada());
+
+        return [
+            'tareas'      => $tareas->where('estado', '!=', 'hecha')->values(),
+            'devueltas'   => $devueltas->values(),
+            'completadas' => $tareas->where('estado', 'hecha')->values(),
+        ];
     }
 
     /**

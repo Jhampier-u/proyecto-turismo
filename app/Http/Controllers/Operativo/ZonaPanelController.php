@@ -20,7 +20,7 @@ class ZonaPanelController extends Controller
 {
     public function show($zonaId)
     {
-        $zona       = Zona::with('lugar', 'jefe', 'equipo')->findOrFail($zonaId);
+        $zona       = Zona::with('lugar', 'jefe', 'equipo', 'tareas.user')->findOrFail($zonaId);
         $estado     = new EstadoZona($zona, Auth::user());
         $veredictos = Veredictos::deZona($zona);
 
@@ -29,6 +29,6 @@ class ZonaPanelController extends Controller
             'producto'    => EstadoProducto::progresoDe(collect([$zona]))[$zona->id],
         ];
 
-        return view('operativo.zona.panel', compact('zona', 'estado', 'veredictos', 'progreso'));
+        return view('operativo.zona.panel', compact('zona', 'estado', 'veredictos', 'progreso') + ['tareas' => $zona->tareas->keyBy('matriz')]);
     }
 }

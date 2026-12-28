@@ -24,7 +24,7 @@
                             <h3 class="text-lg font-semibold text-gray-900 mb-3">{{ $grupo['titulo'] }}</h3>
 
                             @foreach($grupo['filas'] as $fila)
-                                <x-fila-matriz :fila="$fila" :veredicto="$veredictos[$fila->clave] ?? null" />
+                                <x-fila-matriz :fila="$fila" :veredicto="$veredictos[$fila->clave] ?? null" :tarea="$tareas->get($fila->clave)" />
                             @endforeach
                         </x-tarjeta>
                     @endforeach

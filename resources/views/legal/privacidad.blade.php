@@ -2,7 +2,7 @@
     <h1 class="text-xl font-semibold text-gray-900">Política de privacidad</h1>
     <div class="mt-4 space-y-4 text-base text-gray-700">
         <h2 class="font-semibold text-gray-900">Qué guardamos de ti</h2>
-        <p>Tu nombre, usuario y correo y, si los escribes, tu teléfono y tu cargo. También qué zonas tienes asignadas, qué matrices editas, cuándo entras, desde qué dirección de internet y con qué navegador.</p>
+        <p>Tu nombre, usuario y correo y, si los escribes, tu teléfono, tu cargo y tu foto. También qué zonas tienes asignadas, qué matrices editas, cuándo entras, desde qué dirección de internet y con qué navegador.</p>
         <h2 class="font-semibold text-gray-900">Para qué</h2>
         <p>Para darte acceso, saber quién respondió cada matriz y proteger tu cuenta. No vendemos tus datos ni los usamos para publicidad.</p>
         <h2 class="font-semibold text-gray-900">Quién los ve</h2>

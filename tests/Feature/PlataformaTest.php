@@ -27,7 +27,7 @@ class PlataformaTest extends TestCase
     public function test_crea_un_cliente_y_quien_lo_administra(): void
     {
         $this->actingAs($this->super);
-        $this->get('/dashboard')->assertRedirect(route('plataforma.clientes.index'));
+        $this->get('/dashboard')->assertRedirect(route('plataforma.inicio'));
         $this->get('/plataforma/clientes')->assertOk()->assertSee('Todavía no hay clientes.');
         $this->get('/plataforma/clientes/create')->assertOk();
 
@@ -55,7 +55,7 @@ class PlataformaTest extends TestCase
         }
         $this->actingAs($this->super)->get('/admin/users')->assertForbidden();
         $this->get('/mi-equipo')->assertForbidden();
-        $this->get('/mis-zonas')->assertRedirect(route('plataforma.clientes.index'));
+        $this->get('/mis-zonas')->assertRedirect(route('plataforma.inicio'));
     }
 
     public function test_un_admin_no_puede_dar_el_rol_de_admin_ni_el_de_superadmin(): void

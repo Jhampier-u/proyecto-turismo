@@ -139,6 +139,8 @@ class FranjaMatrizTest extends TestCase
      */
     public function test_pinta_quien_edito_por_ultima_vez_y_cuando(): void
     {
+        // Un segundo entre guardar y pintar ya no es «ahora mismo».
+        $this->freezeTime();
         $this->actingAs($this->jefe);
 
         $autor = User::factory()->create(['name' => 'Ana Torres']);

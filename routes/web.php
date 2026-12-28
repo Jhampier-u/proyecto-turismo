@@ -6,7 +6,9 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ZonaController;
 use App\Http\Controllers\Cuenta\AvisoController;
 use App\Http\Controllers\Cuenta\CuentaController;
+use App\Http\Controllers\Cuenta\FotoController;
 use App\Http\Controllers\Cuenta\InvitacionController;
+use App\Http\Controllers\Operativo\ActividadController;
 use App\Http\Controllers\Operativo\DashboardController;
 use App\Http\Controllers\Operativo\EvaluacionConcentracionController;
 use App\Http\Controllers\Operativo\EvaluacionFetController;
@@ -23,10 +25,12 @@ use App\Http\Controllers\Operativo\InventarioController;
 use App\Http\Controllers\Operativo\InvolucradosController;
 use App\Http\Controllers\Operativo\MiEquipoController;
 use App\Http\Controllers\Operativo\ProductoController;
+use App\Http\Controllers\Operativo\TareaController;
 use App\Http\Controllers\Operativo\ValidacionController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\Plataforma\ClienteController;
+use App\Http\Controllers\Plataforma\InicioController;
 use App\Matrices\Producto\Catalogo;
 use App\Matrices\Registro;
 use Illuminate\Support\Facades\Auth;
@@ -43,7 +47,7 @@ Route::get('/dashboard', function () {
     session()->reflash();
 
     return redirect()->route(match (true) {
-        Auth::user()->esSuperadmin() => 'plataforma.clientes.index',
+        Auth::user()->esSuperadmin() => 'plataforma.inicio',
         Auth::user()->esAdmin()      => 'admin.dashboard',
         default                      => 'operativo.dashboard',
     });
@@ -69,6 +73,8 @@ Route::middleware('auth')->group(function () {
     Route::patch('/avisos',       [AvisoController::class, 'leerTodos'])->name('avisos.leer');
 
     Route::patch('/profile/avisos',   [AvisoController::class, 'preferencias'])->name('cuenta.avisos');
+    Route::post('/profile/foto',      [FotoController::class, 'store'])->middleware('throttle:cuenta')->name('cuenta.foto');
+    Route::delete('/profile/foto',    [FotoController::class, 'destroy'])->name('cuenta.foto.quitar');
     Route::get('/profile',            [CuentaController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',          [CuentaController::class, 'update'])->name('profile.update');
     Route::post('/profile/correo',    [CuentaController::class, 'correo'])->middleware('throttle:cuenta')->name('cuenta.correo');
@@ -79,6 +85,8 @@ Route::middleware('auth')->group(function () {
 
 // ── PLATAFORMA (nuestro equipo) ──────────────────────────────────────────────
 Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataforma.')->group(function () {
+    Route::get('/', [InicioController::class, 'index'])->name('inicio');
+
     // Sin destroy: un cliente se suspende, nunca se borra con sus datos.
     Route::resource('clientes', ClienteController::class)->except('destroy')->parameters(['clientes' => 'cliente']);
     Route::patch('clientes/{cliente}/estado', [ClienteController::class, 'estado'])->name('clientes.estado');
@@ -107,6 +115,7 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/mis-zonas', [DashboardController::class, 'index'])->name('operativo.dashboard');
 
+    Route::get('/actividad',   [ActividadController::class, 'index'])->name('actividad.index');
     Route::get('/por-validar', [ValidacionController::class, 'index'])->name('validaciones.index');
 
     Route::get('/mi-equipo',                  [MiEquipoController::class, 'index'])->name('mi-equipo.index');
@@ -127,6 +136,9 @@ Route::middleware(['auth', 'personal'])->group(function () {
         Route::patch('/solicitudes/{solicitud}/retirar',  [ValidacionController::class, 'retirar'])->name('validacion.retirar');
         Route::patch('/solicitudes/{solicitud}/validar',  [ValidacionController::class, 'validar'])->name('validacion.validar');
         Route::patch('/solicitudes/{solicitud}/devolver', [ValidacionController::class, 'devolver'])->name('validacion.devolver');
+
+        Route::get('/tareas',  [TareaController::class, 'index'])->name('tareas.index');
+        Route::post('/tareas', [TareaController::class, 'store'])->name('tareas.store');
 
         Route::resource('inventarios', InventarioController::class);
 

@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Invitacion;
 use App\Models\Lugar;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\Zona;
+use App\Servicios\Actividades;
 use App\Servicios\AvisosAdmin;
 use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
@@ -40,6 +42,9 @@ class PanelController extends Controller
         $zonas      = Zona::with('jefe')->orderBy('nombre')->orderBy('id')->paginate(10);
         $veredictos = Veredictos::deZonas($zonas->getCollection(), ['vtt']);
 
-        return view('admin.dashboard', compact('cifras', 'avisos', 'zonas', 'progreso', 'producto', 'ediciones', 'veredictos'));
+        return view('admin.dashboard', compact('cifras', 'avisos', 'zonas', 'progreso', 'producto', 'ediciones', 'veredictos') + [
+            'actividad'    => Actividades::recientes($todas->modelKeys()),
+            'invitaciones' => Invitacion::pendientes()->where('role_id', '!=', User::ROL_ADMIN)->with(['zona', 'role'])->get(),
+        ]);
     }
 }

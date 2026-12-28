@@ -45,7 +45,7 @@ class NavegacionCompletaTest extends TestCase
     public function test_toda_pagina_trae_boton_de_volver_salvo_las_de_inicio(): void
     {
         foreach ($this->paginas() as $ruta => $contenido) {
-            if (in_array($ruta, ['operativo/dashboard.blade.php', 'admin/dashboard.blade.php', 'plataforma/clientes/index.blade.php'], true)) {
+            if (in_array($ruta, ['operativo/dashboard.blade.php', 'admin/dashboard.blade.php', 'plataforma/inicio.blade.php', 'plataforma/clientes/index.blade.php'], true)) {
                 continue;
             }
 

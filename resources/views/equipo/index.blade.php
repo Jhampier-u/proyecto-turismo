@@ -18,9 +18,14 @@
             @foreach($zonas as $zona)
                 @php $disponibles = $personas->diff($zona->equipo); @endphp
                 <x-tarjeta data-zona="{{ $zona->id }}">
-                    <h3 class="text-lg font-semibold text-gray-900 mb-3">
-                        <a href="{{ route('operativo.zona.panel', $zona->id) }}" class="hover:underline">{{ $zona->nombre }}</a>
-                    </h3>
+                    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-lg font-semibold text-gray-900">
+                            <a href="{{ route('operativo.zona.panel', $zona->id) }}" class="hover:underline">{{ $zona->nombre }}</a>
+                        </h3>
+                        @if($zona->equipo->isNotEmpty())
+                            <x-boton :href="route('operativo.tareas.index', $zona->id)" variante="secundario" tamano="compacto">Repartir tareas</x-boton>
+                        @endif
+                    </div>
 
                     @if($zona->equipo->isEmpty())
                         <p class="text-sm text-gray-600">Todavía no hay nadie en esta zona.</p>
@@ -28,7 +33,8 @@
                         <ul class="divide-y divide-gray-200">
                             @foreach($zona->equipo as $persona)
                                 <li class="py-3 flex items-center justify-between gap-4">
-                                    <div class="min-w-0">
+                                    <x-avatar :user="$persona" />
+                                    <div class="min-w-0 flex-1">
                                         <p class="text-base text-gray-900">{{ $persona->name }}</p>
                                         <p class="text-sm text-gray-600 [overflow-wrap:anywhere]">{{ collect([$persona->email, $persona->telefono])->filter()->join(' · ') }}</p>
                                     </div>

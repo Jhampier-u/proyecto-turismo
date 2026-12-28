@@ -218,6 +218,8 @@ class AdminPanelTest extends TestCase
         $jefe = $this->usuario('jefe_zona');
 
         $crear = function (string $nombre) use ($jefe): void {
+            // Con sesión, para que cada zona deje también actividad.
+            $this->actingAs($jefe);
             $zona = $this->zona($nombre, $jefe);
             $this->fitCon($zona, 2.5);
             $this->fetCon($zona, 2.0);
