@@ -40,7 +40,7 @@ class SystemSeeder extends Seeder
     }
 
     /**
-     * User::ROL_ADMIN / ROL_JEFE / ROL_EQUIPO asumen estos ids fijos y
+     * Las constantes User::ROL_* asumen estos ids fijos y
      * esAdmin()/esJefe()/esEquipo() comparan role_id contra ellos. Antes esta
      * función insertaba los roles solo por nombre y el id salía del orden de
      * inserción: cierto por accidente, no por construcción.
@@ -58,6 +58,7 @@ class SystemSeeder extends Seeder
             User::ROL_ADMIN  => 'admin',
             User::ROL_JEFE   => 'jefe_zona',
             User::ROL_EQUIPO => 'equipo',
+            User::ROL_SUPERADMIN => 'superadmin',
         ];
 
         foreach ($roles as $id => $nombre) {
@@ -81,10 +82,10 @@ class SystemSeeder extends Seeder
 
         // Insertar con id explícito no avanza la secuencia de la columna en
         // PostgreSQL (la secuencia solo avanza con nextval(), y un id fijado
-        // a mano no pasa por ahí). "roles" es un catálogo cerrado de tres
+        // a mano no pasa por ahí). "roles" es un catálogo cerrado de cuatro
         // filas que nada más inserta, así que hoy no hay quien choque con
         // eso, pero se sincroniza la secuencia igual para que un futuro
-        // insertGetId() sin id explícito no intente reutilizar el 1, 2 o 3.
+        // insertGetId() sin id explícito no intente reutilizar uno de ellos.
         if (DB::connection()->getDriverName() === 'pgsql') {
             DB::statement(
                 "SELECT setval(pg_get_serial_sequence('roles', 'id'), (SELECT COALESCE(MAX(id), 1) FROM roles))"
@@ -120,7 +121,8 @@ class SystemSeeder extends Seeder
 
         $azuayId = DB::table('provincias')->where('nombre', 'Azuay')->value('id');
 
-        if ($azuayId) {
+        // En producción cada lugar es de un cliente, y aquí no hay ninguno.
+        if ($azuayId && ! app()->isProduction()) {
             $this->idDe('lugares', ['provincia_id' => $azuayId, 'nombre' => 'Cuenca Rural']);
         }
     }

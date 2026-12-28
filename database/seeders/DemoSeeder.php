@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Organizacion;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -24,7 +25,17 @@ class DemoSeeder extends Seeder
 
         $roles = Role::pluck('id', 'nombre');
 
+        $organizacion = Organizacion::create(['nombre' => 'GAD Municipal de prueba', 'tipo' => 'cantonal']);
+
+        User::create([
+            'name'     => 'Superadmin Principal',
+            'email'    => 'superadmin@local.test',
+            'password' => 'password',
+            'role_id'  => $roles['superadmin'] ?? null,
+        ]);
+
         $admin = User::create([
+            'organizacion_id' => $organizacion->id,
             'name'     => 'Admin Principal',
             'email'    => 'admin@local.test',
             'password' => 'password',
@@ -33,6 +44,7 @@ class DemoSeeder extends Seeder
         ]);
 
         $jefe = User::create([
+            'organizacion_id' => $organizacion->id,
             'name'     => 'Jefe Juan Pérez',
             'email'    => 'jefe@local.test',
             'password' => 'password',
@@ -41,6 +53,7 @@ class DemoSeeder extends Seeder
         ]);
 
         $equipo = User::create([
+            'organizacion_id' => $organizacion->id,
             'name'     => 'Estudiante Ana',
             'email'    => 'equipo@local.test',
             'password' => 'password',
@@ -51,7 +64,10 @@ class DemoSeeder extends Seeder
         $lugarId = DB::table('lugares')->where('nombre', 'Cuenca Rural')->value('id');
 
         if ($lugarId) {
+            DB::table('lugares')->where('id', $lugarId)->update(['organizacion_id' => $organizacion->id]);
+
             $zonaId = DB::table('zonas')->insertGetId([
+                'organizacion_id' => $organizacion->id,
                 'lugar_id'     => $lugarId,
                 'jefe_user_id' => $jefe->id,
                 'nombre'       => 'Zona El Cajas - Sector Test',

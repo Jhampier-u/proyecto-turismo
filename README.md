@@ -44,11 +44,12 @@ php artisan serve
 motor de base de datos.
 
 En entorno `local`, `migrate --seed` crea usuarios de prueba (contraseña
-`password` en los tres):
+`password` en los cuatro):
 
 | Correo | Rol |
 |---|---|
-| `admin@local.test` | Admin |
+| `superadmin@local.test` | Superadmin: lleva los clientes |
+| `admin@local.test` | Admin de un cliente |
 | `jefe@local.test` | Jefe de Zona |
 | `equipo@local.test` | Equipo |
 

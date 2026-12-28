@@ -115,8 +115,8 @@ class AdminUsuariosTest extends TestCase
 
         foreach (['/admin/users', '/admin/users/create'] as $url) {
             $this->get($url)->assertOk()
-                ->assertSee('Administrador')->assertSee('Jefe de zona')->assertSee('Equipo de campo')
-                ->assertDontSee('jefe_zona');
+                ->assertSee('Jefe de zona')->assertSee('Equipo de campo')
+                ->assertDontSee('jefe_zona')->assertDontSee('Superadministrador');
         }
     }
 

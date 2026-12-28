@@ -16,7 +16,7 @@ class isPersonal
     public function handle(Request $request, Closure $next): Response
     {
 
-        if (!auth()->check() || ! auth()->user()->tieneRolOperativo()) {
+        if (!auth()->check() || ! (auth()->user()->tieneRolOperativo() || auth()->user()->esSuperadmin())) {
             abort(403, 'No tienes permisos operativos en esta zona.');
         }
 

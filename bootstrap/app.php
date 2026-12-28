@@ -12,10 +12,13 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
+            'superadmin' => \App\Http\Middleware\EsSuperadmin::class,
             'admin' => \App\Http\Middleware\IsAdmin::class,
             'personal' => \App\Http\Middleware\isPersonal::class,
             'zona' => \App\Http\Middleware\PerteneceAZona::class,
         ]);
+
+        $middleware->web(append: \App\Http\Middleware\OrganizacionActiva::class);
 
         // Confiar en el proxy de Render / Cloudflare para detectar HTTPS
         // a través del header X-Forwarded-Proto.

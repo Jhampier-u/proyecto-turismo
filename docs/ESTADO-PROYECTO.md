@@ -92,8 +92,8 @@ máquina. Nunca `docker rm`, `docker stop`, `docker container prune` ni
 
 ### Credenciales locales
 
-`jefe@local.test`, `equipo@local.test`, `admin@local.test` — contraseña
-`password` en las tres. Servidor local: `php artisan serve`.
+`superadmin@local.test`, `admin@local.test`, `jefe@local.test`, `equipo@local.test` —
+contraseña `password` en las cuatro. Servidor local: `php artisan serve`.
 
 ## 3. Dónde está el trabajo
 
@@ -2134,6 +2134,31 @@ rompió el rediseño, y se escapó porque la prueba de navegador activaba los ca
 código. **Los controles se prueban con clics de ratón, no con `element.click()`.**
 Suite: 965 → **966**.
 
+### Rama `clientes-y-permisos` (28 de diciembre)
+
+Bloque 1 del plan de clientes y cuentas (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`).
+
+- Tabla `organizaciones`: cada cliente ve solo lo suyo. El filtro está en un único trait,
+  `App\Models\Concerns\DeOrganizacion`. **`Rule::exists` y `DB::table` no pasan por él:**
+  filtran a mano. `AislamientoClientesTest` recorre todas las rutas con ids de otro cliente.
+- Rol `superadmin` (4), sin organización: crea clientes y sus administradores, los suspende
+  y ve cuánto avanzan. Las respuestas, solo si el admin abre el acceso de soporte, que dura
+  24 horas, es de lectura y queda anotado.
+- El equipo de una zona lo elige su jefe en «Mi equipo», ya no el admin.
+- Un admin no puede dar el rol de admin ni quitarse el suyo.
+- Las fechas se enseñan con la hora de Ecuador (`turismo.zona_horaria`); salían en UTC,
+  también en las fichas PDF.
+
+**Al actualizar otra máquina:** `php artisan migrate`. Lo que hubiera pasa a «Primera
+organización». Si no hay superadmin, se crea poniendo `ADMIN_EMAIL` y `ADMIN_PASSWORD` y
+ejecutando `php artisan db:seed --class=AdminSeeder`. **En producción** la cuenta de
+`ADMIN_EMAIL` pasa a superadmin, así que hay que añadir un administrador a esa organización.
+
+**Sin comprobar:** la migración en PostgreSQL. Se probó de ida y vuelta en SQLite, sobre una
+copia de datos reales; en esta máquina Docker estaba apagado.
+
+Suite: 966 → **983**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado
@@ -2738,7 +2763,7 @@ niveles de anidamiento— y ninguno se movió con el cambio.
 23. **Cabos de `espanol-y-usuarios` y `una-sola-forma`**, ninguno bloqueante:
     - ~~La cifra y la clasificación solo cuadran en el VTT~~ — hecho en
       `controles-y-portada`.
-    - Un admin puede quitarse a sí mismo el rol de admin.
+    - ~~Un admin puede quitarse a sí mismo el rol de admin~~ — hecho en `clientes-y-permisos`.
     - Una cuenta sin rol llega a la 403 y no tiene cómo cerrar sesión. Usuarios
       ya no crea cuentas así.
     - ~~`post_max_size` está en el `Dockerfile` sin construir la imagen~~ — la

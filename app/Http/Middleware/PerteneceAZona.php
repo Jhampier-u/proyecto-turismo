@@ -15,7 +15,9 @@ use Symfony\Component\HttpFoundation\Response;
  * lo que permitía a cualquier usuario autenticado leer y editar los datos de
  * cualquier zona escribiendo el ID en la URL.
  *
- * El administrador entra a cualquier zona con cualquier método: escribe
+ * Las de otra organización ni se encuentran: Zona ya viene filtrada.
+ *
+ * El administrador entra a cualquier zona suya con cualquier método: escribe
  * evaluaciones y gestiona el inventario como uno más. Lo único que no puede
  * hacer es validar, competencia exclusiva del Jefe de Zona -esa guarda vive
  * en los controladores, no aquí-.
@@ -32,8 +34,19 @@ class PerteneceAZona
 
         $user = $request->user();
 
+        // Nuestro equipo solo mira, y solo mientras el cliente lo permita.
+        if ($user->esSuperadmin()) {
+            $acceso = $zona->organizacion?->soporteAbierto();
+
+            abort_unless($acceso !== null && $request->isMethodSafe(), 403, 'Esta organización no tiene abierto el acceso de soporte.');
+
+            $acceso->anotarVisita($user, $zona);
+
+            return $next($request);
+        }
+
         if ($user->esAdmin()) {
-            // El admin trabaja en cualquier zona, con cualquier método.
+            // El admin trabaja en cualquier zona de su organización, con cualquier método.
             //
             // Antes esto le limitaba a métodos seguros. Se abrió a propósito:
             // rellena formularios y gestiona el inventario como uno más. Lo

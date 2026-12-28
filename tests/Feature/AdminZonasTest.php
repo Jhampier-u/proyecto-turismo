@@ -102,13 +102,15 @@ class AdminZonasTest extends TestCase
         $this->assertDatabaseCount('zonas', 0);
     }
 
-    public function test_no_se_puede_poner_en_el_equipo_a_un_jefe(): void
+    /** El equipo lo elige el jefe: ver MiEquipoTest. */
+    public function test_el_admin_no_elige_el_equipo(): void
     {
-        $otroJefe = $this->usuarioCon('jefe_zona');
-
         $this->actingAs($this->admin)
-            ->post('/admin/zonas', $this->datosZona(['equipo' => [$otroJefe->id]]))
-            ->assertSessionHasErrors('equipo.0');
+            ->post('/admin/zonas', $this->datosZona(['equipo' => [$this->usuarioCon('equipo')->id]]))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseCount('zona_equipo', 0);
+        $this->get('/admin/zonas/create')->assertOk()->assertDontSee('equipo[]', false);
     }
 
     public function test_se_crea_una_zona_valida_sin_descripcion(): void

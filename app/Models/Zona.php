@@ -1,8 +1,13 @@
 <?php
 namespace App\Models;
+use App\Models\Concerns\DeOrganizacion;
 use Illuminate\Database\Eloquent\Model;
 
 class Zona extends Model {
+    use DeOrganizacion;
+
+    protected $casts = ['organizacion_id' => 'integer'];
+
     protected $fillable = ['lugar_id', 'jefe_user_id', 'nombre', 'descripcion', 'imagen_path'];
 
     public function lugar() { return $this->belongsTo(Lugar::class); }

@@ -1,7 +1,6 @@
 # Plan general: clientes, cuentas, avisos, inicios y licencias
 
-Estado: **propuesta, pendiente de aprobar.** Cada bloque tendrá después su plan de
-tareas. Los precios no están aquí: el repositorio es público.
+Estado: **aprobado el 28 de diciembre de 2026.** Cada bloque tiene su plan de tareas. Los precios no están aquí: el repositorio es público.
 
 ## Decidido
 

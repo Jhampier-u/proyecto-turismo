@@ -47,7 +47,7 @@ class SeedersTest extends TestCase
 
         $this->assertNotNull($admin);
         $this->assertTrue(Hash::check('una-contrasena-larga', $admin->password));
-        $this->assertSame('admin', $admin->role->nombre);
+        $this->assertTrue($admin->esSuperadmin());
     }
 
     public function test_el_administrador_no_se_recrea_si_ya_existe(): void

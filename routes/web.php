@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\Admin\LugarController;
+use App\Http\Controllers\Admin\OrganizacionController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ZonaController;
@@ -17,9 +18,11 @@ use App\Http\Controllers\Operativo\FichaZonaController;
 use App\Http\Controllers\Operativo\FrecuentacionController;
 use App\Http\Controllers\Operativo\InventarioController;
 use App\Http\Controllers\Operativo\InvolucradosController;
+use App\Http\Controllers\Operativo\MiEquipoController;
 use App\Http\Controllers\Operativo\ProductoController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
+use App\Http\Controllers\Plataforma\ClienteController;
 use App\Http\Controllers\ProfileController;
 use App\Matrices\Producto\Catalogo;
 use Illuminate\Support\Facades\Auth;
@@ -32,9 +35,11 @@ Route::get('/', fn() => view('index'));
 // admin», suelta en las rutas, que podía contradecir a la del modelo sin que
 // nada lo detectara.
 Route::get('/dashboard', function () {
-    return Auth::user()->esAdmin()
-        ? redirect()->route('admin.dashboard')
-        : redirect()->route('operativo.dashboard');
+    return redirect()->route(match (true) {
+        Auth::user()->esSuperadmin() => 'plataforma.clientes.index',
+        Auth::user()->esAdmin()      => 'admin.dashboard',
+        default                      => 'operativo.dashboard',
+    });
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -42,6 +47,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
     // Sin DELETE: las cuentas las borra el admin, que no puede borrarse a sí
     // mismo. El perfil se saltaba esa protección.
+});
+
+// ── PLATAFORMA (nuestro equipo) ──────────────────────────────────────────────
+Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataforma.')->group(function () {
+    // Sin destroy: un cliente se suspende, nunca se borra con sus datos.
+    Route::resource('clientes', ClienteController::class)->except('destroy')->parameters(['clientes' => 'cliente']);
+    Route::patch('clientes/{cliente}/estado', [ClienteController::class, 'estado'])->name('clientes.estado');
+    Route::post('clientes/{cliente}/administradores', [ClienteController::class, 'administrador'])->name('clientes.administrador');
 });
 
 // ── ADMIN ────────────────────────────────────────────────────────────────────
@@ -53,12 +66,20 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('users',   UserController::class)->except('show');
     Route::resource('lugares', LugarController::class)->except('show');
     Route::resource('zonas',   ZonaController::class)->except('show');
+
+    Route::get('organizacion',             [OrganizacionController::class, 'show'])->name('organizacion');
+    Route::post('organizacion/soporte',    [OrganizacionController::class, 'abrirSoporte'])->name('soporte.abrir');
+    Route::patch('organizacion/soporte',   [OrganizacionController::class, 'cerrarSoporte'])->name('soporte.cerrar');
 });
 
 // ── OPERATIVO ─────────────────────────────────────────────────────────────────
 Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/mis-zonas', [DashboardController::class, 'index'])->name('operativo.dashboard');
+
+    Route::get('/mi-equipo',                  [MiEquipoController::class, 'index'])->name('mi-equipo.index');
+    Route::post('/mi-equipo/{zona}',          [MiEquipoController::class, 'store'])->name('mi-equipo.store');
+    Route::delete('/mi-equipo/{zona}/{user}', [MiEquipoController::class, 'destroy'])->name('mi-equipo.destroy');
 
     Route::get('/api/categorias/{id}/hijos', [InventarioController::class, 'subcategorias']);
 

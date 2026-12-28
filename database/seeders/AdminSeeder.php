@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 
 /**
- * Crea la cuenta de administrador inicial a partir de ADMIN_EMAIL y
+ * Crea la cuenta de superadministrador inicial a partir de ADMIN_EMAIL y
  * ADMIN_PASSWORD. Es idempotente: si la cuenta ya existe no la toca,
  * de modo que una contraseña cambiada desde la aplicación no se revierte.
  */
@@ -30,13 +30,13 @@ class AdminSeeder extends Seeder
             return;
         }
 
-        $rolAdmin = Role::where('nombre', 'admin')->value('id');
+        $rol = Role::where('nombre', 'superadmin')->value('id');
 
         User::create([
             'name'     => config('turismo.admin_nombre'),
             'email'    => $email,
             'password' => $password, // el cast 'hashed' del modelo lo hashea
-            'role_id'  => $rolAdmin,
+            'role_id'  => $rol,
         ]);
 
         $this->command?->info("Administrador {$email} creado.");
