@@ -1,16 +1,16 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `inicios-por-rol`)
+**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `comparar-y-excel`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `inicios-por-rol` (merge
-`2fda98a`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **1081 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `comparar-y-excel` (merge
+`ddab756`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1103 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
-(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 3 y la primera
-parte del 4; sigue la segunda: comparar zonas, Excel y las listas de gestión. No queda ninguna rama abierta.
+(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 4, salvo el
+mapa; sigue el 5, licencias. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2238,7 +2238,7 @@ servidor. **Sin comprobar:** PostgreSQL y un correo real.
 
 Suite: 1059 → **1081**.
 
-### Rama `comparar-y-excel` (28 de diciembre)
+### Rama `comparar-y-excel` — fusionada (merge `ddab756`, 28 de diciembre de 2026)
 
 Bloque 4, segunda parte. Plan: `plans/2026-12-28-comparar-y-excel.md`. **Sin migraciones ni librerías nuevas.**
 
