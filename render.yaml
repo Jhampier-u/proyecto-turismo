@@ -84,8 +84,15 @@ services:
       - key: MAIL_FROM_NAME
         value: "Gestión Turística"
 
+      # Cámbialo a "true" cuando el correo de arriba envíe de verdad: pide un
+      # código en cada navegador nuevo, y sin correo nadie podría entrar.
+      - key: CODIGO_ACCESO
+        value: "false"
+
       - key: SESSION_DRIVER
         value: database
+      - key: SESSION_ENCRYPT
+        value: "true"
       # La app va por HTTPS detrás del proxy de Render: la cookie de sesión
       # debe llevar el flag Secure.
       - key: SESSION_SECURE_COOKIE

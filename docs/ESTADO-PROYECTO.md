@@ -2161,6 +2161,32 @@ copia de datos reales; en esta máquina Docker estaba apagado.
 
 Suite: 966 → **983**.
 
+### Rama `cuentas-e-invitaciones` (28 de diciembre)
+
+Bloque 2 del plan de clientes y cuentas. Plan: `plans/2026-12-28-cuentas-e-invitaciones.md`.
+
+- **Las cuentas nacen de una invitación:** superadmin → administradores, admin → jefes, jefe →
+  equipo. El enlace vale 72 horas y una vez. Nadie pone la contraseña de otra persona. Todas
+  pasan por `App\Servicios\Invitaciones`.
+- **Si el correo no sale, se enseña el enlace** a quien invita, una sola vez.
+- Se entra con usuario o correo. El código en navegadores nuevos está en
+  `App\Servicios\Acceso` y **viene apagado**: `CODIGO_ACCESO=true` cuando el correo funcione.
+- «Mi cuenta»: datos, correo confirmado en el nuevo, contraseña, sesiones y códigos de
+  respaldo de los administradores. A las cuentas anteriores se les pide usuario y términos.
+- Actividad de las cuentas en «Organización». La cédula no se pide.
+- Los límites de velocidad llevan nombre (`AppServiceProvider`). `throttle:10,1` a secas usa
+  un solo contador por conexión y bloqueaba a una oficina entera.
+- **El teléfono se cifra con `APP_KEY`:** si se cambia o se pierde, las pantallas que lo
+  enseñan fallan. Hay que conservarla con las copias de la base.
+
+**Al actualizar otra máquina:** `php artisan migrate` y `npm run build`.
+
+**Sin comprobar:** PostgreSQL (Docker estaba apagado) y un correo real; el recorrido se hizo
+contra un servidor de correo local. **Los textos legales** (`views/legal`) son un borrador
+que tiene que revisar una persona con formación jurídica.
+
+Suite: 983 → **1010**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado

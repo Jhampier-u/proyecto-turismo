@@ -35,7 +35,7 @@
                 </a>
             </div>
 
-            <x-tarjeta class="w-full sm:max-w-md mt-6 overflow-hidden">
+            <x-tarjeta class="w-full {{ $amplio ? 'sm:max-w-2xl' : 'sm:max-w-md' }} mt-6 sm:mb-6 overflow-hidden">
                 {{ $slot }}
             </x-tarjeta>
         </div>

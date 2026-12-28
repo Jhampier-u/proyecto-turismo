@@ -83,7 +83,7 @@
                         <x-boton href="#matrices" variante="secundario" tamano="grande">Ver qué se evalúa</x-boton>
                     </div>
                     @guest
-                        <p class="mt-4 text-sm text-gray-500">Las cuentas las crea el administrador.</p>
+                        <p class="mt-4 text-sm text-gray-500">Se entra por invitación de tu organización.</p>
                     @endguest
                 </div>
 

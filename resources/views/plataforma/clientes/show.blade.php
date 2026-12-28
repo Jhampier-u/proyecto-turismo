@@ -1,5 +1,3 @@
-@php $campo = 'w-full border-gray-300 rounded-md shadow-sm text-base'; @endphp
-
 <x-app-layout>
     <x-slot name="header">
         <x-volver :href="route('plataforma.clientes.index')" a="Clientes" class="mb-3" />
@@ -23,6 +21,7 @@
 
     <div class="py-6">
         <x-flash-exito />
+        <x-enlace-invitacion />
 
         @unless($cliente->activa)
             <p class="mb-6 bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl">Acceso suspendido: su gente no puede entrar.</p>
@@ -54,7 +53,7 @@
                 <h3 class="text-lg font-semibold text-gray-900 mb-3">Administradores</h3>
 
                 @if($administradores->isEmpty())
-                    <p class="text-sm text-gray-600">Nadie puede crear zonas ni usuarios hasta que añadas a alguien.</p>
+                    <p class="text-sm text-gray-600">Nadie puede crear zonas ni usuarios hasta que alguien acepte tu invitación.</p>
                 @else
                     <ul class="divide-y divide-gray-200">
                         @foreach($administradores as $admin)
@@ -66,27 +65,13 @@
                     </ul>
                 @endif
 
-                <details class="mt-4 border-t border-gray-200 pt-4" @if($administradores->isEmpty() || $errors->any()) open @endif>
-                    <summary class="cursor-pointer text-sm text-indigo-700">Añadir administrador</summary>
-                    <form method="POST" action="{{ route('plataforma.clientes.administrador', $cliente) }}" class="mt-4 grid sm:grid-cols-2 gap-x-6 gap-y-5">
-                        @csrf
-                        @foreach([
-                            ['name', 'Nombre completo', 'text', 'name'],
-                            ['email', 'Correo electrónico', 'email', 'off'],
-                            ['password', 'Contraseña', 'password', 'new-password'],
-                            ['password_confirmation', 'Repite la contraseña', 'password', 'new-password'],
-                            ['telefono', 'Teléfono (opcional)', 'tel', 'off'],
-                        ] as [$nombre, $etiqueta, $tipo, $autocompletar])
-                            <div>
-                                <label for="{{ $nombre }}" class="block text-sm text-gray-700 mb-2">{{ $etiqueta }}</label>
-                                <input type="{{ $tipo }}" id="{{ $nombre }}" name="{{ $nombre }}" class="{{ $campo }}" autocomplete="{{ $autocompletar }}"
-                                       @if($tipo !== 'password') value="{{ old($nombre) }}" @endif @required($nombre !== 'telefono')>
-                                <x-input-error :messages="$errors->get($nombre)" class="mt-2" />
-                            </div>
-                        @endforeach
-                        <div class="flex items-end justify-end"><x-boton>Añadir</x-boton></div>
-                    </form>
-                </details>
+                <x-invitaciones-pendientes :invitaciones="$invitaciones" class="mt-4 border-t border-gray-200 pt-4" />
+
+                <form method="POST" action="{{ route('plataforma.clientes.invitar', $cliente) }}" class="mt-4 border-t border-gray-200 pt-4">
+                    @csrf
+                    <x-campo nombre="email" etiqueta="Invitar a un administrador" tipo="email" required placeholder="correo@ejemplo.com" autocomplete="off" />
+                    <div class="mt-4 flex justify-end"><x-boton>Invitar</x-boton></div>
+                </form>
             </x-tarjeta>
 
             <x-tarjeta>

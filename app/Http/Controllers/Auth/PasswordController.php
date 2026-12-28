@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Servicios\Acceso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -24,6 +25,9 @@ class PasswordController extends Controller
             'password' => Hash::make($validated['password']),
         ]);
 
-        return back()->with('status', 'password-updated');
+        Acceso::contrasenaCambiada($request->user());
+        Acceso::recordarNavegador($request, $request->user());
+
+        return back()->with('success', 'Contraseña cambiada. Las demás sesiones se han cerrado.');
     }
 }

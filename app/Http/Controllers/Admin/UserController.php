@@ -3,8 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\Mensaje;
+use App\Models\Bitacora;
+use App\Models\Invitacion;
 use App\Models\Role;
 use App\Models\User;
+use App\Models\Zona;
+use App\Servicios\Correo;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -58,32 +63,10 @@ class UserController extends Controller
 
         $roles = Role::where('id', '!=', User::ROL_SUPERADMIN)->orderBy('id')->get();
 
-        return view('admin.users.index', compact('users', 'roles', 'buscar', 'rol'));
-    }
-
-    public function create()
-    {
-        $user = new User();
-        $roles = $this->rolesAsignables($user);
-        return view('admin.users.form', compact('roles', 'user'));
-    }
-
-    public function store(Request $request)
-    {
-        $validado = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'confirmed', 'min:8'],
-            'role_id'  => ['required', Rule::in($this->rolesAsignables(new User())->modelKeys())],
-            'telefono' => ['nullable', 'string', 'max:20'],
+        return view('admin.users.index', compact('users', 'roles', 'buscar', 'rol') + [
+            'invitaciones' => Invitacion::pendientes()->where('role_id', '!=', User::ROL_ADMIN)->with(['zona', 'role'])->get(),
+            'sinJefe'      => Zona::whereNull('jefe_user_id')->orderBy('nombre')->get(),
         ]);
-
-        $user = new User(Arr::except($validado, 'role_id'));
-        // Asignación explícita: role_id no es mass-assignable a propósito.
-        $user->role_id = $validado['role_id'];
-        $user->save();
-
-        return redirect()->route('admin.users.index')->with('success', 'Usuario creado correctamente');
     }
 
     public function edit(User $user)
@@ -96,17 +79,13 @@ class UserController extends Controller
     {
         $validado = $request->validate([
             'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
-            // ✅ FIX: nullable + sometimes para que no falle si viene vacío
-            'password' => ['nullable', 'sometimes', 'confirmed', 'min:8'],
+            // El propio se cambia en «Mi cuenta», que lo confirma antes.
+            'email'    => $user->is(Auth::user())
+                ? ['required', Rule::in([$user->email])]
+                : ['required', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'role_id'  => ['required', Rule::in($this->rolesAsignables($user)->modelKeys())],
             'telefono' => ['nullable', 'string', 'max:20'],
         ]);
-
-        // Si la contraseña viene vacía, se omite del update (no se sobreescribe)
-        if (empty($validado['password'])) {
-            unset($validado['password']);
-        }
 
         // Quien valida es el jefe con rol de jefe: quitárselo mientras dirige
         // una zona la deja sin nadie que pueda hacerlo.
@@ -121,9 +100,25 @@ class UserController extends Controller
             }
         }
 
+        $anterior = $user->email;
         $user->fill(Arr::except($validado, 'role_id'));
+        // Asignación explícita: role_id no es mass-assignable a propósito.
         $user->role_id = $validado['role_id'];
+        $cambiaRol = $user->isDirty('role_id');
+
+        if ($user->isDirty('email')) {
+            $user->email_verified_at = null;
+            $user->email_pendiente   = null;
+            Bitacora::anotar($user->organizacion_id, Auth::user(), "Cambió el correo de {$user->name}");
+            Correo::enviar($anterior, new Mensaje('Tu correo ha cambiado', [
+                'Quien administra tu organización ha cambiado el correo de tu cuenta. Si no lo esperabas, pregúntale.',
+            ]));
+        }
         $user->save();
+
+        if ($cambiaRol) {
+            Bitacora::anotar($user->organizacion_id, Auth::user(), "Cambió el rol de {$user->name} a " . mb_strtolower($user->role()->first()->etiqueta()));
+        }
 
         return redirect()->route('admin.users.index')->with('success', 'Usuario actualizado correctamente');
     }
@@ -139,6 +134,8 @@ class UserController extends Controller
         } catch (QueryException $e) {
             return back()->with('error', 'No se pudo eliminar el usuario porque tiene registros asociados.');
         }
+
+        Bitacora::anotar($user->organizacion_id, Auth::user(), "Eliminó la cuenta de {$user->name}");
 
         return redirect()->route('admin.users.index')
             ->with('success', 'Usuario eliminado correctamente.');

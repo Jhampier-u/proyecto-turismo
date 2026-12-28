@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Inventario;
 use App\Models\Involucrado;
+use App\Models\Invitacion;
 use App\Models\Lugar;
 use App\Models\Organizacion;
 use App\Models\SitioFrecuentacion;
@@ -46,9 +47,12 @@ class AislamientoClientesTest extends TestCase
         $actor = Involucrado::create(['zona_id' => $this->zonaAjena->id, 'nombre' => 'Actor']);
         $sitio = SitioFrecuentacion::create(['zona_id' => $this->zonaAjena->id, 'nombre' => 'Sitio', 'det' => 1]);
 
+        $invitacion = new Invitacion(['organizacion_id' => $this->ajeno->id, 'role_id' => User::ROL_EQUIPO, 'zona_id' => $this->zonaAjena->id, 'email' => 'ajeno@ejemplo.test']);
+        $invitacion->enlaceNuevo();
+
         $this->ids = [
             'zona' => $this->zonaAjena->id, 'user' => $this->jefeAjeno->id, 'lugare' => $this->zonaAjena->lugar_id,
-            'cliente' => $this->ajeno->id, 'inventario' => $inventario->id, 'actor' => $actor->id, 'sitio' => $sitio->id,
+            'cliente' => $this->ajeno->id, 'invitacion' => $invitacion->id, 'inventario' => $inventario->id, 'actor' => $actor->id, 'sitio' => $sitio->id,
             'matriz' => array_key_first(\App\Matrices\Producto\Catalogo::ENTRADAS), 'evaluacion' => 1,
         ];
     }
@@ -56,7 +60,7 @@ class AislamientoClientesTest extends TestCase
     /** Recorre las rutas reales: una nueva entra sola en la comprobación. */
     public function test_ninguna_ruta_con_un_id_de_otro_cliente_se_abre(): void
     {
-        $ajenas = ['zona', 'user', 'lugare', 'cliente'];
+        $ajenas = ['zona', 'user', 'lugare', 'cliente', 'invitacion'];
         $rutas  = collect(Route::getRoutes())->filter(fn ($r) =>
             in_array('auth', $r->gatherMiddleware(), true) && array_intersect($r->parameterNames(), $ajenas) !== []
         );
@@ -123,15 +127,13 @@ class AislamientoClientesTest extends TestCase
         $this->post('/admin/lugares', $datos)->assertSessionHasNoErrors();
         $this->post('/admin/lugares', $datos)->assertSessionHasErrors(['nombre' => 'Ya tienes un lugar con ese nombre en esa provincia.']);
 
-        $this->post('/admin/users', [
-            'name' => 'Nueva', 'email' => 'nueva@ejemplo.test', 'password' => 'clave-larga-123', 'password_confirmation' => 'clave-larga-123',
-            'role_id' => User::ROL_JEFE, 'organizacion_id' => $this->ajeno->id,
-        ])->assertSessionHasNoErrors();
-        $jefe = User::where('email', 'nueva@ejemplo.test')->sole();
+        $this->post('/admin/invitaciones', ['email' => 'nueva@ejemplo.test', 'organizacion_id' => $this->ajeno->id])->assertSessionHasNoErrors();
+        $this->assertSame($this->propio->id, Invitacion::sole()->organizacion_id);
+        $this->post('/admin/invitaciones', ['email' => 'otra@ejemplo.test', 'zona_id' => $this->zonaAjena->id])->assertSessionHasErrors('zona_id');
+        $jefe = $this->persona(User::ROL_JEFE, $this->propio);
 
         $this->post('/admin/zonas', ['nombre' => 'Nueva zona', 'lugar_id' => Lugar::sole()->id, 'jefe_user_id' => $jefe->id])->assertSessionHasNoErrors();
 
-        $this->assertSame($this->propio->id, $jefe->organizacion_id);
         $this->assertSame($this->propio->id, Lugar::sole()->organizacion_id);
         $this->assertSame($this->propio->id, Zona::sole()->organizacion_id);
     }

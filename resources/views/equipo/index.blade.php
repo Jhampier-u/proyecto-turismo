@@ -6,6 +6,7 @@
 
     <div class="py-6">
         <x-flash-exito />
+        <x-enlace-invitacion />
 
         @if($zonas->isEmpty())
             <x-tarjeta>
@@ -44,10 +45,10 @@
                         </ul>
                     @endif
 
+                    <x-invitaciones-pendientes :invitaciones="$invitaciones->get($zona->id, collect())" class="mt-4 border-t border-gray-200 pt-4" />
+
                     <div class="mt-4 border-t border-gray-200 pt-4">
-                        @if($disponibles->isEmpty())
-                            <p class="text-sm text-gray-600">{{ $personas->isEmpty() ? 'Tu administrador todavía no ha creado cuentas de equipo de campo.' : 'Ya están todas las personas de tu organización.' }}</p>
-                        @else
+                        @if($disponibles->isNotEmpty())
                             <form method="POST" action="{{ route('mi-equipo.store', $zona) }}" class="flex flex-wrap gap-3">
                                 @csrf
                                 <select name="user_id" aria-label="Persona para {{ $zona->nombre }}" required
@@ -59,8 +60,18 @@
                                 </select>
                                 <x-boton>Añadir</x-boton>
                             </form>
-                            <x-input-error :messages="$errors->getBag('zona' . $zona->id)->get('user_id')" class="mt-2" />
+                            <x-input-error :messages="$errors->getBag('zona' . $zona->id)->get('user_id')" class="mt-2 mb-4" />
                         @endif
+
+                        <form method="POST" action="{{ route('mi-equipo.invitar', $zona) }}" class="flex flex-wrap gap-3 {{ $disponibles->isNotEmpty() ? 'mt-3' : '' }}">
+                            @csrf
+                            <input type="email" name="email" required maxlength="255" autocomplete="off" placeholder="Invitar por correo"
+                                   aria-label="Correo para invitar a {{ $zona->nombre }}"
+                                   value="{{ $errors->getBag('invitar' . $zona->id)->any() ? old('email') : '' }}"
+                                   class="flex-1 min-w-48 text-base border-gray-300 rounded-lg shadow-sm focus:ring-indigo-500 focus:border-indigo-500">
+                            <x-boton variante="secundario">Invitar</x-boton>
+                        </form>
+                        <x-input-error :messages="$errors->getBag('invitar' . $zona->id)->get('email')" class="mt-2" />
                     </div>
                 </x-tarjeta>
             @endforeach

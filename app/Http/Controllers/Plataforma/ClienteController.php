@@ -3,13 +3,14 @@
 namespace App\Http\Controllers\Plataforma;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bitacora;
+use App\Models\Invitacion;
 use App\Models\Organizacion;
 use App\Models\User;
 use App\Models\Zona;
 use App\Servicios\EstadoProducto;
 use App\Servicios\EstadoZona;
 use Illuminate\Http\Request;
-use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 
 /** Los clientes, vistos por nuestro equipo: cuánto avanzan, no qué responden. */
@@ -61,7 +62,7 @@ class ClienteController extends Controller
         $cliente = Organizacion::create($this->validar($request));
 
         return redirect()->route('plataforma.clientes.show', $cliente)
-            ->with('success', 'Cliente creado. Añade ahora a quien lo va a administrar.');
+            ->with('success', 'Cliente creado. Invita ahora a quien lo va a administrar.');
     }
 
     public function show(Organizacion $cliente)
@@ -71,6 +72,7 @@ class ClienteController extends Controller
         return view('plataforma.clientes.show', [
             'cliente'         => $cliente->loadCount('usuarios'),
             'administradores' => $cliente->administradores()->get(),
+            'invitaciones'    => Invitacion::pendientes()->where('organizacion_id', $cliente->id)->where('role_id', User::ROL_ADMIN)->get(),
             'zonas'           => $zonas,
             'progreso'        => EstadoZona::progresoDe($zonas),
             'producto'        => EstadoProducto::progresoDe($zonas),
@@ -94,24 +96,8 @@ class ClienteController extends Controller
     {
         $cliente->activa = $request->validate(['activa' => 'required|boolean'])['activa'];
         $cliente->save();
+        Bitacora::anotar($cliente->id, $request->user(), $cliente->activa ? 'Reactivó el acceso' : 'Suspendió el acceso');
 
         return back()->with('success', $cliente->activa ? 'Acceso reactivado.' : 'Acceso suspendido. Sus datos se conservan.');
-    }
-
-    public function administrador(Request $request, Organizacion $cliente)
-    {
-        $datos = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
-            'telefono' => ['nullable', 'string', 'max:20'],
-            'password' => ['required', 'confirmed', 'min:8'],
-        ]);
-
-        $admin = new User(Arr::only($datos, ['name', 'email', 'telefono', 'password']));
-        $admin->role_id = User::ROL_ADMIN;
-        $admin->organizacion_id = $cliente->id;
-        $admin->save();
-
-        return back()->with('success', "{$admin->name} ya administra {$cliente->nombre}.");
     }
 }

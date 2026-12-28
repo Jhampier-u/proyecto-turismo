@@ -124,7 +124,7 @@
 
                         <x-slot name="content">
                             <x-dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
+                                Mi cuenta
                             </x-dropdown-link>
 
                             <!-- Authentication -->
@@ -204,7 +204,7 @@
             <div class="mt-3 space-y-1">
                 <a href="{{ route('profile.edit') }}"
                    class="block w-full ps-3 pe-4 py-2 border-s-4 text-start text-base font-medium transition focus:outline-none {{ $enlaceMovilInactivo }}">
-                    {{ __('Profile') }}
+                    Mi cuenta
                 </a>
 
                 <!-- Authentication -->

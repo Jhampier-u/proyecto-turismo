@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bitacora;
 use App\Models\Zona;
 use App\Models\Lugar;
 use App\Models\User;
@@ -36,7 +37,8 @@ class ZonaController extends Controller
             'nombre'       => 'required|string|max:150',
             'descripcion'  => 'nullable|string',
             'lugar_id'     => ['required', $propio('lugares')],
-            'jefe_user_id' => ['required', $propio('users')->where('role_id', User::ROL_JEFE)],
+            // Sin jefe se puede crear: a quien la dirija se le invita después.
+            'jefe_user_id' => ['nullable', $propio('users')->where('role_id', User::ROL_JEFE)],
             'imagen'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
         ];
     }
@@ -69,7 +71,7 @@ class ZonaController extends Controller
             // no la incluye en el array devuelto.
             'descripcion'  => $validated['descripcion'] ?? null,
             'lugar_id'     => $validated['lugar_id'],
-            'jefe_user_id' => $validated['jefe_user_id'],
+            'jefe_user_id' => $validated['jefe_user_id'] ?? null,
         ];
 
         if ($request->hasFile('imagen')) {
@@ -97,7 +99,7 @@ class ZonaController extends Controller
             'nombre'       => $validated['nombre'],
             'descripcion'  => $validated['descripcion'] ?? null,
             'lugar_id'     => $validated['lugar_id'],
-            'jefe_user_id' => $validated['jefe_user_id'],
+            'jefe_user_id' => $validated['jefe_user_id'] ?? null,
         ];
 
         // Subir una imagen nueva y marcar "quitar imagen" a la vez son órdenes
@@ -114,6 +116,10 @@ class ZonaController extends Controller
         }
 
         $zona->update($data);
+
+        if ($zona->wasChanged('jefe_user_id')) {
+            Bitacora::anotar($zona->organizacion_id, Auth::user(), "Cambió el jefe de la zona {$zona->nombre} a " . ($zona->jefe()->first()?->name ?? 'nadie'));
+        }
 
         return redirect()->route('admin.zonas.index')->with('success', 'Zona actualizada correctamente.');
     }

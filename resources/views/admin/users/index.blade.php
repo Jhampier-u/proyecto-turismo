@@ -1,18 +1,33 @@
 <x-app-layout>
     <x-slot name="header">
         <x-volver :href="route('admin.dashboard')" a="Panel de administración" class="mb-3" />
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
-                Gestión de Usuarios
-            </h2>
-            <x-boton :href="route('admin.users.create')">
-                + Nuevo Usuario
-            </x-boton>
-        </div>
+        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">Gestión de Usuarios</h2>
     </x-slot>
 
     <div class="py-6">
             <x-flash-exito />
+            <x-enlace-invitacion />
+
+            <x-tarjeta class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">Invitar a un jefe de zona</h3>
+                <p class="mt-1 text-sm text-gray-600">Al equipo de campo lo invita cada jefe desde «Mi equipo».</p>
+                <form method="POST" action="{{ route('admin.invitaciones.jefe') }}" class="mt-4 grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto] gap-x-6 gap-y-5 items-start">
+                    @csrf
+                    <x-campo nombre="email" etiqueta="Correo electrónico" tipo="email" required autocomplete="off" />
+                    <div>
+                        <label for="zona_id" class="block text-sm text-gray-700 mb-2">Zona (opcional)</label>
+                        <select id="zona_id" name="zona_id" @disabled($sinJefe->isEmpty()) class="w-full border-gray-300 rounded-md shadow-sm text-base disabled:bg-gray-50 disabled:text-gray-500">
+                            <option value="">{{ $sinJefe->isEmpty() ? 'Todas tienen jefe' : 'Sin zona por ahora' }}</option>
+                            @foreach($sinJefe as $zona)
+                                <option value="{{ $zona->id }}" @selected((string) old('zona_id') === (string) $zona->id)>{{ $zona->nombre }}</option>
+                            @endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('zona_id')" class="mt-2" />
+                    </div>
+                    <div class="flex justify-end sm:col-span-2 lg:col-span-1 lg:pt-7"><x-boton>Invitar</x-boton></div>
+                </form>
+                <x-invitaciones-pendientes :invitaciones="$invitaciones" con-rol class="mt-5 border-t border-gray-200 pt-4" />
+            </x-tarjeta>
 
             <x-tarjeta :padding="false" class="overflow-hidden">
                 <div class="p-6 text-gray-900">

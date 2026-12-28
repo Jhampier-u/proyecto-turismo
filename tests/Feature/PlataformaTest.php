@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Invitacion;
 use App\Models\Organizacion;
 use App\Models\User;
 use App\Models\Zona;
@@ -36,14 +37,11 @@ class PlataformaTest extends TestCase
 
         $cliente = Organizacion::sole();
         $this->get('/plataforma/clientes')->assertSee('Sin administrador');
-        $this->post("/plataforma/clientes/{$cliente->id}/administradores", [
-            'name' => 'Marta', 'email' => 'marta@ejemplo.test', 'password' => 'clave-larga-123', 'password_confirmation' => 'clave-larga-123',
-        ])->assertSessionHasNoErrors();
+        $this->post("/plataforma/clientes/{$cliente->id}/invitaciones", ['email' => 'marta@ejemplo.test'])->assertSessionHasNoErrors();
 
-        $marta = User::where('email', 'marta@ejemplo.test')->sole();
-        $this->assertTrue($marta->esAdmin());
-        $this->assertSame($cliente->id, $marta->organizacion_id);
-        $this->get("/plataforma/clientes/{$cliente->id}")->assertOk()->assertSee('Marta');
+        $marta = Invitacion::sole();
+        $this->assertSame([User::ROL_ADMIN, $cliente->id], [$marta->role_id, $marta->organizacion_id]);
+        $this->get("/plataforma/clientes/{$cliente->id}")->assertOk()->assertSee('marta@ejemplo.test');
         $this->get("/plataforma/clientes/{$cliente->id}/edit")->assertOk();
         $this->put("/plataforma/clientes/{$cliente->id}", ['nombre' => 'GAD de Gualaceo', 'tipo' => 'otro', 'ruc' => '0160000001001'])->assertSessionHasNoErrors();
         $this->assertSame('otro', $cliente->fresh()->tipo);
@@ -68,9 +66,6 @@ class PlataformaTest extends TestCase
         $this->actingAs($admin);
 
         foreach ([User::ROL_ADMIN, User::ROL_SUPERADMIN] as $rol) {
-            $this->post('/admin/users', [
-                'name' => 'X', 'email' => 'x@ejemplo.test', 'password' => 'clave-larga-123', 'password_confirmation' => 'clave-larga-123', 'role_id' => $rol,
-            ])->assertSessionHasErrors('role_id');
             $this->put("/admin/users/{$jefe->id}", ['name' => 'X', 'email' => $jefe->email, 'role_id' => $rol])->assertSessionHasErrors('role_id');
         }
 

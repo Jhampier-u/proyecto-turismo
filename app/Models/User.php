@@ -6,6 +6,7 @@ use App\Models\Concerns\DeOrganizacion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Validation\Rule;
 
 class User extends Authenticatable
 {
@@ -14,7 +15,7 @@ class User extends Authenticatable
     // role_id y organizacion_id quedan deliberadamente fuera: son campos de privilegio y no
     // deben poder asignarse en masa. Los establece el controlador.
     protected $fillable = [
-        'name', 'email', 'password', 'telefono'
+        'name', 'email', 'password', 'telefono', 'usuario', 'cargo',
     ];
 
     protected $hidden = ['password', 'remember_token'];
@@ -24,6 +25,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'telefono' => 'encrypted',
+            'terminos_at' => 'datetime',
             // Sin este cast, un driver que devuelva la columna como string
             // haría fallar las comparaciones estrictas.
             'role_id' => 'integer',
@@ -36,6 +39,34 @@ class User extends Authenticatable
     public const ROL_EQUIPO = 3;
     /** Nuestro equipo: lleva los clientes, no pertenece a ninguno. */
     public const ROL_SUPERADMIN = 4;
+
+    public const MENSAJES = [
+        'usuario.regex'     => 'Usa de 3 a 30 letras sin tildes, números, puntos o guiones.',
+        'usuario.unique'    => 'Ese usuario ya está ocupado. Prueba con otro.',
+        'terminos.accepted' => 'Para seguir tienes que aceptar los términos y la privacidad.',
+    ];
+
+    /** Lo que cada persona escribe de sí misma, al registrarse y en «Mi cuenta». */
+    public static function reglasDeDatos(?User $user = null): array
+    {
+        return [
+            'name'     => ['required', 'string', 'max:255'],
+            // Sin arroba: así nunca se confunde con el correo de otra persona.
+            'usuario'  => ['required', 'string', 'regex:/^[a-z0-9._-]{3,30}$/', Rule::unique('users')->ignore($user)],
+            'telefono' => ['nullable', 'string', 'max:20'],
+            'cargo'    => ['nullable', 'string', 'max:100'],
+        ];
+    }
+
+    public static function normalizarUsuario(mixed $usuario): mixed
+    {
+        return is_string($usuario) ? mb_strtolower(trim($usuario)) : $usuario;
+    }
+
+    public function datosCompletos(): bool
+    {
+        return $this->usuario !== null && $this->terminos_at !== null;
+    }
 
     public function esSuperadmin(): bool
     {
