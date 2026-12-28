@@ -36,7 +36,7 @@ class ClienteController extends Controller
     {
         $buscar = $this->filtro($request, 'buscar');
 
-        $clientes = Organizacion::withCount(['usuarios', 'administradores', 'zonas'])
+        $clientes = Organizacion::with('licencia')->withCount(['usuarios', 'administradores', 'zonas'])
             ->when($buscar !== '', fn ($q) => $q->whereLike('nombre', "%{$buscar}%"))
             ->orderBy('nombre')->paginate(10)->withQueryString();
 
@@ -61,8 +61,8 @@ class ClienteController extends Controller
     {
         $cliente = Organizacion::create($this->validar($request));
 
-        return redirect()->route('plataforma.clientes.show', $cliente)
-            ->with('success', 'Cliente creado. Invita ahora a quien lo va a administrar.');
+        return redirect()->route('plataforma.clientes.licencia', $cliente)
+            ->with('success', 'Cliente creado. Ponle su licencia; después podrás invitar a quien lo administra.');
     }
 
     public function show(Organizacion $cliente)

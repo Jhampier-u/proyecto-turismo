@@ -15,7 +15,7 @@
         'frecuentacion' => 'Frecuentación',
     ];
     $conDatos   = fn($titulo, $clave) => isset($veredictos[$clave]);
-    $pendientes = collect($casillas + $recuentos)->reject($conDatos)->implode(', ');
+    $pendientes = collect($casillas + $recuentos)->intersectByKeys($veredictos)->reject($conDatos)->implode(', ');
     $casillas   = array_filter($casillas, $conDatos, ARRAY_FILTER_USE_BOTH);
     $recuentos  = array_filter($recuentos, $conDatos, ARRAY_FILTER_USE_BOTH);
 @endphp

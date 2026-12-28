@@ -41,6 +41,12 @@ class User extends Authenticatable
     /** Nuestro equipo: lleva los clientes, no pertenece a ninguno. */
     public const ROL_SUPERADMIN = 4;
 
+    /** Nuestro equipo siempre; la gente de un cliente, cuando su licencia ya venció del todo. */
+    public function soloMira(): bool
+    {
+        return $this->esSuperadmin() || $this->organizacion?->licencia?->soloLectura() === true;
+    }
+
     public const MENSAJES = [
         'usuario.regex'     => 'Usa de 3 a 30 letras sin tildes, números, puntos o guiones.',
         'usuario.unique'    => 'Ese usuario ya está ocupado. Prueba con otro.',

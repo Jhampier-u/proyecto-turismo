@@ -4,9 +4,11 @@ namespace App\Servicios;
 
 use App\Matrices\Producto\Catalogo;
 use App\Models\EvaluacionProducto;
+use App\Models\Licencia;
 use App\Models\SolicitudValidacion;
 use App\Models\User;
 use App\Models\Zona;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 /**
@@ -26,8 +28,8 @@ final class EstadoProducto
 
     public function __construct(private readonly Zona $zona, private readonly User $usuario)
     {
-        $porMatriz = EvaluacionProducto::with('user')
-            ->where('zona_id', $zona->id)->orderBy('nombre')->orderBy('id')->get()->groupBy('matriz');
+        $porMatriz = $zona->incluye(Licencia::PRODUCTO) ? EvaluacionProducto::with('user')
+            ->where('zona_id', $zona->id)->orderBy('nombre')->orderBy('id')->get()->groupBy('matriz') : collect();
 
         $this->evaluaciones = array_map(
             fn(string $clave) => $porMatriz->get($clave, collect()),
@@ -51,8 +53,13 @@ final class EstadoProducto
     }
 
     /** @return array{hechas: int, borradores: int, sin_empezar: int, total: int} */
-    private static function recuento(array $estados): array
+    private static function recuento(Zona $zona, array $estados): array
     {
+        // Sin el módulo en la licencia no hay nada que contar.
+        if (! $zona->incluye(Licencia::PRODUCTO)) {
+            return ['hechas' => 0, 'borradores' => 0, 'sin_empezar' => 0, 'total' => 0];
+        }
+
         $cuantos = array_count_values($estados);
         $hechas  = $cuantos['validada'] ?? 0;
         $medias  = $cuantos['borrador'] ?? 0;
@@ -63,16 +70,19 @@ final class EstadoProducto
 
     public function desglose(): array
     {
-        return self::recuento(array_map(fn(Collection $e) => self::estadoDe($e->pluck('estado')), $this->evaluaciones));
+        return self::recuento($this->zona, array_map(fn(Collection $e) => self::estadoDe($e->pluck('estado')), $this->evaluaciones));
     }
 
     /** El recuento de muchas zonas con una sola consulta. */
     public static function progresoDe(Collection $zonas): array
     {
+        (new EloquentCollection($zonas))->loadMissing('organizacion.licencia');
+
         $filas = EvaluacionProducto::whereIn('zona_id', $zonas->pluck('id'))
             ->toBase()->get(['zona_id', 'matriz', 'estado'])->groupBy('zona_id');
 
         return $zonas->mapWithKeys(fn(Zona $zona) => [$zona->id => self::recuento(
+            $zona,
             $filas->get($zona->id, collect())->groupBy('matriz')
                 ->map(fn(Collection $f) => self::estadoDe($f->pluck('estado')))->values()->all()
         )])->all();
@@ -197,6 +207,10 @@ final class EstadoProducto
     /** La evaluación que el usuario tocó más recientemente en estas zonas. */
     public static function ultimaTocadaPor(User $usuario, Collection $zonas): ?EvaluacionProducto
     {
+        if (! ($usuario->organizacion?->incluye(Licencia::PRODUCTO) ?? true)) {
+            return null;
+        }
+
         return EvaluacionProducto::where('user_id', $usuario->id)
             ->whereIn('zona_id', $zonas->pluck('id'))
             ->whereNotNull('updated_at')

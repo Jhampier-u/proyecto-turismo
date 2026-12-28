@@ -62,7 +62,11 @@ class InvitacionController extends Controller
     {
         $this->autorizar($invitacion);
 
-        return back()->with(Invitaciones::mandar($invitacion, Auth::user()));
+        try {
+            return back()->with(Invitaciones::mandar($invitacion, Auth::user()));
+        } catch (ValidationException $e) {
+            return back()->with('error', $e->getMessage());
+        }
     }
 
     public function anular(Invitacion $invitacion)

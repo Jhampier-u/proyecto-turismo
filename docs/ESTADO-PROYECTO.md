@@ -2259,6 +2259,25 @@ Bloque 4, segunda parte. Plan: `plans/2026-12-28-comparar-y-excel.md`. **Sin mig
 
 Suite: 1081 → **1103**.
 
+### Rama `licencias` (28 de diciembre)
+
+Bloque 5. Plan: `plans/2026-12-28-licencias.md`. **Lleva migración** (`licencias`, una tabla nueva):
+en otra máquina, `php artisan migrate` y `npm run build`.
+
+- **Una licencia por cliente** (`App\Models\Licencia`): plan, herramientas, zonas, personas, inicio
+  y fin. La pone nuestro equipo desde la página del cliente. **Sin licencia no hay límites**: los
+  clientes que ya existían siguen igual, y nuestro inicio los señala.
+- **Lo no contratado** sale con candado y para qué sirve; no cuenta en el avance, las fichas, el
+  Excel ni la comparación, y `Licenciada` cierra sus rutas. Sus datos no se borran. Un test recorre
+  las rutas de la zona: una matriz nueva sin reconocer lo hace fallar.
+- **Producto** sale «En desarrollo» salvo que la licencia lo incluya (pilotos).
+- **Al vencer:** 30 días con todo funcionando; después `SoloLectura` deja ver y descargar.
+- **Avisos** a 60, 30 y 7 días, al vencer y al pasar a solo lectura, en la campana y por correo.
+  Sin tareas programadas en producción, los lanza la primera persona del día que abre su inicio: si
+  un día no entra nadie, salen al siguiente que entre alguien.
+
+Suite: 1103 → **1123**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado

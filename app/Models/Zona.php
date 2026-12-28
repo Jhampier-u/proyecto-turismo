@@ -10,6 +10,11 @@ class Zona extends Model {
 
     protected $fillable = ['lugar_id', 'jefe_user_id', 'nombre', 'descripcion', 'imagen_path'];
 
+    public function incluye(string $clave): bool
+    {
+        return $this->organizacion?->incluye($clave) ?? true;
+    }
+
     public function lugar() { return $this->belongsTo(Lugar::class); }
     public function jefe() { return $this->belongsTo(User::class, 'jefe_user_id'); }
     public function equipo() {

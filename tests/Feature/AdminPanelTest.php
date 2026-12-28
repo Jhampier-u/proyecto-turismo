@@ -244,6 +244,8 @@ class AdminPanelTest extends TestCase
         };
 
         $crear('Zona 1');
+        // La primera visita del día revisa además las licencias.
+        $contar(1);
         $conUna = $contar(1);
 
         foreach (range(2, 5) as $n) {

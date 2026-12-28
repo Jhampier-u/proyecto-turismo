@@ -9,6 +9,7 @@ use App\Models\SolicitudValidacion;
 use App\Models\Tarea;
 use App\Models\User;
 use App\Models\Zona;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 final class Tareas
@@ -30,6 +31,10 @@ final class Tareas
      */
     public static function conEstado(Collection $tareas): Collection
     {
+        // Las de una matriz que ya no está en la licencia no se podrían abrir.
+        $tareas = (new EloquentCollection($tareas))->loadMissing('zona.organizacion.licencia')
+            ->filter(fn (Tarea $t) => $t->zona->incluye($t->matriz));
+
         if ($tareas->isEmpty()) {
             return collect();
         }

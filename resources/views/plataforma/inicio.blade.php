@@ -44,6 +44,23 @@
                     </x-tarjeta>
                 @endif
 
+                @if($renovar->isNotEmpty())
+                    <x-tarjeta :padding="false" class="px-6 pt-5 pb-2">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Licencias por renovar</h3>
+                        <ul class="divide-y divide-gray-200">
+                            @foreach($renovar as $cliente)
+                                <li class="py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                                    <div class="min-w-0">
+                                        <a href="{{ route('plataforma.clientes.show', $cliente) }}" class="text-base text-indigo-700 hover:underline">{{ $cliente->nombre }}</a>
+                                        <p class="text-sm {{ $cliente->licencia?->vencida() ? 'text-red-700' : 'text-gray-600' }}">{{ $cliente->licencia?->situacion() ?? 'Sin licencia: lo usa todo, sin límites.' }}</p>
+                                    </div>
+                                    <x-boton :href="route('plataforma.clientes.licencia', $cliente)" variante="secundario" tamano="compacto" :aria-label="'Licencia de ' . $cliente->nombre">{{ $cliente->licencia ? 'Renovar' : 'Poner licencia' }}</x-boton>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </x-tarjeta>
+                @endif
+
                 @if($clientes->isNotEmpty())
                     <x-tarjeta :padding="false" class="px-6 pt-5 pb-2">
                         <h3 class="text-lg font-semibold text-gray-900 mb-2">Uso por cliente</h3>

@@ -32,6 +32,7 @@ use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\Plataforma\ClienteController;
 use App\Http\Controllers\Plataforma\InicioController;
+use App\Http\Controllers\Plataforma\LicenciaController;
 use App\Matrices\Producto\Catalogo;
 use App\Matrices\Registro;
 use Illuminate\Support\Facades\Auth;
@@ -91,6 +92,8 @@ Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataform
     // Sin destroy: un cliente se suspende, nunca se borra con sus datos.
     Route::resource('clientes', ClienteController::class)->except('destroy')->parameters(['clientes' => 'cliente']);
     Route::patch('clientes/{cliente}/estado', [ClienteController::class, 'estado'])->name('clientes.estado');
+    Route::get('clientes/{cliente}/licencia', [LicenciaController::class, 'edit'])->name('clientes.licencia');
+    Route::put('clientes/{cliente}/licencia', [LicenciaController::class, 'update'])->name('clientes.licencia.guardar');
     Route::post('clientes/{cliente}/invitaciones', [InvitacionController::class, 'administrador'])->middleware('throttle:invitar')->name('clientes.invitar');
 });
 
@@ -129,7 +132,7 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/api/categorias/{id}/hijos', [InventarioController::class, 'subcategorias']);
 
-    Route::prefix('operativo/zona/{zona}')->middleware('zona')->name('operativo.')->group(function () {
+    Route::prefix('operativo/zona/{zona}')->middleware(['zona', 'licenciada'])->name('operativo.')->group(function () {
 
         Route::get('/', [ZonaPanelController::class, 'show'])->name('zona.panel');
         Route::get('/ficha.pdf',       [FichaZonaController::class, 'descargar'])->name('zona.ficha');

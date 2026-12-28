@@ -138,7 +138,7 @@ class AvisosTest extends TestCase
 
         $this->actingAs($this->luis)->patch('/profile/avisos', ['correo' => 'zona'])->assertSessionHas('success');
         $this->assertSame(['tarea', 'respuesta'], $this->luis->refresh()->sin_correo);
-        $this->actingAs($this->admin)->get('/profile')->assertDontSee('Avisos por correo');
+        $this->actingAs($this->admin)->get('/profile')->assertSee('Una licencia está por vencer')->assertDontSee('Me piden validar una matriz');
     }
 
     public function test_el_correo_lleva_al_aviso(): void

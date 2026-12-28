@@ -212,7 +212,7 @@ final class FichaZona
 
         // El valor sale de FIT y FET, como el veredicto, no de su cifra ya
         // formateada.
-        if ($veredictos['vtt']) {
+        if ($veredictos['vtt'] ?? null) {
             $vtt = VocacionTuristicaTerritorio::calcular($validadas['fit']->fit, $validadas['fet']->fet)['vtt'];
             $g['vtt'] = [
                 'uri'    => GraficosFicha::dataUri(GraficosFicha::medidorVtt($vtt)),
@@ -220,7 +220,7 @@ final class FichaZona
             ];
         }
 
-        if ($veredictos['potencialidad']) {
+        if ($veredictos['potencialidad'] ?? null) {
             $e = $validadas['potencialidad'];
             $g['potencialidad'] = [
                 'uri'     => GraficosFicha::dataUri(
@@ -236,7 +236,7 @@ final class FichaZona
             ];
         }
 
-        if ($veredictos['valoracion_territorial']) {
+        if ($veredictos['valoracion_territorial'] ?? null) {
             $e = $validadas['valoracion_territorial'];
             $g['valoracion_territorial'] = [
                 'uri'     => GraficosFicha::dataUri(

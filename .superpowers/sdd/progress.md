@@ -7,20 +7,20 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Comparar zonas, Excel y listas (bloque 4, segunda parte)
+# Progreso — Licencias (bloque 5)
 
-Rama: `comparar-y-excel` sobre `main`. Suite: 1081 → **1103 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-comparar-y-excel.md`.
+Rama: `licencias` sobre `main`. Suite: 1103 → **1123 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-licencias.md`.
 
 ## Hecho
 
-- Las tres partes del plan. Dieciocho sabotajes, todos cazados.
-- Los libros abiertos con Microsoft Excel: 33 hojas en una zona completa.
-- Recorrido en navegador a 375, 768 y 1280 px, sin errores ni desbordes. La revisión visual sacó
-  un fallo que ningún test veía: «Limpiar» salía en Usuarios sin filtro puesto. Ya tiene test.
+- Las seis tareas del plan. Veintitrés sabotajes, todos cazados; tres pasaron a la primera y
+  obligaron a completar los tests.
+- Recorrido en navegador a 375, 768 y 1280 px: poner la licencia, lo no incluido, los límites, el
+  plazo de gracia y la solo lectura.
 
 ## Pendiente
 
-- Fusionada en `ddab756`, **1103 tests** sobre `main`.
+- Fusionar (se pregunta).
 - PostgreSQL y correo real antes de desplegar.
-- Siguiente: bloque 5, licencias.
+- Siguiente: bloque 6, manuales y cursos.

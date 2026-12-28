@@ -6,7 +6,7 @@
     // estados y dos copias se separan sin que nada falle.
     $estilos = \App\Servicios\EstadoZona::ESTILOS_ESTADO[$fila->estado];
 
-    $bloqueada = $fila->estado === 'bloqueada';
+    $bloqueada = in_array($fila->estado, ['bloqueada', 'no_incluida'], true);
 
     // La Vocación se calcula sola: usa el color de «validada», pero nadie la
     // validó y no cuenta en el avance, así que no puede decirlo.

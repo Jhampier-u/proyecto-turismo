@@ -42,7 +42,8 @@ final class Veredictos
 
     /**
      * @return array<string, ?Veredicto> una entrada por cada clave de
-     *         Registro::ENTRADAS salvo el inventario, en su mismo orden.
+     *         Registro::ENTRADAS salvo el inventario y lo que no está en la
+     *         licencia, en su mismo orden.
      */
     public static function deZona(Zona $zona, ?array $validadas = null): array
     {
@@ -50,7 +51,7 @@ final class Veredictos
 
         $resultado = [];
         foreach (array_keys(Registro::ENTRADAS) as $clave) {
-            if ($clave === 'inventario') {
+            if ($clave === 'inventario' || ! $zona->incluye($clave)) {
                 continue;
             }
 
@@ -76,6 +77,7 @@ final class Veredictos
         ))));
 
         // Los veredictos de las dos listas cuentan sus filas.
+        $zonas->loadMissing('organizacion.licencia');
         $zonas->loadMissing(array_values(array_intersect_key(
             ['involucrados' => 'involucrados', 'frecuentacion' => 'frecuentacionSitios'],
             array_flip($matrices)
@@ -84,7 +86,7 @@ final class Veredictos
         $validadas = self::validadasDe($zonas, $matrices);
 
         return $zonas->mapWithKeys(fn(Zona $zona) => [$zona->id => array_combine($claves, array_map(
-            fn(string $clave) => self::veredicto($clave, $validadas[$zona->id], $zona),
+            fn(string $clave) => $zona->incluye($clave) ? self::veredicto($clave, $validadas[$zona->id], $zona) : null,
             $claves
         ))])->all();
     }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
+use App\Models\Licencia;
 use App\Models\Tarea;
 use App\Models\Zona;
 use App\Servicios\EstadoProducto;
@@ -19,16 +20,16 @@ class TareaController extends Controller
         $zona = $this->propia($request, $zona);
 
         $filas = fn (array $grupos) => collect($grupos)->pluck('filas')->flatten()
-            ->filter(fn ($fila) => isset(Tareas::matrices()[$fila->clave]))->values();
+            ->filter(fn ($fila) => isset(Tareas::matrices()[$fila->clave]) && $fila->estado !== 'no_incluida')->values();
 
         return view('operativo.zona.tareas', [
             'zona'    => $zona,
             'equipo'  => $zona->equipo()->orderBy('name')->get(),
             'tareas'  => Tarea::with('user')->where('zona_id', $zona->id)->get()->keyBy('matriz'),
-            'modulos' => [
+            'modulos' => array_filter([
                 'Diagnóstico' => $filas((new EstadoZona($zona, $request->user()))->grupos()),
-                'Producto'    => $filas((new EstadoProducto($zona, $request->user()))->grupos()),
-            ],
+                'Producto'    => $zona->incluye(Licencia::PRODUCTO) ? $filas((new EstadoProducto($zona, $request->user()))->grupos()) : null,
+            ]),
         ]);
     }
 
@@ -39,7 +40,7 @@ class TareaController extends Controller
 
         $datos = $request->validate([
             'matrices'   => ['required', 'array'],
-            'matrices.*' => ['string', 'distinct', Rule::in(array_keys(Tareas::matrices()))],
+            'matrices.*' => ['string', 'distinct', Rule::in(array_filter(array_keys(Tareas::matrices()), $zona->incluye(...)))],
             'user_id'    => ['required', $quita ? 'string' : Rule::exists('zona_equipo', 'user_id')->where('zona_id', $zona->id)],
             'vence_el'   => ['nullable', 'date_format:Y-m-d', 'after_or_equal:' . Tarea::hoy()->toDateString()],
             'nota'       => ['nullable', 'string', 'max:500'],

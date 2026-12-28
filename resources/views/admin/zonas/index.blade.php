@@ -46,7 +46,7 @@
             @if($cifras['total'] === 0)
                 <x-tarjeta>
                     @if($hayLugares)
-                        <p class="text-base text-gray-700">Todavía no hay zonas. En cada zona se rellenan las matrices de Diagnóstico y Producto.</p>
+                        <p class="text-base text-gray-700">Todavía no hay zonas. En cada una se rellenan sus matrices.</p>
                         <x-boton :href="route('admin.zonas.create')" class="mt-4">Crear la primera</x-boton>
                     @else
                         <p class="text-base text-gray-700">Toda zona pertenece a un lugar: el cantón, la parroquia o el sector. Empieza por crear uno.</p>

@@ -14,6 +14,7 @@ class Aviso extends Model
         'tarea'      => ['texto' => 'Me asignan una tarea', 'roles' => [User::ROL_EQUIPO]],
         'validacion' => ['texto' => 'Me piden validar una matriz', 'roles' => [User::ROL_JEFE]],
         'respuesta'  => ['texto' => 'Validan o devuelven una matriz que pedí', 'roles' => [User::ROL_EQUIPO]],
+        'licencia'   => ['texto' => 'Una licencia está por vencer', 'roles' => [User::ROL_ADMIN, User::ROL_SUPERADMIN]],
     ];
 
     protected $fillable = ['user_id', 'tipo', 'texto', 'detalle', 'ruta', 'leido_at'];

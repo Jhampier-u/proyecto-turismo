@@ -19,7 +19,7 @@
                 @csrf
 
                 <div>
-                <div class="grid gap-6 items-start xl:grid-cols-2">
+                <div class="grid gap-6 items-start {{ count($modulos) > 1 ? 'xl:grid-cols-2' : '' }}">
                     @foreach($modulos as $modulo => $filas)
                         <x-tarjeta :padding="false" class="px-4 sm:px-6 pt-5 pb-2">
                             <fieldset>

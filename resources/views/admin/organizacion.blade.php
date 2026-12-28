@@ -8,6 +8,13 @@
         <x-flash-exito />
 
         <div class="grid gap-6 xl:grid-cols-2 items-start">
+            @if($organizacion->licencia)
+                <x-tarjeta class="xl:col-span-2">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-3">Licencia</h3>
+                    <x-datos-licencia :organizacion="$organizacion" />
+                </x-tarjeta>
+            @endif
+
             <x-tarjeta>
                 <h3 class="text-lg font-semibold text-gray-900 mb-4">Datos</h3>
                 <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
@@ -17,8 +24,8 @@
                         'Contacto' => $organizacion->contacto_nombre,
                         'Correo'   => $organizacion->contacto_email,
                         'Teléfono' => $organizacion->contacto_telefono,
-                        'Zonas'    => $organizacion->zonas_count,
-                        'Personas' => $organizacion->usuarios_count,
+                        'Zonas'    => $organizacion->licencia ? null : $organizacion->zonas_count,
+                        'Personas' => $organizacion->licencia ? null : $organizacion->usuarios_count,
                     ] as $dato => $valor)
                         @if(filled($valor))
                             <div>
