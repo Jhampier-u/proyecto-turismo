@@ -53,6 +53,7 @@
     <div class="py-6">
         {{-- Mensajes ─────────────────────────────────────────────────────── --}}
         <x-flash-exito />
+        <x-validacion :zona="$zona" clave="potencialidad" />
 
         @error('campos')
         <div class="mb-6 bg-red-50 border border-red-200 text-red-800 p-4 rounded-xl">{{ $message }}</div>

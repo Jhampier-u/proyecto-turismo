@@ -2,8 +2,13 @@
 
 namespace App\Providers;
 
+use App\Servicios\Matriz;
+use App\Servicios\Validaciones;
+use Carbon\Carbon;
+use Carbon\CarbonInterface;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -29,6 +34,14 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('codigo-reenviar', fn (Request $r) => Limit::perMinute(3)->by('reenviar|' . $cuenta($r)));
         RateLimiter::for('invitacion', fn (Request $r) => Limit::perMinute(30)->by('invitacion|' . $r->ip() . '|' . $r->route('token')));
         RateLimiter::for('invitar', fn (Request $r) => Limit::perMinute(20)->by('invitar|' . $r->user()?->id));
+        RateLimiter::for('validacion', fn (Request $r) => Limit::perMinute(20)->by('validacion|' . $r->user()?->id));
         RateLimiter::for('cuenta', fn (Request $r) => Limit::perMinute(10)->by('cuenta|' . $r->user()?->id));
+
+        // «Ahora mismo» y no «hace 0 segundos».
+        Carbon::setHumanDiffOptions(CarbonInterface::JUST_NOW);
+
+        foreach (Matriz::modelos() as $modelo) {
+            Event::listen("eloquent.saved: {$modelo}", Validaciones::alGuardar(...));
+        }
     }
 }

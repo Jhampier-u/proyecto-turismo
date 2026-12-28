@@ -72,6 +72,26 @@
                 </details>
             </x-tarjeta>
 
+            @if($avisosPorCorreo)
+                <x-tarjeta>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2">Avisos por correo</h3>
+                    <p class="text-base text-gray-700">En la aplicación te llegan todos. Elige cuáles quieres también por correo.</p>
+                    <form method="POST" action="{{ route('cuenta.avisos') }}" class="mt-4">
+                        @csrf @method('PATCH')
+                        <div class="space-y-3">
+                            @foreach($avisosPorCorreo as $tipo => $texto)
+                                <label class="flex items-start gap-3 text-base text-gray-900">
+                                    <input type="checkbox" name="correo[]" value="{{ $tipo }}" @checked(! in_array($tipo, $user->sin_correo ?? [], true))
+                                           class="mt-1 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                    {{ $texto }}
+                                </label>
+                            @endforeach
+                        </div>
+                        <div class="mt-5 flex justify-end"><x-boton>Guardar avisos</x-boton></div>
+                    </form>
+                </x-tarjeta>
+            @endif
+
             @if($conCodigo && ($user->esAdmin() || $user->esSuperadmin()))
                 <x-tarjeta>
                     <h3 class="text-lg font-semibold text-gray-900 mb-2">Códigos de respaldo</h3>

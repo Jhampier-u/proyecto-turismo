@@ -37,17 +37,11 @@
             <x-veredicto :veredicto="$veredicto" ajustable class="mt-1" />
         @endif
 
-        {{-- Sin botones desactivados: donde el equipo no puede validar, va el
-             texto que dice quién lo hace. --}}
+        {{-- Sin botones desactivados: va el texto que dice en qué punto está. --}}
         @if($fila->avisoValidacion)
             <p class="mt-0.5 text-sm {{ $estilos['detalle'] }}">{{ $fila->avisoValidacion }}</p>
-        @endif
-
-        {{-- La máquina de estados vive en el formulario de la matriz
-             (accion_estado=confirmado): no hay ruta para validar desde aquí,
-             así que al jefe se le da la pista, no un botón que no lleva a
-             ningún sitio. --}}
-        @if($fila->puedeValidar)
+        {{-- Al jefe se le da la pista, no un botón: nadie valida sin mirar. --}}
+        @elseif($fila->puedeValidar)
             <p class="mt-0.5 text-sm {{ $estilos['detalle'] }}">Lista para validar</p>
         @endif
     </div>

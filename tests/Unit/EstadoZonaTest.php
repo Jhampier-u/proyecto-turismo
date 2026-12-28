@@ -290,8 +290,7 @@ class EstadoZonaTest extends TestCase
         $this->assertTrue($this->filas()['fit']->puedeValidar);
         $this->assertFalse($this->filas($equipo)['fit']->puedeValidar);
 
-        $aviso = $this->filas($equipo)['fit']->avisoValidacion;
-        $this->assertStringContainsString($this->jefe->name, $aviso);
+        $this->assertStringContainsString('pedir la validación', $this->filas($equipo)['fit']->avisoValidacion);
     }
 
     /**

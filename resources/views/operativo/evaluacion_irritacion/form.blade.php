@@ -27,6 +27,7 @@
             <div class="lg:grid lg:grid-cols-[1fr_256px] lg:gap-6 lg:items-start">
             <div class="lg:min-w-0">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="irritacion" />
 
             {{-- La escala es inversa: hay que decirlo aquí y no solo en los
                  botones, porque quien viene de rellenar Paisaje trae la

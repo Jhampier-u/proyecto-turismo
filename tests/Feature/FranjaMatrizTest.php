@@ -152,6 +152,6 @@ class FranjaMatrizTest extends TestCase
         );
 
         $this->assertStringContainsString('Ana Torres', $html);
-        $this->assertStringContainsString('hace', $html);
+        $this->assertStringContainsString('ahora mismo', $html);
     }
 }

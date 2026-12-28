@@ -61,6 +61,7 @@
 
     <div class="py-6">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="concentracion" />
 
             <x-tarjeta :padding="false" class="overflow-hidden p-4 sm:p-6">
 

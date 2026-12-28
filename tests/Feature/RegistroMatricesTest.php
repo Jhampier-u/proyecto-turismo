@@ -62,7 +62,7 @@ class RegistroMatricesTest extends TestCase
     {
         // Rutas del grupo 'operativo.' que existen para llegar a una zona o
         // navegar entre ellas, no para evaluar una matriz. No son un patrón:
-        // son tres nombres literales, y cada uno con su motivo:
+        // son nombres literales, y cada uno con su motivo:
         $noSonDeMatriz = [
             // /mis-zonas: lista las zonas del usuario. Es el punto de
             // partida HACIA las matrices, no una de ellas.
@@ -71,6 +71,11 @@ class RegistroMatricesTest extends TestCase
             'operativo.zona.panel',
             // La ficha PDF de la zona: resume sus matrices, no es una.
             'operativo.zona.ficha',
+            // Pedir, retirar, validar y devolver: valen para cualquier matriz.
+            'operativo.validacion.pedir',
+            'operativo.validacion.retirar',
+            'operativo.validacion.validar',
+            'operativo.validacion.devolver',
         ];
 
         // Las de Producto no están en este Registro sino en su Catalogo, y

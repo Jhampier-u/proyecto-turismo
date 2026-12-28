@@ -2187,6 +2187,31 @@ que tiene que revisar una persona con formación jurídica.
 
 Suite: 983 → **1010**.
 
+### Rama `avisos-y-validaciones` (28 de diciembre)
+
+Bloque 3 del plan de clientes y cuentas. Plan: `plans/2026-12-28-avisos-y-validaciones.md`.
+
+- **Pedir validación:** con la matriz completa, el equipo la pide con un mensaje opcional. El jefe
+  la ve en «Por validar», la abre y la valida o la devuelve con un comentario obligatorio. Una
+  sola solicitud abierta por matriz (columna única `clave_abierta`).
+- El recuadro es `<x-validacion>`, encima del formulario y de los resultados de las 30 matrices;
+  `ValidacionesTest` recorre las treinta. **Una matriz nueva tiene que ponerlo en sus dos vistas.**
+- **Los avisos salen del guardado del modelo** (`Validaciones::alGuardar`, registrado en
+  `AppServiceProvider`), no de cada controlador. Un `update()` por consulta, sin modelo, no avisa.
+- `App\Servicios\Matriz` dice si una matriz de cualquier módulo está completa y dónde se abre.
+- Campana con contador, página «Avisos» y, en «Mi cuenta», qué llega además por correo. El correo
+  sale después de responder la página (`defer`).
+- **Potencialidad con campos desactivados** nunca aparecía como lista para validar en la página de
+  la zona: contaba contra 156. Corregido en `EstadoZona::avanceDe`.
+- El menú pasa a hamburguesa por debajo de 1024 px: en tableta las secciones se partían en dos líneas.
+- El aviso de licencia queda para el bloque 5.
+
+**Al actualizar otra máquina:** `php artisan migrate` y `npm run build`.
+
+**Sin comprobar:** PostgreSQL y un correo real, igual que en el bloque 2.
+
+Suite: 1010 → **1059**.
+
 ## 4. Lo que hay que saber para continuar
 
 ### GP3 ya está revisado

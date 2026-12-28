@@ -53,10 +53,6 @@ class InvolucradosController extends Controller
             // jefe conserva la capacidad de seguir tocándola siempre.
             'puedeEditar'  => $user->esJefe() || ! $confirmada,
             'puedeValidar' => ! $confirmada && $user->esJefe() && $listaCompleta,
-            // La pista para el equipo —"avísale a tu Jefe"— solo tiene
-            // sentido con la lista completa y sin validar todavía, el mismo
-            // criterio que FilaMatriz::filaActores() usa para avisoValidacion.
-            'avisoValidacion' => ! $confirmada && $user->esEquipo() && $listaCompleta,
         ]);
     }
 

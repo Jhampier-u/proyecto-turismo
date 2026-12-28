@@ -7,20 +7,21 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Cuentas e invitaciones (bloque 2)
+# Progreso — Avisos y validaciones (bloque 3)
 
-Rama: `cuentas-e-invitaciones` sobre `main`. Suite: 983 → **1010 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-cuentas-e-invitaciones.md`.
+Rama: `avisos-y-validaciones` sobre `main`. Suite: 1010 → **1059 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-avisos-y-validaciones.md`.
 
 ## Hecho
 
-- Las cuatro tareas del plan. Diez sabotajes; el que no cazaba ningún test ya tiene el suyo.
+- Las tres tareas del plan. Doce sabotajes: diez cazados; de los otros dos, uno era una condición
+  que sobraba (quitada) y el otro ya tiene su test.
 - Migración de ida y vuelta sobre una copia de datos reales.
-- Recorrido en navegador con correo local: invitar, registrarse, código, respaldo, cambio de
-  correo, cierre de sesiones. Sin desbordes a 375, 768 y 1280 px.
+- Recorrido en navegador con correo local: pedir, retirar, devolver, validar, reabrir, avisos y
+  preferencias. Sin desbordes a 375, 768 y 1280 px.
 
 ## Pendiente
 
-- Fusionada en `2f029d8`, **1010 tests** sobre `main`.
-- PostgreSQL y correo real antes de desplegar. Revisión jurídica de los textos legales.
-- Siguiente: bloque 3, avisos y validaciones.
+- Fusionar (se pregunta).
+- PostgreSQL y correo real antes de desplegar.
+- Siguiente: bloque 4, inicios por rol y foto de perfil.

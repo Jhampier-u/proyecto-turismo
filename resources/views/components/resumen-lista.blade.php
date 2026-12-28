@@ -6,8 +6,6 @@
     'faltante'        => 'sin completar',
     'puedeValidar'    => false,
     'rutaValidar'     => null,
-    'avisoValidacion' => false,
-    'jefe'            => null,
 ])
 
 {{--
@@ -94,12 +92,6 @@
                 @csrf
                 <x-boton>Validar</x-boton>
             </form>
-        @elseif($avisoValidacion)
-            {{-- El equipo no recibe un botón gris sino el texto que dice quién
-                 valida: regla global de «sin botones desactivados». --}}
-            <p class="text-sm text-amber-700">
-                Lista para validar — avísale a {{ $jefe ?? 'tu Jefe de Zona' }}
-            </p>
         @endif
     </div>
 

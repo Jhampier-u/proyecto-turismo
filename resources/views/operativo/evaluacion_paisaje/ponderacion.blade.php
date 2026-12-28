@@ -35,6 +35,7 @@
 
     <div class="py-6">
             <x-flash-exito />
+            <x-validacion :zona="$zona" clave="paisaje" />
 
             <div class="w-full p-5 rounded-xl border text-center mb-6 {{ $estilos['caja'] }}">
                 <p class="text-sm text-gray-600">Escenario</p>

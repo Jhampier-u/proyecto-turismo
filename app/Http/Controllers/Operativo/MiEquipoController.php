@@ -7,6 +7,7 @@ use App\Models\Bitacora;
 use App\Models\Invitacion;
 use App\Models\User;
 use App\Models\Zona;
+use App\Servicios\Avisos;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -42,9 +43,12 @@ class MiEquipoController extends Controller
                 ->where('role_id', User::ROL_EQUIPO)->where('organizacion_id', $zona->organizacion_id)],
         ], ['user_id.*' => 'Elige a una persona del equipo de campo.']);
 
-        $zona->equipo()->syncWithoutDetaching([$datos['user_id'] => ['asignado_at' => now()]]);
+        $persona = User::find($datos['user_id']);
+        $nombre  = $persona->name;
 
-        $nombre = User::find($datos['user_id'])->name;
+        if ($zona->equipo()->syncWithoutDetaching([$persona->id => ['asignado_at' => now()]])['attached']) {
+            Avisos::zona($persona, $zona, true);
+        }
         Bitacora::anotar($zona->organizacion_id, Auth::user(), "Asignó a {$nombre} a la zona {$zona->nombre}");
 
         return back()->with('success', "{$nombre} se une al equipo de {$zona->nombre}.");
@@ -52,7 +56,9 @@ class MiEquipoController extends Controller
 
     public function destroy(Zona $zona, User $user)
     {
-        $this->zonaPropia($zona)->equipo()->detach($user->id);
+        if ($this->zonaPropia($zona)->equipo()->detach($user->id)) {
+            Avisos::zona($user, $zona, false);
+        }
         Bitacora::anotar($zona->organizacion_id, Auth::user(), "Retiró a {$user->name} de la zona {$zona->nombre}");
 
         return back()->with('success', "{$user->name} ya no está en el equipo de {$zona->nombre}.");

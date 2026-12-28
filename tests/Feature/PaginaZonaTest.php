@@ -179,7 +179,7 @@ class PaginaZonaTest extends TestCase
 
         $this->actingAs($equipo)->get($this->url())
             ->assertOk()
-            ->assertSee('avísale a ' . $this->jefe->name);
+            ->assertSee('ya puedes pedir la validación');
     }
 
     /**
@@ -217,20 +217,7 @@ class PaginaZonaTest extends TestCase
             ->assertSee($this->jefe->name);
     }
 
-    /**
-     * Decisión del responsable del proyecto: la tabla de roles del diseño
-     * prometía un «Validar» en la fila del jefe, pero no existe ruta para
-     * validar desde la fila —la máquina de estados vive en el formulario de
-     * cada matriz (accion_estado=confirmado). En vez de un botón que no lleva
-     * a ningún sitio, el jefe recibe la misma pista textual que ya tenía el
-     * equipo con avisoValidacion: «Lista para validar».
-     *
-     * El aviso del equipo ya empezaba con esa misma frase ("Lista para
-     * validar — avísale a ..."), así que un simple assertDontSee no sirve
-     * para el equipo: la frase está legítimamente en su propio aviso. Lo que
-     * no debe pasar es que, además de su aviso, se le pinte la pista suelta
-     * del jefe por duplicado.
-     */
+    /** En la fila va una pista y no un botón: nadie valida sin mirar. */
     public function test_el_jefe_ve_la_pista_de_validar_y_el_equipo_no(): void
     {
         $equipo = User::factory()->create([
@@ -243,15 +230,11 @@ class PaginaZonaTest extends TestCase
         $paginaJefe = $this->actingAs($this->jefe)->get($this->url())->assertOk();
         $paginaJefe->assertSee('Lista para validar');
         // El aviso del equipo nunca debe colarse en la vista del jefe.
-        $paginaJefe->assertDontSee('avísale a');
+        $paginaJefe->assertDontSee('pedir la validación');
 
         $paginaEquipo = $this->actingAs($equipo)->get($this->url())->assertOk();
-        $paginaEquipo->assertSee('Lista para validar — avísale a ' . $this->jefe->name);
-        $this->assertSame(
-            1,
-            substr_count($paginaEquipo->getContent(), 'Lista para validar'),
-            'La pista suelta del jefe no debe pintarse además del aviso propio del equipo.'
-        );
+        $paginaEquipo->assertSee('ya puedes pedir la validación');
+        $paginaEquipo->assertDontSee('Lista para validar');
     }
 
     /**

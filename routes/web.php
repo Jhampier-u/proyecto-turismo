@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\OrganizacionController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ZonaController;
+use App\Http\Controllers\Cuenta\AvisoController;
 use App\Http\Controllers\Cuenta\CuentaController;
 use App\Http\Controllers\Cuenta\InvitacionController;
 use App\Http\Controllers\Operativo\DashboardController;
@@ -22,10 +23,12 @@ use App\Http\Controllers\Operativo\InventarioController;
 use App\Http\Controllers\Operativo\InvolucradosController;
 use App\Http\Controllers\Operativo\MiEquipoController;
 use App\Http\Controllers\Operativo\ProductoController;
+use App\Http\Controllers\Operativo\ValidacionController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\Plataforma\ClienteController;
 use App\Matrices\Producto\Catalogo;
+use App\Matrices\Registro;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -61,6 +64,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/completar-datos', [CuentaController::class, 'guardarCompletar'])->name('cuenta.completar.guardar');
 
     // Sin DELETE: las cuentas las borra el admin, que no puede borrarse a sí mismo.
+    Route::get('/avisos',         [AvisoController::class, 'index'])->name('avisos.index');
+    Route::get('/avisos/{aviso}', [AvisoController::class, 'abrir'])->name('avisos.abrir');
+    Route::patch('/avisos',       [AvisoController::class, 'leerTodos'])->name('avisos.leer');
+
+    Route::patch('/profile/avisos',   [AvisoController::class, 'preferencias'])->name('cuenta.avisos');
     Route::get('/profile',            [CuentaController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile',          [CuentaController::class, 'update'])->name('profile.update');
     Route::post('/profile/correo',    [CuentaController::class, 'correo'])->middleware('throttle:cuenta')->name('cuenta.correo');
@@ -99,6 +107,8 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/mis-zonas', [DashboardController::class, 'index'])->name('operativo.dashboard');
 
+    Route::get('/por-validar', [ValidacionController::class, 'index'])->name('validaciones.index');
+
     Route::get('/mi-equipo',                  [MiEquipoController::class, 'index'])->name('mi-equipo.index');
     Route::post('/mi-equipo/{zona}',          [MiEquipoController::class, 'store'])->name('mi-equipo.store');
     Route::post('/mi-equipo/{zona}/invitaciones', [InvitacionController::class, 'equipo'])->middleware('throttle:invitar')->name('mi-equipo.invitar');
@@ -110,6 +120,13 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
         Route::get('/', [ZonaPanelController::class, 'show'])->name('zona.panel');
         Route::get('/ficha.pdf', [FichaZonaController::class, 'descargar'])->name('zona.ficha');
+
+        Route::post('/validacion/{matriz}/{evaluacion?}', [ValidacionController::class, 'pedir'])
+            ->whereIn('matriz', [...array_keys(Registro::matrices()), ...array_keys(Catalogo::ENTRADAS)])->where('evaluacion', '[0-9]{1,18}')
+            ->middleware('throttle:validacion')->name('validacion.pedir');
+        Route::patch('/solicitudes/{solicitud}/retirar',  [ValidacionController::class, 'retirar'])->name('validacion.retirar');
+        Route::patch('/solicitudes/{solicitud}/validar',  [ValidacionController::class, 'validar'])->name('validacion.validar');
+        Route::patch('/solicitudes/{solicitud}/devolver', [ValidacionController::class, 'devolver'])->name('validacion.devolver');
 
         Route::resource('inventarios', InventarioController::class);
 

@@ -6,6 +6,9 @@
     // bloque móvil llegó a tener solo 'dashboard', y con él la aplicación era
     // inservible en el teléfono. Un array que los dos recorren hace que
     // añadir una sección no pueda olvidarse en una de las dos.
+    $porValidar = auth()->user()->esJefe() ? \App\Models\SolicitudValidacion::porResolver(auth()->user())->count() : 0;
+    $sinLeer    = auth()->user()->avisos()->whereNull('leido_at')->count();
+
     $secciones = match (true) {
         auth()->user()->esSuperadmin() => [
             ['texto' => 'Clientes', 'destino' => route('plataforma.clientes.index'), 'activa' => request()->routeIs('plataforma.*', 'operativo.*')],
@@ -20,6 +23,9 @@
         ],
         default => array_values(array_filter([
             ['texto' => 'Mis Zonas',   'destino' => route('operativo.dashboard'), 'activa' => request()->routeIs('operativo.dashboard')],
+            auth()->user()->esJefe()
+                ? ['texto' => 'Por validar' . ($porValidar > 0 ? " ({$porValidar})" : ''), 'destino' => route('validaciones.index'), 'activa' => request()->routeIs('validaciones.*')]
+                : null,
             auth()->user()->esJefe()
                 ? ['texto' => 'Mi equipo', 'destino' => route('mi-equipo.index'), 'activa' => request()->routeIs('mi-equipo.*')]
                 : null,
@@ -80,7 +86,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden space-x-8 lg:-my-px lg:ms-10 lg:flex">
                     @foreach($secciones as $seccion)
                         <a href="{{ $seccion['destino'] }}"
                            class="inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium leading-5 transition focus:outline-none {{ $seccion['activa'] ? $enlaceActivo : $enlaceInactivo }}">
@@ -96,19 +102,21 @@
                  espacio entre tres y deja el selector flotando en mitad de la
                  barra. Ningún test lo vería: afirman sobre el marcado, no sobre
                  el reparto. --}}
-            {{-- `hidden sm:flex` y no `flex` a secas: en móvil este grupo entero
-                 desaparece y manda el hamburguesa, que es `sm:hidden`. Así en
+            {{-- `hidden lg:flex` y no `flex` a secas: en móvil este grupo entero
+                 desaparece y manda el hamburguesa, que es `lg:hidden`. Así en
                  cada punto de ruptura el contenedor de arriba sigue teniendo
                  exactamente dos hijos visibles, que es lo que hace que
                  `justify-between` reparta bien. --}}
-            <div class="hidden sm:flex sm:items-center">
+            <div class="hidden lg:flex lg:items-center">
                 <x-selector-zona :zonas="$zonasDelSelector" />
 
-                {{-- Settings Dropdown. Solo `ms-6`: el `hidden sm:flex
-                     sm:items-center` que traía de Breeze ya lo pone el grupo
+                {{-- Settings Dropdown. Solo `ms-6`: el `hidden lg:flex
+                     lg:items-center` que traía de Breeze ya lo pone el grupo
                      que ahora lo envuelve, y repetirlo aquí solo escondía que
                      el reparto se decide un nivel más arriba. --}}
-                <div class="ms-6">
+                <x-campana :sin-leer="$sinLeer" class="ms-4" />
+
+                <div class="ms-2">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
                             <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
@@ -143,7 +151,8 @@
             </div>{{-- cierra el grupo de la derecha: selector + menú de usuario --}}
 
             <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
+            <div class="-me-2 flex items-center gap-1 lg:hidden">
+                <x-campana :sin-leer="$sinLeer" />
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -155,7 +164,7 @@
     </x-contenedor>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
         {{-- Recorre el MISMO $secciones que el bloque de escritorio. Antes cada
              uno tenía su propio @if de rol, y este llegó a quedarse con solo
              'dashboard': la aplicación era inservible en móvil y nada lo
@@ -170,7 +179,7 @@
         </div>
 
         {{-- El salto de zona, también aquí. El desplegable de escritorio vive
-             dentro de un grupo `hidden sm:flex`, así que por debajo de ese
+             dentro de un grupo `hidden lg:flex`, así que por debajo de ese
              punto de ruptura no existe —y «funciona en móvil, donde un atajo de
              teclado no sirve de nada» es medio argumento por el que este
              selector sustituyó al Cmd+K—.
