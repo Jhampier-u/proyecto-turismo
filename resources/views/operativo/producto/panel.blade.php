@@ -4,7 +4,12 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="font-semibold text-2xl text-gray-900 leading-tight">{{ $zona->nombre }}</h2>
             {{-- La ficha solo lleva lo validado: sin nada, saldría vacía. --}}
-            @if($hayValidadas)<x-boton :href="route('operativo.producto.ficha', $zona->id)">Descargar ficha (PDF)</x-boton>@endif
+            @if($hayValidadas)
+                <div class="flex flex-wrap gap-3">
+                    <x-boton :href="route('operativo.zona.excel', $zona->id)" variante="secundario">Descargar Excel</x-boton>
+                    <x-boton :href="route('operativo.producto.ficha', $zona->id)">Descargar ficha (PDF)</x-boton>
+                </div>
+            @endif
         </div>
     </x-slot>
 

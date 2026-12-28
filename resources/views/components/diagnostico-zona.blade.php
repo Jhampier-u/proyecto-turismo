@@ -23,7 +23,10 @@
 <x-tarjeta class="mb-6" id="diagnostico-zona">
     <div class="flex flex-wrap items-center justify-between gap-3">
         <h3 class="text-lg font-semibold text-gray-900">Diagnóstico de la zona</h3>
-        <x-boton :href="route('operativo.zona.ficha', $zona->id)">Descargar ficha (PDF)</x-boton>
+        <div class="flex flex-wrap gap-3">
+            <x-boton :href="route('operativo.zona.excel', $zona->id)" variante="secundario">Descargar Excel</x-boton>
+            <x-boton :href="route('operativo.zona.ficha', $zona->id)">Descargar ficha (PDF)</x-boton>
+        </div>
     </div>
 
     @if($casillas)

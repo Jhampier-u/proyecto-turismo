@@ -1,8 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
-            Mis Zonas Asignadas
-        </h2>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
+                Mis Zonas Asignadas
+            </h2>
+            @if($zonas->count() > 1)
+                <x-boton :href="route('operativo.comparar')" variante="secundario">Comparar zonas</x-boton>
+            @endif
+        </div>
     </x-slot>
 
     {{-- La preferencia vive en 'zonas_vista', clave propia y separada de la

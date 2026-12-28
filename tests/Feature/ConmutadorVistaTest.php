@@ -134,6 +134,8 @@ class ConmutadorVistaTest extends TestCase
         // escapado da 0 en vez de 2 justo esas veces: no es un "flake" de
         // orden, es este mismo choque -ya documentado en el proyecto para
         // los correos de Faker- aplicado a un nombre.
+        // Sin contar el filtro por jefe, que también lo nombra.
+        $html = preg_replace('/<select.*?<\/select>/s', '', $html);
         $this->assertSame(2, substr_count($html, e($this->jefe->name)));
         $this->assertSame(2, substr_count($html, 'miembros'));
     }

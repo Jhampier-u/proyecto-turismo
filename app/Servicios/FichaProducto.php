@@ -41,6 +41,7 @@ final class FichaProducto
                 $nombre      = $entrada['nombre'] . ($evaluacion->nombre !== '' ? ": {$evaluacion->nombre}" : '');
                 $resumen[]   = ['nombre' => $nombre, 'veredicto' => $resultado->resumen()];
                 $secciones[] = [
+                    'clave'         => $clave,
                     'nombre'        => $nombre,
                     'bloques'       => $resultado->bloques,
                     'observaciones' => $evaluacion->observaciones,

@@ -35,8 +35,13 @@ class UserController extends Controller
 
     public function index(Request $request)
     {
-        $buscar = trim((string) $request->query('buscar', ''));
-        $rol    = $request->query('rol');
+        $buscar = $this->filtro($request, 'buscar');
+        $rol    = $this->filtroId($request, 'rol');
+        $zona   = $this->filtroId($request, 'zona', 'sin');
+
+        // Un admin no lleva zonas: contarlo aquí avisaría de algo que no falta.
+        $sinZona = fn($q) => $q->whereIn('role_id', [User::ROL_JEFE, User::ROL_EQUIPO])
+            ->doesntHave('zonasComoJefe')->doesntHave('zonasComoEquipo');
 
         $users = User::with('role')
             // Las zonas se cargan por adelantado: la vista las pinta en cada
@@ -51,12 +56,16 @@ class UserController extends Controller
                 // El paréntesis importa: sin él, el orWhere se saldría del
                 // filtro de rol y devolvería usuarios de cualquier rol.
                 $q->where(function ($q) use ($buscar) {
-                    $q->where('name', 'like', "%{$buscar}%")
-                      ->orWhere('email', 'like', "%{$buscar}%");
+                    $q->whereLike('name', "%{$buscar}%")
+                      ->orWhereLike('email', "%{$buscar}%");
                 });
             })
-            ->when($rol, fn($q) => $q->where('role_id', $rol))
-            ->orderBy('name')
+            ->when($rol !== '', fn($q) => $q->where('role_id', $rol))
+            ->when($zona === 'sin', $sinZona)
+            ->when($zona !== '' && $zona !== 'sin', fn($q) => $q->where(fn($q) => $q
+                ->whereHas('zonasComoJefe', fn($q) => $q->where('zonas.id', $zona))
+                ->orWhereHas('zonasComoEquipo', fn($q) => $q->where('zonas.id', $zona))))
+            ->orderBy('name')->orderBy('id')
             ->paginate(10)
             // Sin esto, pasar de página pierde el filtro y el usuario cree que
             // la búsqueda no funciona.
@@ -65,6 +74,15 @@ class UserController extends Controller
         $roles = Role::where('id', '!=', User::ROL_SUPERADMIN)->orderBy('id')->get();
 
         return view('admin.users.index', compact('users', 'roles', 'buscar', 'rol') + [
+            // No «zona»: la vista recorre zonas con ese nombre y la pisaría.
+            'deZona'       => $zona,
+            'zonas'        => Zona::orderBy('nombre')->orderBy('id')->pluck('nombre', 'id'),
+            'cifras'       => [
+                'total'    => User::count(),
+                'jefes'    => User::where('role_id', User::ROL_JEFE)->count(),
+                'equipo'   => User::where('role_id', User::ROL_EQUIPO)->count(),
+                'sin_zona' => User::where($sinZona)->count(),
+            ],
             'invitaciones' => Invitacion::pendientes()->where('role_id', '!=', User::ROL_ADMIN)->with(['zona', 'role'])->get(),
             'sinJefe'      => Zona::whereNull('jefe_user_id')->orderBy('nombre')->get(),
         ]);

@@ -27,20 +27,27 @@ class LugarController extends Controller
 
     public function index(Request $request)
     {
-        $buscar = trim((string) $request->query('buscar', ''));
+        $buscar    = $this->filtro($request, 'buscar');
+        $provincia = $this->filtroId($request, 'provincia');
+        $sinUso    = $this->filtro($request, 'uso') === 'sin';
 
         $lugares = Lugar::with('provincia')
             // El contador responde la pregunta útil —¿se puede borrar?— sin una
             // consulta por fila dentro de la vista.
             ->withCount('zonas')
-            ->when($buscar !== '', fn($q) => $q->where('nombre', 'like', "%{$buscar}%"))
-            ->orderBy('nombre')
+            ->when($buscar !== '', fn($q) => $q->whereLike('nombre', "%{$buscar}%"))
+            ->when($provincia !== '', fn($q) => $q->where('provincia_id', $provincia))
+            ->when($sinUso, fn($q) => $q->doesntHave('zonas'))
+            ->orderBy('nombre')->orderBy('id')
             ->paginate(10)
             // Sin esto, pasar de página pierde el filtro y el usuario cree que
             // la búsqueda no funciona.
             ->withQueryString();
 
-        return view('admin.lugares.index', compact('lugares', 'buscar'));
+        return view('admin.lugares.index', compact('lugares', 'buscar', 'provincia', 'sinUso') + [
+            'provincias' => Provincia::whereIn('id', Lugar::select('provincia_id'))->orderBy('nombre')->pluck('nombre', 'id'),
+            'cifras'     => ['total' => Lugar::count(), 'sin_uso' => Lugar::doesntHave('zonas')->count()],
+        ]);
     }
 
     public function create()

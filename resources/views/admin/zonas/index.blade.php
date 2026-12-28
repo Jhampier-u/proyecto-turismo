@@ -1,11 +1,14 @@
 <x-app-layout>
     <x-slot name="header">
         <x-volver :href="route('admin.dashboard')" a="Panel de administración" class="mb-3" />
-        <div class="flex justify-between items-center">
+        <div class="flex flex-wrap justify-between items-center gap-3">
             <h2 class="font-semibold text-2xl text-gray-900 leading-tight">Gestión de Zonas Turísticas</h2>
-            <x-boton :href="route('admin.zonas.create')">
-                + Nueva Zona
-            </x-boton>
+            <div class="flex flex-wrap gap-3">
+                @if($cifras['total'] > 1)
+                    <x-boton :href="route('operativo.comparar')" variante="secundario">Comparar zonas</x-boton>
+                @endif
+                <x-boton :href="route('admin.zonas.create')">+ Nueva Zona</x-boton>
+            </div>
         </div>
     </x-slot>
 
@@ -40,6 +43,35 @@
 
             <x-flash-exito />
 
+            @if($cifras['total'] === 0)
+                <x-tarjeta>
+                    @if($hayLugares)
+                        <p class="text-base text-gray-700">Todavía no hay zonas. En cada zona se rellenan las matrices de Diagnóstico y Producto.</p>
+                        <x-boton :href="route('admin.zonas.create')" class="mt-4">Crear la primera</x-boton>
+                    @else
+                        <p class="text-base text-gray-700">Toda zona pertenece a un lugar: el cantón, la parroquia o el sector. Empieza por crear uno.</p>
+                        <x-boton :href="route('admin.lugares.create')" class="mt-4">Crear un lugar</x-boton>
+                    @endif
+                </x-tarjeta>
+            @else
+            <x-cifras :cifras="[
+                [$cifras['total'], 'zona', 'zonas', route('admin.zonas.index')],
+                [$cifras['sin_empezar'], 'sin empezar', 'sin empezar', route('admin.zonas.index', ['avance' => 'sin_empezar'])],
+                [$cifras['en_curso'], 'en curso', 'en curso', route('admin.zonas.index', ['avance' => 'en_curso'])],
+                [$cifras['terminada'], 'terminada', 'terminadas', route('admin.zonas.index', ['avance' => 'terminada'])],
+                [$cifras['sin_jefe'], 'sin jefe', 'sin jefe', route('admin.zonas.index', ['jefe' => 'sin'])],
+            ]" />
+
+            <x-filtros :accion="route('admin.zonas.index')" :buscar="$buscar" ejemplo="Buscar por nombre"
+                       :activo="$buscar !== '' || $lugar !== '' || $jefe !== '' || $avance !== ''" class="mb-6">
+                <x-filtro-lista nombre="lugar" etiqueta="Lugar" todos="Lugar: todos" :opciones="$lugares" :valor="$lugar" />
+                <x-filtro-lista nombre="jefe" etiqueta="Jefe" todos="Jefe: todos" :opciones="collect(['sin' => 'Sin jefe'])->union($jefes)" :valor="$jefe" />
+                <x-filtro-lista nombre="avance" etiqueta="Avance" todos="Avance: todos" :opciones="$avances" :valor="$avance" />
+            </x-filtros>
+
+            @if($zonas->isEmpty())
+                <x-tarjeta><p class="py-4 text-center text-base text-gray-600">No hay zonas que coincidan con la búsqueda.</p></x-tarjeta>
+            @else
             <div class="flex justify-end mb-4">
                 <x-conmutador-vista modelo="vista" />
             </div>
@@ -147,5 +179,7 @@
                  la maquetación, no la consulta. La página sigue trayendo diez
                  zonas y el paginador sigue ahí, se mire como se mire. --}}
             <div class="mt-4">{{ $zonas->links() }}</div>
+            @endif
+            @endif
     </div>
 </x-app-layout>

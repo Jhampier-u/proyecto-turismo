@@ -7,20 +7,20 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Inicios por rol (bloque 4, primera parte)
+# Progreso — Comparar zonas, Excel y listas (bloque 4, segunda parte)
 
-Rama: `inicios-por-rol` sobre `main`. Suite: 1059 → **1081 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-inicios-por-rol.md`.
+Rama: `comparar-y-excel` sobre `main`. Suite: 1081 → **1103 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-comparar-y-excel.md`.
 
 ## Hecho
 
-- Las cuatro tareas del plan. Quince sabotajes, todos cazados.
-- Migración de ida y vuelta sobre una copia de datos reales.
-- Recorrido en navegador: repartir, reasignar, quitar, foto y los cuatro inicios. Sin desbordes a
-  375, 768 y 1280 px.
+- Las tres partes del plan. Dieciocho sabotajes, todos cazados.
+- Los libros abiertos con Microsoft Excel: 33 hojas en una zona completa.
+- Recorrido en navegador a 375, 768 y 1280 px, sin errores ni desbordes. La revisión visual sacó
+  un fallo que ningún test veía: «Limpiar» salía en Usuarios sin filtro puesto. Ya tiene test.
 
 ## Pendiente
 
-- Fusionada en `2fda98a`, **1081 tests** sobre `main`.
+- Fusionar (se pregunta).
 - PostgreSQL y correo real antes de desplegar.
-- Siguiente: segunda parte del bloque 4: comparar zonas, Excel y las listas de gestión.
+- Siguiente: bloque 5, licencias.

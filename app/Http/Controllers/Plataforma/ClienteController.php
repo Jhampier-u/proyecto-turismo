@@ -34,10 +34,10 @@ class ClienteController extends Controller
 
     public function index(Request $request)
     {
-        $buscar = trim((string) $request->query('buscar', ''));
+        $buscar = $this->filtro($request, 'buscar');
 
         $clientes = Organizacion::withCount(['usuarios', 'administradores', 'zonas'])
-            ->when($buscar !== '', fn ($q) => $q->where('nombre', 'like', "%{$buscar}%"))
+            ->when($buscar !== '', fn ($q) => $q->whereLike('nombre', "%{$buscar}%"))
             ->orderBy('nombre')->paginate(10)->withQueryString();
 
         $zonas    = Zona::whereIn('organizacion_id', $clientes->modelKeys())->get();
