@@ -4,6 +4,7 @@ namespace App\Servicios;
 
 use App\Matrices\Producto\Catalogo;
 use App\Matrices\Registro;
+use App\Models\Licencia;
 use App\Models\User;
 use App\Models\Zona;
 use Illuminate\Database\Eloquent\Collection;
@@ -22,21 +23,23 @@ final class Comparacion
     ];
 
     /**
-     * @param  Collection<int, Zona>  $zonas
+     * @param  Collection<int, Zona>  $zonas de un mismo cliente
      * @return array{grupos: array<string, array{filas: list<array{nombre: string, veredictos: array<int, ?Veredicto>}>, sin: list<string>}>, graficos: list<array>}
      */
     public static function de(Collection $zonas, User $usuario): array
     {
-        $clavesDiagnostico = array_values(array_diff(array_keys(Registro::ENTRADAS), ['inventario']));
+        $clavesDiagnostico = array_values(array_filter(
+            array_diff(array_keys(Registro::ENTRADAS), ['inventario']), $zonas->first()->incluye(...)
+        ));
 
         $diagnostico = Veredictos::deZonas($zonas, $clavesDiagnostico);
         $producto    = $zonas->mapWithKeys(fn (Zona $z) => [$z->id => self::producto(new EstadoProducto($z, $usuario))])->all();
 
         return [
-            'grupos' => [
+            'grupos' => array_filter([
                 'Diagnóstico' => self::grupo(array_intersect_key(Registro::ENTRADAS, array_flip($clavesDiagnostico)), $diagnostico),
-                'Producto'    => self::grupo(Catalogo::ENTRADAS, $producto),
-            ],
+                'Producto'    => $zonas->first()->incluye(Licencia::PRODUCTO) ? self::grupo(Catalogo::ENTRADAS, $producto) : null,
+            ]),
             'graficos' => self::graficos($zonas, $diagnostico),
         ];
     }
@@ -81,7 +84,7 @@ final class Comparacion
         foreach (self::GRAFICOS as $clave => [$titulo, $maximo, $nota]) {
             $barras = [];
             foreach ($zonas as $zona) {
-                if ($v = $veredictos[$zona->id][$clave]) {
+                if ($v = $veredictos[$zona->id][$clave] ?? null) {
                     $valor    = max(array_map('floatval', explode(' · ', $v->cifra)));
                     $barras[] = ['nombre' => $zona->nombre, 'proporcion' => $valor / $maximo, 'texto' => $v->cifra];
                 }

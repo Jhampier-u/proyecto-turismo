@@ -9,6 +9,7 @@ use App\Models\SitioFrecuentacion;
 use App\Models\SolicitudValidacion;
 use App\Models\User;
 use App\Models\Zona;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
@@ -64,6 +65,12 @@ final class EstadoZona
             'detalle'  => 'text-gray-400',
             'insignia' => 'bg-gray-100 text-gray-600 border-gray-200',
         ],
+        // Fuera de la licencia del cliente.
+        'no_incluida' => [
+            'icono'    => 'text-gray-300',
+            'detalle'  => 'text-gray-500',
+            'insignia' => 'bg-gray-100 text-gray-600 border-gray-200',
+        ],
     ];
 
     /** Estado → cómo se llama en pantalla. */
@@ -73,6 +80,7 @@ final class EstadoZona
         'borrador'    => 'Borrador',
         'validada'    => 'Validada',
         'bloqueada'   => 'Bloqueada',
+        'no_incluida' => 'No incluida',
     ];
 
     /**
@@ -113,7 +121,10 @@ final class EstadoZona
         foreach (Registro::matrices() as $clave => $entrada) {
             $modelo = $entrada['modelo'];
 
-            $this->evaluaciones[$clave] = $modelo::where('zona_id', $this->zona->id)->first();
+            // Lo que no está en la licencia no se cuenta ni se consulta.
+            if ($this->zona->incluye($clave)) {
+                $this->evaluaciones[$clave] = $modelo::where('zona_id', $this->zona->id)->first();
+            }
         }
 
         $this->solicitudes = SolicitudValidacion::abiertas()->with('user')->where('zona_id', $this->zona->id)->get()->keyBy('matriz');
@@ -157,7 +168,7 @@ final class EstadoZona
      */
     public function desglose(): array
     {
-        $total      = count(Registro::matrices());
+        $total      = count($this->evaluaciones);
         $hechas     = 0;
         $borradores = 0;
 
@@ -212,7 +223,10 @@ final class EstadoZona
     public static function progresoDe(Collection $zonas): array
     {
         $ids   = $zonas->pluck('id');
-        $total = count(Registro::matrices());
+
+        // Dos consultas, haya las zonas que haya.
+        (new EloquentCollection($zonas))->loadMissing('organizacion.licencia');
+        $incluidas = $zonas->mapWithKeys(fn (Zona $z) => [$z->id => array_filter(array_keys(Registro::matrices()), $z->incluye(...))])->all();
 
         // Arrancan en 0 para que toda zona pedida aparezca en el resultado,
         // incluidas las que no tengan ninguna evaluación todavía.
@@ -230,6 +244,9 @@ final class EstadoZona
             $estados = $modelo::whereIn('zona_id', $ids)->pluck('estado', 'zona_id');
 
             foreach ($estados as $zonaId => $estado) {
+                if (! in_array($clave, $incluidas[$zonaId], true)) {
+                    continue;
+                }
                 if ($estado === 'confirmado') {
                     $hechasPorZona[$zonaId]++;
                 } else {
@@ -259,7 +276,7 @@ final class EstadoZona
                 ->pluck('zona_id');
 
             foreach ($conFilasHijas as $zonaId) {
-                $borradoresPorZona[$zonaId]++;
+                $borradoresPorZona[$zonaId] += (int) in_array($clave, $incluidas[$zonaId], true);
             }
         }
 
@@ -269,8 +286,8 @@ final class EstadoZona
             // Sin fila no hay estado: lo que no está validado ni en borrador
             // es lo que nadie ha abierto. Se deriva en vez de preguntarlo,
             // que serían diez consultas más para contar ausencias.
-            'sin_empezar' => $total - $hechasPorZona[$id] - $borradoresPorZona[$id],
-            'total'       => $total,
+            'sin_empezar' => count($incluidas[$id]) - $hechasPorZona[$id] - $borradoresPorZona[$id],
+            'total'       => count($incluidas[$id]),
         ]])->all();
     }
 
@@ -388,6 +405,9 @@ final class EstadoZona
         $mejorFecha = null;
 
         foreach (Registro::matrices() as $clave => $entrada) {
+            if (! ($usuario->organizacion?->incluye($clave) ?? true)) {
+                continue;
+            }
             $modelo = $entrada['modelo'];
 
             $fila = $modelo::where('user_id', $usuario->id)
@@ -448,7 +468,7 @@ final class EstadoZona
             foreach (Registro::matrices() as $clave => $entrada) {
                 $fila = $estado->filaDeClave($clave);
 
-                if ($fila->estado !== 'validada') {
+                if (! in_array($fila->estado, ['validada', 'no_incluida'], true)) {
                     return ['zona' => $zona, 'fila' => $fila];
                 }
             }
@@ -460,6 +480,18 @@ final class EstadoZona
     private function fila(string $clave): FilaMatriz
     {
         $entrada = Registro::ENTRADAS[$clave];
+
+        if (! $this->zona->incluye($clave)) {
+            return new FilaMatriz(
+                clave:   $clave,
+                nombre:  $entrada['nombre'],
+                icono:   $entrada['icono'],
+                estado:  'no_incluida',
+                detalle: $entrada['sirve'],
+                url:     null,
+                accion:  null,
+            );
+        }
 
         return match ($entrada['tipo']) {
             'inventario' => $this->filaInventario($clave, $entrada),

@@ -15,7 +15,7 @@ class InicioController extends Controller
 {
     public function index()
     {
-        $clientes = Organizacion::withCount(['usuarios', 'administradores', 'zonas'])->orderBy('nombre')->get();
+        $clientes = Organizacion::with('licencia')->withCount(['usuarios', 'administradores', 'zonas'])->orderBy('nombre')->get();
         $limite   = now()->subDays(AvisosAdmin::DIAS_PARADA);
 
         $uso = DB::table('actividad')->join('zonas', 'zonas.id', '=', 'actividad.zona_id')
@@ -35,6 +35,9 @@ class InicioController extends Controller
             'cifras'       => ['activos' => $activos->count(), 'zonas' => $activos->sum('zonas_count'), 'personas' => $activos->sum('usuarios_count')],
             'hayClientes'  => $clientes->isNotEmpty(),
             'atencion'     => $atencion,
+            // Primero las que antes vencen; las que no tienen, al final.
+            'renovar'      => $activos->filter(fn (Organizacion $c) => $c->licencia === null || $c->licencia->hito() !== null)
+                ->sortBy(fn (Organizacion $c) => $c->licencia?->diasQueQuedan() ?? PHP_INT_MAX)->values(),
             // Primero los que más recientemente se han usado.
             'clientes'     => $activos->sortByDesc(fn (Organizacion $c) => $uso[$c->id]['ultima'] ?? null)->take(10),
             'uso'          => $uso,

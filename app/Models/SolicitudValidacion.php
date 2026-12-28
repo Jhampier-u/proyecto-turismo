@@ -26,6 +26,11 @@ class SolicitudValidacion extends Model
     public function scopePorResolver(Builder $consulta, User $jefe): void
     {
         $consulta->abiertas()->whereIn('zona_id', $jefe->zonasComoJefe()->select('id'));
+
+        // Las de una matriz que ya no está en la licencia no se podrían abrir.
+        if ($licencia = $jefe->organizacion?->licencia) {
+            $consulta->whereIn('matriz', $licencia->matrices());
+        }
     }
 
     public function abierta(): bool

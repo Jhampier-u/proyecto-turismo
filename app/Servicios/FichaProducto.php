@@ -3,6 +3,7 @@
 namespace App\Servicios;
 
 use App\Matrices\Producto\Catalogo;
+use App\Models\Licencia;
 use App\Models\User;
 use App\Models\Zona;
 
@@ -18,7 +19,7 @@ final class FichaProducto
         $secciones  = [];
         $pendientes = [];
 
-        foreach (Catalogo::ENTRADAS as $clave => $entrada) {
+        foreach ($zona->incluye(Licencia::PRODUCTO) ? Catalogo::ENTRADAS : [] as $clave => $entrada) {
             $validadas = $estado->validadas($clave);
 
             if ($validadas->isEmpty()) {

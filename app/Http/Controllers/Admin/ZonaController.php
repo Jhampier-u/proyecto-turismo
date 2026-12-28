@@ -90,7 +90,24 @@ class ZonaController extends Controller
         ]);
     }
 
+    /** @return ?string por qué no se puede crear otra */
+    private function sinSitio(): ?string
+    {
+        $organizacion = Auth::user()->organizacion;
+
+        if ($organizacion === null || $organizacion->cabeOtraZona()) {
+            return null;
+        }
+        $max = $organizacion->licencia->max_zonas;
+
+        return 'La licencia es para ' . ($max === 1 ? '1 zona' : "{$max} zonas") . ' y ya no queda sitio. Habla con nosotros para ampliarla.';
+    }
+
     public function create() {
+        if ($error = $this->sinSitio()) {
+            return redirect()->route('admin.zonas.index')->with('error', $error);
+        }
+
         $zona = new Zona();
         $lugares = Lugar::orderBy('nombre')->get();
         $jefes = User::where('role_id', User::ROL_JEFE)->orderBy('name')->get();
@@ -98,6 +115,10 @@ class ZonaController extends Controller
     }
 
     public function store(Request $request) {
+        if ($error = $this->sinSitio()) {
+            return redirect()->route('admin.zonas.index')->with('error', $error);
+        }
+
         $validated = $request->validate($this->reglas());
 
         $data = [

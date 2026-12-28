@@ -49,6 +49,18 @@
         </x-tarjeta>
 
         <div class="grid gap-6 xl:grid-cols-2 items-start">
+            <x-tarjeta class="xl:col-span-2">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <h3 class="text-lg font-semibold text-gray-900">Licencia</h3>
+                    <x-boton :href="route('plataforma.clientes.licencia', $cliente)" :variante="$cliente->licencia ? 'secundario' : 'primario'">{{ $cliente->licencia ? 'Cambiar o renovar' : 'Poner licencia' }}</x-boton>
+                </div>
+                @if($cliente->licencia)
+                    <x-datos-licencia :organizacion="$cliente" />
+                @else
+                    <p class="text-base text-gray-700">Sin licencia: lo usa todo, sin límites ni vencimiento.</p>
+                @endif
+            </x-tarjeta>
+
             <x-tarjeta>
                 <h3 class="text-lg font-semibold text-gray-900 mb-3">Administradores</h3>
 
@@ -93,7 +105,7 @@
                                 </div>
                                 <p class="text-sm text-gray-700">
                                     Diagnóstico {{ $progreso[$zona->id]['hechas'] }} / {{ $progreso[$zona->id]['total'] }}
-                                    · Producto {{ $producto[$zona->id]['hechas'] }} / {{ $producto[$zona->id]['total'] }}
+                                    @if($producto[$zona->id]['total'] > 0) · Producto {{ $producto[$zona->id]['hechas'] }} / {{ $producto[$zona->id]['total'] }} @endif
                                 </p>
                             </li>
                         @endforeach

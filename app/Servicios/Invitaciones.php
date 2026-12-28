@@ -42,6 +42,14 @@ final class Invitaciones
 
     public static function mandar(Invitacion $invitacion, User $quien): array
     {
+        // Quien ya tiene una vigente ya ocupa su plaza.
+        $yaCuenta = Invitacion::withoutGlobalScopes()->pendientes()->where('organizacion_id', $invitacion->organizacion_id)
+            ->where('email', $invitacion->email)->where('expira_at', '>', now())->exists();
+
+        if (! $yaCuenta && ! $invitacion->organizacion->cabeOtraPersona()) {
+            self::error("La licencia es para {$invitacion->organizacion->licencia->max_personas} personas y no queda sitio, contando las invitaciones pendientes.");
+        }
+
         $enlace = $invitacion->enviar();
         Bitacora::anotar($invitacion->organizacion_id, $quien, "Invitó a {$invitacion->email} como " . mb_strtolower($invitacion->role->etiqueta()));
 

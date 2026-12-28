@@ -13,7 +13,7 @@ final class FilaMatriz
         public readonly string  $clave,
         public readonly string  $nombre,
         public readonly string  $icono,
-        /** sin_empezar | borrador | validada | bloqueada | sin_estado */
+        /** sin_empezar | borrador | validada | bloqueada | sin_estado | no_incluida */
         public readonly string  $estado,
         public readonly string  $detalle,
         public readonly ?string $url,

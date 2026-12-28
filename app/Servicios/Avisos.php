@@ -11,11 +11,11 @@ use Illuminate\Support\Facades\Auth;
 final class Avisos
 {
     /** @param iterable<User|null> $personas */
-    public static function dar(iterable $personas, string $tipo, string $texto, ?string $ruta = null, ?string $detalle = null): void
+    public static function dar(iterable $personas, string $tipo, string $texto, ?string $ruta = null, ?string $detalle = null, bool $incluirme = false): void
     {
         foreach ($personas as $persona) {
             // Nadie necesita que le cuenten lo que acaba de hacer.
-            if ($persona === null || $persona->id === Auth::id()) {
+            if ($persona === null || (! $incluirme && $persona->id === Auth::id())) {
                 continue;
             }
 

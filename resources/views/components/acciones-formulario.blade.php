@@ -3,7 +3,7 @@
 {{-- El pie de los formularios: guardar y, para el jefe, validar. El aviso de
      reapertura va aquí porque el jefe nunca está bloqueado: sin él, guardar un
      borrador reabriría una matriz validada sin avisar. --}}
-@unless($bloqueado || auth()->user()?->esSuperadmin())
+@unless($bloqueado || auth()->user()?->soloMira())
     <div class="flex flex-wrap items-center justify-end gap-3">
         @if($validada && auth()->user()->esJefe())
             <x-aviso-reapertura :sustantivo="$sustantivo" class="w-full" />

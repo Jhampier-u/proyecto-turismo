@@ -65,6 +65,7 @@ final class Registro
     public const ENTRADAS = [
         'inventario' => [
             'nombre'     => 'Inventario de recursos',
+            'sirve'      => 'Los atractivos, servicios y espacios de la zona, con fotos.',
             'icono'      => 'lista',
             'grupo'      => 'base',
             'tipo'       => 'inventario',
@@ -76,6 +77,7 @@ final class Registro
 
         'fit' => [
             'nombre'     => 'Factores intrínsecos (FIT)',
+            'sirve'      => 'Mide lo que la zona ofrece por sí misma: recursos, servicios e infraestructura.',
             'icono'      => 'flecha-abajo',
             'grupo'      => 'vocacion',
             'tipo'       => 'matriz',
@@ -90,6 +92,7 @@ final class Registro
 
         'fet' => [
             'nombre'     => 'Factores extrínsecos (FET)',
+            'sirve'      => 'Mide lo que influye desde fuera: demanda, instituciones e imagen del sitio.',
             'icono'      => 'flecha-arriba',
             'grupo'      => 'vocacion',
             'tipo'       => 'matriz',
@@ -104,6 +107,7 @@ final class Registro
 
         'vtt' => [
             'nombre'     => 'Vocación del territorio',
+            'sirve'      => 'Dice si la zona tiene vocación turística alta, media o baja.',
             'icono'      => 'diana',
             'grupo'      => 'vocacion',
             'tipo'       => 'resultado',
@@ -115,6 +119,7 @@ final class Registro
 
         'potencialidad' => [
             'nombre'     => 'Potencialidad turística',
+            'sirve'      => 'Compara los factores propios de la zona con los externos.',
             'icono'      => 'estrella',
             'grupo'      => 'valoracion',
             'tipo'       => 'matriz',
@@ -129,6 +134,7 @@ final class Registro
 
         'paisaje' => [
             'nombre'     => 'Paisaje',
+            'sirve'      => 'Valora la calidad y el estado del paisaje.',
             'icono'      => 'montana',
             'grupo'      => 'valoracion',
             'tipo'       => 'matriz',
@@ -143,6 +149,7 @@ final class Registro
 
         'valoracion_territorial' => [
             'nombre'     => 'Valoración territorial',
+            'sirve'      => 'Ayuda a decidir qué territorios conviene priorizar.',
             'icono'      => 'mapa',
             'grupo'      => 'valoracion',
             'tipo'       => 'matriz',
@@ -157,6 +164,7 @@ final class Registro
 
         'percepcion' => [
             'nombre'     => 'Percepción de la localidad',
+            'sirve'      => 'Recoge qué opina la comunidad del turismo.',
             'icono'      => 'brujula',
             'grupo'      => 'social',
             'tipo'       => 'matriz',
@@ -171,6 +179,7 @@ final class Registro
 
         'irritacion' => [
             'nombre'     => 'Irritación turística',
+            'sirve'      => 'Detecta si el turismo está cansando a residentes o visitantes.',
             'icono'      => 'enfado',
             'grupo'      => 'presion',
             'tipo'       => 'matriz',
@@ -185,6 +194,7 @@ final class Registro
 
         'concentracion' => [
             'nombre'     => 'Concentración turística',
+            'sirve'      => 'Cuenta los atractivos y los negocios, y mide cuánto se concentran.',
             'icono'      => 'barras',
             'grupo'      => 'presion',
             'tipo'       => 'matriz',
@@ -204,6 +214,7 @@ final class Registro
 
         'involucrados' => [
             'nombre'     => 'Involucrados turísticos',
+            'sirve'      => 'Identifica a los actores clave y su influencia.',
             'icono'      => 'usuarios',
             'grupo'      => 'social',
             'tipo'       => 'actores',
@@ -218,6 +229,7 @@ final class Registro
 
         'frecuentacion' => [
             'nombre'     => 'Frecuentación turística',
+            'sirve'      => 'Calcula cuánta gente recibe cada sitio según su superficie.',
             'icono'      => 'ubicacion',
             'grupo'      => 'presion',
             'tipo'       => 'sitios',

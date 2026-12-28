@@ -44,6 +44,8 @@
                         </p>
                     @endif
 
+                    <x-aviso-licencia />
+
                     {{ $slot }}
                 </x-contenedor>
             </main>

@@ -44,6 +44,39 @@ class Organizacion extends Model
         return $this->hasMany(Zona::class);
     }
 
+    public function licencia()
+    {
+        return $this->hasOne(Licencia::class);
+    }
+
+    /** Sin licencia no hay límites: es como estaban los clientes antes de que existieran. */
+    public function incluye(string $clave): bool
+    {
+        return $this->licencia?->incluye($clave) ?? true;
+    }
+
+    public function cabeOtraZona(): bool
+    {
+        $max = $this->licencia?->max_zonas;
+
+        return $max === null || $this->zonas()->count() < $max;
+    }
+
+    /** Las cuentas y las invitaciones que todavía se pueden aceptar. */
+    public function plazasOcupadas(): int
+    {
+        return $this->usuarios()->count()
+            + Invitacion::withoutGlobalScopes()->pendientes()->where('organizacion_id', $this->id)
+                ->where('expira_at', '>', now())->pluck('email')->unique()->count();
+    }
+
+    public function cabeOtraPersona(): bool
+    {
+        $max = $this->licencia?->max_personas;
+
+        return $max === null || $this->plazasOcupadas() < $max;
+    }
+
     public function accesosSoporte()
     {
         return $this->hasMany(AccesoSoporte::class);

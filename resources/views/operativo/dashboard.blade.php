@@ -128,14 +128,18 @@
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['validadas'] }}</p>
                     <h3 class="text-base font-medium text-gray-900 mt-1">Matrices validadas</h3>
                     <p class="text-sm text-gray-600 mt-1">de {{ $resumen['matrices'] }} de Diagnóstico</p>
-                    <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['validadas'] }} de {{ $resumen['producto']['matrices'] }}</p>
+                    @if($resumen['producto']['matrices'] > 0)
+                        <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['validadas'] }} de {{ $resumen['producto']['matrices'] }}</p>
+                    @endif
                 </x-tarjeta>
 
                 <x-tarjeta>
                     <p class="text-3xl font-semibold text-gray-900">{{ $resumen['terminadas'] }}</p>
                     <h3 class="text-base font-medium text-gray-900 mt-1">Zonas terminadas</h3>
                     <p class="text-sm text-gray-600 mt-1">de {{ $resumen['zonas'] }}, en Diagnóstico</p>
-                    <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['terminadas'] }} de {{ $resumen['zonas'] }}</p>
+                    @if($resumen['producto']['matrices'] > 0)
+                        <p class="text-sm text-gray-600">Producto: {{ $resumen['producto']['terminadas'] }} de {{ $resumen['zonas'] }}</p>
+                    @endif
                 </x-tarjeta>
             </div>
             @endif

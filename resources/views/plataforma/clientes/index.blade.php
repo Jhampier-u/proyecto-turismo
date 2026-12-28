@@ -33,7 +33,7 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    @foreach(['Cliente', 'Zonas', 'Personas', 'Matrices validadas', 'Estado'] as $columna)
+                                    @foreach(['Cliente', 'Zonas', 'Personas', 'Matrices validadas', 'Licencia', 'Estado'] as $columna)
                                         <th class="px-6 py-3 text-left text-sm font-medium text-gray-600 whitespace-nowrap">{{ $columna }}</th>
                                     @endforeach
                                 </tr>
@@ -49,6 +49,13 @@
                                         <td class="px-6 py-4 text-sm text-gray-700">{{ $cliente->zonas_count }}</td>
                                         <td class="px-6 py-4 text-sm text-gray-700">{{ $cliente->usuarios_count }}</td>
                                         <td class="px-6 py-4 text-sm text-gray-700 whitespace-nowrap">{{ $suyo['total'] === 0 ? '—' : "{$suyo['hechas']} / {$suyo['total']}" }}</td>
+                                        <td class="px-6 py-4 text-sm whitespace-nowrap {{ $cliente->licencia?->vencida() ? 'text-red-700' : 'text-gray-700' }}">
+                                            {{ match (true) {
+                                                $cliente->licencia === null    => 'Sin licencia',
+                                                $cliente->licencia->vencida() => 'Venció el ' . $cliente->licencia->fin->format('d/m/Y'),
+                                                default                       => 'Hasta el ' . $cliente->licencia->fin->format('d/m/Y'),
+                                            } }}
+                                        </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             @if(! $cliente->activa)
                                                 <span class="rounded-full px-2.5 py-0.5 text-sm bg-red-100 text-red-800">Suspendido</span>

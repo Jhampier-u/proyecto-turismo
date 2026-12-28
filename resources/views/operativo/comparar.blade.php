@@ -64,7 +64,7 @@
                                         <th scope="col" class="px-4 py-3 text-left font-normal min-w-44">
                                             <a href="{{ route('operativo.zona.panel', $zona->id) }}" class="text-base text-indigo-700 hover:underline [overflow-wrap:anywhere]">{{ $zona->nombre }}</a>
                                             <span class="mt-1 block text-sm text-gray-600">Diagnóstico {{ $progreso[$zona->id]['hechas'] }} de {{ $progreso[$zona->id]['total'] }}</span>
-                                            <span class="block text-sm text-gray-600">Producto {{ $producto[$zona->id]['hechas'] }} de {{ $producto[$zona->id]['total'] }}</span>
+                                            @if($producto[$zona->id]['total'] > 0)<span class="block text-sm text-gray-600">Producto {{ $producto[$zona->id]['hechas'] }} de {{ $producto[$zona->id]['total'] }}</span>@endif
                                         </th>
                                     @endforeach
                                 </tr>

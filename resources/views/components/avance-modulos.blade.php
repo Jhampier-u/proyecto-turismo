@@ -8,8 +8,10 @@
         <x-barra-avance :progreso="$diagnostico" class="mt-1.5" />
         <x-desglose-estados :progreso="$diagnostico" class="mt-2" />
     </div>
-    <div>
-        <x-avance-producto :zona="$zona" :progreso="$producto" />
-        <x-barra-avance :progreso="$producto" class="mt-1.5" />
-    </div>
+    @if($producto['total'] > 0)
+        <div>
+            <x-avance-producto :zona="$zona" :progreso="$producto" />
+            <x-barra-avance :progreso="$producto" class="mt-1.5" />
+        </div>
+    @endif
 </div>

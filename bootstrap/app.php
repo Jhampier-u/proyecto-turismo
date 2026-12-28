@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'superadmin' => \App\Http\Middleware\EsSuperadmin::class,
             'admin' => \App\Http\Middleware\IsAdmin::class,
             'personal' => \App\Http\Middleware\isPersonal::class,
+            'licenciada' => \App\Http\Middleware\Licenciada::class,
             'zona' => \App\Http\Middleware\PerteneceAZona::class,
         ]);
 
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\OrganizacionActiva::class,
             \App\Http\Middleware\DatosCompletos::class,
+            \App\Http\Middleware\SoloLectura::class,
         ]);
 
         // Confiar en el proxy de Render / Cloudflare para detectar HTTPS
