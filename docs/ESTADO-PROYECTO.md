@@ -1,16 +1,17 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `comparar-y-excel`)
+**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `licencias`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `comparar-y-excel` (merge
-`ddab756`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **1103 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `licencias` (merge
+`cd4157e`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1123 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
-(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 4, salvo el
-mapa; sigue el 5, licencias. No queda ninguna rama abierta.
+(`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 5, salvo el
+mapa; sigue el 6, manuales y cursos. Antes de desplegar, actualizar `vlucas/phpdotenv`
+(aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2259,7 +2260,7 @@ Bloque 4, segunda parte. Plan: `plans/2026-12-28-comparar-y-excel.md`. **Sin mig
 
 Suite: 1081 → **1103**.
 
-### Rama `licencias` (28 de diciembre)
+### Rama `licencias` — fusionada (merge `cd4157e`, 28 de diciembre de 2026)
 
 Bloque 5. Plan: `plans/2026-12-28-licencias.md`. **Lleva migración** (`licencias`, una tabla nueva):
 en otra máquina, `php artisan migrate` y `npm run build`.
