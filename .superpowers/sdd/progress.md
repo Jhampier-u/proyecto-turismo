@@ -21,6 +21,6 @@ Plan: `docs/superpowers/plans/2026-12-28-inicios-por-rol.md`.
 
 ## Pendiente
 
-- Fusionar (se pregunta).
+- Fusionada en `2fda98a`, **1081 tests** sobre `main`.
 - PostgreSQL y correo real antes de desplegar.
 - Siguiente: segunda parte del bloque 4: comparar zonas, Excel y las listas de gestión.
