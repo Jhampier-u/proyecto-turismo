@@ -20,8 +20,8 @@ Plan: `docs/superpowers/plans/2026-12-28-formacion.md`.
 - Recorrido en navegador a 375, 768 y 1280 px: crear un curso, inscribir, pasar asistencia, emitir y
   anular certificados, subir documentos, y pedir y responder una tutoría.
 - Revisados a ojo los PDF. Corregidos: la marca del certificado y las fichas sin las frases.
+- Fusionada en `main` (`43068b2`), 1147 tests verdes sobre el resultado.
 
 ## Pendiente
 
-- Fusionar, y correr la suite sobre el resultado.
 - PostgreSQL y correo real antes de desplegar. Reconstruir la imagen de Docker.
