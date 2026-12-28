@@ -2,19 +2,16 @@
     <x-slot name="header">
         <x-volver :href="route('admin.users.index')" a="Usuarios" class="mb-3" />
         <h2 class="font-semibold text-2xl text-gray-900 leading-tight">
-            {{ $user->exists ? 'Editar Usuario: ' . $user->name : 'Crear Nuevo Usuario' }}
+            Editar Usuario: {{ $user->name }}
         </h2>
     </x-slot>
 
     <div class="py-6">
             <x-tarjeta class="overflow-hidden">
 
-                <form method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">
+                <form method="POST" action="{{ route('admin.users.update', $user) }}">
                     @csrf
-                    
-                    @if($user->exists)
-                        @method('PUT')
-                    @endif
+                    @method('PUT')
 
                     <div class="grid sm:grid-cols-2 gap-x-6 gap-y-5">
                     <div>
@@ -27,7 +24,8 @@
                     <div>
                         <label for="email" class="block text-sm text-gray-700 mb-2">Correo Electrónico</label>
                         <input type="email" name="email" id="email" class="w-full border-gray-300 rounded-md shadow-sm text-base" 
-                               value="{{ old('email', $user->email) }}" required>
+                               value="{{ old('email', $user->email) }}" required @readonly($user->is(auth()->user()))>
+                        @if($user->is(auth()->user()))<p class="text-sm text-gray-500 mt-1.5">El tuyo se cambia en «Mi cuenta».</p>@endif
                         <x-input-error :messages="$errors->get('email')" class="mt-2" />
                     </div>
 
@@ -50,32 +48,15 @@
                                value="{{ old('telefono', $user->telefono) }}">
                     </div>
 
-                    <hr class="sm:col-span-2 border-gray-200">
-
-                    <div>
-                        <label for="password" class="block text-sm text-gray-700 mb-2">
-                            {{ $user->exists ? 'Nueva Contraseña (Opcional)' : 'Contraseña' }}
-                        </label>
-                        
-                        <input type="password" name="password" id="password" class="w-full border-gray-300 rounded-md shadow-sm text-base"
-                               {{ $user->exists ? '' : 'required' }}>
-                        
-                        @if($user->exists)<p class="text-sm text-gray-500 mt-1.5">En blanco, sigue la actual.</p>@endif
-                        <x-input-error :messages="$errors->get('password')" class="mt-2" />
-                    </div>
-
-                    <div>
-                        <label for="password_confirmation" class="block text-sm text-gray-700 mb-2">Confirmar Contraseña</label>
-                        <input type="password" name="password_confirmation" id="password_confirmation" class="w-full border-gray-300 rounded-md shadow-sm text-base"
-                               {{ $user->exists ? '' : 'required' }}>
-                    </div>
-
+                    @unless($user->is(auth()->user()))
+                        <p class="sm:col-span-2 text-sm text-gray-500">Si olvidó su contraseña, puede recuperarla desde la pantalla de inicio de sesión.</p>
+                    @endunless
                     </div>
 
                     <div class="flex items-center justify-end mt-6">
                         <a href="{{ route('admin.users.index') }}" class="text-base text-gray-600 hover:text-gray-900 mr-4">Cancelar</a>
                         <x-boton>
-                            {{ $user->exists ? 'Actualizar Usuario' : 'Guardar Usuario' }}
+                            Actualizar Usuario
                         </x-boton>
                     </div>
                 </form>

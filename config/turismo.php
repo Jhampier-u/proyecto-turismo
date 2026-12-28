@@ -20,6 +20,10 @@ return [
     'admin_password' => env('ADMIN_PASSWORD'),
     'admin_nombre'   => env('ADMIN_NOMBRE', 'Administrador'),
 
+    // Código por correo en navegadores nuevos. Encenderlo sin un correo que
+    // funcione deja a todos fuera.
+    'codigo_acceso' => (bool) env('CODIGO_ACCESO', false),
+
     // Las fechas se guardan en UTC y se enseñan con la hora de aquí.
     'zona_horaria' => 'America/Guayaquil',
 

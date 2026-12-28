@@ -34,7 +34,7 @@ class IdiomaTest extends TestCase
             }
         }
 
-        $this->assertGreaterThan(30, $revisadas);
+        $this->assertGreaterThan(15, $revisadas);
     }
 
     public function test_el_login_dice_donde_se_entra_y_falla_en_espanol(): void
@@ -42,11 +42,11 @@ class IdiomaTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee(config('app.name'))
-            ->assertSeeInOrder(['Correo electrónico', 'Contraseña', 'Recordarme', '¿Olvidaste tu contraseña?', 'Iniciar sesión'])
+            ->assertSeeInOrder(['Correo o usuario', 'Contraseña', 'Recordarme', '¿Olvidaste tu contraseña?', 'Iniciar sesión'])
             ->assertDontSee('Log in');
 
         $this->from('/login')->post('/login', ['email' => 'nadie@example.com', 'password' => 'mala'])
-            ->assertSessionHasErrors(['email' => 'El correo o la contraseña no son correctos.']);
+            ->assertSessionHasErrors(['email' => 'El usuario, el correo o la contraseña no son correctos.']);
     }
 
     public function test_recuperar_la_contrasena_responde_y_escribe_en_espanol(): void

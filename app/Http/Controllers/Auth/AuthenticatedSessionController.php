@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Servicios\Acceso;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,9 +25,17 @@ class AuthenticatedSessionController extends Controller
      */
     public function store(LoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
+        $user = $request->authenticate();
 
-        $request->session()->regenerate();
+        if (Acceso::pideCodigo($request, $user)) {
+            $request->session()->put('acceso', [
+                'user_id' => $user->id, 'recordar' => $request->boolean('remember'), 'hasta' => now()->addMinutes(30)->timestamp,
+            ]);
+
+            return redirect()->route('codigo')->with(Acceso::enviarCodigo($user) ? [] : ['error' => Acceso::SIN_CORREO]);
+        }
+
+        Acceso::entrar($request, $user, $request->boolean('remember'));
 
         return redirect()->intended(route('dashboard', absolute: false));
     }

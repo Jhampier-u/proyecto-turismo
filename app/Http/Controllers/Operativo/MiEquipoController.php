@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bitacora;
+use App\Models\Invitacion;
 use App\Models\User;
 use App\Models\Zona;
 use Illuminate\Http\Request;
@@ -25,6 +27,7 @@ class MiEquipoController extends Controller
 
         return view('equipo.index', [
             'zonas'    => Auth::user()->zonasComoJefe()->with(['equipo' => fn ($q) => $q->orderBy('name')])->orderBy('nombre')->get(),
+            'invitaciones' => Invitacion::pendientes()->where('role_id', User::ROL_EQUIPO)->get()->groupBy('zona_id'),
             'personas' => User::where('role_id', User::ROL_EQUIPO)->orderBy('name')->get(),
         ]);
     }
@@ -41,12 +44,16 @@ class MiEquipoController extends Controller
 
         $zona->equipo()->syncWithoutDetaching([$datos['user_id'] => ['asignado_at' => now()]]);
 
-        return back()->with('success', User::find($datos['user_id'])->name . " se une al equipo de {$zona->nombre}.");
+        $nombre = User::find($datos['user_id'])->name;
+        Bitacora::anotar($zona->organizacion_id, Auth::user(), "Asignó a {$nombre} a la zona {$zona->nombre}");
+
+        return back()->with('success', "{$nombre} se une al equipo de {$zona->nombre}.");
     }
 
     public function destroy(Zona $zona, User $user)
     {
         $this->zonaPropia($zona)->equipo()->detach($user->id);
+        Bitacora::anotar($zona->organizacion_id, Auth::user(), "Retiró a {$user->name} de la zona {$zona->nombre}");
 
         return back()->with('success', "{$user->name} ya no está en el equipo de {$zona->nombre}.");
     }

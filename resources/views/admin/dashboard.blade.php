@@ -15,6 +15,7 @@
     @endphp
 
     <div class="py-6">
+        <x-flash-exito />
         <p data-cifras class="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-base text-gray-700">
             <span>
                 <a href="{{ route('admin.users.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['usuarios'], 'usuario', 'usuarios') }}</a>

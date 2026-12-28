@@ -85,11 +85,14 @@ como `sync: false` en el blueprint):
 
 - `APP_KEY` — genera con `php artisan key:generate --show`
 - `APP_URL` — la URL que asigne Render
-- `ADMIN_EMAIL`, `ADMIN_PASSWORD` — cuenta de administrador inicial. **Sin ellas
+- `ADMIN_EMAIL`, `ADMIN_PASSWORD` — cuenta de superadministrador inicial. **Sin ellas
   no se crea ningún administrador.** Se usan una sola vez, cuando la base está
   vacía; cambiar la contraseña después desde la aplicación no se revierte.
 - `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`
-  — sin SMTP, la recuperación de contraseña no envía nada.
+  — sin SMTP, la recuperación de contraseña no envía nada y las invitaciones hay
+  que pasarlas a mano.
+- `CODIGO_ACCESO` — `true` pide un código por correo en cada navegador nuevo.
+  Solo cuando el correo funcione: sin él nadie podría entrar.
 
 ### Almacenamiento de imágenes
 

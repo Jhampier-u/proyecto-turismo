@@ -113,7 +113,7 @@ class AdminUsuariosTest extends TestCase
     {
         $this->actingAs($this->usuarioCon('admin'));
 
-        foreach (['/admin/users', '/admin/users/create'] as $url) {
+        foreach (['/admin/users', '/admin/users/' . $this->usuarioCon('equipo')->id . '/edit'] as $url) {
             $this->get($url)->assertOk()
                 ->assertSee('Jefe de zona')->assertSee('Equipo de campo')
                 ->assertDontSee('jefe_zona')->assertDontSee('Superadministrador');

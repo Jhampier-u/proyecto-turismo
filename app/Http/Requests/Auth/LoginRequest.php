@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Http\Middleware\OrganizacionActiva;
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -27,21 +29,27 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'string', 'email'],
+            // Correo o usuario.
+            'email' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string'],
         ];
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Comprueba la contraseña sin iniciar sesión: en un navegador nuevo falta
+     * todavía el código.
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function authenticate(): void
+    public function authenticate(): User
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        $escrito = mb_strtolower(trim((string) $this->string('email')));
+        $user    = User::where('usuario', $escrito)->orWhereRaw('lower(email) = ?', [$escrito])->first();
+
+        // También cuando no hay cuenta: así tarda lo mismo y no se nota.
+        if (! Auth::validate(['email' => $user?->email ?? $escrito, 'password' => (string) $this->string('password')])) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -50,6 +58,12 @@ class LoginRequest extends FormRequest
         }
 
         RateLimiter::clear($this->throttleKey());
+
+        if ($user->organizacion?->activa === false) {
+            throw ValidationException::withMessages(['email' => OrganizacionActiva::MENSAJE]);
+        }
+
+        return $user;
     }
 
     /**

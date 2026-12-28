@@ -8,6 +8,8 @@ Estado: **aprobado el 28 de diciembre de 2026.** Cada bloque tiene su plan de ta
   licencias. *Admin* (uno o varios por cliente) invita a sus jefes y asigna sus zonas.
 - **Invitación por enlace de un solo uso.** Ninguna contraseña viaja por correo.
 - **Código por correo en navegadores nuevos**, y otra vez a los 30 días.
+- **La cédula no se pide.** No tiene un uso claro; si los certificados la necesitan, se
+  pedirá entonces.
 - **Primer mercado: municipios y parroquias.**
 
 ## Quién puede qué
@@ -75,8 +77,8 @@ a un redespliegue.
 reenviar o anular; en la base se guarda solo su huella. Estados: enviada, aceptada,
 caducada, anulada. Si la persona ya tiene cuenta en ese cliente, se la asigna sin más.
 
-**Registro**, solo desde el enlace: nombres, apellidos, usuario, correo (fijo, el
-invitado), teléfono, cédula o pasaporte, cargo (opcional), contraseña y aceptación de
+**Registro**, solo desde el enlace: nombres completos, usuario, correo (fijo, el
+invitado), teléfono, cargo (opcional), contraseña y aceptación de
 términos y privacidad. Abrir el enlace ya confirma el correo.
 
 **Inicio de sesión.** Con correo o usuario. En un navegador nuevo, código de 6 cifras:
@@ -91,14 +93,9 @@ navegadores recordados y cerrar las demás sesiones; preferencias de avisos.
 |---|---|
 | Contraseña | Huella irreversible: nadie puede leerla, tampoco nosotros |
 | Enlaces y códigos | Huella y caducidad |
-| Cédula | Cifrada, y en pantalla solo las 4 últimas cifras |
 | Teléfono | Cifrado |
 | Sesiones | Cifradas y solo por HTTPS |
 | Invitar, entrar, cambiar permisos | Registro de quién, qué y cuándo |
-
-La cédula se valida con su dígito verificador. **Conviene pedirla solo si tiene un uso
-concreto** (certificados de los cursos, por ejemplo): la ley de protección de datos exige
-justificar cada dato que se guarda.
 
 **Cuentas actuales.** Siguen entrando; en el primer acceso se les piden los datos que falten.
 

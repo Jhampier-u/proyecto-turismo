@@ -28,6 +28,20 @@
                         @endif
                     @endforeach
                 </dl>
+
+                @if($actividad->isNotEmpty())
+                    <details class="mt-5 border-t border-gray-200 pt-4">
+                        <summary class="cursor-pointer text-sm text-indigo-700">Actividad reciente de las cuentas</summary>
+                        <ul class="mt-2 divide-y divide-gray-200 text-sm">
+                            @foreach($actividad as $hecho)
+                                <li class="py-3">
+                                    <p class="text-gray-900 [overflow-wrap:anywhere]">{{ $hecho->user?->name ?? ($hecho->user_id ? 'Soporte' : 'Cuenta eliminada') }} · {{ $hecho->texto }}</p>
+                                    <p class="text-gray-600">{{ $hecho->created_at->timezone(config('turismo.zona_horaria'))->format('d/m/Y H:i') }}</p>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </details>
+                @endif
             </x-tarjeta>
 
             <x-tarjeta>

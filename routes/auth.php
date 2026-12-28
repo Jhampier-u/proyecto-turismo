@@ -8,16 +8,20 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\VerifyEmailController;
+use App\Http\Controllers\Cuenta\CodigoController;
 use Illuminate\Support\Facades\Route;
 
-// El registro público está deshabilitado a propósito: las cuentas las crea el
-// administrador desde /admin/users, con su rol asignado. Un usuario que se
-// registrara por su cuenta quedaría con role_id nulo y sin acceso a nada.
+// No hay registro público: a cada persona la invita quien la dirige, y el
+// enlace ya trae su rol y su organización.
 Route::middleware('guest')->group(function () {
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
+
+    Route::get('codigo', [CodigoController::class, 'create'])->name('codigo');
+    Route::post('codigo', [CodigoController::class, 'store'])->middleware('throttle:codigo');
+    Route::post('codigo/reenviar', [CodigoController::class, 'reenviar'])->middleware('throttle:codigo-reenviar')->name('codigo.reenviar');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

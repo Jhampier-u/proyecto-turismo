@@ -146,22 +146,23 @@ class AdminZonasTest extends TestCase
         $this->assertNull($user->role_id);
     }
 
-    public function test_el_admin_asigna_el_rol_al_crear_un_usuario(): void
+    /** Ya no se ponen contraseñas ajenas: las cuentas nacen de una invitación. */
+    public function test_el_admin_no_crea_cuentas_a_mano(): void
     {
-        $rolEquipo = Role::where('nombre', 'equipo')->value('id');
-
         $this->actingAs($this->admin)->post('/admin/users', [
-            'name'                  => 'Nueva Estudiante',
-            'email'                 => 'nueva@uda.edu.ec',
-            'password'              => 'clave-larga-123',
-            'password_confirmation' => 'clave-larga-123',
-            'role_id'               => $rolEquipo,
-        ])->assertRedirect(route('admin.users.index'));
+            'name' => 'Nueva', 'email' => 'nueva@uda.edu.ec', 'password' => 'clave-larga-123',
+            'password_confirmation' => 'clave-larga-123', 'role_id' => User::ROL_EQUIPO,
+        ])->assertStatus(405);
 
-        $this->assertDatabaseHas('users', [
-            'email'   => 'nueva@uda.edu.ec',
-            'role_id' => $rolEquipo,
-        ]);
+        $this->assertDatabaseMissing('users', ['email' => 'nueva@uda.edu.ec']);
+    }
+
+    public function test_una_zona_se_puede_crear_sin_jefe(): void
+    {
+        $this->actingAs($this->admin)->post('/admin/zonas', ['nombre' => 'Sin jefe', 'lugar_id' => Lugar::first()->id])
+            ->assertSessionHasNoErrors();
+
+        $this->assertNull(Zona::where('nombre', 'Sin jefe')->sole()->jefe_user_id);
     }
 
     public function test_el_registro_publico_ya_no_existe(): void

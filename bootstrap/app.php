@@ -18,7 +18,12 @@ return Application::configure(basePath: dirname(__DIR__))
             'zona' => \App\Http\Middleware\PerteneceAZona::class,
         ]);
 
-        $middleware->web(append: \App\Http\Middleware\OrganizacionActiva::class);
+        // Cambiar la contraseña cierra las demás sesiones.
+        $middleware->authenticateSessions();
+        $middleware->web(append: [
+            \App\Http\Middleware\OrganizacionActiva::class,
+            \App\Http\Middleware\DatosCompletos::class,
+        ]);
 
         // Confiar en el proxy de Render / Cloudflare para detectar HTTPS
         // a través del header X-Forwarded-Proto.

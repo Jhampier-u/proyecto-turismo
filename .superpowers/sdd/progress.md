@@ -7,19 +7,20 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Clientes y permisos (bloque 1)
+# Progreso — Cuentas e invitaciones (bloque 2)
 
-Rama: `clientes-y-permisos` sobre `main`. Suite: 966 → **983 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-clientes-y-permisos.md`.
+Rama: `cuentas-e-invitaciones` sobre `main`. Suite: 983 → **1010 tests**.
+Plan: `docs/superpowers/plans/2026-12-28-cuentas-e-invitaciones.md`.
 
 ## Hecho
 
-- Las cinco tareas del plan. Cuatro sabotajes del filtro y de los permisos hacen fallar los tests.
-- Recorrido en navegador con clics de ratón: crear cliente, añadir admin, soporte, equipo,
-  suspender y reactivar. Sin desbordes a 375, 768 y 1280 px.
+- Las cuatro tareas del plan. Diez sabotajes; el que no cazaba ningún test ya tiene el suyo.
+- Migración de ida y vuelta sobre una copia de datos reales.
+- Recorrido en navegador con correo local: invitar, registrarse, código, respaldo, cambio de
+  correo, cierre de sesiones. Sin desbordes a 375, 768 y 1280 px.
 
 ## Pendiente
 
-- Fusionada en `6b5ddd9`, **983 tests** sobre `main`.
-- Probar la migración en PostgreSQL antes de desplegar.
-- Siguiente: bloque 2, cuentas e invitaciones.
+- Fusionar (se pregunta).
+- PostgreSQL y correo real antes de desplegar. Revisión jurídica de los textos legales.
+- Siguiente: bloque 3, avisos y validaciones.

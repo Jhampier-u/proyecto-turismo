@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\OrganizacionController;
 use App\Http\Controllers\Admin\PanelController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\ZonaController;
+use App\Http\Controllers\Cuenta\CuentaController;
+use App\Http\Controllers\Cuenta\InvitacionController;
 use App\Http\Controllers\Operativo\DashboardController;
 use App\Http\Controllers\Operativo\EvaluacionConcentracionController;
 use App\Http\Controllers\Operativo\EvaluacionFetController;
@@ -23,7 +25,6 @@ use App\Http\Controllers\Operativo\ProductoController;
 use App\Http\Controllers\Operativo\VttController;
 use App\Http\Controllers\Operativo\ZonaPanelController;
 use App\Http\Controllers\Plataforma\ClienteController;
-use App\Http\Controllers\ProfileController;
 use App\Matrices\Producto\Catalogo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,9 @@ Route::get('/', fn() => view('index'));
 // admin», suelta en las rutas, que podía contradecir a la del modelo sin que
 // nada lo detectara.
 Route::get('/dashboard', function () {
+    // El aviso de la petición anterior es para la pantalla de destino.
+    session()->reflash();
+
     return redirect()->route(match (true) {
         Auth::user()->esSuperadmin() => 'plataforma.clientes.index',
         Auth::user()->esAdmin()      => 'admin.dashboard',
@@ -42,11 +46,27 @@ Route::get('/dashboard', function () {
     });
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::view('/terminos', 'legal.terminos')->name('terminos');
+Route::view('/privacidad', 'legal.privacidad')->name('privacidad');
+
+// ── INVITACIONES Y CUENTA ────────────────────────────────────────────────────
+Route::get('/invitacion/{token}',  [InvitacionController::class, 'ver'])->middleware('throttle:invitacion')->name('invitacion.ver');
+Route::post('/invitacion/{token}', [InvitacionController::class, 'aceptar'])->middleware('throttle:invitacion')->name('invitacion.aceptar');
+
 Route::middleware('auth')->group(function () {
-    Route::get('/profile',    [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile',  [ProfileController::class, 'update'])->name('profile.update');
-    // Sin DELETE: las cuentas las borra el admin, que no puede borrarse a sí
-    // mismo. El perfil se saltaba esa protección.
+    Route::post('/invitaciones/{invitacion}/reenviar', [InvitacionController::class, 'reenviar'])->middleware('throttle:invitar')->name('invitaciones.reenviar');
+    Route::patch('/invitaciones/{invitacion}/anular',  [InvitacionController::class, 'anular'])->name('invitaciones.anular');
+
+    Route::get('/completar-datos',  [CuentaController::class, 'completar'])->name('cuenta.completar');
+    Route::post('/completar-datos', [CuentaController::class, 'guardarCompletar'])->name('cuenta.completar.guardar');
+
+    // Sin DELETE: las cuentas las borra el admin, que no puede borrarse a sí mismo.
+    Route::get('/profile',            [CuentaController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile',          [CuentaController::class, 'update'])->name('profile.update');
+    Route::post('/profile/correo',    [CuentaController::class, 'correo'])->middleware('throttle:cuenta')->name('cuenta.correo');
+    Route::get('/profile/correo/{huella}', [CuentaController::class, 'confirmarCorreo'])->middleware('signed')->name('cuenta.correo.confirmar');
+    Route::post('/profile/sesiones',  [CuentaController::class, 'cerrarSesiones'])->middleware('throttle:cuenta')->name('cuenta.sesiones');
+    Route::post('/profile/respaldo',  [CuentaController::class, 'respaldo'])->middleware('throttle:cuenta')->name('cuenta.respaldo');
 });
 
 // ── PLATAFORMA (nuestro equipo) ──────────────────────────────────────────────
@@ -54,7 +74,7 @@ Route::middleware(['auth', 'superadmin'])->prefix('plataforma')->name('plataform
     // Sin destroy: un cliente se suspende, nunca se borra con sus datos.
     Route::resource('clientes', ClienteController::class)->except('destroy')->parameters(['clientes' => 'cliente']);
     Route::patch('clientes/{cliente}/estado', [ClienteController::class, 'estado'])->name('clientes.estado');
-    Route::post('clientes/{cliente}/administradores', [ClienteController::class, 'administrador'])->name('clientes.administrador');
+    Route::post('clientes/{cliente}/invitaciones', [InvitacionController::class, 'administrador'])->middleware('throttle:invitar')->name('clientes.invitar');
 });
 
 // ── ADMIN ────────────────────────────────────────────────────────────────────
@@ -63,7 +83,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Sin show: ningún controlador lo tiene, y registrarlo convertía la
     // dirección escrita a mano en un 500.
-    Route::resource('users',   UserController::class)->except('show');
+    // Las cuentas nacen de una invitación, no aquí.
+    Route::resource('users',   UserController::class)->except(['show', 'create', 'store']);
+    Route::post('invitaciones', [InvitacionController::class, 'jefe'])->middleware('throttle:invitar')->name('invitaciones.jefe');
     Route::resource('lugares', LugarController::class)->except('show');
     Route::resource('zonas',   ZonaController::class)->except('show');
 
@@ -79,6 +101,7 @@ Route::middleware(['auth', 'personal'])->group(function () {
 
     Route::get('/mi-equipo',                  [MiEquipoController::class, 'index'])->name('mi-equipo.index');
     Route::post('/mi-equipo/{zona}',          [MiEquipoController::class, 'store'])->name('mi-equipo.store');
+    Route::post('/mi-equipo/{zona}/invitaciones', [InvitacionController::class, 'equipo'])->middleware('throttle:invitar')->name('mi-equipo.invitar');
     Route::delete('/mi-equipo/{zona}/{user}', [MiEquipoController::class, 'destroy'])->name('mi-equipo.destroy');
 
     Route::get('/api/categorias/{id}/hijos', [InventarioController::class, 'subcategorias']);

@@ -77,8 +77,8 @@
 
                             <div class="mb-4">
                                 <label class="block text-sm text-gray-700 mb-2">Jefe de Zona</label>
-                                <select name="jefe_user_id" class="w-full border-gray-300 rounded-md shadow-sm text-base" required>
-                                    <option value="" disabled selected>Seleccione responsable...</option>
+                                <select name="jefe_user_id" class="w-full border-gray-300 rounded-md shadow-sm text-base">
+                                    <option value="">Sin jefe por ahora</option>
                                     @foreach($jefes as $jefe)
                                         <option value="{{ $jefe->id }}" {{ old('jefe_user_id', $zona->jefe_user_id) == $jefe->id ? 'selected' : '' }}>
                                             {{ $jefe->name }}
@@ -88,7 +88,7 @@
                                 <x-input-error :messages="$errors->get('jefe_user_id')" class="mt-2" />
                             </div>
 
-                            <p class="text-sm text-gray-500">El equipo lo elige el jefe desde «Mi equipo».</p>
+                            <p class="text-sm text-gray-500">A un jefe nuevo se le invita desde «Usuarios». El equipo lo elige el jefe desde «Mi equipo».</p>
                         </div>
                     </div>
 
