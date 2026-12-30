@@ -13,7 +13,7 @@
         </p>
         @if($pisado['choques'] !== [])
             <p class="mt-2">Aquí escribieron cosas distintas:</p>
-            <ul class="mt-1 list-disc list-inside [overflow-wrap:anywhere]">
+            <ul class="mt-1 list-disc pl-5 [overflow-wrap:anywhere]">
                 @foreach($pisado['choques'] as $choque)<li>{{ $choque }}</li>@endforeach
             </ul>
             <p class="mt-2">Se ve lo tuyo. Cambia lo que haga falta y vuelve a guardar.</p>

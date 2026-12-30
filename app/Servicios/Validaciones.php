@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Models\VocacionTuristicaTerritorio;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 
 final class Validaciones
 {
@@ -28,7 +27,7 @@ final class Validaciones
         $solicitud = SolicitudValidacion::createOrFirst(['clave_abierta' => $matriz->claveAbierta()], [
             'zona_id' => $matriz->zona->id, 'matriz' => $matriz->clave,
             'evaluacion_producto_id' => $matriz->evaluacion?->id,
-            'user_id' => $quien->id, 'mensaje' => $mensaje,
+            'user_id' => $quien->id, 'mensaje' => $mensaje, 'contenido' => Contenido::de($matriz),
         ]);
 
         if (! $solicitud->wasRecentlyCreated) {
@@ -42,10 +41,13 @@ final class Validaciones
         return null;
     }
 
-    /** @return string|null por qué no se pudo validar */
-    public static function validar(SolicitudValidacion $solicitud, User $jefe): ?string
+    /**
+     * @param  string|null $vista la huella de lo que tenía delante quien valida
+     * @return string|null por qué no se pudo validar
+     */
+    public static function validar(SolicitudValidacion $solicitud, User $jefe, ?string $vista = null): ?string
     {
-        return DB::transaction(function () use ($solicitud, $jefe) {
+        return SinPisar::enTurno($solicitud->zona_id, function () use ($solicitud, $jefe, $vista) {
             if (! SolicitudValidacion::whereKey($solicitud->id)->abiertas()->lockForUpdate()->exists()) {
                 return 'Esa solicitud ya estaba resuelta.';
             }
@@ -53,6 +55,12 @@ final class Validaciones
             $matriz = $solicitud->deLaMatriz();
             if (! $matriz->completa()) {
                 return 'A la matriz le faltan respuestas: no se puede validar.';
+            }
+
+            // Sin huella, lo último que se sabe que vio es lo que le pidieron.
+            $vista ??= $solicitud->contenido === null ? null : Contenido::huella($solicitud->contenido);
+            if ($vista !== null && $vista !== Contenido::huella(Contenido::de($matriz))) {
+                return 'La matriz cambió mientras la mirabas. Revísala y vuelve a validar.';
             }
 
             $registro = $matriz->registro() ?? new (\App\Matrices\Registro::ENTRADAS[$matriz->clave]['modelo'])(['zona_id' => $matriz->zona->id]);

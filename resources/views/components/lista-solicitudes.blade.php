@@ -12,6 +12,9 @@
                 <p class="text-sm text-gray-600">{{ $solicitud->zona->nombre }}</p>
                 <p class="text-base font-medium text-gray-900 [overflow-wrap:anywhere]">{{ $matriz->nombre() }}</p>
                 <p class="mt-0.5 text-sm text-gray-600">{{ $devuelta ? ($solicitud->resueltaPor?->name ?? 'El Jefe de Zona') : ($solicitud->user?->name ?? 'El equipo') }}, {{ ($devuelta ? $solicitud->updated_at : $solicitud->created_at)->diffForHumans() }}</p>
+                @if($solicitud->abierta() && $solicitud->cambios())
+                    <p class="mt-1 text-sm text-amber-800">Cambió después de pedirla.</p>
+                @endif
                 @if($texto)
                     <p class="mt-1 max-w-prose text-sm text-gray-700 whitespace-pre-line [overflow-wrap:anywhere]">«{{ $texto }}»</p>
                 @endif

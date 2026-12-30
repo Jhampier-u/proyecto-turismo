@@ -12,7 +12,7 @@ La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y 
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. No queda ninguna rama abierta.
+sigue probando en local. Rama abierta: `cambios-tras-pedir`, terminada y a la espera de fusionarse.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2317,10 +2317,22 @@ salió. Plan y hallazgos: `plans/2026-12-30-recorrido.md`. No lleva migración.
 - Varias peticiones de validación seguidas son un solo correo, mientras no se lea el aviso o pase una hora.
 - El nombre es «UDAExplore» en todas partes. **En Render, `APP_NAME` sale de `render.yaml`**; si allí se
   puso a mano, hay que cambiarla.
-- Queda por decidir: al validar desde la petición, el jefe no ve si el equipo cambió algo después de pedir.
 - Sin comprobar: los bloqueos de `SinPisar::enTurno` con PostgreSQL (en SQLite no hacen nada).
 
 Suite: 1147 → **1172**.
+
+### Rama `cambios-tras-pedir` — sin fusionar (30 de diciembre de 2026)
+
+**Lleva migración** (`2026_12_30_000001`, una columna).
+
+- Al pedir una validación se guarda lo que decía la matriz (`solicitudes_validacion.contenido`). Si cambia
+  antes de que la validen, el jefe ve qué cambió, con el valor de antes y el de ahora, y la bandeja lo marca.
+- El botón «Validar» lleva la huella de lo que se ve. Si alguien guarda con la página abierta, no se valida:
+  se vuelve a la matriz con los cambios a la vista. Lo compara `App\Servicios\Contenido`.
+- **Una matriz nueva de Diagnóstico necesita sus nombres en `Contenido::etiquetas()`**; sin ellos, falla.
+- Las peticiones hechas antes de la migración se validan como siempre, sin aviso.
+
+Suite: 1172 → **1207**.
 
 ## 4. Lo que hay que saber para continuar
 

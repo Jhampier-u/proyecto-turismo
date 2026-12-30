@@ -360,4 +360,96 @@ class ValidacionesTest extends TestCase
         $this->post(route('operativo.producto.matriz.update', [$this->zona->id, $clave]), ProductoTest::completas($clave))
             ->assertSessionHas('success', 'Borrador guardado. Está completo: ya puedes validarlo.');
     }
+
+    private function vista(Matriz $matriz): string
+    {
+        $html = $this->actingAs($this->jefe)->get($matriz->url())->assertOk()->getContent();
+        $this->assertSame(1, preg_match('/name="vista" value="(\w{64})"/', $html, $m), $matriz->clave);
+
+        return $m[1];
+    }
+
+    #[DataProvider('matrices')]
+    public function test_sin_cambios_no_avisa_y_se_valida(string $clave): void
+    {
+        $this->pedir($this->completar($clave))->assertSessionHas('success');
+        $solicitud = SolicitudValidacion::sole();
+        $this->assertNotEmpty($solicitud->contenido);
+        $this->assertSame([], $solicitud->cambios());
+
+        $this->responder('validar', $solicitud, ['vista' => $this->vista($solicitud->deLaMatriz())])->assertSessionHas('success');
+        $this->assertSame('validada', $solicitud->fresh()->estado);
+    }
+
+    public function test_el_jefe_ve_que_cambio_desde_que_se_la_pidieron(): void
+    {
+        $matriz = $this->completar('fit');
+        $this->pedir($matriz);
+        $this->actingAs($this->jefe)->get('/por-validar')->assertDontSee('Cambió después de pedirla');
+        EvaluacionFit::sole()->update(['recursos_naturales' => 3]);
+
+        $nombre = \App\Matrices\Fit::todos()['recursos_naturales']['nombre'];
+        $this->get($matriz->url())->assertSee('Cambió después de pedirla:')->assertSee("{$nombre}: antes «1», ahora «3»");
+        $this->get('/por-validar')->assertSee('Cambió después de pedirla.');
+        $this->get('/mis-zonas')->assertSee('Cambió después de pedirla.');
+        $this->actingAs($this->luis)->get($matriz->url())->assertDontSee('Cambió después de pedirla');
+
+        // Lo vio y lo acepta.
+        $this->responder('validar', SolicitudValidacion::sole(), ['vista' => $this->vista($matriz)])->assertSessionHas('success');
+        $this->assertSame('confirmado', EvaluacionFit::sole()->estado);
+    }
+
+    public function test_no_se_valida_si_cambio_con_la_pagina_abierta(): void
+    {
+        $matriz = $this->completar('fit');
+        $this->pedir($matriz);
+        $vista = $this->vista($matriz);
+        EvaluacionFit::sole()->update(['recursos_naturales' => 3]);
+
+        foreach ([['vista' => $vista], [], ['vista' => ['x']]] as $datos) {
+            $this->responder('validar', SolicitudValidacion::sole(), $datos)
+                ->assertSessionHas('error', 'La matriz cambió mientras la mirabas. Revísala y vuelve a validar.');
+        }
+        $this->assertSame('borrador', EvaluacionFit::sole()->estado);
+    }
+
+    public function test_las_pedidas_antes_de_guardar_el_contenido_se_validan_igual(): void
+    {
+        $matriz = $this->completar('fit');
+        $this->pedir($matriz);
+        SolicitudValidacion::sole()->update(['contenido' => null]);
+        EvaluacionFit::sole()->update(['recursos_naturales' => 3]);
+
+        $this->actingAs($this->jefe)->get($matriz->url())->assertOk()->assertDontSee('Cambió después de pedirla');
+        $this->responder('validar', SolicitudValidacion::sole())->assertSessionHas('success');
+    }
+
+    public function test_en_las_listas_dice_que_fila_cambio(): void
+    {
+        $this->pedir($this->completar('involucrados'));
+        [$uno, $dos] = $this->zona->involucrados()->orderBy('id')->get()->all();
+        $uno->update(['tiene_urgencia' => ! $uno->tiene_urgencia]);
+        $nuevo = $dos->replicate()->fill(['nombre' => 'Guías']);
+        $dos->delete();
+        $nuevo->save();
+        $this->assertEqualsCanonicalizing(["«{$uno->nombre}»: cambió", "«{$dos->nombre}»: ya no está", '«Guías»: es nuevo'], SolicitudValidacion::sole()->cambios());
+
+        $this->pedir($this->completar('frecuentacion'));
+        \App\Models\FrecuentacionConfig::sole()->update(['st' => 120.5]);
+        $this->assertSame(['Superficie Territorial: antes «100», ahora «120.5»'], SolicitudValidacion::latest('id')->first()->cambios());
+    }
+
+    public function test_en_producto_y_con_muchos_cambios(): void
+    {
+        $clave = array_key_first(array_filter(Catalogo::ENTRADAS, fn ($e) => $e['varias'] === null));
+        $matriz = $this->completar($clave);
+        $this->pedir($matriz);
+        $matriz->evaluacion->update(['observaciones' => 'Falta el acta']);
+        $this->assertSame(['Observaciones: antes en blanco, ahora «Falta el acta»'], SolicitudValidacion::sole()->cambios());
+
+        $fit = $this->completar('fit');
+        $this->pedir($fit);
+        EvaluacionFit::sole()->update(array_fill_keys(array_slice(array_keys(\App\Matrices\Fit::todos()), 0, 7), 2));
+        $this->actingAs($this->jefe)->get($fit->url())->assertSee('Ver 2 cambios más');
+    }
 }
