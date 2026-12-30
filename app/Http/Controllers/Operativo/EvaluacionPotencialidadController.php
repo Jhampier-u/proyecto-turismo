@@ -99,6 +99,14 @@ class EvaluacionPotencialidadController extends EvaluacionZonaController
         return 'operativo.evaluacion_potencialidad.ponderacion';
     }
 
+    /** Solo los activos: los demás no viajan en la petición y conservan lo guardado. */
+    protected function camposEditables(Request $request, $zonaId): array
+    {
+        $activos = Auth::user()->esJefe() ? (array) $request->input('campos', []) : $this->camposActivosDe($zonaId);
+
+        return array_intersect_key($this->etiquetas(), array_flip(array_filter($activos, 'is_string')));
+    }
+
     protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array
     {
         $user = Auth::user();

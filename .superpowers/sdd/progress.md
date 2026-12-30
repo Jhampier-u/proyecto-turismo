@@ -7,21 +7,18 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Manuales y cursos (bloque 6)
+# Progreso — Arreglos del recorrido
 
-Rama: `formacion` sobre `main`. Suite: 1123 → **1147 tests**.
-Plan: `docs/superpowers/plans/2026-12-28-formacion.md`.
+Rama: `recorrido` sobre `main`. Suite: 1147 → **1172 tests**.
+Plan: `docs/superpowers/plans/2026-12-30-recorrido.md`.
 
 ## Hecho
 
-- Las seis tareas del plan. Treinta y un sabotajes: veintinueve cazados a la primera. Uno obligó a
-  comparar el recuento exacto de Concentración; el otro (cambiar el cliente al editar un curso) no
-  cambia nada, porque el campo tampoco es asignable en el modelo.
-- Recorrido en navegador a 375, 768 y 1280 px: crear un curso, inscribir, pasar asistencia, emitir y
-  anular certificados, subir documentos, y pedir y responder una tutoría.
-- Revisados a ojo los PDF. Corregidos: la marca del certificado y las fichas sin las frases.
-- Fusionada en `main` (`43068b2`), 1147 tests verdes sobre el resultado.
+- Los doce hallazgos. Treinta sabotajes: cuatro se escaparon a la primera. Tres pedían un caso más, que
+  está en `test_reglas_de_la_fusion`; el cuarto era código que sobraba, y se quitó.
+- En navegador, con dos sesiones a la vez: sumar, chocar e insistir. Primer uso a 375, 768 y 1280 px,
+  una foto de 12 MB (sube en 1,5 MB), tres peticiones con un solo correo y «Siguiente» al validar.
 
 ## Pendiente
 
-- PostgreSQL y correo real antes de desplegar. Reconstruir la imagen de Docker.
+- Fusionar. PostgreSQL, antes de publicar.

@@ -7,6 +7,7 @@
     </x-slot>
 
     <div class="py-6">
+        <x-flash-exito />
             <x-tarjeta class="overflow-hidden">
 
                 <form method="POST"
@@ -33,7 +34,7 @@
                                 <select name="lugar_id" class="w-full border-gray-300 rounded-md shadow-sm text-base" required>
                                     <option value="" disabled selected>Seleccione...</option>
                                     @foreach($lugares as $lugar)
-                                        <option value="{{ $lugar->id }}" {{ old('lugar_id', $zona->lugar_id) == $lugar->id ? 'selected' : '' }}>
+                                        <option value="{{ $lugar->id }}" {{ old('lugar_id', $zona->lugar_id ?? ($lugares->count() === 1 ? $lugares->first()->id : null)) == $lugar->id ? 'selected' : '' }}>
                                             {{ $lugar->nombre }}
                                         </option>
                                     @endforeach
@@ -63,10 +64,7 @@
                                     </div>
                                 @endif
 
-                                <input type="file" name="imagen" accept="image/*"
-                                       class="w-full text-base text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-base file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
-                                {{-- Antes de 12px: por debajo del mínimo de 14px del proyecto. --}}
-                                <p class="text-sm text-gray-400 mt-1">JPG, PNG, WEBP · máx. 3 MB</p>
+                                <x-campo-fotos nombre="imagen" class="text-base text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-base file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
                                 <x-input-error :messages="$errors->get('imagen')" class="mt-2" />
                             </div>
                         </div>

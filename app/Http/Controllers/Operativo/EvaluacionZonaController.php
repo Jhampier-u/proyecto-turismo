@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Servicios\SinPisar;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -40,6 +41,13 @@ abstract class EvaluacionZonaController extends Controller
      */
     abstract protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array;
 
+    /**
+     * Lo que se escribe en el formulario, campo => etiqueta.
+     *
+     * @return array<string, string>
+     */
+    abstract protected function camposEditables(Request $request, $zonaId): array;
+
     /** ¿Están todos los criterios respondidos? Las matrices lo afinan. */
     protected function estaCompleta(array $datos): bool
     {
@@ -64,7 +72,15 @@ abstract class EvaluacionZonaController extends Controller
 
     protected function mensajeBorrador(array $datos): string
     {
-        return 'Borrador guardado. El Jefe de Zona debe validarlo.';
+        return self::borradorCompleto();
+    }
+
+    /** Lo que sigue a un borrador completo depende de quien lo guarda. */
+    public static function borradorCompleto(): string
+    {
+        return Auth::user()->esJefe()
+            ? 'Borrador guardado. Está completo: ya puedes validarlo.'
+            : 'Borrador guardado. El Jefe de Zona debe validarlo.';
     }
 
     /** Adónde se llega al validar. */
@@ -74,6 +90,11 @@ abstract class EvaluacionZonaController extends Controller
     }
 
     public function update(Request $request, $zonaId)
+    {
+        return SinPisar::enTurno($zonaId, fn () => $this->guardar($request, $zonaId));
+    }
+
+    private function guardar(Request $request, $zonaId)
     {
         $user   = Auth::user();
         $modelo = $this->modelo();
@@ -96,6 +117,14 @@ abstract class EvaluacionZonaController extends Controller
             ? $request->input('accion_estado', 'borrador')
             : 'borrador';
 
+        $campos = $this->camposEditables($request, $zonaId);
+        $claves = array_keys($campos);
+        $juntas = SinPisar::juntar($request, $actual?->only($claves) ?? [], $request->only($claves), $actual?->user?->name);
+
+        if ($pregunta = $juntas->pregunta($request, $campos, $estado === 'confirmado')) {
+            return $pregunta;
+        }
+
         $datos = $this->prepararDatos($request, $zonaId, $actual, $estado);
 
         $modelo::updateOrCreate(
@@ -108,13 +137,13 @@ abstract class EvaluacionZonaController extends Controller
         // Una matriz incompleta no tiene resultados que enseñar: se vuelve al
         // formulario, que es donde el usuario sigue trabajando.
         if (! $this->estaCompleta($datos)) {
-            return back()->with('success', $this->mensajeIncompleto($datos));
+            return back()->with('success', $juntas->aviso($this->mensajeIncompleto($datos)));
         }
 
         if ($estado === 'confirmado') {
             return redirect()->route($this->rutaValidada(), $zonaId)->with('success', self::VALIDADA);
         }
 
-        return redirect()->route($this->rutaResultados(), $zonaId)->with('success', $this->mensajeBorrador($datos));
+        return redirect()->route($this->rutaResultados(), $zonaId)->with('success', $juntas->aviso($this->mensajeBorrador($datos)));
     }
 }

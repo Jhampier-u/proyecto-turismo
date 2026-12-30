@@ -36,7 +36,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_paisaje.update', $zona->id) }}" id="form-paisaje">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
                 @foreach($categorias as $clave => $categoria)
                     @php

@@ -277,12 +277,12 @@ class FormacionTest extends TestCase
 
     public function test_editar_conserva_la_asistencia_y_avisa_solo_si_cambia_algo(): void
     {
-        $curso = $this->curso(['lugar' => 'Sala']);
+        $curso = $this->curso(['modalidad' => 'presencial', 'lugar' => 'Sala']);
         [$una, $dos] = $curso->sesiones->all();
         $curso->inscritos()->attach($this->luis);
         $una->asistentes()->attach($this->luis);
         $fila  = fn ($s, $c = []) => $c + ['id' => $s->id, 'fecha' => $s->fecha->toDateString(), 'desde' => $s->desde, 'hasta' => $s->hasta];
-        $envia = fn (array $c) => $this->actingAs($this->super)->put("/plataforma/cursos/{$curso->id}", $this->datosCurso($c + ['lugar' => 'Sala', 'organizacion_id' => $this->otro->id]));
+        $envia = fn (array $c) => $this->actingAs($this->super)->put("/plataforma/cursos/{$curso->id}", $this->datosCurso($c + ['modalidad' => 'presencial', 'lugar' => 'Sala', 'organizacion_id' => $this->otro->id]));
 
         $envia(['sesiones' => [$fila($una), $fila($dos)]])->assertSessionHasNoErrors();
         $this->assertSame(0, $this->luis->avisos()->count());
@@ -488,5 +488,31 @@ class FormacionTest extends TestCase
         $this->get("/formacion/certificados/{$c->id}.pdf")->assertOk();
         $this->get('/formacion/manual/paisaje.pdf')->assertOk();
         $this->post('/formacion/tutorias', ['tema' => 'Renovar'])->assertSessionHas('success');
+    }
+
+    public function test_si_el_cupo_no_alcanza_quien_ya_tiene_certificado_sigue_marcado(): void
+    {
+        $this->certificado($this->luis);
+        $curso = Curso::sole();
+        $curso->update(['cupo' => 2]);
+
+        $this->actingAs($this->admin)->from("/formacion/cursos/{$curso->id}")
+            ->put("/formacion/cursos/{$curso->id}/personas", ['personas' => [$this->jefe->id, $this->admin->id]])->assertSessionHasErrors('personas');
+
+        $html = $this->get("/formacion/cursos/{$curso->id}")->getContent();
+        $this->assertSame(1, preg_match('/marcadas: (.*?) }"/', $html, $m));
+        preg_match_all('/\d+/', str_replace('\u0022', ' ', $m[1]), $ids);
+        $this->assertEqualsCanonicalizing([$this->luis->id, $this->jefe->id, $this->admin->id], array_map('intval', $ids[0]));
+    }
+
+    public function test_un_curso_en_linea_pide_un_enlace_de_verdad(): void
+    {
+        $this->actingAs($this->super);
+        foreach (['Casa comunal', 'javascript:alert(1)'] as $lugar) {
+            $this->post('/plataforma/cursos', $this->datosCurso(['lugar' => $lugar]))
+                ->assertSessionHasErrors(['lugar' => 'En un curso en línea tiene que ser un enlace que empiece por https://']);
+        }
+        $this->post('/plataforma/cursos', $this->datosCurso(['lugar' => '']))->assertSessionHasNoErrors();
+        $this->post('/plataforma/cursos', $this->datosCurso(['modalidad' => 'presencial', 'lugar' => 'Casa comunal']))->assertSessionHasNoErrors();
     }
 }

@@ -134,6 +134,11 @@ abstract class MatrizPonderadaController extends EvaluacionZonaController
         return [];
     }
 
+    protected function camposEditables(Request $request, $zonaId): array
+    {
+        return array_replace(array_combine($this->campos(), $this->campos()), $this->etiquetas());
+    }
+
     protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array
     {
         $regla = $this->reglaCriterio($estado);

@@ -17,7 +17,7 @@
                     <div>
                         <label for="zona_id" class="block text-sm text-gray-700 mb-2">Zona (opcional)</label>
                         <select id="zona_id" name="zona_id" @disabled($sinJefe->isEmpty()) class="w-full border-gray-300 rounded-md shadow-sm text-base disabled:bg-gray-50 disabled:text-gray-500">
-                            <option value="">{{ $sinJefe->isEmpty() ? 'Todas tienen jefe' : 'Sin zona por ahora' }}</option>
+                            <option value="">{{ $sinJefe->isNotEmpty() ? 'Sin zona por ahora' : ($zonas->isEmpty() ? 'Todavía no hay zonas' : 'Todas tienen jefe') }}</option>
                             @foreach($sinJefe as $zona)
                                 <option value="{{ $zona->id }}" @selected((string) old('zona_id') === (string) $zona->id)>{{ $zona->nombre }}</option>
                             @endforeach

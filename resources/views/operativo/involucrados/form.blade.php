@@ -15,7 +15,7 @@
                 @if($actor->exists)
                     @method('PUT')
                 @endif
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$actor->exists ? $actor->attributesToArray() : null" />
 
                 {{--
                     Único formulario del sistema que ya no lleva ningún

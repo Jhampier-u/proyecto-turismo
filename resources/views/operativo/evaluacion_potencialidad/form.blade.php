@@ -110,7 +110,7 @@
                   action="{{ route('operativo.evaluacion_potencialidad.update', $zona->id) }}"
                   id="pt-form">
               @csrf
-              <x-aviso-cambios />
+              <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
               @foreach($areaConfig as $areaName => $areaData)
                 @php

@@ -98,8 +98,7 @@
                     <x-seccion-formulario numero="4" titulo="Evidencia Fotográfica" relleno>
                         <div class="border-2 border-dashed border-gray-300 p-6 rounded-md text-center hover:bg-gray-50 transition">
                             <p class="text-gray-500 mb-2">Haga clic o arrastre imágenes aquí</p>
-                            <input type="file" name="fotos[]" multiple accept="image/*" class="w-full cursor-pointer">
-                            <p class="text-xs text-gray-400 mt-2">Formatos: JPG, PNG. Máx 2MB por foto.</p>
+                            <x-campo-fotos nombre="fotos[]" multiple />
                         </div>
                     </x-seccion-formulario>
 

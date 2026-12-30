@@ -74,7 +74,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_concentracion.update', $zona->id) }}" id="form-concentracion">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
                 {{-- ═══════════════════ ATRACTIVOS TURÍSTICOS (77) ═══════════════════ --}}
                 <x-seccion-formulario id="atractivos" numero="1" titulo="Atractivos Turísticos" relleno>

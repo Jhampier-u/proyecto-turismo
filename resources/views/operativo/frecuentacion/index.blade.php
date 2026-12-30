@@ -69,6 +69,7 @@
                 <form method="POST" action="{{ route('operativo.frecuentacion.superficie', $zona->id) }}"
                       class="flex flex-wrap items-center gap-3">
                     @csrf
+                    <x-partida :valores="['st' => $config?->st]" />
                     <div>
                         <label for="st" class="sr-only">Superficie Territorial</label>
                         <input type="number" step="any" min="0" name="st" id="st"

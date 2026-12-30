@@ -7,9 +7,19 @@
     que lo cubría solo miraba la sesión, así que tampoco saltaba.
 --}}
 
+@php
+    // Tras responder a una petición, la siguiente de la bandeja.
+    $siguiente = in_array(session('success'), [\App\Http\Controllers\Operativo\EvaluacionZonaController::VALIDADA, \App\Http\Controllers\Operativo\ValidacionController::DEVUELTA], true)
+        ? \App\Models\SolicitudValidacion::porResolver(auth()->user())->oldest('id')->first()
+        : null;
+@endphp
+
 @if(session('success'))
     <div role="status" class="mb-6 bg-green-50 border border-green-200 text-green-800 p-4 rounded-xl">
         {{ session('success') }}
+        @if($siguiente)
+            <a href="{{ $siguiente->deLaMatriz()->url() }}" class="ml-1 font-medium underline [overflow-wrap:anywhere]">Siguiente: {{ $siguiente->deLaMatriz()->nombre() }}</a>
+        @endif
     </div>
 @endif
 
