@@ -16,7 +16,8 @@ Rama: `cambios-tras-pedir` sobre `main`. Suite: 1172 → **1207 tests**.
 - El jefe ve qué cambió desde que se la pidieron, y no puede validar algo que cambió con la página abierta.
 - Probado con las treinta matrices. Once sabotajes, los once cazados.
 - En navegador con dos sesiones, a 375, 768 y 1280 px.
+- Fusionada en `main` (`0877342`), 1207 tests verdes sobre el resultado.
 
 ## Pendiente
 
-- Fusionar. PostgreSQL, antes de publicar.
+- PostgreSQL, antes de publicar.
