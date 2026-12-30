@@ -134,7 +134,7 @@ final class SinPisar
     }
 
     /** Por la petición todo llega como texto, con los saltos de línea de Windows. */
-    private static function comparable(mixed $valor): ?string
+    public static function comparable(mixed $valor): ?string
     {
         if (is_array($valor)) {
             return $valor === [] ? null : json_encode(array_map(self::comparable(...), $valor));

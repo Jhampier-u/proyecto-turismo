@@ -13,6 +13,7 @@
     $puedePedir = $usuario->esEquipo() && ! $abierta && $completa;
     $jefe      = $zona->jefe?->name;
     $quien     = $abierta?->user?->name ?? 'El equipo';
+    $cambios   = $abierta && $usuario->esJefe() ? $abierta->cambios() : [];
 @endphp
 
 @if($abierta || $devuelta || $puedePedir)
@@ -34,6 +35,22 @@
                         Está completa, pero la zona todavía no tiene quien la valide.
                     @endif
                 </p>
+                @if($cambios)
+                    <div class="mt-3 max-w-prose rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-base text-amber-900">
+                        <p>Cambió después de pedirla:</p>
+                        <ul class="mt-1 list-disc pl-5 [overflow-wrap:anywhere]">
+                            @foreach(array_slice($cambios, 0, 5) as $cambio)<li>{{ $cambio }}</li>@endforeach
+                        </ul>
+                        @if(count($cambios) > 5)
+                            <details class="mt-1">
+                                <summary class="cursor-pointer underline">{{ count($cambios) === 6 ? 'Ver 1 cambio más' : 'Ver ' . (count($cambios) - 5) . ' cambios más' }}</summary>
+                                <ul class="mt-1 list-disc pl-5 [overflow-wrap:anywhere]">
+                                    @foreach(array_slice($cambios, 5) as $cambio)<li>{{ $cambio }}</li>@endforeach
+                                </ul>
+                            </details>
+                        @endif
+                    </div>
+                @endif
                 @if($texto = $abierta?->mensaje ?? $devuelta?->comentario)
                     <p class="mt-1 max-w-prose text-base text-gray-700 whitespace-pre-line [overflow-wrap:anywhere]">«{{ $texto }}»</p>
                 @endif
@@ -48,6 +65,7 @@
                               data-confirmar-titulo="¿Validar esta matriz?"
                               data-confirmar-boton="Validar">
                             @csrf @method('PATCH')
+                            <input type="hidden" name="vista" value="{{ \App\Servicios\Contenido::huella(\App\Servicios\Contenido::de($matriz)) }}">
                             <x-boton>Validar</x-boton>
                         </form>
                     @endif

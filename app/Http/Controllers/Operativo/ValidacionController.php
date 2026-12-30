@@ -50,7 +50,8 @@ class ValidacionController extends Controller
         $this->deLaZona($zona, $solicitud);
         abort_unless($request->user()->esJefe(), 403, 'Solo el jefe de la zona valida.');
 
-        $error = Validaciones::validar($solicitud, $request->user());
+        $vista = $request->input('vista');
+        $error = Validaciones::validar($solicitud, $request->user(), is_string($vista) ? $vista : null);
 
         return $error === null
             ? redirect($solicitud->deLaMatriz()->url())->with('success', EvaluacionZonaController::VALIDADA)

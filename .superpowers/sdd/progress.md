@@ -7,19 +7,16 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Arreglos del recorrido
+# Progreso — Avisar de lo que cambia después de pedir la validación
 
-Rama: `recorrido` sobre `main`. Suite: 1147 → **1172 tests**.
-Plan: `docs/superpowers/plans/2026-12-30-recorrido.md`.
+Rama: `cambios-tras-pedir` sobre `main`. Suite: 1172 → **1207 tests**.
 
 ## Hecho
 
-- Los doce hallazgos. Treinta sabotajes: cuatro se escaparon a la primera. Tres pedían un caso más, que
-  está en `test_reglas_de_la_fusion`; el cuarto era código que sobraba, y se quitó.
-- En navegador, con dos sesiones a la vez: sumar, chocar e insistir. Primer uso a 375, 768 y 1280 px,
-  una foto de 12 MB (sube en 1,5 MB), tres peticiones con un solo correo y «Siguiente» al validar.
-- Fusionada en `main` (`65d12d6`), 1172 tests verdes sobre el resultado.
+- El jefe ve qué cambió desde que se la pidieron, y no puede validar algo que cambió con la página abierta.
+- Probado con las treinta matrices. Once sabotajes, los once cazados.
+- En navegador con dos sesiones, a 375, 768 y 1280 px.
 
 ## Pendiente
 
-- PostgreSQL, antes de publicar.
+- Fusionar. PostgreSQL, antes de publicar.
