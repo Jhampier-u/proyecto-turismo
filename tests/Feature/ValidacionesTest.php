@@ -452,4 +452,27 @@ class ValidacionesTest extends TestCase
         EvaluacionFit::sole()->update(array_fill_keys(array_slice(array_keys(\App\Matrices\Fit::todos()), 0, 7), 2));
         $this->actingAs($this->jefe)->get($fit->url())->assertSee('Ver 2 cambios más');
     }
+
+    public function test_una_lista_tampoco_se_valida_si_cambio_con_la_pagina_abierta(): void
+    {
+        foreach (['involucrados', 'frecuentacion'] as $clave) {
+            $matriz = $this->completar($clave);
+            $url    = route("operativo.{$clave}.index", $this->zona->id);
+            $abre   = function () use ($url) {
+                $this->assertSame(1, preg_match('/name="vista" value="(\w{64})"/', $this->actingAs($this->jefe)->get($url)->getContent(), $m));
+
+                return $m[1];
+            };
+            $valida = fn (string $vista) => $this->from($url)->post(route("operativo.{$clave}.validar", $this->zona->id), ['vista' => $vista]);
+
+            $vieja = $abre();
+            $fila  = $clave === 'involucrados' ? $this->zona->involucrados()->first() : $this->zona->frecuentacionSitios()->first();
+            $fila->update(['nombre' => 'Otro nombre']);
+
+            $valida($vieja)->assertRedirect($url)->assertSessionHas('error', \App\Servicios\Contenido::CAMBIO);
+            $this->assertFalse((new Matriz($this->zona, $clave))->validada());
+            $valida($abre())->assertSessionHas('success');
+            $this->assertTrue((new Matriz($this->zona, $clave))->validada());
+        }
+    }
 }

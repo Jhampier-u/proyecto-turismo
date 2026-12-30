@@ -59,8 +59,8 @@ final class Validaciones
 
             // Sin huella, lo último que se sabe que vio es lo que le pidieron.
             $vista ??= $solicitud->contenido === null ? null : Contenido::huella($solicitud->contenido);
-            if ($vista !== null && $vista !== Contenido::huella(Contenido::de($matriz))) {
-                return 'La matriz cambió mientras la mirabas. Revísala y vuelve a validar.';
+            if (Contenido::yaNoEs($vista, $matriz)) {
+                return Contenido::CAMBIO;
             }
 
             $registro = $matriz->registro() ?? new (\App\Matrices\Registro::ENTRADAS[$matriz->clave]['modelo'])(['zona_id' => $matriz->zona->id]);

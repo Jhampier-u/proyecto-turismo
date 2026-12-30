@@ -16,6 +16,8 @@ use Illuminate\Support\Str;
 /** Lo que el equipo escribió en una matriz, para saber si cambió entre pedirla y validarla. */
 final class Contenido
 {
+    public const CAMBIO = 'La matriz cambió mientras la mirabas. Revísala y vuelve a validar.';
+
     /** Las filas de una lista llevan su id: así se distingue cambiarle el nombre de quitarla. */
     private const FILA = 'fila:';
 
@@ -40,6 +42,12 @@ final class Contenido
         ksort($contenido);
 
         return hash('sha256', json_encode($contenido));
+    }
+
+    /** ¿Cambió desde que se pintó la página que llevaba esta huella? Sin huella no se sabe: no. */
+    public static function yaNoEs(mixed $vista, Matriz $matriz): bool
+    {
+        return is_string($vista) && $vista !== self::huella(self::de($matriz));
     }
 
     /** @return list<string> una frase por cada cosa que cambió */

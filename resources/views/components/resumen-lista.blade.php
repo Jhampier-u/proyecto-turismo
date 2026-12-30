@@ -6,6 +6,7 @@
     'faltante'        => 'sin completar',
     'puedeValidar'    => false,
     'rutaValidar'     => null,
+    'matriz'          => null,
 ])
 
 {{--
@@ -90,6 +91,7 @@
                   data-confirmar-titulo="¿Validar esta lista?"
                   data-confirmar-boton="Validar">
                 @csrf
+                @if($matriz)<input type="hidden" name="vista" value="{{ \App\Servicios\Contenido::huella(\App\Servicios\Contenido::de($matriz)) }}">@endif
                 <x-boton>Validar</x-boton>
             </form>
         @endif

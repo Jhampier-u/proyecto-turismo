@@ -12,7 +12,7 @@ La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y 
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. No queda ninguna rama abierta.
+sigue probando en local. Rama abierta: `pruebas-postgres`, terminada y a la espera de fusionarse.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2317,7 +2317,6 @@ salió. Plan y hallazgos: `plans/2026-12-30-recorrido.md`. No lleva migración.
 - Varias peticiones de validación seguidas son un solo correo, mientras no se lea el aviso o pase una hora.
 - El nombre es «UDAExplore» en todas partes. **En Render, `APP_NAME` sale de `render.yaml`**; si allí se
   puso a mano, hay que cambiarla.
-- Sin comprobar: los bloqueos de `SinPisar::enTurno` con PostgreSQL (en SQLite no hacen nada).
 
 Suite: 1147 → **1172**.
 
@@ -2333,6 +2332,22 @@ Suite: 1147 → **1172**.
 - Las peticiones hechas antes de la migración se validan como siempre, sin aviso.
 
 Suite: 1172 → **1207**.
+
+### Rama `pruebas-postgres` — sin fusionar (30 de diciembre de 2026)
+
+La aplicación entera contra **PostgreSQL 16.14**, en un contenedor `docker run --rm` ya cerrado. Sin migración.
+
+- La suite completa pasa también con PostgreSQL. En Windows hay que cargar el controlador:
+  `php -d extension=pdo_pgsql vendor/bin/phpunit`, con `DB_CONNECTION`, `DB_HOST`… en el entorno.
+- Las siete migraciones de diciembre corren sobre una base antigua con datos, sin perder nada, y se deshacen.
+- Dos servidores y dos sesiones guardando en el mismo instante: no se pierde ninguna respuesta y no se
+  valida nada sin ver. **Quitando el bloqueo de `SinPisar::enTurno` se pierden en casi todos los intentos.**
+- Salió un fallo: el mismo actor registrado a la vez entraba dos veces. Altas, bajas y validación de
+  Involucrados y Frecuentación van ahora en el mismo turno. Los tests no lo ven: piden de uno en uno.
+- El botón «Validar» de esas dos listas también frena si la lista cambió con la página abierta.
+- Sin comprobar: el correo real y la imagen de Docker.
+
+Suite: 1207 → **1208**.
 
 ## 4. Lo que hay que saber para continuar
 

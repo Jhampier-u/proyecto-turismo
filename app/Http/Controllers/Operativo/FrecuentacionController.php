@@ -7,6 +7,8 @@ use App\Matrices\Frecuentacion;
 use App\Models\FrecuentacionConfig;
 use App\Models\SitioFrecuentacion;
 use App\Models\Zona;
+use App\Servicios\Contenido;
+use App\Servicios\Matriz;
 use App\Servicios\SinPisar;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -78,6 +80,11 @@ class FrecuentacionController extends Controller
     }
 
     public function store(Request $request, $zonaId)
+    {
+        return SinPisar::enTurno($zonaId, fn () => $this->registrar($request, $zonaId));
+    }
+
+    private function registrar(Request $request, $zonaId)
     {
         Zona::findOrFail($zonaId);
 
@@ -153,6 +160,11 @@ class FrecuentacionController extends Controller
 
     public function destroy($zonaId, $sitioId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->eliminar($zonaId, $sitioId));
+    }
+
+    private function eliminar($zonaId, $sitioId)
+    {
         $sitio = SitioFrecuentacion::where('zona_id', $zonaId)->findOrFail($sitioId);
 
         if ($bloqueo = $this->bloqueoSiCerrada($zonaId)) {
@@ -224,7 +236,12 @@ class FrecuentacionController extends Controller
      * ella, ÍEFT no se puede calcular para ningún sitio, ver el diseño,
      * punto 2-.
      */
-    public function validar($zonaId)
+    public function validar(Request $request, $zonaId)
+    {
+        return SinPisar::enTurno($zonaId, fn () => $this->confirmar($request, $zonaId));
+    }
+
+    private function confirmar(Request $request, $zonaId)
     {
         $zona = Zona::findOrFail($zonaId);
         $user = Auth::user();
@@ -233,6 +250,10 @@ class FrecuentacionController extends Controller
         // no hay un formulario único que enviar, así que se rechaza sin más
         // al que no sea jefe en vez de degradar la petición en silencio.
         abort_unless($user->esJefe(), 403);
+
+        if (Contenido::yaNoEs($request->input('vista'), new Matriz($zona, 'frecuentacion'))) {
+            return back()->with('error', Contenido::CAMBIO);
+        }
 
         $total = $zona->frecuentacionSitios()->count();
 
