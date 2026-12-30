@@ -15,7 +15,7 @@
                 @if($sitio->exists)
                     @method('PUT')
                 @endif
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$sitio->exists ? $sitio->only(['nombre', 'det']) : null" />
 
                 {{--
                     Sin candado propio en este formulario, igual que el de

@@ -302,4 +302,62 @@ class ValidacionesTest extends TestCase
         Mail::assertSent(Mensaje::class, fn ($m) => $m->hasTo($this->luis->email) && in_array('«Corrige»', $m->lineas, true));
         Mail::assertSentCount(2);
     }
+
+    public function test_varias_peticiones_seguidas_son_un_solo_correo(): void
+    {
+        config(['mail.default' => 'smtp']);
+        Mail::fake();
+        foreach (['fit', 'fet', 'paisaje'] as $clave) {
+            $this->pedir($this->completar($clave));
+        }
+        Mail::assertSentCount(1);
+        $this->assertSame(3, $this->jefe->avisos()->count());
+
+        // Ya los leyó: lo siguiente es noticia otra vez.
+        $this->jefe->avisos()->update(['leido_at' => now()]);
+        $this->pedir($this->completar('irritacion'));
+        Mail::assertSentCount(2);
+
+        $this->travel(61)->minutes();
+        $this->pedir($this->completar('percepcion'));
+        Mail::assertSentCount(3);
+    }
+
+    public function test_cada_devolucion_se_avisa_por_correo(): void
+    {
+        foreach (['fit', 'fet'] as $clave) {
+            $this->pedir($this->completar($clave));
+        }
+        config(['mail.default' => 'smtp']);
+        Mail::fake();
+        foreach (SolicitudValidacion::all() as $solicitud) {
+            $this->responder('devolver', $solicitud, ['comentario' => 'Corrige']);
+        }
+        Mail::assertSentCount(2);
+    }
+
+    public function test_tras_responder_se_ofrece_la_siguiente(): void
+    {
+        foreach (['fit', 'fet', 'paisaje'] as $clave) {
+            $this->pedir($this->completar($clave));
+        }
+        [$fit, $fet, $paisaje] = SolicitudValidacion::orderBy('id')->get()->all();
+
+        $this->actingAs($this->jefe)->followingRedirects()->patch(route('operativo.validacion.validar', [$this->zona->id, $fit->id]))
+            ->assertSee('Siguiente: ' . $fet->deLaMatriz()->nombre())->assertSee($fet->deLaMatriz()->url(), false);
+        $this->followingRedirects()->patch(route('operativo.validacion.devolver', [$this->zona->id, $fet->id]), ['comentario' => 'Corrige'])
+            ->assertSee('Siguiente: ' . $paisaje->deLaMatriz()->nombre());
+        $this->followingRedirects()->patch(route('operativo.validacion.validar', [$this->zona->id, $paisaje->id]))->assertDontSee('Siguiente: ');
+    }
+
+    public function test_el_mensaje_del_borrador_depende_de_quien_guarda(): void
+    {
+        $this->completar('fet');
+        $this->assertSame('Borrador guardado. El Jefe de Zona debe validarlo.', session('success'));
+        $this->actingAs($this->jefe)->post(route('operativo.evaluacion_fet.update', $this->zona->id), session()->getOldInput() + array_fill_keys(array_keys(\App\Matrices\Fet::todos()), 1))
+            ->assertSessionHas('success', 'Borrador guardado. Está completo: ya puedes validarlo.');
+        $clave = array_key_first(array_filter(Catalogo::ENTRADAS, fn ($e) => $e['varias'] === null));
+        $this->post(route('operativo.producto.matriz.update', [$this->zona->id, $clave]), ProductoTest::completas($clave))
+            ->assertSessionHas('success', 'Borrador guardado. Está completo: ya puedes validarlo.');
+    }
 }

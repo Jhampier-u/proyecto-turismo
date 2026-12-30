@@ -10,8 +10,13 @@ use Illuminate\Support\Facades\Auth;
 
 final class Avisos
 {
-    /** @param iterable<User|null> $personas */
-    public static function dar(iterable $personas, string $tipo, string $texto, ?string $ruta = null, ?string $detalle = null, bool $incluirme = false): void
+    /**
+     * Con $agrupar, quien ya recibió un correo del mismo tipo hace menos de una
+     * hora y no lo ha leído no recibe otro: diez matrices seguidas son un correo.
+     *
+     * @param iterable<User|null> $personas
+     */
+    public static function dar(iterable $personas, string $tipo, string $texto, ?string $ruta = null, ?string $detalle = null, bool $incluirme = false, bool $agrupar = false): void
     {
         foreach ($personas as $persona) {
             // Nadie necesita que le cuenten lo que acaba de hacer.
@@ -19,9 +24,12 @@ final class Avisos
                 continue;
             }
 
+            $yaAvisada = $agrupar && Aviso::where('user_id', $persona->id)->where('tipo', $tipo)
+                ->whereNull('leido_at')->where('created_at', '>', now()->subHour())->exists();
+
             $aviso = Aviso::create(['user_id' => $persona->id, 'tipo' => $tipo, 'texto' => $texto, 'detalle' => $detalle, 'ruta' => $ruta]);
 
-            if (isset(Aviso::CON_CORREO[$tipo]) && ! in_array($tipo, $persona->sin_correo ?? [], true)) {
+            if (! $yaAvisada && isset(Aviso::CON_CORREO[$tipo]) && ! in_array($tipo, $persona->sin_correo ?? [], true)) {
                 $asunto  = mb_strimwidth($texto, 0, 120, '…');
                 $mensaje = new Mensaje($asunto, array_values(array_filter([
                     $asunto === $texto ? null : $texto, $detalle === null ? null : "«{$detalle}»", 'En «Mi cuenta» eliges qué avisos te llegan por correo.',

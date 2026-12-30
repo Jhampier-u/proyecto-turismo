@@ -40,7 +40,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_valoracion_territorial.update', $zona->id) }}" id="form-valoracion-territorial">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
                 @php
                     $inicial = fn($grupo) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($grupo));

@@ -1,6 +1,6 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 28 de diciembre de 2026 (actualizado al fusionar `formacion`)
+**Fecha:** 30 de diciembre de 2026 (rama `recorrido` terminada, sin fusionar)
 **Para:** continuar en otro ordenador sin perder contexto.
 
 **Estado en una línea:** `main` con `formacion` (merge
@@ -11,7 +11,8 @@ sobre la rama.
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
-(aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). No queda ninguna rama abierta.
+(aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
+sigue probando en local. Rama abierta: `recorrido`, terminada y a la espera de fusionarse.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2301,6 +2302,25 @@ nuevas) y sube el límite de archivos del `Dockerfile` a 20 MB: hay que reconstr
   contratadas, recordatorios de cursos (no hay tareas programadas) y manual de Producto.
 
 Suite: 1123 → **1147**.
+
+### Rama `recorrido` — sin fusionar (30 de diciembre de 2026)
+
+Se recorrió la aplicación entera como un municipio nuevo, del alta al certificado, y se arregló lo que
+salió. Plan y hallazgos: `plans/2026-12-30-recorrido.md`. No lleva migración.
+
+- **Dos personas con el mismo formulario ya no se borran las respuestas.** `App\Servicios\SinPisar` junta
+  campo a campo lo que se abrió, lo que hay guardado y lo que se envía. Si chocan, vuelve al formulario y
+  pregunta. **Un formulario nuevo tiene que llevar `<x-partida>`** (o `<x-aviso-cambios :partida>`): sin
+  él se guarda como antes, sin protección. La Demanda de `producto/lista` no la lleva: solo crea.
+- Las fotos se reducen en el navegador (`reducir_fotos.js`, 2000 px); el servidor admite hasta 10 MB.
+- Quien administra una organización vacía ve «Primeros pasos» y pasa del lugar a la zona sin perderse.
+- Varias peticiones de validación seguidas son un solo correo, mientras no se lea el aviso o pase una hora.
+- El nombre es «UDAExplore» en todas partes. **En Render, `APP_NAME` sale de `render.yaml`**; si allí se
+  puso a mano, hay que cambiarla.
+- Queda por decidir: al validar desde la petición, el jefe no ve si el equipo cambió algo después de pedir.
+- Sin comprobar: los bloqueos de `SinPisar::enTurno` con PostgreSQL (en SQLite no hacen nada).
+
+Suite: 1147 → **1172**.
 
 ## 4. Lo que hay que saber para continuar
 

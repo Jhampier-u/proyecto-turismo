@@ -7,11 +7,13 @@ use App\Matrices\Involucrados;
 use App\Models\Involucrado;
 use App\Models\InvolucradosConfig;
 use App\Models\Zona;
+use App\Servicios\SinPisar;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * CRUD de la Matriz de Involucrados Turísticos Territoriales.
@@ -80,7 +82,7 @@ class InvolucradosController extends Controller
             return $bloqueo;
         }
 
-        $request->validate($this->reglas(), [], $this->etiquetas());
+        $request->validate($this->reglas($zonaId), [], $this->etiquetas());
 
         // Alta y reapertura en la misma transacción: si reabrirSiConfirmada()
         // fallara a mitad de camino, un rollback a medias dejaría el actor
@@ -116,13 +118,26 @@ class InvolucradosController extends Controller
 
     public function update(Request $request, $zonaId, $actorId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->actualizar($request, $zonaId, $actorId));
+    }
+
+    private function actualizar(Request $request, $zonaId, $actorId)
+    {
         $actor = Involucrado::where('zona_id', $zonaId)->findOrFail($actorId);
 
         if ($bloqueo = $this->bloqueoSiCerrada($zonaId)) {
             return $bloqueo;
         }
 
-        $request->validate($this->reglas(), [], $this->etiquetas());
+        $campos = $this->etiquetas() + ['tiene_poder' => 'Posee poder', 'tiene_legitimidad' => 'Posee legitimidad', 'tiene_urgencia' => 'Posee urgencia'];
+        $claves = array_keys($campos);
+        $juntas = SinPisar::juntar($request, $actor->only($claves), $request->only($claves));
+
+        if ($pregunta = $juntas->pregunta($request, $campos)) {
+            return $pregunta;
+        }
+
+        $request->validate($this->reglas($zonaId, $actor), [], $this->etiquetas());
 
         // Misma transacción que store(): la actualización y la reapertura
         // tienen que caer juntas o ninguna, por el mismo motivo.
@@ -133,7 +148,7 @@ class InvolucradosController extends Controller
         });
 
         return redirect()->route('operativo.involucrados.index', $zonaId)
-            ->with('success', $this->mensajeConReapertura('Actor actualizado correctamente.', $reabrio));
+            ->with('success', $juntas->aviso($this->mensajeConReapertura('Actor actualizado correctamente.', $reabrio)));
     }
 
     public function destroy($zonaId, $actorId)
@@ -422,10 +437,10 @@ class InvolucradosController extends Controller
     }
 
     /** @return array<string, string> */
-    private function reglas(): array
+    private function reglas($zonaId, ?Involucrado $actual = null): array
     {
         return [
-            'nombre' => 'required|string|max:200',
+            'nombre' => ['required', 'string', 'max:200', $this->sinRepetir($zonaId, $actual)],
             ...array_fill_keys(Involucrados::campos(), 'nullable|integer|min:0|max:3'),
         ];
     }
@@ -474,5 +489,17 @@ class InvolucradosController extends Controller
         $datos['tiene_urgencia']    = $request->boolean('tiene_urgencia');
 
         return $datos;
+    }
+
+    /** Solo si cambia: dos que ya se repetían se tienen que poder corregir de uno en uno. */
+    private function sinRepetir($zonaId, ?Involucrado $actual = null): \Closure
+    {
+        return function (string $campo, mixed $valor, \Closure $falla) use ($zonaId, $actual) {
+            $igual = fn (?string $nombre) => Str::squish(mb_strtolower((string) $nombre)) === Str::squish(mb_strtolower((string) $valor));
+
+            if (! $igual($actual?->nombre) && Involucrado::where('zona_id', $zonaId)->pluck('nombre')->contains($igual)) {
+                $falla('Ya hay un actor con ese nombre en esta zona.');
+            }
+        };
     }
 }

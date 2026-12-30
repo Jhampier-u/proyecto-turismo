@@ -9,7 +9,7 @@
                 <form method="POST" action="{{ route('operativo.inventarios.update', ['zona' => $zona->id, 'inventario' => $inventario->id]) }}" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
-                    <x-aviso-cambios />
+                    <x-aviso-cambios :partida="$inventario->attributesToArray()" />
 
                     @if ($errors->any())
                         <div class="mb-6 bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl">
@@ -119,7 +119,7 @@
 
                         <div class="border-2 border-dashed border-gray-300 p-6 rounded-md text-center hover:bg-gray-50 transition">
                             <p class="text-gray-500 mb-2">Subir NUEVAS imágenes (Opcional)</p>
-                            <input type="file" name="nuevas_fotos[]" multiple accept="image/*" class="w-full cursor-pointer">
+                            <x-campo-fotos nombre="nuevas_fotos[]" multiple />
                         </div>
                     </x-seccion-formulario>
 

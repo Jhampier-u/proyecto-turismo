@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Lugar;
 use App\Models\Provincia;
+use App\Models\Zona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -62,7 +63,12 @@ class LugarController extends Controller
         $validado = $request->validate($this->reglas($request), self::MENSAJES);
 
         Lugar::create($validado);
-        
+
+        // Quien empieza venía a crear una zona.
+        if (Zona::doesntExist()) {
+            return redirect()->route('admin.zonas.create')->with('success', 'Lugar creado. Ahora, la zona.');
+        }
+
         return redirect()->route('admin.lugares.index')
             ->with('success', 'Lugar geográfico creado correctamente.');
     }

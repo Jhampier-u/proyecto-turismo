@@ -12,6 +12,8 @@ use Illuminate\Http\Request;
 /** El equipo pide, el jefe responde. */
 class ValidacionController extends Controller
 {
+    public const DEVUELTA = 'Matriz devuelta con tu comentario.';
+
     /** La bandeja del jefe: lo que le han pedido validar, lo más antiguo primero. */
     public function index(Request $request)
     {
@@ -65,7 +67,7 @@ class ValidacionController extends Controller
         ]);
 
         return Validaciones::devolver($solicitud, $request->user(), $datos['comentario'])
-            ? back()->with('success', 'Matriz devuelta con tu comentario.')
+            ? back()->with('success', self::DEVUELTA)
             : back()->with('error', 'Esa solicitud ya estaba resuelta.');
     }
 

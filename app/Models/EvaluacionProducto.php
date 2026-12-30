@@ -48,6 +48,12 @@ class EvaluacionProducto extends Model
         return $this->instrumento()->resultado($this->respuestas);
     }
 
+    /** Lo que se escribe en su formulario. */
+    public function enviable(): array
+    {
+        return $this->respuestas + $this->only(['nombre', 'observaciones', 'acciones_mejora']);
+    }
+
     /** Las que admiten varias por zona se identifican por su id; las demás, por la matriz. */
     public function ruta(string $accion): string
     {

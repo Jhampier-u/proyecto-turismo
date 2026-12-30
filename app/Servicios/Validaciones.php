@@ -37,7 +37,7 @@ final class Validaciones
 
         Actividades::deMatriz($matriz, 'pedida');
         Avisos::dar([$matriz->zona->jefe], 'validacion',
-            "{$quien->name} pide que valides {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false), $mensaje);
+            "{$quien->name} pide que valides {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false), $mensaje, agrupar: true);
 
         return null;
     }
@@ -112,7 +112,7 @@ final class Validaciones
 
             if ($solicitud !== null && self::cerrar($solicitud, 'validada', $quien)) {
                 Avisos::dar([$solicitud->user], 'respuesta',
-                    ($quien?->name ?? 'El Jefe de Zona') . " validó {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false));
+                    ($quien?->name ?? 'El Jefe de Zona') . " validó {$matriz->nombre()}, en {$matriz->zona->nombre}.", $matriz->url(false), agrupar: true);
             }
 
             return;

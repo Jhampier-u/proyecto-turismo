@@ -7,9 +7,11 @@ use App\Matrices\Producto\Catalogo;
 use App\Matrices\Producto\Formulario;
 use App\Models\EvaluacionProducto;
 use App\Models\Zona;
+use App\Servicios\SinPisar;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 /**
@@ -85,6 +87,11 @@ class EvaluacionProductoController extends Controller
             return $this->store($request, $zonaId, $matriz);
         }
 
+        return SinPisar::enTurno($zonaId, fn () => $this->actualizar($request, $zonaId, $matriz, $evaluacionId));
+    }
+
+    private function actualizar(Request $request, $zonaId, string $matriz, $evaluacionId)
+    {
         $user        = Auth::user();
         $instrumento = Catalogo::instrumento($matriz);
         $actual      = $this->buscar($zonaId, $matriz, $evaluacionId);
@@ -103,6 +110,17 @@ class EvaluacionProductoController extends Controller
         $request->validate(['accion_estado' => 'nullable|in:borrador,confirmado']);
         $estado = $user->esJefe() ? ($request->input('accion_estado') ?? 'borrador') : 'borrador';
 
+        $etiquetas = $instrumento->etiquetas() + [
+            'nombre' => 'nombre', 'observaciones' => 'observaciones', 'acciones_mejora' => 'acciones de mejora',
+        ];
+        $textos    = $evaluacionId === null ? ['observaciones', 'acciones_mejora'] : ['nombre', 'observaciones', 'acciones_mejora'];
+        $juntas    = SinPisar::juntar($request, $actual ? array_intersect_key($actual->enviable(), $instrumento->limpiar([]) + array_flip($textos)) : [],
+            $instrumento->limpiar($request->all()) + $request->only($textos), $actual?->user?->name);
+
+        if ($pregunta = $juntas->pregunta($request, $etiquetas, $estado === 'confirmado')) {
+            return $pregunta;
+        }
+
         $generales = [
             'observaciones'   => 'nullable|string|max:5000',
             'acciones_mejora' => 'nullable|string|max:5000',
@@ -111,9 +129,7 @@ class EvaluacionProductoController extends Controller
             $generales['nombre'] = $this->reglasNombre($zonaId, $matriz, $actual);
         }
 
-        $request->validate($instrumento->reglas($estado === 'confirmado') + $generales, [], $instrumento->etiquetas() + [
-            'nombre' => 'nombre', 'observaciones' => 'observaciones', 'acciones_mejora' => 'acciones de mejora',
-        ]);
+        $request->validate($instrumento->reglas($estado === 'confirmado') + $generales, [], $etiquetas);
 
         $respuestas = $instrumento->limpiar($request->all());
 
@@ -125,11 +141,15 @@ class EvaluacionProductoController extends Controller
         ] + $request->only(array_keys($generales)));
 
         try {
-            $this->guardar($evaluacion);
+            // En su propio punto de guardado: PostgreSQL da por perdida la
+            // transacción entera si una inserción falla dentro.
+            DB::transaction(function () use ($evaluacion) {
+                $this->guardar($evaluacion);
+            });
         } catch (UniqueConstraintViolationException) {
             // Otra persona la creó mientras tanto. Se repite entero, y no solo el
             // guardado, para volver a mirar si ya está validada.
-            return $this->update($request, $zonaId, $matriz, $evaluacionId);
+            return $this->actualizar($request, $zonaId, $matriz, $evaluacionId);
         }
 
         if (! $instrumento->completa($respuestas)) {
@@ -137,13 +157,13 @@ class EvaluacionProductoController extends Controller
 
             return redirect($evaluacion->ruta('edit'))->with(
                 'success',
-                "Borrador guardado. Llevas {$avance['respondidos']} de {$avance['total']} respuestas."
+                $juntas->aviso("Borrador guardado. Llevas {$avance['respondidos']} de {$avance['total']} respuestas.")
             );
         }
 
         return redirect($evaluacion->ruta('resultados'))->with('success', $estado === 'confirmado'
             ? EvaluacionZonaController::VALIDADA
-            : 'Borrador guardado. El Jefe de Zona debe validarlo.');
+            : $juntas->aviso(EvaluacionZonaController::borradorCompleto()));
     }
 
     public function destroy($zonaId, string $matriz, $evaluacionId)

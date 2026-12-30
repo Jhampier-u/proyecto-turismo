@@ -17,6 +17,11 @@ use Illuminate\Validation\Rule;
 
 class ZonaController extends Controller
 {
+    private const MENSAJES = [
+        'imagen.max' => 'La imagen pesa más de 10 MB.',
+        'imagen.*'   => 'Esa imagen no se puede usar: tiene que ser JPG, PNG o WebP.',
+    ];
+
     /**
      * Reglas comunes de creación y edición.
      *
@@ -40,7 +45,7 @@ class ZonaController extends Controller
             'lugar_id'     => ['required', $propio('lugares')],
             // Sin jefe se puede crear: a quien la dirija se le invita después.
             'jefe_user_id' => ['nullable', $propio('users')->where('role_id', User::ROL_JEFE)],
-            'imagen'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:3072',
+            'imagen'       => 'nullable|image|mimes:jpeg,png,jpg,webp|max:10240',
         ];
     }
 
@@ -108,6 +113,11 @@ class ZonaController extends Controller
             return redirect()->route('admin.zonas.index')->with('error', $error);
         }
 
+        // Sin lugares, el formulario no se puede terminar.
+        if (Lugar::doesntExist()) {
+            return redirect()->route('admin.lugares.create')->with('success', 'Antes de la zona hace falta el lugar donde está: el cantón, la parroquia o el sector.');
+        }
+
         $zona = new Zona();
         $lugares = Lugar::orderBy('nombre')->get();
         $jefes = User::where('role_id', User::ROL_JEFE)->orderBy('name')->get();
@@ -119,7 +129,7 @@ class ZonaController extends Controller
             return redirect()->route('admin.zonas.index')->with('error', $error);
         }
 
-        $validated = $request->validate($this->reglas());
+        $validated = $request->validate($this->reglas(), self::MENSAJES);
 
         $data = [
             'nombre'       => $validated['nombre'],
@@ -152,7 +162,7 @@ class ZonaController extends Controller
     public function update(Request $request, $id) {
         $zona = Zona::findOrFail($id);
 
-        $validated = $request->validate($this->reglas());
+        $validated = $request->validate($this->reglas(), self::MENSAJES);
 
         $data = [
             'nombre'       => $validated['nombre'],

@@ -68,6 +68,11 @@ class EvaluacionPercepcionController extends MatrizPonderadaController
         return Percepcion::todos();
     }
 
+    protected function camposEditables(Request $request, $zonaId): array
+    {
+        return parent::camposEditables($request, $zonaId) + ['acciones_mejora' => 'Acciones de mejora'];
+    }
+
     /** Añade el campo de texto libre, que no es un criterio puntuable. */
     protected function prepararDatos(Request $request, $zonaId, ?Model $actual, string $estado): array
     {

@@ -28,7 +28,7 @@ class CursoController extends Controller
             'titulo'            => ['required', 'string', 'max:150'],
             'descripcion'       => ['nullable', 'string', 'max:2000'],
             'modalidad'         => ['required', Rule::in(array_keys(Curso::MODALIDADES))],
-            'lugar'             => ['nullable', 'string', 'max:500'],
+            'lugar'             => ['nullable', 'string', 'max:500', Rule::when($request->input('modalidad') === 'linea', 'url:http,https')],
             'horas'             => ['required', 'integer', 'min:1', 'max:999'],
             'cupo'              => ['nullable', 'integer', 'min:' . max(1, $inscritos), 'max:999'],
             'asistencia_minima' => ['required', 'integer', 'min:1', 'max:100'],
@@ -39,6 +39,7 @@ class CursoController extends Controller
             'sesiones.*.hasta'  => ['required', 'date_format:H:i', 'after:sesiones.*.desde'],
         ], [
             'cupo.min'               => $inscritos > 0 ? "Ya hay {$inscritos} " . ($inscritos === 1 ? 'persona inscrita.' : 'personas inscritas.') : 'Tiene que ser al menos 1.',
+            'lugar.url'              => 'En un curso en línea tiene que ser un enlace que empiece por https://',
             'sesiones.required'      => 'Pon al menos una sesión.',
             'sesiones.*.fecha.*'     => 'Pon una fecha.',
             'sesiones.*.desde.*'     => 'Pon la hora.',

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Operativo;
 
 use App\Http\Controllers\Controller;
 use App\Models\Zona;
+use App\Servicios\SinPisar;
 use App\Models\Inventario;
 use App\Models\InventarioImagen;
 use App\Models\CategoriaRecurso;
@@ -14,6 +15,24 @@ use Illuminate\Support\Facades\Storage;
 
 class InventarioController extends Controller
 {
+    private const CAMPOS = [
+        'categoria_id' => 'Subtipo', 'propietario_id' => 'Propietario', 'nombre_recurso' => 'Nombre del recurso',
+        'ubicacion_detallada' => 'Ubicación detallada', 'descripcion' => 'Descripción general', 'accesibilidad' => 'Accesibilidad',
+        'equipamiento_servicios' => 'Equipamiento y servicios', 'estado_conservacion' => 'Estado de conservación',
+    ];
+
+    /** El navegador ya las reduce; esto es para cuando no puede. */
+    private const FOTO = 'image|mimes:jpeg,png,jpg,webp|max:10240';
+
+    private const MENSAJES = [
+        'categoria_id.required' => 'Debe seleccionar un subtipo de categoría.',
+        'categoria_id.exists'   => 'Debe seleccionar un subtipo válido (no una categoría principal).',
+        'fotos.*.max'           => 'La foto :position pesa más de 10 MB.',
+        'fotos.*.*'             => 'La foto :position no se puede usar: tiene que ser JPG, PNG o WebP.',
+        'nuevas_fotos.*.max'    => 'La foto :position pesa más de 10 MB.',
+        'nuevas_fotos.*.*'      => 'La foto :position no se puede usar: tiene que ser JPG, PNG o WebP.',
+    ];
+
     public function index($zonaId)
     {
         $zona = Zona::findOrFail($zonaId);
@@ -85,11 +104,8 @@ class InventarioController extends Controller
             // El límite del array es tan necesario como el de cada archivo:
             // sin él, una sola petición puede subir cientos de imágenes.
             'fotos'   => 'nullable|array|max:15',
-            'fotos.*' => 'image|mimes:jpeg,png,jpg|max:2048',
-        ], [
-            'categoria_id.required' => 'Debe seleccionar un subtipo de categoría.',
-            'categoria_id.exists'   => 'Debe seleccionar un subtipo válido (no una categoría principal).',
-        ]);
+            'fotos.*' => self::FOTO,
+        ], self::MENSAJES);
 
         //Si falla la subida de fotos, no se crea el inventario
         DB::transaction(function () use ($request, $zonaId) {
@@ -177,7 +193,19 @@ class InventarioController extends Controller
 
     public function update(Request $request, $zonaId, $inventarioId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->actualizar($request, $zonaId, $inventarioId));
+    }
+
+    private function actualizar(Request $request, $zonaId, $inventarioId)
+    {
         $inventario = Inventario::where('zona_id', $zonaId)->findOrFail($inventarioId);
+
+        $claves = array_keys(self::CAMPOS);
+        $juntas = SinPisar::juntar($request, $inventario->only($claves), $request->only($claves));
+
+        if ($pregunta = $juntas->pregunta($request, self::CAMPOS)) {
+            return $pregunta;
+        }
 
         $request->validate([
             'nombre_recurso' => 'required|string|max:200',
@@ -194,11 +222,8 @@ class InventarioController extends Controller
             'equipamiento_servicios' => 'nullable|string',
             'estado_conservacion' => 'required|in:Bueno,Regular,Malo',
             'nuevas_fotos'   => 'nullable|array|max:15',
-            'nuevas_fotos.*' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-        ], [
-            'categoria_id.required' => 'Debe seleccionar un subtipo de categoría.',
-            'categoria_id.exists'   => 'Debe seleccionar un subtipo válido (no una categoría principal).',
-        ]);
+            'nuevas_fotos.*' => 'nullable|' . self::FOTO,
+        ], self::MENSAJES);
 
         DB::transaction(function () use ($request, $inventario) {
             $inventario->update([
@@ -226,6 +251,6 @@ class InventarioController extends Controller
         });
 
         return redirect()->route('operativo.inventarios.show', ['zona' => $zonaId, 'inventario' => $inventarioId])
-            ->with('success', 'Recurso actualizado correctamente.');
+            ->with('success', $juntas->aviso('Recurso actualizado correctamente.'));
     }
 }

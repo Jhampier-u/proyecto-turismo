@@ -7,6 +7,7 @@
     </x-slot>
 
     <div class="py-6">
+        <x-flash-exito />
         {{-- :padding="false" porque este contenedor va dentro del que el
              layout ya pone: el ancho estrecho sí se quiere, el padding
              repetido no. --}}

@@ -32,7 +32,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_fit.update', $zona->id) }}" id="form-fit">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
                 @php
                     $inicial = fn($criterios) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($criterios));

@@ -3,6 +3,8 @@
     $mio       = in_array($yo, $inscritos, true);
     $sesiones  = $curso->sesiones->count();
     $marcadas  = array_map('intval', array_filter((array) old('personas', $inscritos), 'is_numeric'));
+    // Sus casillas van apagadas y no viajan en la petición.
+    $marcadas  = array_values(array_unique([...$marcadas, ...$certificados->keys()->intersect($inscritos)]));
 @endphp
 
 <x-app-layout>

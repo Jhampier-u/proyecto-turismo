@@ -31,7 +31,7 @@
 
             <form method="POST" action="{{ route('operativo.evaluacion_fet.update', $zona->id) }}" id="form-fet">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->attributesToArray()" />
 
                 @php
                     $inicial = fn($criterios) => \App\Servicios\RespuestasIniciales::de($evaluacion, array_keys($criterios));

@@ -7,10 +7,12 @@ use App\Matrices\Frecuentacion;
 use App\Models\FrecuentacionConfig;
 use App\Models\SitioFrecuentacion;
 use App\Models\Zona;
+use App\Servicios\SinPisar;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * CRUD del Índice Espacial de Frecuentación Turística.
@@ -83,7 +85,7 @@ class FrecuentacionController extends Controller
             return $bloqueo;
         }
 
-        $request->validate($this->reglas());
+        $request->validate($this->reglas($zonaId));
 
         // Alta y reapertura en la misma transacción: mismo motivo que
         // InvolucradosController::store() -un rollback a medias dejaría el
@@ -116,13 +118,26 @@ class FrecuentacionController extends Controller
 
     public function update(Request $request, $zonaId, $sitioId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->actualizar($request, $zonaId, $sitioId));
+    }
+
+    private function actualizar(Request $request, $zonaId, $sitioId)
+    {
         $sitio = SitioFrecuentacion::where('zona_id', $zonaId)->findOrFail($sitioId);
 
         if ($bloqueo = $this->bloqueoSiCerrada($zonaId)) {
             return $bloqueo;
         }
 
-        $request->validate($this->reglas());
+        $campos = ['nombre' => 'Nombre', 'det' => 'DET'];
+        $claves = array_keys($campos);
+        $juntas = SinPisar::juntar($request, $sitio->only($claves), $request->only($claves));
+
+        if ($pregunta = $juntas->pregunta($request, $campos)) {
+            return $pregunta;
+        }
+
+        $request->validate($this->reglas($zonaId, $sitio));
 
         // Misma transacción que store(): la actualización y la reapertura
         // tienen que caer juntas o ninguna, por el mismo motivo.
@@ -133,7 +148,7 @@ class FrecuentacionController extends Controller
         });
 
         return redirect()->route('operativo.frecuentacion.index', $zonaId)
-            ->with('success', $this->mensajeConReapertura('Sitio actualizado correctamente.', $reabrio));
+            ->with('success', $juntas->aviso($this->mensajeConReapertura('Sitio actualizado correctamente.', $reabrio)));
     }
 
     public function destroy($zonaId, $sitioId)
@@ -166,10 +181,22 @@ class FrecuentacionController extends Controller
      */
     public function actualizarSuperficie(Request $request, $zonaId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->guardarSuperficie($request, $zonaId));
+    }
+
+    private function guardarSuperficie(Request $request, $zonaId)
+    {
         Zona::findOrFail($zonaId);
 
         if ($bloqueo = $this->bloqueoSiCerrada($zonaId)) {
             return $bloqueo;
+        }
+
+        $config = FrecuentacionConfig::with('user')->where('zona_id', $zonaId)->first();
+        $juntas = SinPisar::juntar($request, ['st' => $config?->st], $request->only('st'), $config?->user?->name);
+
+        if ($pregunta = $juntas->pregunta($request, ['st' => 'Superficie Territorial'])) {
+            return $pregunta;
         }
 
         $request->validate(['st' => 'nullable|numeric|gt:0']);
@@ -351,10 +378,10 @@ class FrecuentacionController extends Controller
     }
 
     /** @return array<string, string> */
-    private function reglas(): array
+    private function reglas($zonaId, ?SitioFrecuentacion $actual = null): array
     {
         return [
-            'nombre' => 'required|string|max:200',
+            'nombre' => ['required', 'string', 'max:200', $this->sinRepetir($zonaId, $actual)],
             // Sin unidad confirmada (ver el diseño, punto 5) y sin tope
             // natural: mismo argumento que Concentración usa para sus
             // conteos, aplicado aquí a un decimal en vez de un entero.
@@ -369,5 +396,17 @@ class FrecuentacionController extends Controller
             'nombre' => $request->input('nombre'),
             'det'    => $request->input('det'),
         ];
+    }
+
+    /** Solo si cambia: dos que ya se repetían se tienen que poder corregir de uno en uno. */
+    private function sinRepetir($zonaId, ?SitioFrecuentacion $actual = null): \Closure
+    {
+        return function (string $campo, mixed $valor, \Closure $falla) use ($zonaId, $actual) {
+            $igual = fn (?string $nombre) => Str::squish(mb_strtolower((string) $nombre)) === Str::squish(mb_strtolower((string) $valor));
+
+            if (! $igual($actual?->nombre) && SitioFrecuentacion::where('zona_id', $zonaId)->pluck('nombre')->contains($igual)) {
+                $falla('Ya hay un sitio con ese nombre en esta zona.');
+            }
+        };
     }
 }

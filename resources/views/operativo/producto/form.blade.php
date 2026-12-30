@@ -34,7 +34,7 @@
 
             <form method="POST" action="{{ $evaluacion->ruta('update') }}" id="form-producto">
                 @csrf
-                <x-aviso-cambios />
+                <x-aviso-cambios :partida="$evaluacion->enviable()" />
 
                     @if($entrada['varias'] !== null)
                         <x-tarjeta class="mb-6">

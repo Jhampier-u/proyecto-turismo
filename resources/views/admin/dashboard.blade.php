@@ -32,6 +32,13 @@
             <a href="{{ route('admin.zonas.index') }}" class="text-indigo-700 hover:underline">{{ $n($cifras['zonas'], 'zona', 'zonas') }}</a>
         </p>
 
+        @if($cifras['zonas'] === 0)
+            <x-tarjeta class="mb-8">
+                <h3 class="text-lg font-semibold text-gray-900">Primeros pasos</h3>
+                <p class="mt-1 text-base text-gray-700">Todavía no hay zonas. {{ $cifras['lugares'] === 0 ? 'Empieza por el lugar donde está la primera: el cantón, la parroquia o el sector.' : 'Crea la primera; después podrás invitar a quien la dirija.' }}</p>
+                <x-boton :href="route($cifras['lugares'] === 0 ? 'admin.lugares.create' : 'admin.zonas.create')" class="mt-4">{{ $cifras['lugares'] === 0 ? 'Crear el lugar' : 'Crear la zona' }}</x-boton>
+            </x-tarjeta>
+        @else
         <section class="mb-8">
             <h3 class="text-lg font-semibold text-gray-900 mb-3">Necesita atención</h3>
 
@@ -62,6 +69,7 @@
                 </x-tarjeta>
             @endif
         </section>
+        @endif
 
         @if($actividad->isNotEmpty() || $invitaciones->isNotEmpty())
             <div class="mb-8 grid gap-6 items-start {{ $actividad->isNotEmpty() && $invitaciones->isNotEmpty() ? 'xl:grid-cols-2' : '' }}">
@@ -80,6 +88,7 @@
             </div>
         @endif
 
+        @if($cifras['zonas'] > 0)
         <section>
             <h3 class="text-lg font-semibold text-gray-900 mb-3">Avance de las zonas</h3>
 
@@ -139,13 +148,8 @@
                             @empty
                                 <tr>
                                     <td colspan="7" class="px-6 py-8 text-center text-gray-600">
-                                        @if($cifras['zonas'] === 0)
-                                            Todavía no hay zonas.
-                                            <a href="{{ route('admin.zonas.create') }}" class="text-indigo-700 hover:underline">Crear la primera</a>
-                                        @else
-                                            Esta página no tiene zonas.
-                                            <a href="{{ route('admin.dashboard') }}" class="text-indigo-700 hover:underline">Volver a la primera</a>
-                                        @endif
+                                        Esta página no tiene zonas.
+                                        <a href="{{ route('admin.dashboard') }}" class="text-indigo-700 hover:underline">Volver a la primera</a>
                                     </td>
                                 </tr>
                             @endforelse
@@ -156,5 +160,6 @@
 
             <div class="mt-4">{{ $zonas->links() }}</div>
         </section>
+        @endif
     </div>
 </x-app-layout>
