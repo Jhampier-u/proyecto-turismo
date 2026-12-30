@@ -1,18 +1,18 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 30 de diciembre de 2026 (rama `recorrido` terminada, sin fusionar)
+**Fecha:** 30 de diciembre de 2026 (actualizado al fusionar `recorrido`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `formacion` (merge
-`43068b2`) ya fusionada el 28 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **1147 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `recorrido` (merge
+`65d12d6`) ya fusionada el 30 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1172 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. Rama abierta: `recorrido`, terminada y a la espera de fusionarse.
+sigue probando en local. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2303,7 +2303,7 @@ nuevas) y sube el límite de archivos del `Dockerfile` a 20 MB: hay que reconstr
 
 Suite: 1123 → **1147**.
 
-### Rama `recorrido` — sin fusionar (30 de diciembre de 2026)
+### Rama `recorrido` — fusionada (merge `65d12d6`, 30 de diciembre de 2026)
 
 Se recorrió la aplicación entera como un municipio nuevo, del alta al certificado, y se arregló lo que
 salió. Plan y hallazgos: `plans/2026-12-30-recorrido.md`. No lleva migración.
