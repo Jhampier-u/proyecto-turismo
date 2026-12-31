@@ -67,6 +67,8 @@ services:
       # Correo: sin estas variables MAIL_MAILER cae al default 'log' y el flujo
       # de recuperación de contraseña dice "enlace enviado" sin enviar nada.
       # Cualquier SMTP sirve (Brevo, Resend, Mailgun tienen plan gratuito).
+      # Sin MAIL_SCHEME: se elige por el puerto (465 o 587). «tls» no existe y no
+      # deja enviar nada.
       - key: MAIL_MAILER
         value: smtp
       - key: MAIL_HOST
@@ -77,8 +79,6 @@ services:
         sync: false
       - key: MAIL_PASSWORD
         sync: false
-      - key: MAIL_SCHEME
-        value: tls
       - key: MAIL_FROM_ADDRESS
         sync: false
       - key: MAIL_FROM_NAME

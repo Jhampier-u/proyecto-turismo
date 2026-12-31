@@ -14,11 +14,15 @@ fi
 # para storage/app/public si está disponible.
 if [ -d "/var/data" ]; then
     echo "▶ Disco persistente detectado en /var/data"
-    mkdir -p /var/data/app/public
-    rm -rf storage/app/public
-    ln -s /var/data/app /var/www/html/storage/app
+    mkdir -p /var/data/app/public /var/data/app/private
+    # La carpeta entera: si queda algo en su sitio, el enlace se crea dentro.
+    rm -rf storage/app
+    ln -s /var/data/app storage/app
     chown -R www-data:www-data /var/data
 fi
+
+mkdir -p storage/app/public storage/app/private
+chown www-data:www-data storage/app/public storage/app/private
 
 # Crear el symlink público → storage/app/public
 php artisan storage:link --force || true
