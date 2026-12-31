@@ -12,7 +12,7 @@ La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y 
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. No queda ninguna rama abierta.
+sigue probando en local. Rama abierta: `imagen-docker`, terminada y a la espera de fusionarse.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2345,9 +2345,26 @@ La aplicación entera contra **PostgreSQL 16.14**, en un contenedor `docker run 
 - Salió un fallo: el mismo actor registrado a la vez entraba dos veces. Altas, bajas y validación de
   Involucrados y Frecuentación van ahora en el mismo turno. Los tests no lo ven: piden de uno en uno.
 - El botón «Validar» de esas dos listas también frena si la lista cambió con la página abierta.
-- Sin comprobar: el correo real y la imagen de Docker.
+- Sin comprobar: el correo real.
 
 Suite: 1207 → **1208**.
+
+### Rama `imagen-docker` — sin fusionar (30 de diciembre de 2026)
+
+La imagen de producción construida y arrancada con las variables de `render.yaml`, PostgreSQL 16 y 512 MB de
+memoria. Contenedores `docker run --rm`, ya cerrados. Sin migración.
+
+- Funcionan: migraciones y cuenta inicial, PDF, Excel, quince fotos (32 MB) de una vez, un documento de 18 MB,
+  el aviso al pasarse de tamaño y el correo contra un buzón local. Usa unos 75 MB de memoria.
+- Corregido: `MAIL_SCHEME=tls` no existe en Laravel 12 y no dejaba enviar ningún correo. Se quita: lo decide el puerto.
+- Corregido: con disco persistente, el enlace se creaba dentro de `storage/app` y las fotos no se guardaban en él.
+- Corregido: una imagen construida en esta máquina se llevaba `privado/`, la base local y `docs`.
+- Corregido: `/storage/documentos/…` bajaba un documento sin sesión a quien supiera su nombre. Lo cierra `.htaccess`,
+  así que solo vale con Apache y el disco `public`; con S3 depende de los permisos del bucket.
+- Sin disco ni S3, cada reinicio borra fotos y documentos. Comprobado.
+- Los tests no ven nada de esto. Sin comprobar: un proveedor de correo real, S3 y Render.
+
+Suite: **1208**, sin cambios.
 
 ## 4. Lo que hay que saber para continuar
 

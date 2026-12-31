@@ -7,18 +7,16 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — La aplicación contra PostgreSQL
+# Progreso — La imagen de Docker
 
-Rama: `pruebas-postgres` sobre `main`. Suite: 1207 → **1208 tests**, en SQLite y en PostgreSQL 16.14.
+Rama: `imagen-docker` sobre `main`. Suite: **1208 tests**, sin cambios.
 
 ## Hecho
 
-- Suite, migraciones sobre datos antiguos y dos personas guardando en el mismo instante, con contraprueba
-  sin el bloqueo.
-- Corregido: el mismo actor o sitio registrado a la vez entraba dos veces.
-- «Validar» en las dos listas frena si cambiaron con la página abierta.
-- Fusionada en `main` (`d49e515`), 1208 tests verdes sobre el resultado.
+- Imagen construida y probada con y sin disco persistente, contra PostgreSQL 16.
+- Cuatro fallos corregidos: esquema del correo, enlace del disco, archivos locales dentro de la imagen y
+  documentos accesibles sin sesión.
 
 ## Pendiente
 
-- Correo real e imagen de Docker, antes de publicar.
+- Fusionar. Antes de publicar: proveedor de correo real y dónde guardar las fotos (disco o S3).

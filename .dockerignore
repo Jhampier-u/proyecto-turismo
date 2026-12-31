@@ -8,6 +8,8 @@ vendor
 
 # Documentación y entregables de la pasantía: ~19 MB de PDF, xlsx, docx y pptx
 # que no tienen ninguna función en tiempo de ejecución.
+docs
+.superpowers
 Documentación
 entregables
 AUDITORIA.md
@@ -19,8 +21,12 @@ public/build
 public/storage
 .env
 .env.*
-*.sqlite
-*.sqlite-journal
+# Copias de la base y papeles que no salen de esta máquina.
+privado
+**/*.sqlite
+**/*.sqlite-journal
+storage/app/public/*
+storage/app/private/*
 tests
 .phpunit.result.cache
 README.md
