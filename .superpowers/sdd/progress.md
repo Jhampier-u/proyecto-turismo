@@ -7,17 +7,17 @@
 > `*.diff` y los `*-brief.md` no viajan: se derivan de `git diff` y de los
 > planes de `docs/superpowers/plans/`, que ya están versionados.
 
-# Progreso — Avisar de lo que cambia después de pedir la validación
+# Progreso — La aplicación contra PostgreSQL
 
-Rama: `cambios-tras-pedir` sobre `main`. Suite: 1172 → **1207 tests**.
+Rama: `pruebas-postgres` sobre `main`. Suite: 1207 → **1208 tests**, en SQLite y en PostgreSQL 16.14.
 
 ## Hecho
 
-- El jefe ve qué cambió desde que se la pidieron, y no puede validar algo que cambió con la página abierta.
-- Probado con las treinta matrices. Once sabotajes, los once cazados.
-- En navegador con dos sesiones, a 375, 768 y 1280 px.
-- Fusionada en `main` (`0877342`), 1207 tests verdes sobre el resultado.
+- Suite, migraciones sobre datos antiguos y dos personas guardando en el mismo instante, con contraprueba
+  sin el bloqueo.
+- Corregido: el mismo actor o sitio registrado a la vez entraba dos veces.
+- «Validar» en las dos listas frena si cambiaron con la página abierta.
 
 ## Pendiente
 
-- PostgreSQL, antes de publicar.
+- Fusionar. Correo real e imagen de Docker, antes de publicar.

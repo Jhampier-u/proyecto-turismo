@@ -7,6 +7,8 @@ use App\Matrices\Involucrados;
 use App\Models\Involucrado;
 use App\Models\InvolucradosConfig;
 use App\Models\Zona;
+use App\Servicios\Contenido;
+use App\Servicios\Matriz;
 use App\Servicios\SinPisar;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
@@ -75,6 +77,11 @@ class InvolucradosController extends Controller
     }
 
     public function store(Request $request, $zonaId)
+    {
+        return SinPisar::enTurno($zonaId, fn () => $this->registrar($request, $zonaId));
+    }
+
+    private function registrar(Request $request, $zonaId)
     {
         Zona::findOrFail($zonaId);
 
@@ -153,6 +160,11 @@ class InvolucradosController extends Controller
 
     public function destroy($zonaId, $actorId)
     {
+        return SinPisar::enTurno($zonaId, fn () => $this->eliminar($zonaId, $actorId));
+    }
+
+    private function eliminar($zonaId, $actorId)
+    {
         $actor = Involucrado::where('zona_id', $zonaId)->findOrFail($actorId);
 
         if ($bloqueo = $this->bloqueoSiCerrada($zonaId)) {
@@ -190,7 +202,12 @@ class InvolucradosController extends Controller
      * actor, y ninguno a medias —un actor incompleto no tiene grado, y sin
      * grado no hay nada que normalizar—.
      */
-    public function validar($zonaId)
+    public function validar(Request $request, $zonaId)
+    {
+        return SinPisar::enTurno($zonaId, fn () => $this->confirmar($request, $zonaId));
+    }
+
+    private function confirmar(Request $request, $zonaId)
     {
         $zona = Zona::findOrFail($zonaId);
         $user = Auth::user();
@@ -201,6 +218,10 @@ class InvolucradosController extends Controller
         // sin más al que no sea jefe en vez de degradar la petición en
         // silencio.
         abort_unless($user->esJefe(), 403);
+
+        if (Contenido::yaNoEs($request->input('vista'), new Matriz($zona, 'involucrados'))) {
+            return back()->with('error', Contenido::CAMBIO);
+        }
 
         $total = $zona->involucrados()->count();
 

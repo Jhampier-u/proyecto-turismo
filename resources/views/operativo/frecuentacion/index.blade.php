@@ -36,6 +36,7 @@
                              :total="$sitios->count()"
                              :incompletos="$incompletos"
                              :puede-validar="$puedeValidar"
+                             :matriz="new \App\Servicios\Matriz($zona, 'frecuentacion')"
                              :ruta-validar="route('operativo.frecuentacion.validar', $zona->id)">
                 {{--
                     Sin ST ningún sitio tiene ÍETP y la lista no se puede

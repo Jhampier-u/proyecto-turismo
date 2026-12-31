@@ -37,6 +37,7 @@
                              :total="$actores->count()"
                              :incompletos="$incompletos"
                              :puede-validar="$puedeValidar"
+                             :matriz="new \App\Servicios\Matriz($zona, 'involucrados')"
                              :ruta-validar="route('operativo.involucrados.validar', $zona->id)" />
 
             <x-tarjeta :padding="false" class="overflow-hidden">
