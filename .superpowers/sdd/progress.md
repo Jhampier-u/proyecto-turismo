@@ -16,7 +16,8 @@ Rama: `imagen-docker` sobre `main`. Suite: **1208 tests**, sin cambios.
 - Imagen construida y probada con y sin disco persistente, contra PostgreSQL 16.
 - Cuatro fallos corregidos: esquema del correo, enlace del disco, archivos locales dentro de la imagen y
   documentos accesibles sin sesión.
+- Fusionada en `main` (`a67f03b`), 1208 tests verdes sobre el resultado.
 
 ## Pendiente
 
-- Fusionar. Antes de publicar: proveedor de correo real y dónde guardar las fotos (disco o S3).
+- Antes de publicar: proveedor de correo real y dónde guardar las fotos (disco o S3).

@@ -1,10 +1,10 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 30 de diciembre de 2026 (actualizado al fusionar `pruebas-postgres`)
+**Fecha:** 30 de diciembre de 2026 (actualizado al fusionar `imagen-docker`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `pruebas-postgres` (merge
-`d49e515`) ya fusionada el 30 de diciembre de 2026 y subida a `origin`, árbol
+**Estado en una línea:** `main` con `imagen-docker` (merge
+`a67f03b`) ya fusionada el 30 de diciembre de 2026 y subida a `origin`, árbol
 limpio, **1208 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
@@ -12,7 +12,7 @@ La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y 
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. Rama abierta: `imagen-docker`, terminada y a la espera de fusionarse.
+sigue probando en local. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2349,7 +2349,7 @@ La aplicación entera contra **PostgreSQL 16.14**, en un contenedor `docker run 
 
 Suite: 1207 → **1208**.
 
-### Rama `imagen-docker` — sin fusionar (30 de diciembre de 2026)
+### Rama `imagen-docker` — fusionada (merge `a67f03b`, 30 de diciembre de 2026)
 
 La imagen de producción construida y arrancada con las variables de `render.yaml`, PostgreSQL 16 y 512 MB de
 memoria. Contenedores `docker run --rm`, ya cerrados. Sin migración.
