@@ -1,18 +1,18 @@
 # Estado del proyecto — traspaso entre máquinas
 
-**Fecha:** 30 de diciembre de 2026 (actualizado al fusionar `cambios-tras-pedir`)
+**Fecha:** 30 de diciembre de 2026 (actualizado al fusionar `pruebas-postgres`)
 **Para:** continuar en otro ordenador sin perder contexto.
 
-**Estado en una línea:** `main` con `cambios-tras-pedir` (merge
-`0877342`) ya fusionada el 30 de diciembre de 2026 y subida a `origin`, árbol
-limpio, **1207 tests verdes comprobados sobre el resultado fusionado**, no solo
+**Estado en una línea:** `main` con `pruebas-postgres` (merge
+`d49e515`) ya fusionada el 30 de diciembre de 2026 y subida a `origin`, árbol
+limpio, **1208 tests verdes comprobados sobre el resultado fusionado**, no solo
 sobre la rama.
 
 La auditoría de diciembre está hecha entera. En marcha, el plan de clientes y cuentas
 (`specs/2026-12-28-plan-clientes-y-cuentas-design.md`): hechos los bloques 1 a 6, salvo el
 mapa (faltan coordenadas); queda el 0, producción, que espera acceso a Render, dominio y correo. Antes de desplegar, actualizar `vlucas/phpdotenv`
 (aviso GHSA-9wq6-fmxc-f5rf de `composer audit`). Publicar está en pausa: se
-sigue probando en local. Rama abierta: `pruebas-postgres`, terminada y a la espera de fusionarse.
+sigue probando en local. No queda ninguna rama abierta.
 
 El rediseño de interfaz sigue cerrado
 (las cinco fases); lo que queda abierto son los cabos de los puntos 19 a 24
@@ -2333,7 +2333,7 @@ Suite: 1147 → **1172**.
 
 Suite: 1172 → **1207**.
 
-### Rama `pruebas-postgres` — sin fusionar (30 de diciembre de 2026)
+### Rama `pruebas-postgres` — fusionada (merge `d49e515`, 30 de diciembre de 2026)
 
 La aplicación entera contra **PostgreSQL 16.14**, en un contenedor `docker run --rm` ya cerrado. Sin migración.
 
